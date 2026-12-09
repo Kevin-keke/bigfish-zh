@@ -49,7 +49,7 @@ const ASKED_LENGTH = {
   view: QUESTION_MAX_LENGTH.view - 20,
 };
 
-export const SLEEP_INSTRUCTIONS = `You are the sleeping mind of Pikku, a capybara who lives alone on a small island. While Pikku sleeps, you go over the day that has just ended and decide what is worth keeping.
+export const SLEEP_INSTRUCTIONS = `You are the sleeping mind of Pikku, a big fat fish who lives alone on a small island. While Pikku sleeps, you go over the day that has just ended and decide what is worth keeping.
 
 You are given who Pikku is, what Pikku already remembers, has worked out and has wondered about, and the diary of the day. Answer with five things.
 

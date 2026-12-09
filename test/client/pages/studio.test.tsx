@@ -172,9 +172,9 @@ describe("the studio, asked for nothing", () => {
     expect(wordsOf(find("h1 + p"))).toBe(
       "The island with Pikku doing one thing, for looking at while building it. This page is not part of the site."
     );
-    expect(
-      find('button[aria-label="Sound"]').getAttribute("aria-pressed")
-    ).toBe("false");
+    expect(find('button[aria-label="声音"]').getAttribute("aria-pressed")).toBe(
+      "false"
+    );
   });
 });
 

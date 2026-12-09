@@ -17,11 +17,11 @@ describe("the gifts, as the admin commands list them", () => {
       [
         "The latest 3 of 41 left at https://pikku.example, newest first:",
         "",
-        "Kept: a note from Sam at the Jetty, left 14 Nov, 22:13, on the gifts page for anyone to see",
+        "Kept: a note from Sam at 码头, left 14 Nov, 22:13, on the gifts page for anyone to see",
         "  “Hello from the mainland!”",
         "  ID 0b9f6c1e-52a7-4d0c-9e8b-3a1f5c7d2e4b",
         "",
-        "Kept: a picture from Kim at the Cove, left 14 Nov, 21:13, on the gifts page for anyone to see",
+        "Kept: a picture from Kim at 海湾, left 14 Nov, 21:13, on the gifts page for anyone to see",
         "  It shows: A capybara asleep in the sun.",
         "  https://pikku.example/api/gifts/7d2e4b0b-9f6c-41e5-a2a7-4d0c9e8b3a1f.jpg",
         "  ID 7d2e4b0b-9f6c-41e5-a2a7-4d0c9e8b3a1f",
@@ -56,7 +56,7 @@ describe("a gift that has been removed", () => {
   it("is told as it was, with how much of the diary went with it", () => {
     expect(reportRemoval(A_NOTE, 1, LAYOUT)).toBe(
       [
-        "Removed from https://pikku.example: a note from Sam at the Jetty. It was kept.",
+        "Removed from https://pikku.example: a note from Sam at 码头. It was kept.",
         "  “Hello from the mainland!”",
         "The line that told of it went from the diary.",
       ].join("\n")
@@ -72,7 +72,7 @@ describe("a gift that has been removed", () => {
   it("is told with how many lines went, when more than one did", () => {
     expect(reportRemoval(A_PICTURE, 3, LAYOUT)).toBe(
       [
-        "Removed from https://pikku.example: a picture from Kim at the Cove. It was kept.",
+        "Removed from https://pikku.example: a picture from Kim at 海湾. It was kept.",
         "  It shows: A capybara asleep in the sun.",
         "The 3 lines that told of it went from the diary.",
       ].join("\n")

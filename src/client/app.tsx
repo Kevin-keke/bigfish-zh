@@ -37,15 +37,15 @@ export const App = () => {
 
   if (current === null || current === "studio") {
     return (
-      <Shell title="Not found">
-        <Note>There is nothing here. Pikku is on the island.</Note>
+      <Shell title="未找到">
+        <Note>这里什么都没有。Pikku 正在岛上。</Note>
       </Shell>
     );
   }
 
   if (current === "admin") {
     return (
-      <Shell title="Admin">
+      <Shell title="管理">
         <Admin />
       </Shell>
     );

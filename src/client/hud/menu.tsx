@@ -73,7 +73,7 @@ const Way = ({ panel, place, current, count, onOpen }: WayProps) => (
     <a
       aria-current={current ? "page" : undefined}
       aria-label={
-        count > 0 ? `${panel.label}, ${count} in the letterbox` : panel.label
+        count > 0 ? `${panel.label}，邮箱里有 ${count} 件` : panel.label
       }
       className={DISC}
       href={panel.href}
@@ -97,9 +97,7 @@ const Way = ({ panel, place, current, count, onOpen }: WayProps) => (
     {current ? null : (
       <div className="max-sm:hidden">
         <Tip side="below">
-          {count > 0
-            ? `${panel.label}: ${count} in the letterbox`
-            : panel.label}
+          {count > 0 ? `${panel.label}：邮箱里有 ${count} 件` : panel.label}
         </Tip>
       </div>
     )}
@@ -125,7 +123,7 @@ interface MenuProps {
  * anywhere wider.
  */
 export const Menu = ({ open, onOpen, waiting }: MenuProps) => (
-  <nav aria-label="More about Pikku" className="flex gap-2.5 max-sm:flex-col">
+  <nav aria-label="更多关于 Pikku" className="flex gap-2.5 max-sm:flex-col">
     {PANELS.map((panel, index) => (
       <Way
         count={panel.id === "gifts" ? waiting : 0}
@@ -138,7 +136,7 @@ export const Menu = ({ open, onOpen, waiting }: MenuProps) => (
     ))}
     <div className="group relative">
       <a
-        aria-label={`${DOCS.label}, in a new tab`}
+        aria-label={`${DOCS.label}，在新标签页打开`}
         className={DISC}
         href={DOCS.href}
         rel="noopener noreferrer"
@@ -153,7 +151,7 @@ export const Menu = ({ open, onOpen, waiting }: MenuProps) => (
     </div>
     <div className="group relative">
       <a
-        aria-label={`${SUPPORT.label}, in a new tab`}
+        aria-label={`${SUPPORT.label}，在新标签页打开`}
         className={DISC}
         href={SUPPORT.href}
         rel="noopener noreferrer"

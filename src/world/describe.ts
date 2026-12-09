@@ -15,47 +15,47 @@ import type { Weather } from "./weather.ts";
 type Telling<T> = (place: string, animals: string) => T;
 
 const DOING: Readonly<Record<ActivityKind, Telling<string>>> = {
-  browsing: (place) => `Looking something up on the old computer at ${place}`,
-  drink: (place) => `Having a drink at ${place}`,
-  eat: (place) => `Having a feed at ${place}`,
-  gaze: (place) => `Taking in the view from ${place}`,
-  greet: (place) => `Watching the ferry come in at ${place}`,
-  idle: (place) => `Pottering about at ${place}`,
-  inspecting: (place) => `Having a good look around ${place}`,
-  listen: (place) => `Listening to the radio at ${place}`,
-  making: (place) => `Making something at the workbench in ${place}`,
-  nap: (place) => `Having a nap in ${place}`,
-  paddle: (place) => `Paddling in the shallows at ${place}`,
-  posting: (place) => `Writing something on the phone at ${place}`,
-  sleeping: (place) => `Fast asleep in ${place}`,
-  tinker: (place) => `Tinkering in ${place}`,
-  thinking: (place) => `Sitting and thinking at ${place}`,
-  waiting: (place) => `Sitting quietly at ${place}`,
-  walking: (place) => `Walking to ${place}`,
-  wandering: (place) => `Having a wander round ${place}`,
-  watching: (place, animals) => `Watching the ${animals} at ${place}`,
+  browsing: (place) => `在${place}的旧电脑上查资料`,
+  drink: (place) => `在${place}喝水`,
+  eat: (place) => `在${place}吃东西`,
+  gaze: (place) => `在${place}眺望风景`,
+  greet: (place) => `在${place}看渡轮进港`,
+  idle: (place) => `在${place}闲逛`,
+  inspecting: (place) => `在${place}仔细打量着周围`,
+  listen: (place) => `在${place}听收音机`,
+  making: (place) => `在${place}的工作台上做东西`,
+  nap: (place) => `在${place}打盹`,
+  paddle: (place) => `在${place}的浅水里拍水`,
+  posting: (place) => `在${place}用手机写东西`,
+  sleeping: (place) => `在${place}酣睡`,
+  tinker: (place) => `在${place}摆弄`,
+  thinking: (place) => `在${place}坐着思考`,
+  waiting: (place) => `在${place}安静地坐着`,
+  walking: (place) => `正往${place}走去`,
+  wandering: (place) => `在${place}四处溜达`,
+  watching: (place, animals) => `在${place}看${animals}`,
 };
 
 const DID: Readonly<Record<ActivityKind, Telling<string | null>>> = {
-  browsing: (place) => `Pikku got up from the old computer at ${place}.`,
-  drink: (place) => `Pikku had a long drink at ${place}.`,
-  eat: (place) => `Pikku had a feed at ${place}.`,
-  gaze: (place) => `Pikku took in the view from ${place}.`,
-  greet: (place) => `Pikku watched the ferry come in at ${place}.`,
+  browsing: (place) => `Pikku 从${place}的旧电脑前起身。`,
+  drink: (place) => `Pikku 在${place}喝了个够。`,
+  eat: (place) => `Pikku 在${place}饱餐了一顿。`,
+  gaze: (place) => `Pikku 在${place}眺望了风景。`,
+  greet: (place) => `Pikku 在${place}看了渡轮进港。`,
   idle: () => null,
-  inspecting: (place) => `Pikku had a good look around ${place}.`,
-  listen: (place) => `Pikku listened to the radio at ${place}.`,
-  making: (place) => `Pikku put the tools down at the workbench in ${place}.`,
-  nap: (place) => `Pikku had a nap in ${place}.`,
-  paddle: (place) => `Pikku paddled in the shallows at ${place}.`,
-  posting: (place) => `Pikku put the phone away at ${place}.`,
-  sleeping: () => "Pikku woke up.",
-  tinker: (place) => `Pikku tinkered in ${place}.`,
-  thinking: (place) => `Pikku sat and had a long think at ${place}.`,
+  inspecting: (place) => `Pikku 在${place}仔细打量了周围。`,
+  listen: (place) => `Pikku 在${place}听了收音机。`,
+  making: (place) => `Pikku 在${place}的工作台上放下了工具。`,
+  nap: (place) => `Pikku 在${place}打了个盹。`,
+  paddle: (place) => `Pikku 在${place}的浅水里拍过水。`,
+  posting: (place) => `Pikku 在${place}收起了手机。`,
+  sleeping: () => "Pikku 醒了过来。",
+  tinker: (place) => `Pikku 在${place}摆弄了一番。`,
+  thinking: (place) => `Pikku 在${place}坐着思考了很久。`,
   waiting: () => null,
-  walking: (place) => `Pikku reached ${place}.`,
-  wandering: (place) => `Pikku had a wander round ${place}.`,
-  watching: (place, animals) => `Pikku sat with the ${animals} at ${place}.`,
+  walking: (place) => `Pikku 到达了${place}。`,
+  wandering: (place) => `Pikku 在${place}四处溜达了一圈。`,
+  watching: (place, animals) => `Pikku 在${place}和${animals}待在一起。`,
 };
 
 /** The place an activity is about: where it happens, or where a walk ends. */
@@ -81,7 +81,7 @@ const animalsNear = (activity: Activity): string =>
  */
 export const describeDoing = (activity: Activity): string =>
   activity.finding
-    ? `Wandering off the track from ${PLACES[activity.placeId].name}`
+    ? `从${PLACES[activity.placeId].name}偏离小路溜达`
     : DOING[activity.kind](placeName(activity), animalsNear(activity));
 
 /**
@@ -114,13 +114,13 @@ export const describeWaking = (
     return null;
   }
 
-  return `Wakes in ${describeSpan(left / clockScale)}`;
+  return `再过 ${describeSpan(left / clockScale)} 醒来`;
 };
 
 /** What Pikku just finished, or null if it isn't worth a mention. */
 export const describeDone = (activity: Activity): string | null =>
   activity.finding
-    ? `Pikku wandered off the track from ${PLACES[activity.placeId].name} and came across ${placeName(activity)}.`
+    ? `Pikku 从${PLACES[activity.placeId].name}偏离小路，途中遇到了${placeName(activity)}。`
     : DID[activity.kind](placeName(activity), animalsNear(activity));
 
 /**
@@ -155,18 +155,18 @@ export const describeSeen = (
 type Scale = readonly (readonly [number, string])[];
 
 const MOOD_WORDS: Scale = [
-  [0.75, "Delighted"],
-  [0.45, "Cheerful"],
-  [0.15, "Content"],
-  [-0.15, "A bit flat"],
-  [-0.5, "Glum"],
+  [0.75, "兴高采烈"],
+  [0.45, "愉快"],
+  [0.15, "满足"],
+  [-0.15, "有点低落"],
+  [-0.5, "闷闷不乐"],
 ];
 
 const ENERGY_WORDS: Scale = [
-  [0.6, "Full of beans"],
-  [0.25, "Lively"],
-  [-0.15, "Steady"],
-  [-0.5, "Tired"],
+  [0.6, "精力充沛"],
+  [0.25, "活泼"],
+  [-0.15, "平稳"],
+  [-0.5, "疲倦"],
 ];
 
 const wordFor = (value: number, scale: Scale, lowest: string): string =>
@@ -174,17 +174,17 @@ const wordFor = (value: number, scale: Scale, lowest: string): string =>
 
 /** A word for a mood from -1 to 1, such as "Cheerful". */
 export const describeMood = (mood: number): string =>
-  wordFor(mood, MOOD_WORDS, "Miserable");
+  wordFor(mood, MOOD_WORDS, "难过");
 
 /** A word for an energy from -1 to 1, such as "Lively". */
 export const describeEnergy = (energy: number): string =>
-  wordFor(energy, ENERGY_WORDS, "Worn out");
+  wordFor(energy, ENERGY_WORDS, "筋疲力尽");
 
 const WEATHER_WORDS: Readonly<Record<Weather, string>> = {
-  breezy: "Breezy",
-  clear: "Clear",
-  hot: "Hot",
-  rain: "Rainy",
+  breezy: "微风",
+  clear: "晴朗",
+  hot: "炎热",
+  rain: "有雨",
 };
 
 /** A word for the weather, such as "Breezy". */

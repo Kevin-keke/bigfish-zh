@@ -301,11 +301,9 @@ describe.each([1, 2, 3])("the wanderer, seed %i", (seed) => {
   it("leaves the track now and then, and comes across what is out there", async () => {
     const { events } = await lived;
     const texts = events.map((event) => event.text);
-    const found = texts.filter((text) => text.includes("came across"));
+    const found = texts.filter((text) => text.includes("途中遇到了"));
 
-    expect(
-      texts.some((text) => text.includes("had a wander round"))
-    ).toBeTruthy();
+    expect(texts.some((text) => text.includes("四处溜达了一圈"))).toBeTruthy();
     expect(found.length).toBeGreaterThan(0);
     expect(found.length).toBeLessThanOrEqual(DAYS);
     expect(new Set(found).size).toBe(found.length);

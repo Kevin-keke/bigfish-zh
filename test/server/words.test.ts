@@ -15,9 +15,10 @@ describe("the subjects of some text", () => {
   });
 
   it("count a place's whole name as one subject", () => {
-    expect(
-      subjectsOf("Leaves at the Leafy Patch, a song at the Cafe.")
-    ).toStrictEqual(["leave", "patch", "song", "cafe"]);
+    expect(subjectsOf("在绿荫地跳舞，在咖啡馆听歌。")).toStrictEqual([
+      "patch",
+      "cafe",
+    ]);
   });
 
   it("are none when nothing in it says anything", () => {

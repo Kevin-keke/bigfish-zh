@@ -44,8 +44,8 @@ const Mark = ({ icon: Icon }: MarkProps) => (
 
 /** What a thought led to, said as anyone watching would say it. */
 const ERRANDS: Readonly<Record<Errand["kind"], string>> = {
-  browse: "Sat down to look up",
-  make: "Set to work on",
+  browse: "坐下来查了",
+  make: "动手做了",
 };
 
 const ERRAND_MARKS: Readonly<Record<Errand["kind"], LucideIcon>> = {
@@ -109,7 +109,7 @@ const Entry = ({ entry }: EntryProps) => (
         </blockquote>
         {entry.mood === null || entry.place === null ? null : (
           <p className="text-ink/70 text-pretty">
-            {describeMood(entry.mood)}, at {nameOf(entry.place)}
+            {describeMood(entry.mood)}，在{nameOf(entry.place)}
           </p>
         )}
         {entry.errand === null ? null : <LedTo errand={entry.errand} />}
@@ -150,8 +150,8 @@ const Parts = ({ part, onPart }: PartsProps) => (
 
 /** What to say of a part of a day that has nothing in it. */
 const NOTHING: Readonly<Record<Part, string>> = {
-  events: "Nothing was written down on this day.",
-  thoughts: "No thoughts were written down on this day.",
+  events: "这一天没有写下任何事。",
+  thoughts: "这一天没有写下任何想法。",
 };
 
 interface DayProps {
@@ -190,7 +190,7 @@ const TURN = "text-ink/70 hover:text-ink";
  */
 const Days = ({ page, onDay }: DaysProps) => (
   <nav
-    aria-label="Days"
+    aria-label="日期"
     className="flex items-center gap-5 text-base/7 font-semibold sm:text-sm/5"
   >
     <span className="bg-forest text-page -rotate-2 rounded-[5px_8px_5px_7px] px-3.25 py-1 tabular-nums">
@@ -204,7 +204,7 @@ const Days = ({ page, onDay }: DaysProps) => (
         }}
         type="button"
       >
-        Day before
+        前一天
       </button>
     ) : null}
     {page.day < page.today ? (
@@ -215,7 +215,7 @@ const Days = ({ page, onDay }: DaysProps) => (
         }}
         type="button"
       >
-        Day after
+        后一天
       </button>
     ) : null}
   </nav>
@@ -235,7 +235,7 @@ const Today = ({ onDay }: TodayProps) => (
     }}
     type="button"
   >
-    Go to today.
+    回到今天。
   </button>
 );
 
@@ -255,24 +255,21 @@ export const Diary = () => {
   return (
     <>
       <Intro stamp={lookout}>
-        What Pikku thought, in Pikku&rsquo;s own words, with what it looked up
-        and made. What happened around it is kept apart. The newest is at the
-        top.
+        用 Pikku
+        自己的话写下它想了什么，以及它查了什么、做了什么。周围发生的事单独放。最新的在最上面。
       </Intro>
-      {loaded.status === "loading" ? (
-        <Note>Opening the diary&hellip;</Note>
-      ) : null}
+      {loaded.status === "loading" ? <Note>正在打开日记&hellip;</Note> : null}
       {loaded.status === "failed" && asked === null ? (
-        <Note>The diary could not be reached. Try again in a moment.</Note>
+        <Note>无法读取日记。请稍后再试。</Note>
       ) : null}
       {loaded.status === "failed" && asked !== null ? (
         <Note>
-          That day could not be reached. <Today onDay={setAsked} />
+          那一天无法读取。 <Today onDay={setAsked} />
         </Note>
       ) : null}
       {loaded.status === "missing" ? (
         <Note>
-          There is no such day yet. <Today onDay={setAsked} />
+          还没有这一天。 <Today onDay={setAsked} />
         </Note>
       ) : null}
       {loaded.status === "ready" ? (

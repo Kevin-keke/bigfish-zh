@@ -209,7 +209,7 @@ describe("the mind of a world with a key", () => {
     const [request] = pretend.api.created.values();
     const instructions = request?.agent?.instructions ?? "";
 
-    expect(instructions).toContain("You are Pikku, a capybara.");
+    expect(instructions).toContain("You are Pikku, a big fat fish.");
     expect(instructions).toContain("You have grown fond of early starts.");
     expect(instructions).toContain("Push the Cafe door low.");
     // A settled view is told with the question it is a view on.

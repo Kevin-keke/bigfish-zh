@@ -81,8 +81,8 @@ describe("the viewer, as a page of the site puts it on the screen", () => {
   it("is the island with a page of the almanac open at that page's address", async () => {
     await openAt("/diary");
 
-    expect(wordsOf(find("dialog h2"))).toBe("Diary");
-    expect(document.title).toBe(`Diary · ${SITE}`);
+    expect(wordsOf(find("dialog h2"))).toBe("日记");
+    expect(document.title).toBe(`日记 · ${SITE}`);
     expect(
       asked.some((request) => new URL(request.url).pathname === "/api/diary")
     ).toBeTruthy();
@@ -92,9 +92,9 @@ describe("the viewer, as a page of the site puts it on the screen", () => {
     await openAt("/nowhere");
 
     expect(wordsOf(find("main output"))).toBe(
-      "There is nothing here. Pikku is on the island."
+      "这里什么都没有。Pikku 正在岛上。"
     );
-    expect(document.title).toBe(`Not found · ${SITE}`);
+    expect(document.title).toBe(`未找到 · ${SITE}`);
     expect(listening()).toHaveLength(0);
   });
 });

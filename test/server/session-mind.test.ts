@@ -339,7 +339,7 @@ const FOUND: WorldEvent = {
   aside: "An old orchard: orange trees in rows.",
   at: SIX,
   kind: "finished",
-  text: "Pikku wandered off the track from the Leafy Patch and came across the old orchard.",
+  text: "Pikku 从绿荫地偏离小路，途中遇到了老果园。",
 };
 
 const MADE: WorldEvent = {
@@ -379,7 +379,7 @@ describe("what the day has held so far", () => {
     const reached: WorldEvent = {
       at: SIX,
       kind: "arrived",
-      text: "Pikku reached the Leafy Patch.",
+      text: "Pikku 到达了绿荫地。",
     };
 
     const fed: WorldEvent = {
@@ -445,7 +445,9 @@ describe("starting a new session", () => {
     await turn({ news: [MADE] });
     const [, second] = api.messages;
 
-    expect(second).toContain("Earlier today:\n- 6:00 am: Pikku wandered off");
+    expect(second).toContain(
+      "Earlier today:\n- 6:00 am: Pikku 从绿荫地偏离小路，途中遇到了老果园。"
+    );
     expect(second?.split("a wooden wheel")).toHaveLength(2);
   });
 
@@ -615,7 +617,7 @@ describe("starting a new session", () => {
     await turn({ found: ["cairn"] });
 
     expect(api.messages[0]).toContain(
-      "Off the tracks, you have come across: the cairn (a wander from lookout)."
+      "Off the tracks, you have come across: 石堆 (a wander from lookout)."
     );
     expect(api.messages[1]).not.toContain("you have come across");
   });

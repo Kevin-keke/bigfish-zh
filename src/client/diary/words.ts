@@ -4,8 +4,8 @@
  */
 export const describeDay = (daysAgo: number): string => {
   if (daysAgo <= 0) {
-    return "Today";
+    return "今天";
   }
 
-  return daysAgo === 1 ? "Yesterday" : `${daysAgo} days ago`;
+  return daysAgo === 1 ? "昨天" : `${daysAgo} 天前`;
 };

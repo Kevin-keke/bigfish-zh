@@ -51,21 +51,19 @@ const Curious = ({ curious }: CuriousProps) => {
 
   return (
     <section aria-labelledby="curious" className="flex flex-col gap-1.5">
-      <Heading id="curious">What Pikku is curious about</Heading>
+      <Heading id="curious">Pikku 好奇的事</Heading>
       {curious.length === 0 ? (
-        <p className={`${SMALL} text-ink/85`}>
-          Nothing has taken Pikku&rsquo;s interest yet.
-        </p>
+        <p className={`${SMALL} text-ink/85`}>还没有什么引起 Pikku 的兴趣。</p>
       ) : null}
       {lasting.length > 0 ? (
         <p className={`${SMALL} text-ink`}>
-          <span className="text-ink/70">Keeps coming back to: </span>
+          <span className="text-ink/70">念念不忘：</span>
           {listed(lasting)}
         </p>
       ) : null}
       {lately.length > 0 ? (
         <p className={`${SMALL} text-ink`}>
-          <span className="text-ink/70">Lately: </span>
+          <span className="text-ink/70">最近：</span>
           {listed(lately)}
         </p>
       ) : null}
@@ -75,9 +73,9 @@ const Curious = ({ curious }: CuriousProps) => {
 
 /** How far along a question is, in a word or two. */
 const STAGES: Readonly<Record<WonderView["stage"], string>> = {
-  carried: "Keeps coming back",
-  leaning: "So far",
-  passing: "Asked once",
+  carried: "念念不忘",
+  leaning: "有所倾向",
+  passing: "问过一次",
 };
 
 interface WondersProps {
@@ -86,11 +84,9 @@ interface WondersProps {
 
 const Wonders = ({ wonders }: WondersProps) => (
   <section aria-labelledby="wonders" className="flex flex-col gap-1.5">
-    <Heading id="wonders">What Pikku wonders about</Heading>
+    <Heading id="wonders">Pikku 感到困惑的事</Heading>
     {wonders.length === 0 ? (
-      <p className={`${SMALL} text-ink/85`}>
-        Pikku has not been left wondering about anything yet.
-      </p>
+      <p className={`${SMALL} text-ink/85`}>Pikku 还没有对什么感到困惑。</p>
     ) : (
       <ul className="flex flex-col gap-2">
         {wonders.map((wonder) => (
@@ -116,10 +112,10 @@ interface ViewsProps {
 
 const Views = ({ views }: ViewsProps) => (
   <section aria-labelledby="views" className="flex flex-col gap-1.5">
-    <Heading id="views">What Pikku has come to think</Heading>
+    <Heading id="views">Pikku 逐渐形成的看法</Heading>
     {views.length === 0 ? (
       <p className={`${SMALL} text-ink/85`}>
-        Nothing has settled yet. A view has to stand for some days first.
+        还没有什么沉淀下来。一个看法得先经得起一些日子。
       </p>
     ) : (
       <ul className="flex flex-col gap-2">
@@ -129,7 +125,7 @@ const Views = ({ views }: ViewsProps) => (
             key={`${view.heldSince}:${view.text}`}
           >
             <span>{view.text}</span>
-            <span className="text-ink/70">It began as: {view.about}</span>
+            <span className="text-ink/70">最初是：{view.about}</span>
           </li>
         ))}
       </ul>
@@ -145,15 +141,15 @@ const Mind = ({ page }: MindProps) => (
   <div className="flex flex-col gap-5">
     <Added
       id="traits"
-      none="Pikku has not changed yet. It happens slowly, a little at a time."
+      none="Pikku 还没有改变。它一点一点地慢慢发生。"
       notes={page.traits}
-      title="What Pikku has become"
+      title="Pikku 变成了什么"
     />
     <Added
       id="skills"
-      none="Pikku has not worked anything out yet."
+      none="Pikku 还没有琢磨出什么。"
       notes={page.skills}
-      title="What Pikku has worked out"
+      title="Pikku 琢磨出了什么"
     />
     <Curious curious={page.curious} />
     <Wonders wonders={page.wonders} />
@@ -171,12 +167,12 @@ export const Brain = () => {
   return (
     <>
       <Intro stamp={null}>
-        Nobody wrote any of this for Pikku. Pikku added it to who it began as, a
-        little at a time, from what the days were like.
+        这些都不是别人替 Pikku 写的。Pikku
+        一点点地，从每一天的样子里，把它们添到它最初的样子上。
       </Intro>
-      {loaded.status === "loading" ? <Note>Thinking&hellip;</Note> : null}
+      {loaded.status === "loading" ? <Note>思考中&hellip;</Note> : null}
       {loaded.status === "failed" || loaded.status === "missing" ? (
-        <Note>Pikku could not be reached. Try again in a moment.</Note>
+        <Note>无法联系上 Pikku。请稍后再试。</Note>
       ) : null}
       {loaded.status === "ready" ? <Mind page={loaded.data} /> : null}
     </>

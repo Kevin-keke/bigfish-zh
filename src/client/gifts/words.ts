@@ -5,47 +5,47 @@ import type { GiftRefusal, KeptGift, OwnGift } from "../../world/pages.ts";
 
 /** What a visitor is told when something cannot be left, and why. */
 export const REFUSALS: Readonly<Record<GiftRefusal, string>> = {
-  closed: "Pikku is not taking gifts at the moment.",
-  empty: `A note needs something in it, and no more than ${NOTE_MAX_LENGTH} characters.`,
-  full: "The letterbox is full until Pikku has been through it. Try again later.",
-  limit: "Nothing more can be left from here for now. Try again in a day.",
-  person: "The check that you are a person did not pass. Try again.",
-  picture: "That picture could not be used. Try another one.",
-  unfit: "That is not something that can be left on the island.",
+  closed: "Pikku 现在不收礼物。",
+  empty: `纸条需要写点内容，且不能超过 ${NOTE_MAX_LENGTH} 个字符。`,
+  full: "邮箱满了，要等 Pikku 取走之后才行。稍后再试。",
+  limit: "现在不能再从这里留东西了。过一天再试。",
+  person: "确认你是真人的验证没通过。请再试。",
+  picture: "那张图片用不了。换一张试试。",
+  unfit: "那样东西不能留在岛上。",
 };
 
 /** How much more a note has room for, in a few words. */
 export const describeRoom = (left: number): string =>
-  left === 1 ? "1 character left" : `${left} characters left`;
+  left === 1 ? "还能写 1 个字符" : `还能写 ${left} 个字符`;
 
 /**
  * What stands in place of a visitor's own gifts when there are none to
  * list: that there are none, only once the island has said so.
  */
 export const NOTHING_OWN = {
-  failed: "What you have left could not be looked up just now.",
-  loading: "Looking\u2026",
-  missing: "What you have left could not be looked up just now.",
-  ready: "You have not left anything yet.",
+  failed: "你留下的东西现在无法查看。",
+  loading: "正在查看\u2026",
+  missing: "你留下的东西现在无法查看。",
+  ready: "你还没有留下任何东西。",
 } as const;
 
 /** What a visitor is told once something of theirs is in the letterbox. */
 export const describeArrival = ({ kind, place }: OwnGift): string => {
-  const where = place === null ? "the island" : PLACES[place].name;
+  const where = place === null ? "小岛" : PLACES[place].name;
 
-  return `Your ${kind} is in the letterbox at ${where}. Pikku looks in when Pikku is next home and awake.`;
+  return `${nameOfKind(kind)}已经放进${where}的邮箱。Pikku 下次回家醒来时会看。`;
 };
 
 const FATES: Readonly<Record<GiftFate, string>> = {
-  food: "It went back on the ferry. Notes and pictures only, never food.",
-  gone: "Pikku had a look and let it go.",
-  kept: "Pikku kept it.",
-  lost: "The wind took it before Pikku could look.",
-  unfit: "It could not be left on the island.",
+  food: "它被送回了渡轮。只收纸条和图片，不收吃的。",
+  gone: "Pikku 看了一眼，就把它放走了。",
+  kept: "Pikku 把它留了下来。",
+  lost: "风在 Pikku 来得及看之前就把它吹走了。",
+  unfit: "它不能留在岛上。",
 };
 
 export const nameOfKind = (kind: GiftKind): string =>
-  kind === "note" ? "A note" : "A picture";
+  kind === "note" ? "一张纸条" : "一张图片";
 
 /** What has become of one of a visitor's own gifts, in a line. */
 export const describeOwn = (gift: OwnGift): string => {
@@ -53,29 +53,29 @@ export const describeOwn = (gift: OwnGift): string => {
     return FATES[gift.fate ?? "unfit"];
   }
 
-  return `It went into the letterbox at ${PLACES[gift.place].name}. Pikku has not looked at it yet.`;
+  return `它被放进了${PLACES[gift.place].name}的邮箱。Pikku 还没有看过它。`;
 };
 
 /** Who left something Pikku kept, and where Pikku found it. */
 export const describeKept = (gift: KeptGift): string =>
-  `From ${gift.from}, found at ${PLACES[gift.place].name}`;
+  `来自 ${gift.from}，在${PLACES[gift.place].name}被找到`;
 
 /** How many more things a visitor may leave today, in a few words. */
 export const describeLeft = (left: number): string => {
   if (left === 0) {
-    return "No more today";
+    return "今天没有了";
   }
 
-  return left === 1 ? "One more today" : `${left} more today`;
+  return left === 1 ? "今天还能留一件" : `今天还能留 ${left} 件`;
 };
 
 /** How many gifts are in the letterbox, in a sentence. */
 export const describeWaiting = (waiting: number): string => {
   if (waiting === 0) {
-    return "The letterbox is empty just now.";
+    return "邮箱现在是空的。";
   }
 
   return waiting === 1
-    ? "One gift is in the letterbox, waiting for Pikku to look in."
-    : `${waiting} gifts are in the letterbox, waiting for Pikku to look in.`;
+    ? "邮箱里有一件礼物，正等着 Pikku 来看。"
+    : `邮箱里有 ${waiting} 件礼物，正等着 Pikku 来看。`;
 };

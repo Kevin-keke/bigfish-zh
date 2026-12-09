@@ -104,10 +104,10 @@ describe("a rehearsal of the tool kind", () => {
     await rehearsal;
 
     expect(api.results[0]).toMatchObject({
-      output: "Walking to the Leafy Patch.",
+      output: "正往绿荫地走去.",
       success: true,
     });
-    expect(api.messages[1]).toContain("Pikku reached the Leafy Patch.");
+    expect(api.messages[1]).toContain("Pikku 到达了绿荫地。");
   });
 
   it("reports a refused action as a failed call, and carries on", async () => {
@@ -121,7 +121,7 @@ describe("a rehearsal of the tool kind", () => {
     const { samples } = await rehearsal;
 
     expect(api.results[0]).toMatchObject({
-      error: "You are already at the Hollow.",
+      error: "You are already at 洼地.",
       success: false,
     });
     expect(samples[0]).toMatchObject({ accepted: false, ok: true });
@@ -280,7 +280,7 @@ describe("a rehearsal's sessions", () => {
     await rehearsal;
 
     expect(api.messages[0]).toContain("Day 1, 6:00 am (dawn).");
-    expect(api.messages[0]).toContain("Next sleep in 5.5 hours.");
+    expect(api.messages[0]).toContain("Next sleep in 5.5 小时.");
   });
 
   it("goes on in the same one through the shorter sleeps of a day", async () => {
@@ -289,7 +289,7 @@ describe("a rehearsal's sessions", () => {
     const { samples, sessions } = await rehearsal;
 
     expect(api.messages[SITS_TO_A_SLEEP]).toContain("Day 1, 12:00 pm");
-    expect(api.messages[SITS_TO_A_SLEEP]).toContain("Pikku woke up.");
+    expect(api.messages[SITS_TO_A_SLEEP]).toContain("Pikku 醒了过来。");
     expect(sessions).toHaveLength(1);
     expect(samples.every((sample) => sample.session === 1)).toBeTruthy();
   });
@@ -365,9 +365,7 @@ describe("a rehearsal of the structured kind", () => {
     await rehearsal;
 
     expect(api.messages[0]).not.toContain("Your last move");
-    expect(api.messages[1]).toContain(
-      "Your last move worked: Walking to the Leafy Patch."
-    );
+    expect(api.messages[1]).toContain("Your last move worked: 正往绿荫地走去.");
   });
 
   it("says so when the last move did not work, as well", async () => {
@@ -383,7 +381,7 @@ describe("a rehearsal of the structured kind", () => {
     await rehearsal;
 
     expect(api.messages[1]).toContain(
-      "Your last move did not work: You are already at the Hollow."
+      "Your last move did not work: You are already at 洼地."
     );
   });
 

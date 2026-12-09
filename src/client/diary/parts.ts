@@ -9,8 +9,8 @@ export const PARTS = ["thoughts", "events"] as const;
 export type Part = (typeof PARTS)[number];
 
 export const PART_LABELS: Readonly<Record<Part, string>> = {
-  events: "Events",
-  thoughts: "Thoughts",
+  events: "事件",
+  thoughts: "想法",
 };
 
 /**

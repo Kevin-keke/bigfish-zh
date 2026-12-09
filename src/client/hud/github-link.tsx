@@ -22,7 +22,7 @@ const MARK =
 export const GitHubLink = () => (
   <div className="group relative sm:fixed sm:right-(--edge-right) sm:bottom-[calc(var(--edge-bottom)+--spacing(1.5))]">
     <a
-      aria-label={`${CODE.label}, in a new tab`}
+      aria-label={`${CODE.label}，在新标签页打开`}
       className={`paper-disc grid size-11 place-items-center [--paper-turn:-19deg] sm:size-10 ${PAPER} ${PRESSED} ${FOCUS}`}
       href={CODE.href}
       rel="noopener noreferrer"

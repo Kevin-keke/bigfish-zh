@@ -175,7 +175,7 @@ describe("the watch kept over Pikku", () => {
     );
 
     const told =
-      "Pikku's heartbeat is 12 minutes overdue. Nothing on the island is moving.";
+      "Pikku's heartbeat is 12 分钟 overdue. Nothing on the island is moving.";
 
     expect(result.told).toStrictEqual([told, told]);
     expect(lines).toStrictEqual([told, told]);

@@ -28,7 +28,7 @@ const walker = (): Answer => ({
 /** A world that lets Pikku do whatever is asked. */
 const letting: Act = () => ({
   ok: true,
-  summary: "Walking to the Leafy Patch.",
+  summary: "正往绿荫地走去.",
 });
 
 /** A world that breaks when asked to do anything. */

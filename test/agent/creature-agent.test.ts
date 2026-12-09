@@ -360,7 +360,9 @@ describe("the pages beside the map", () => {
     const brain = await read("/api/brain");
     const memories = await read("/api/memories");
 
-    expect(String(brain.body?.persona)).toContain("You are Pikku, a capybara.");
+    expect(String(brain.body?.persona)).toContain(
+      "You are Pikku, a big fat fish."
+    );
     expect(brain.body).toMatchObject({ skills: [], traits: [] });
     expect(memories.body).toMatchObject({
       memories: [],
@@ -1540,12 +1542,12 @@ describe("sitting with the animals", () => {
 
     const told = seen.at(-1)?.news.find((event) => event.kind === "finished");
 
-    expect(told?.text).toBe("Pikku sat with the frogs at the Hollow.");
+    expect(told?.text).toBe("Pikku 在洼地和frogs待在一起。");
     expect(told?.aside).toMatch(/^\S.+\.$/u);
     expect(result.kept).toStrictEqual([
-      { text: "Pikku sat with the frogs at the Hollow." },
+      { text: "Pikku 在洼地和frogs待在一起。" },
     ]);
-    expect(result.shown).toContain("Pikku sat with the frogs at the Hollow.");
+    expect(result.shown).toContain("Pikku 在洼地和frogs待在一起。");
     expect(result.shown).not.toContain(told?.aside);
   });
 });
@@ -2069,7 +2071,7 @@ describe("a Durable Object asked before its world has begun", () => {
       gifts: null,
       memories: null,
     });
-    expect(pages.brain.persona).toContain("You are Pikku, a capybara.");
+    expect(pages.brain.persona).toContain("You are Pikku, a big fat fish.");
     expect(pages.brain).toMatchObject({ curious: [], views: [], wonders: [] });
   });
 });

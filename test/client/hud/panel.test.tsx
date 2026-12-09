@@ -87,7 +87,7 @@ describe("a page of the almanac, open over the island", () => {
 
   it("asks to be shut when its cross is pressed", async () => {
     const within = await draw(<Island open />);
-    await press(named(within, "Close"));
+    await press(named(within, "关闭"));
 
     expect(shut.times).toBe(1);
   });

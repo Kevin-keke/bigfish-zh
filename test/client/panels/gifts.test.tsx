@@ -135,7 +135,7 @@ const openWithOwn = async (
 
 /** What is said where something is left, under its heading. */
 const door = (within: HTMLElement): string[] =>
-  said(part(within, "Leave something"), ":scope > p");
+  said(part(within, "留下点什么"), ":scope > p");
 
 /** Whether the form to leave something with is on the page. */
 const hasForm = (within: HTMLElement): boolean =>
@@ -179,8 +179,8 @@ const leaveNote = async (): Promise<HTMLElement> => {
 
   const within = await draw(<Gifts />);
   await settle();
-  await type(field(within, "Your note"), "A test note.");
-  await press(button(within, "Leave it on the island"));
+  await type(field(within, "你的纸条"), "A test note.");
+  await press(button(within, "留在岛上"));
   await settle();
 
   return within;
@@ -197,7 +197,7 @@ describe("the gifts' page", () => {
     keepWaiting();
     const within = await draw(<Gifts />);
 
-    expect(said(within, "output")).toStrictEqual(["Looking…"]);
+    expect(said(within, "output")).toStrictEqual(["正在查看…"]);
     expect(asked.map(addressOf)).toStrictEqual([SHELF]);
   });
 
@@ -207,7 +207,7 @@ describe("the gifts' page", () => {
     await settle();
 
     expect(said(within, "output")).toStrictEqual([
-      "The island could not be reached. Try again in a moment.",
+      "无法联系上小岛。请稍后再试。",
     ]);
   });
 
@@ -217,7 +217,7 @@ describe("the gifts' page", () => {
     await settle();
 
     expect(said(within, "output")).toStrictEqual([
-      "The island could not be reached. Try again in a moment.",
+      "无法联系上小岛。请稍后再试。",
     ]);
   });
 
@@ -231,9 +231,9 @@ describe("the gifts' page", () => {
     const within = await open(OPEN);
 
     expect(said(within, "h3")).toStrictEqual([
-      "Leave something",
-      "Your gifts",
-      "What Pikku has kept",
+      "留下点什么",
+      "你的礼物",
+      "Pikku 留了些什么",
     ]);
     expect(within.querySelectorAll("hr")).toHaveLength(1);
   });
@@ -259,7 +259,7 @@ describe("where something is left for Pikku", () => {
 
     expect(hasForm(within)).toBeTruthy();
     expect(door(within)).toStrictEqual([]);
-    expect(button(within, "Leave it on the island").type).toBe("submit");
+    expect(button(within, "留在岛上").type).toBe("submit");
   });
 
   it("says Pikku is not taking gifts when they are closed, and has no form", async () => {
@@ -287,7 +287,7 @@ describe("where something is left for Pikku", () => {
     const within = await open(OPEN, { gifts: [WAITING], left: 0 });
 
     expect(door(within)).toStrictEqual([REFUSALS.limit]);
-    expect(said(part(within, "Leave something"), "output")).toStrictEqual([]);
+    expect(said(part(within, "留下点什么"), "output")).toStrictEqual([]);
     expect(hasForm(within)).toBeFalsy();
   });
 
@@ -303,47 +303,47 @@ describe("a visitor's own gifts", () => {
   it("are being looked up, and uncounted, until the server has answered", async () => {
     const within = await openWithOwn(never);
 
-    expect(said(part(within, "Your gifts"), "p, span")).toStrictEqual([
-      "Looking\u2026",
+    expect(said(part(within, "你的礼物"), "p, span")).toStrictEqual([
+      "正在查看\u2026",
     ]);
   });
 
   it("are not said to be none when they could not be looked up", async () => {
     const within = await openWithOwn(() => refusing(500));
 
-    expect(said(part(within, "Your gifts"), "p, span")).toStrictEqual([
-      "What you have left could not be looked up just now.",
+    expect(said(part(within, "你的礼物"), "p, span")).toStrictEqual([
+      "你留下的东西现在无法查看。",
     ]);
   });
 
   it("are not counted towards the day while Pikku is not taking gifts", async () => {
     const within = await open({ ...OPEN, open: false, siteKey: null });
 
-    expect(said(part(within, "Your gifts"), "p")).toStrictEqual([
-      "You have not left anything yet.",
+    expect(said(part(within, "你的礼物"), "p")).toStrictEqual([
+      "你还没有留下任何东西。",
     ]);
-    expect(part(within, "Your gifts").textContent).not.toContain("today");
+    expect(part(within, "你的礼物").textContent).not.toContain("today");
   });
 
   it("are none for a visitor who has left nothing, with how many they may leave", async () => {
     const within = await open(OPEN);
 
-    expect(said(part(within, "Your gifts"), "p")).toStrictEqual([
-      "You have not left anything yet.",
+    expect(said(part(within, "你的礼物"), "p")).toStrictEqual([
+      "你还没有留下任何东西。",
     ]);
-    expect(part(within, "Your gifts").textContent).toContain("One more today");
+    expect(part(within, "你的礼物").textContent).toContain("今天还能留一件");
   });
 
   it("are listed with what has become of each", async () => {
     const within = await open(OPEN, { gifts: [WAITING, TOLD], left: 0 });
 
-    expect(said(part(within, "Your gifts"), "li")).toStrictEqual([
-      "A note. It went into the letterbox at the Hollow. Pikku has not looked at it yet.",
-      "A picture. Pikku kept it.",
+    expect(said(part(within, "你的礼物"), "li")).toStrictEqual([
+      "一张纸条. 它被放进了洼地的邮箱。Pikku 还没有看过它。",
+      "一张图片. Pikku 把它留了下来。",
     ]);
-    expect(part(within, "Your gifts").textContent).toContain("No more today");
-    expect(part(within, "Your gifts").textContent).not.toContain(
-      "You have not left anything yet."
+    expect(part(within, "你的礼物").textContent).toContain("今天没有了");
+    expect(part(within, "你的礼物").textContent).not.toContain(
+      "你还没有留下任何东西。"
     );
   });
 });
@@ -352,30 +352,30 @@ describe("what Pikku has kept of the gifts", () => {
   it("is nothing yet, under a line on the empty letterbox", async () => {
     const within = await open(OPEN);
 
-    expect(said(part(within, "What Pikku has kept"), "p")).toStrictEqual([
-      "The letterbox is empty just now.",
-      "Pikku has not kept anything yet.",
+    expect(said(part(within, "Pikku 留了些什么"), "p")).toStrictEqual([
+      "邮箱现在是空的。",
+      "Pikku 还没有留下任何东西。",
     ]);
   });
 
   it("comes under a line on how many gifts are waiting", async () => {
     const within = await open(KEPT);
 
-    expect(said(part(within, "What Pikku has kept"), "p")[0]).toBe(
-      "2 gifts are in the letterbox, waiting for Pikku to look in."
+    expect(said(part(within, "Pikku 留了些什么"), "p")[0]).toBe(
+      "邮箱里有 2 件礼物，正等着 Pikku 来看。"
     );
-    expect(part(within, "What Pikku has kept").textContent).not.toContain(
-      "Pikku has not kept anything yet."
+    expect(part(within, "Pikku 留了些什么").textContent).not.toContain(
+      "Pikku 还没有留下任何东西。"
     );
   });
 
   it("shows a note in quotation marks, with who left it and where it was found", async () => {
     const within = await open(KEPT);
-    const [, note] = part(within, "What Pikku has kept").querySelectorAll("li");
+    const [, note] = part(within, "Pikku 留了些什么").querySelectorAll("li");
 
     expect(said(note ?? within, "blockquote, p")).toStrictEqual([
       "“A test note that was kept.”",
-      "From Sam, found at the Hollow",
+      "来自 Sam，在洼地被找到",
     ]);
     expect(note?.querySelector("img")).toBeNull();
   });
@@ -383,9 +383,7 @@ describe("what Pikku has kept of the gifts", () => {
   it("shows a picture with the line that says what is in it", async () => {
     const within = await open(KEPT);
 
-    const [picture] = part(within, "What Pikku has kept").querySelectorAll(
-      "li"
-    );
+    const [picture] = part(within, "Pikku 留了些什么").querySelectorAll("li");
 
     const shown = picture?.querySelector("img");
 
@@ -393,7 +391,7 @@ describe("what Pikku has kept of the gifts", () => {
     expect(shown?.getAttribute("alt")).toBe("");
     expect(said(picture ?? within, "blockquote, p")).toStrictEqual([
       "A test caption.",
-      "From a visitor, found at the Cove",
+      "来自 a visitor，在海湾被找到",
     ]);
   });
 });
@@ -428,8 +426,8 @@ describe("leaving a note for Pikku", () => {
     const within = await leaveNote();
 
     expect(hasForm(within)).toBeFalsy();
-    expect(said(part(within, "Leave something"), "output")).toStrictEqual([
-      "Your note is in the letterbox at the Hollow. Pikku looks in when Pikku is next home and awake.",
+    expect(said(part(within, "留下点什么"), "output")).toStrictEqual([
+      "一张纸条已经放进洼地的邮箱。Pikku 下次回家醒来时会看。",
     ]);
     expect(door(within)).toStrictEqual([REFUSALS.limit]);
   });
@@ -455,8 +453,8 @@ describe("leaving a note for Pikku", () => {
 
     const within = await draw(<Gifts />);
     await settle();
-    await type(field(within, "Your note"), "A test note.");
-    await press(button(within, "Leave it on the island"));
+    await type(field(within, "你的纸条"), "A test note.");
+    await press(button(within, "留在岛上"));
     await settle();
 
     expect(asked.map(addressOf).slice(3).toSorted()).toStrictEqual([
@@ -464,22 +462,22 @@ describe("leaving a note for Pikku", () => {
       "/api/gifts?left=1",
     ]);
     expect(said(within, "form output")).toStrictEqual([
-      "Your note is in the letterbox at the Hollow. Pikku looks in when Pikku is next home and awake.",
+      "一张纸条已经放进洼地的邮箱。Pikku 下次回家醒来时会看。",
     ]);
-    expect(said(part(within, "What Pikku has kept"), "p")[0]).toBe(
-      "The letterbox is empty just now."
+    expect(said(part(within, "Pikku 留了些什么"), "p")[0]).toBe(
+      "邮箱现在是空的。"
     );
   });
 
   it("shows the note among the visitor's own gifts, and in the letterbox", async () => {
     const within = await leaveNote();
 
-    expect(said(part(within, "Your gifts"), "li")).toStrictEqual([
-      "A note. It went into the letterbox at the Hollow. Pikku has not looked at it yet.",
+    expect(said(part(within, "你的礼物"), "li")).toStrictEqual([
+      "一张纸条. 它被放进了洼地的邮箱。Pikku 还没有看过它。",
     ]);
-    expect(part(within, "Your gifts").textContent).toContain("No more today");
-    expect(said(part(within, "What Pikku has kept"), "p")[0]).toBe(
-      "One gift is in the letterbox, waiting for Pikku to look in."
+    expect(part(within, "你的礼物").textContent).toContain("今天没有了");
+    expect(said(part(within, "Pikku 留了些什么"), "p")[0]).toBe(
+      "邮箱里有一件礼物，正等着 Pikku 来看。"
     );
   });
 });

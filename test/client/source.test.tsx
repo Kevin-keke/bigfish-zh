@@ -37,7 +37,7 @@ describe("the link beside something that happened", () => {
     await draw(<Source link="/gallery" />);
     const link = find("a");
 
-    expect(wordsOf(link)).toBe("See it in the gallery");
+    expect(wordsOf(link)).toBe("在画廊里看看");
     expect(link.getAttribute("href")).toBe("/gallery");
     expect(link.getAttribute("target")).toBeNull();
     expect(link.getAttribute("rel")).toBeNull();
@@ -47,7 +47,7 @@ describe("the link beside something that happened", () => {
     await draw(<Source link={READ} />);
     const link = find("a");
 
-    expect(wordsOf(link)).toBe("Read it on example.com");
+    expect(wordsOf(link)).toBe("在 example.com 上阅读");
     expect(link.getAttribute("href")).toBe(READ);
   });
 
@@ -62,7 +62,7 @@ describe("the link beside something that happened", () => {
   it("keeps the whole of a site's name but a leading www", async () => {
     await draw(<Source link="https://news.example.org/www.html" />);
 
-    expect(wordsOf(find("a"))).toBe("Read it on news.example.org");
+    expect(wordsOf(find("a"))).toBe("在 news.example.org 上阅读");
   });
 
   it("gives no link to anything but a page on the open web", async () => {

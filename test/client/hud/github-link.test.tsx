@@ -10,7 +10,7 @@ withPage();
 describe("the way to Pikku's code", () => {
   it("leads to where the code is kept, in a tab of its own", async () => {
     const within = await draw(<GitHubLink />);
-    const link = named(within, "Pikku on GitHub, in a new tab");
+    const link = named(within, "Pikku 的 GitHub，在新标签页打开");
 
     expect(link.getAttribute("href")).toBe(CODE.href);
     expect(link.getAttribute("target")).toBe("_blank");
@@ -19,7 +19,7 @@ describe("the way to Pikku's code", () => {
 
   it("has a mark printed on it solid, which a screen reader is not told of", async () => {
     const within = await draw(<GitHubLink />);
-    const link = named(within, "Pikku on GitHub, in a new tab");
+    const link = named(within, "Pikku 的 GitHub，在新标签页打开");
     const mark = found(link.querySelector("svg"));
 
     expect(mark.getAttribute("aria-hidden")).toBe("true");
@@ -32,7 +32,7 @@ describe("the way to Pikku's code", () => {
     const within = await draw(<GitHubLink />);
     const tip = found(within.querySelector("p"));
 
-    expect(wordsOf(within, "p")).toStrictEqual(["Pikku on GitHub"]);
+    expect(wordsOf(within, "p")).toStrictEqual(["Pikku 的 GitHub"]);
     expect(tip.dataset.side).toBe("above");
     expect(tip.dataset.edge).toBe("page-end");
   });

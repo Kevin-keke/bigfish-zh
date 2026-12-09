@@ -86,7 +86,7 @@ export const Panel = ({ title, stamp, onClose, children }: PanelProps) => {
             />
           )}
           <button
-            aria-label="Close"
+            aria-label="关闭"
             className={`hover:bg-paper-bright absolute top-4 right-4 grid size-8 place-items-center bg-[#f5e3ba] shadow-[0_2px_0_#cbb48d] active:translate-y-px ${FOCUS}`}
             onClick={onClose}
             type="button"

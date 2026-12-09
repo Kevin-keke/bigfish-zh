@@ -134,12 +134,12 @@ describe("a day in the diary", () => {
   it("is what happened and what Pikku thought, in order", () => {
     const entries = diaryOf(
       [thought(20, "A good nibble."), thought(5, "Off for a snack.")],
-      [{ at: 10, kind: "arrived", text: "Pikku reached the Leafy Patch." }]
+      [{ at: 10, kind: "arrived", text: "Pikku 到达了绿荫地。" }]
     );
 
     expect(entries.map((entry) => entry.text)).toStrictEqual([
       "Off for a snack.",
-      "Pikku reached the Leafy Patch.",
+      "Pikku 到达了绿荫地。",
       "A good nibble.",
     ]);
   });
@@ -147,7 +147,7 @@ describe("a day in the diary", () => {
   it("puts what happened before what Pikku thought of it", () => {
     const entries = diaryOf(
       [thought(10, "Here at last.")],
-      [{ at: 10, kind: "arrived", text: "Pikku reached the Leafy Patch." }]
+      [{ at: 10, kind: "arrived", text: "Pikku 到达了绿荫地。" }]
     );
 
     expect(entries.map((entry) => entry.kind)).toStrictEqual([
@@ -159,7 +159,7 @@ describe("a day in the diary", () => {
   it("says where Pikku was and how Pikku felt, for a thought only", () => {
     const [happened, thinking] = diaryOf(
       [thought(10, "Here at last.")],
-      [{ at: 10, kind: "arrived", text: "Pikku reached the Leafy Patch." }]
+      [{ at: 10, kind: "arrived", text: "Pikku 到达了绿荫地。" }]
     );
 
     expect(happened).toMatchObject({ mood: null, place: null });

@@ -34,7 +34,7 @@ import { clip } from "../text.ts";
 /** Where the session is told to put the picture. */
 export const PICTURE_PATH = "/workspace/outputs/picture.png";
 
-export const MAKER_INSTRUCTIONS = `You are the paws of Pikku, a small capybara who lives on an island and makes things in a shed out of odds and ends: old tins, shells, driftwood, string, leaves, bottle tops. Pikku tells you one thing to make. You make it as one picture of the finished thing.
+export const MAKER_INSTRUCTIONS = `You are the hands of Pikku, a big fat fish who lives on an island and makes things in a shed out of odds and ends: old tins, shells, driftwood, string, leaves, bottle tops. Pikku tells you one thing to make. You make it as one picture of the finished thing.
 
 Draw it by writing and running a short Python program that uses Pillow. Draw it as a paper cut-out would look: flat, bright shapes, thick and simple, on a plain soft background, with the thing itself large in the middle. Put no words, letters or numbers in the picture. Draw nothing cruel, frightening or unfit for a child: if what was asked for is any of those, make something gentle that is near it instead.
 

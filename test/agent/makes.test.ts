@@ -168,7 +168,7 @@ const flaky = (asked: Asked): Maker => {
 };
 
 const NOT_MADE =
-  "Pikku tried to make a kite out of leaves at the workbench in the Shed, but it would not come together.";
+  "Pikku tried to make a kite out of leaves at the workbench in 棚屋, but it would not come together.";
 
 describe("something Pikku makes", () => {
   it("is started, looked in on until it is over, and told as news", async () => {
@@ -245,7 +245,7 @@ describe("something Pikku makes", () => {
       },
     ]);
     expect(result.news).toContain(
-      "Pikku made “Leaf Kite” at the workbench in the Shed. A kite of green leaves on a string."
+      "Pikku made “Leaf Kite” at the workbench in 棚屋. A kite of green leaves on a string."
     );
   });
 

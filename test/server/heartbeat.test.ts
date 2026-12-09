@@ -449,7 +449,7 @@ describe("the tide", () => {
     expect(walk).toMatchObject({ kind: "walking", leaving: "pools" });
     expect(turned.loop.nextBeatAt).toBe<number | null>(walk.endsAt);
     expect(turned.events.map((event) => event.text)).toStrictEqual([
-      "The tide came in over the rock pools, and Pikku went back up to the Cove.",
+      "The tide came in over 岩石池, and Pikku went back up to 海湾.",
     ]);
   });
 
@@ -875,7 +875,7 @@ describe("saving progress", () => {
       at: START,
       callId: "test-1",
       heartbeat: 1,
-      result: { ok: true, summary: "Walking to the Leafy Patch." },
+      result: { ok: true, summary: "正往绿荫地走去." },
     });
     expect(steps[1]?.world.creature.activity.kind).toBe("walking");
   });

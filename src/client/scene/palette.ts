@@ -145,6 +145,22 @@ export const COAT_LEG = hex("#AC5E34");
 export const COAT_FOOT = hex("#8E4A29");
 export const COAT_EAR = hex("#A65932");
 
+/**
+ * The big fish: a chubby whale of a creature in a maid's apron. Deep sea
+ * blue for the hide, pale cream for the belly and apron, and the cool
+ * grey-blue of whale fins for the ears and the flukes of the tail.
+ */
+export const FISH_BODY = hex("#3D5A9E");
+export const FISH_BODY_LIGHT = hex("#5B7BB8");
+export const FISH_BELLY = hex("#F2EFE6");
+export const FISH_APRON = hex("#F7F4EC");
+export const FISH_APRON_SHADE = hex("#D8D4C8");
+export const FISH_FIN = hex("#B9C7D6");
+export const FISH_FIN_SHADE = hex("#93A7BC");
+export const FISH_TAIL = hex("#2E457E");
+export const FISH_CHEEK = hex("#F2A6A6");
+export const FISH_EYE = hex("#7FB8E6");
+
 /** The coats rabbits come in, and the white of a tail and a belly. */
 export const RABBIT_COATS: readonly Rgb[] = [
   hex("#B79C7C"),

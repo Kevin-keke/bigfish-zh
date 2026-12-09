@@ -101,8 +101,8 @@ describe("what the watch says is wrong", () => {
       describeTrouble("stalled", vitals({ overdueMs: 12 * MINUTE })),
       describeTrouble("stalled", vitals({ overdueMs: 150 * MINUTE })),
     ]).toStrictEqual([
-      "Pikku's heartbeat is 12 minutes overdue. Nothing on the island is moving.",
-      "Pikku's heartbeat is 2.5 hours overdue. Nothing on the island is moving.",
+      "Pikku's heartbeat is 12 分钟 overdue. Nothing on the island is moving.",
+      "Pikku's heartbeat is 2.5 小时 overdue. Nothing on the island is moving.",
     ]);
   });
 });

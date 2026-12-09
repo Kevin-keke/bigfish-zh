@@ -325,7 +325,7 @@ describe("having a look round", () => {
       (at) => !isUncovered("pools", at, SEED)
     );
 
-    const showing = "Low rocks are showing, down by the water's edge.";
+    const showing = "低矮的岩石露了出来，就在水边。";
 
     expect(lookAround({ placeId: "cove" }, out, SEED)).toContain(showing);
     expect(lookAbout("cove", out, SEED)).toContain(showing);

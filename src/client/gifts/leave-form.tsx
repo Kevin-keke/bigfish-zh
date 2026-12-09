@@ -53,7 +53,7 @@ const said = (sent: Sent): string | null => {
     }
 
     case "failed": {
-      return "The island could not be reached. Try again in a moment.";
+      return "无法联系上小岛。请稍后再试。";
     }
 
     default: {
@@ -205,17 +205,17 @@ export const LeaveForm = ({ siteKey, onLeft }: LeaveFormProps) => {
   return (
     <form className="flex flex-col gap-6" onSubmit={leave}>
       <fieldset>
-        <legend className={LABEL}>What would you like to leave?</legend>
+        <legend className={LABEL}>你想留点什么？</legend>
         <div className="flex gap-6 pt-2">
           <Choice
             chosen={kind}
-            label="A note"
+            label="一张纸条"
             onChoose={setKind}
             value="note"
           />
           <Choice
             chosen={kind}
-            label="A picture"
+            label="一张图片"
             onChoose={setKind}
             value="picture"
           />
@@ -223,7 +223,7 @@ export const LeaveForm = ({ siteKey, onLeft }: LeaveFormProps) => {
       </fieldset>
       <div className="flex flex-col gap-2">
         <label className={LABEL} htmlFor={nameId}>
-          Your name
+          你的名字
         </label>
         <input
           autoComplete="off"
@@ -235,14 +235,14 @@ export const LeaveForm = ({ siteKey, onLeft }: LeaveFormProps) => {
           type="text"
         />
         <p className={HINT}>
-          Shown beside anything Pikku keeps. Leave it empty to be &ldquo;
-          {NO_NAME}&rdquo;.
+          会显示在 Pikku 留下的每样东西旁边。留空就是「
+          {NO_NAME}」。
         </p>
       </div>
       {kind === "note" ? (
         <div className="flex flex-col gap-2">
           <label className={LABEL} htmlFor={noteId}>
-            Your note
+            你的纸条
           </label>
           <textarea
             className={FIELD}
@@ -262,7 +262,7 @@ export const LeaveForm = ({ siteKey, onLeft }: LeaveFormProps) => {
       ) : (
         <div className="flex flex-col gap-2">
           <label className={LABEL} htmlFor={pictureId}>
-            Your picture
+            你的图片
           </label>
           <input
             accept="image/*"
@@ -275,23 +275,23 @@ export const LeaveForm = ({ siteKey, onLeft }: LeaveFormProps) => {
           />
           {picture === null ? null : (
             <img
-              alt="What you chose, as it will be sent."
+              alt="你选中的图，将按此发送。"
               className="outline-ink/15 max-h-48 w-fit rounded-[min(1vw,12px)] outline-1 -outline-offset-1"
               src={picture.preview}
             />
           )}
           <p className={HINT}>
             {unreadable
-              ? "That picture could not be read. Try another one."
-              : "It is made smaller before it is sent, and where and when it was taken are left out."}
+              ? "那张图片读不出来。换一张试试。"
+              : "发送前会先缩小，拍摄的地点和时间信息也会被去掉。"}
           </p>
         </div>
       )}
       <PersonCheck key={round} onToken={setToken} siteKey={siteKey} />
       <p className={HINT}>
-        Notes and pictures are sent to OpenAI to be checked before Pikku sees
-        them. A picture Pikku lets go of is deleted. This site keeps one cookie,
-        to count how many things you have left today.
+        纸条和图片会先发送给 OpenAI 检查，然后 Pikku 才能看到。Pikku
+        放走的图片会被删除。本站只保留一个
+        cookie，用来统计你今天留下了几件东西。
       </p>
       <div className="flex">
         <button
@@ -299,7 +299,7 @@ export const LeaveForm = ({ siteKey, onLeft }: LeaveFormProps) => {
           disabled={!ready}
           type="submit"
         >
-          {sent.status === "sending" ? "Leaving it…" : "Leave it on the island"}
+          {sent.status === "sending" ? "正在留下…" : "留在岛上"}
         </button>
       </div>
       <output className="text-ink block text-base/7 text-pretty empty:hidden sm:text-sm/6">

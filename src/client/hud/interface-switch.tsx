@@ -20,7 +20,7 @@ export const InterfaceSwitch = ({ bare, onSwitch }: InterfaceSwitchProps) => {
   return (
     <div className="group relative">
       <button
-        aria-label="Only the island"
+        aria-label="只看小岛"
         aria-pressed={bare}
         className={`paper-disc grid size-10 place-items-center [--paper-turn:14deg] ${PAPER} ${PRESSED} ${FOCUS}`}
         onClick={onSwitch}
@@ -33,7 +33,7 @@ export const InterfaceSwitch = ({ bare, onSwitch }: InterfaceSwitchProps) => {
         <Icon aria-hidden="true" className={`size-5 ${ICON}`} />
       </button>
       <Tip edge="page-start" side="above">
-        {bare ? "Show everything" : "Show only the island"}
+        {bare ? "显示全部" : "只看小岛"}
       </Tip>
     </div>
   );

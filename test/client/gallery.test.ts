@@ -16,16 +16,12 @@ const KITE: MadeThing = {
 
 describe("the words beside something Pikku made", () => {
   it("say what Pikku set out to make, and not which day it was", () => {
-    expect(describeMade(KITE)).toBe(
-      "Pikku set out to make “a kite out of leaves”."
-    );
+    expect(describeMade(KITE)).toBe("Pikku 想做「a kite out of leaves」。");
   });
 
   it("count the things in plain words", () => {
-    expect(countMade(1)).toBe("One thing so far.");
-    expect(countMade(12)).toBe("12 things so far.");
-    expect(countMade(61, 60)).toBe(
-      "61 things so far. The latest 60 are shown."
-    );
+    expect(countMade(1)).toBe("目前有一件。");
+    expect(countMade(12)).toBe("目前有 12 件。");
+    expect(countMade(61, 60)).toBe("目前有 61 件。这里展示最新的 60 件。");
   });
 });

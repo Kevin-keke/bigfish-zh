@@ -46,16 +46,14 @@ export const Welcome = ({ onClose }: WelcomeProps) => (
     className={`paper-slip flex w-full max-w-md flex-col gap-2 px-6 pt-4 pb-5 text-base/6 text-pretty transition-[opacity,translate] duration-200 ease-out sm:text-[0.9375rem]/[1.375rem] xl:fixed xl:bottom-(--edge-bottom) xl:left-(--edge-left) xl:w-88 starting:translate-y-2 starting:opacity-0 motion-reduce:starting:translate-y-0 ${PAPER}`}
   >
     <h2 className="text-xl/7 font-bold text-balance" id="welcome-title">
-      This is Pikku
+      这就是 Pikku
     </h2>
     <p>
-      A capybara that lives on this island and decides for itself what to do
-      next. Its mind is an AI, nobody is steering, and what you see is happening
-      now.
+      一条住在这座岛上、自己决定下一步做什么的大肥鱼。它的心智是一个
+      AI，没有人在操控，你所看到的一切正发生在当下。
     </p>
     <p>
-      The buttons in the top corner open its diary, its memories, what it has
-      made and what visitors have left for it.
+      顶角的按钮可以打开它的日记、记忆、它做出来的东西，以及访客留给它的礼物。
     </p>
     <div className="flex flex-wrap items-center gap-x-5 gap-y-2 pt-1.5 font-semibold">
       <button
@@ -63,7 +61,7 @@ export const Welcome = ({ onClose }: WelcomeProps) => (
         onClick={onClose}
         type="button"
       >
-        Watch Pikku
+        去看 Pikku
       </button>
       <a
         className="decoration-ink/50 hover:decoration-ink focus-visible:outline-ink rounded-sm underline decoration-2 underline-offset-3 focus-visible:outline-2 focus-visible:outline-offset-2"
@@ -71,7 +69,7 @@ export const Welcome = ({ onClose }: WelcomeProps) => (
         rel="noopener noreferrer"
         target="_blank"
       >
-        How it works<span className="sr-only">, in a new tab</span>
+        它是怎么运作的<span className="sr-only">，在新标签页打开</span>
       </a>
     </div>
   </section>

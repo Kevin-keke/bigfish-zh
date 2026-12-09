@@ -13,7 +13,7 @@ export const NOTE_MAX_LENGTH = 140;
 export const NAME_MAX_LENGTH = 24;
 
 /** What a visitor who gives no name is called. */
-export const NO_NAME = "a visitor";
+export const NO_NAME = "一位访客";
 
 /** The form field that carries proof that a visitor is a person. */
 export const TOKEN_FIELD = "cf-turnstile-response";

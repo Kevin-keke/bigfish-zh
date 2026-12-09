@@ -91,7 +91,7 @@ describe("the docs", () => {
 describe("the way to support Pikku", () => {
   it("is somewhere else, and no page or panel of the viewer", () => {
     expect(SUPPORT.href).toBe("https://github.com/sponsors/haydenbleasel");
-    expect(SUPPORT.label).toBe("Support Pikku");
+    expect(SUPPORT.label).toBe("支持 Pikku");
     expect(pageFor(new URL(SUPPORT.href).pathname)).toBeNull();
   });
 });
@@ -99,7 +99,7 @@ describe("the way to support Pikku", () => {
 describe("the way to Pikku's code", () => {
   it("is somewhere else, and no page or panel of the viewer", () => {
     expect(CODE.href).toBe("https://github.com/haydenbleasel/pikku");
-    expect(CODE.label).toBe("Pikku on GitHub");
+    expect(CODE.label).toBe("Pikku 的 GitHub");
     expect(pageFor(new URL(CODE.href).pathname)).toBeNull();
   });
 });

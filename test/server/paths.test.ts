@@ -12,7 +12,7 @@ const worlds = (paths: readonly string[]): string[] =>
  * a time. A tag and an address are each on a line of their own, set in by
  * two spaces, and that is all that is read of it here.
  */
-const spec = readFileSync("openapi.yaml", "utf-8").split("\n");
+const spec = readFileSync("openapi.yaml", "utf-8").split(/\r?\n/u);
 
 const TAG = /^ {2}- name: (?<name>.+)$/u;
 const ADDRESS = /^ {2}(?<path>\/api\/\S*):$/u;

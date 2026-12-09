@@ -67,8 +67,8 @@ describe("the clock", () => {
     );
 
     expect(wordsOf(within, "p")).toStrictEqual([
-      "The time on the island is 6:05 am. The weather is breezy.",
-      "Breezy",
+      "岛上的时间是 6:05 am。天气是微风。",
+      "微风",
     ]);
   });
 
@@ -114,7 +114,7 @@ describe("what Pikku is doing", () => {
   it("is said in plain words", async () => {
     const within = await draw(<Doing activity={WALKING} />);
 
-    expect(within.textContent).toBe("Walking to the Shed");
+    expect(within.textContent).toBe("正往棚屋走去");
   });
 });
 
@@ -138,8 +138,8 @@ describe("the slip under it while Pikku is asleep", () => {
 
     const link = found(within.querySelector("a"));
 
-    expect(within.textContent).toBe("Wakes in 20 minutes. Read today’s diary");
-    expect(link.textContent).toBe("Read today’s diary");
+    expect(within.textContent).toBe("再过 20 分钟 醒来. 读今天的日记");
+    expect(link.textContent).toBe("读今天的日记");
     expect(link.getAttribute("href")).toBe("/diary");
   });
 
@@ -150,7 +150,7 @@ describe("the slip under it while Pikku is asleep", () => {
       <Asleep activity={long} clockScale={24} now={NOW} onDiary={null} />
     );
 
-    expect(within.textContent?.trim()).toBe("Wakes in 20 minutes.");
+    expect(within.textContent?.trim()).toBe("再过 20 分钟 醒来.");
   });
 
   it("opens the diary over the island when its link is pressed, and goes nowhere", async () => {
@@ -187,7 +187,7 @@ describe("the slip under it while Pikku is asleep", () => {
       />
     );
 
-    expect(within.textContent).toBe("Read today’s diary");
+    expect(within.textContent).toBe("读今天的日记");
   });
 
   it("has the wait alone while the diary is open", async () => {
@@ -195,7 +195,7 @@ describe("the slip under it while Pikku is asleep", () => {
       <Asleep activity={ASLEEP} clockScale={1} now={NOW} onDiary={null} />
     );
 
-    expect(within.textContent?.trim()).toBe("Wakes in 20 minutes.");
+    expect(within.textContent?.trim()).toBe("再过 20 分钟 醒来.");
     expect(within.querySelector("a")).toBeNull();
   });
 

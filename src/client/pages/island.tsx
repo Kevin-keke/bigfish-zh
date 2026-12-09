@@ -49,11 +49,11 @@ const REFRESH_MS = 250;
 const NOTICE = `paper-slip px-4 py-2 text-center text-base/6 font-semibold text-pretty sm:text-sm/6 ${PAPER}`;
 
 const TITLES: Readonly<Record<PanelId, string>> = {
-  brain: "Who Pikku is",
-  diary: "Diary",
-  gallery: "Gallery",
-  gifts: "Gifts",
-  memories: "Memories",
+  brain: "Pikku 是谁",
+  diary: "日记",
+  gallery: "画廊",
+  gifts: "礼物",
+  memories: "记忆",
 };
 
 /** The stamp printed beside a panel's name, for the one that has one. */

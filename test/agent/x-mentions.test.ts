@@ -836,7 +836,7 @@ describe("an answer of Pikku's on X", () => {
     );
 
     expect(played.results).toStrictEqual([
-      { ok: true, summary: "Writing something on the phone at the Hollow." },
+      { ok: true, summary: "在洼地用手机写东西." },
       { ok: false, reason: "Nothing from @sam is waiting for an answer." },
     ]);
     expect(x.posted).toStrictEqual([
@@ -895,7 +895,7 @@ describe("an answer of Pikku's on X", () => {
 
     expect(played.results.slice(1)).toStrictEqual([
       { ok: false, reason: "You have given all your answers for today." },
-      { ok: true, summary: "Writing something on the phone at the Hollow." },
+      { ok: true, summary: "在洼地用手机写东西." },
     ]);
     expect(played.seen.map((seen) => seen.x?.repliesLeft)).toStrictEqual([
       100, 0, 0,

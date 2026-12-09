@@ -94,11 +94,9 @@ export const Time = ({ now, weather, phase }: TimeProps) => {
           )}
         </span>
         <span className="translate-y-[calc((var(--head)-var(--slip))/2-var(--lift))] pr-4 pl-1">
-          <span className="sr-only">The time on the island is </span>
+          <span className="sr-only">岛上的时间是 </span>
           {formatClock(now)}
-          <span className="sr-only">
-            . The weather is {describeWeather(weather).toLowerCase()}.
-          </span>
+          <span className="sr-only">。天气是{describeWeather(weather)}。</span>
         </span>
       </p>
       {SHINING.has(weather) ? (
@@ -175,7 +173,7 @@ export const Asleep = ({ activity, now, clockScale, onDiary }: AsleepProps) => {
             onDiary();
           }}
         >
-          Read today&rsquo;s diary
+          读今天的日记
         </a>
       )}
     </p>

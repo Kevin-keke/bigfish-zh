@@ -41,19 +41,19 @@ const LOST = "Lost touch with the island. Trying again.";
 const TROUBLE = "This page could not be shown just now. Try again.";
 
 /** The ways to things on the page, as a visitor would pick them out. */
-const MENU = 'nav[aria-label="More about Pikku"]';
-const SWITCH = 'button[aria-label="Only the island"]';
-const CODE = 'a[aria-label="Pikku on GitHub, in a new tab"]';
+const MENU = 'nav[aria-label="更多关于 Pikku"]';
+const SWITCH = 'button[aria-label="只看小岛"]';
+const CODE = 'a[aria-label="Pikku 的 GitHub，在新标签页打开"]';
 const NOTE = '[aria-labelledby="welcome-title"]';
 const PAGE = "dialog";
 
 /** What each page of the almanac is called at its head. */
 const NAMES: Readonly<Record<PanelId, string>> = {
-  brain: "Who Pikku is",
-  diary: "Diary",
-  gallery: "Gallery",
-  gifts: "Gifts",
-  memories: "Memories",
+  brain: "Pikku 是谁",
+  diary: "日记",
+  gallery: "画廊",
+  gifts: "礼物",
+  memories: "记忆",
 };
 
 /** The name on the round button for each page, and which page it is. */
@@ -116,7 +116,7 @@ const visit = async (
 const beenBefore = async (): Promise<void> => {
   const on = await draw(<Island opened={null} />);
   await found(world);
-  await press(find("button", "Watch Pikku"));
+  await press(find("button", "去看 Pikku"));
   await draw(null, on);
   handed.length = 0;
 };
@@ -194,7 +194,7 @@ describe("the island before Pikku is found", () => {
   it("has the ways to the almanac already, with nothing known to be in the letterbox", async () => {
     await open();
 
-    expect(find(`${MENU} a[aria-label="Gifts"]`).getAttribute("href")).toBe(
+    expect(find(`${MENU} a[aria-label="礼物"]`).getAttribute("href")).toBe(
       "/gifts"
     );
     expect(document.title).toBe(SITE);
@@ -237,28 +237,25 @@ describe("the island with Pikku on it", () => {
     await visit(world);
 
     expect(
-      seek(
-        "p",
-        `The time on the island is ${formatClock(MORNING)}. The weather is ${weather.toLowerCase()}.`
-      )
+      seek("p", `岛上的时间是 ${formatClock(MORNING)}。天气是${weather}。`)
     ).not.toBeNull();
     expect(seek("p", describeDoing(world.creature.activity))).not.toBeNull();
-    expect(
-      find('button[aria-label="Sound"]').getAttribute("aria-pressed")
-    ).toBe("false");
+    expect(find('button[aria-label="声音"]').getAttribute("aria-pressed")).toBe(
+      "false"
+    );
   });
 
   it("lays a ring for each need and each feeling along the bottom", async () => {
     await visit(world);
 
     expect(
-      document.querySelectorAll('ul[aria-label="Needs"] meter')
+      document.querySelectorAll('ul[aria-label="需求"] meter')
     ).toHaveLength(5);
     expect(
-      [...document.querySelectorAll('ul[aria-label="Feelings"] meter')].map(
+      [...document.querySelectorAll('ul[aria-label="感受"] meter')].map(
         (ring) => ring.getAttribute("aria-label")
       )
-    ).toStrictEqual(["Mood", "Energy"]);
+    ).toStrictEqual(["心情", "精力"]);
   });
 
   it("has the scene hold up what Pikku is thinking, and under it what Pikku said", async () => {
@@ -323,16 +320,14 @@ describe("the island with Pikku on it", () => {
       ],
     });
 
-    expect(
-      seek(`${MENU} a[aria-label="Gifts, 2 in the letterbox"]`)
-    ).not.toBeNull();
+    expect(seek(`${MENU} a[aria-label="礼物，邮箱里有 2 件"]`)).not.toBeNull();
   });
 
   it("has no count on the way to the gifts for a world from before there were any", async () => {
     const { gifts: _gifts, ...before } = world;
     await visit(before);
 
-    expect(seek(`${MENU} a[aria-label="Gifts"]`)).not.toBeNull();
+    expect(seek(`${MENU} a[aria-label="礼物"]`)).not.toBeNull();
   });
 });
 
@@ -340,13 +335,13 @@ describe("the note for a first visit", () => {
   it("is shown to someone who has not been before, where the switch in the corner goes", async () => {
     await visit(world);
 
-    expect(wordsOf(find(`${NOTE} h2`))).toBe("This is Pikku");
+    expect(wordsOf(find(`${NOTE} h2`))).toBe("这就是 Pikku");
     expect(seek(SWITCH)).toBeNull();
   });
 
   it("is put away by Watch Pikku, and the switch takes its place", async () => {
     await visit(world);
-    await press(find("button", "Watch Pikku"));
+    await press(find("button", "去看 Pikku"));
 
     expect(seek(NOTE)).toBeNull();
     expect(seek(SWITCH)).not.toBeNull();
@@ -364,7 +359,7 @@ describe("the note for a first visit", () => {
     await visit(world, "diary");
     const meanwhile = seek(NOTE);
     const corner = seek(SWITCH);
-    await press(find(`${PAGE} button[aria-label="Close"]`));
+    await press(find(`${PAGE} button[aria-label="关闭"]`));
 
     expect(meanwhile).toBeNull();
     expect(corner).not.toBeNull();
@@ -387,14 +382,14 @@ describe("a page of the almanac", () => {
   it("opens over the island from its button, at its own address", async () => {
     await visit(world);
     const before = history.length;
-    await pressWay("Diary");
+    await pressWay("日记");
 
-    expect(wordsOf(find(`${PAGE} h2`))).toBe("Diary");
+    expect(wordsOf(find(`${PAGE} h2`))).toBe("日记");
     expect(location.pathname).toBe("/diary");
     expect(history.length).toBe(before + 1);
-    expect(document.title).toBe(`Diary · ${SITE}`);
+    expect(document.title).toBe(`日记 · ${SITE}`);
     expect(
-      find(`${MENU} a[aria-label="Diary"]`).getAttribute("aria-current")
+      find(`${MENU} a[aria-label="日记"]`).getAttribute("aria-current")
     ).toBe("page");
   });
 
@@ -413,10 +408,10 @@ describe("a page of the almanac", () => {
 
   it("gives way to the next one opened", async () => {
     await visit(world, "diary");
-    await pressWay("Memories");
+    await pressWay("记忆");
 
     expect(document.querySelectorAll(PAGE)).toHaveLength(1);
-    expect(wordsOf(find(`${PAGE} h2`))).toBe("Memories");
+    expect(wordsOf(find(`${PAGE} h2`))).toBe("记忆");
     expect(location.pathname).toBe("/memories");
   });
 
@@ -425,8 +420,8 @@ describe("a page of the almanac", () => {
     const before = history.length;
     await visit(world, "memories");
 
-    expect(wordsOf(find(`${PAGE} h2`))).toBe("Memories");
-    expect(document.title).toBe(`Memories · ${SITE}`);
+    expect(wordsOf(find(`${PAGE} h2`))).toBe("记忆");
+    expect(document.title).toBe(`记忆 · ${SITE}`);
     expect(history.length).toBe(before);
     expect(asked.map(pathOf)).toStrictEqual(["/api/memories"]);
   });
@@ -434,7 +429,7 @@ describe("a page of the almanac", () => {
   it("has Pikku's portrait stamped beside the name of the one on who Pikku is, and of no other", async () => {
     await visit(world, "brain");
     const stamp = find(`${PAGE} header img`).getAttribute("src");
-    await pressWay("Diary");
+    await pressWay("日记");
 
     expect(stamp).toContain("pikku-portrait");
     expect(seek(`${PAGE} header img`)).toBeNull();
@@ -443,9 +438,9 @@ describe("a page of the almanac", () => {
   it("has the picture moved over, to keep Pikku out from behind it", async () => {
     await visit(world);
     const alone = scene().covered;
-    await pressWay("Gallery");
+    await pressWay("画廊");
     const beside = scene().covered;
-    await press(find(`${PAGE} button[aria-label="Close"]`));
+    await press(find(`${PAGE} button[aria-label="关闭"]`));
 
     expect(alone).toBe(0);
     expect(beside).toBe(PANEL_COVERS);
@@ -462,7 +457,7 @@ describe("a page of the almanac", () => {
 
   it("is shut by its own button, which goes back to the island's address", async () => {
     await visit(world, "gifts");
-    await press(find(`${PAGE} button[aria-label="Close"]`));
+    await press(find(`${PAGE} button[aria-label="关闭"]`));
 
     expect(seek(PAGE)).toBeNull();
     expect(location.pathname).toBe("/");
@@ -479,8 +474,8 @@ describe("a page of the almanac", () => {
 
   it("is shut by the round button that opened it", async () => {
     await visit(world);
-    await pressWay("Gifts");
-    await pressWay("Gifts");
+    await pressWay("礼物");
+    await pressWay("礼物");
 
     expect(seek(PAGE)).toBeNull();
     expect(location.pathname).toBe("/");
@@ -488,25 +483,25 @@ describe("a page of the almanac", () => {
 
   it("is shut by the browser's way back, and opened again by its way forward", async () => {
     await visit(world);
-    await pressWay("Diary");
+    await pressWay("日记");
     await go("back");
     const back = [seek(PAGE), location.pathname];
     await go("forward");
 
     expect(back).toStrictEqual([null, "/"]);
-    expect(wordsOf(find(`${PAGE} h2`))).toBe("Diary");
+    expect(wordsOf(find(`${PAGE} h2`))).toBe("日记");
     expect(location.pathname).toBe("/diary");
   });
 
   it("is the diary when the slip under a sleeping Pikku is pressed, and the slip then says only when Pikku wakes", async () => {
     const waking = describeWaking(asleep.creature.activity, MORNING) ?? "";
     await visit(asleep);
-    const slip = seek("p", `${waking}. Read today’s diary`);
-    await press(find("a", "Read today’s diary"));
+    const slip = seek("p", `${waking}. 读今天的日记`);
+    await press(find("a", "读今天的日记"));
 
-    expect(waking).toBe("Wakes in 20 minutes");
+    expect(waking).toBe("再过 20 分钟 醒来");
     expect(slip).not.toBeNull();
-    expect(wordsOf(find(`${PAGE} h2`))).toBe("Diary");
+    expect(wordsOf(find(`${PAGE} h2`))).toBe("日记");
     expect(location.pathname).toBe("/diary");
     expect(seek("p", `${waking}.`)).not.toBeNull();
   });
@@ -519,17 +514,12 @@ describe("a page of the almanac", () => {
     await visit(world, "brain");
     await settle();
     const troubled = seek(`${PAGE} output`, TROUBLE);
-    await pressWay("Diary");
+    await pressWay("日记");
     await settle();
 
     expect(troubled).not.toBeNull();
     expect(seek(`${PAGE} output`, TROUBLE)).toBeNull();
-    expect(
-      seek(
-        `${PAGE} output`,
-        "The diary could not be reached. Try again in a moment."
-      )
-    ).not.toBeNull();
+    expect(seek(`${PAGE} output`, "无法读取日记。请稍后再试。")).not.toBeNull();
     expect(seek("canvas")).not.toBeNull();
   });
 });
@@ -544,7 +534,7 @@ describe("the switch in the bottom corner", () => {
     const away = [
       seek(MENU),
       seek("meter"),
-      seek('button[aria-label="Sound"]'),
+      seek('button[aria-label="声音"]'),
       seek("p", describeDoing(world.creature.activity)),
       seek(CODE),
     ];
@@ -597,7 +587,7 @@ describe("the switch in the bottom corner", () => {
     narrow();
     await visit(world, "diary");
     const reading = [seek(PAGE) !== null, seek(MENU) !== null];
-    await press(find(`${PAGE} button[aria-label="Close"]`));
+    await press(find(`${PAGE} button[aria-label="关闭"]`));
 
     expect(reading).toStrictEqual([true, true]);
     expect(seek(MENU)).toBeNull();

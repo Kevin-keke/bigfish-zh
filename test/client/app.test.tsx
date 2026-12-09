@@ -17,7 +17,7 @@ import { find, seek, wordsOf } from "./pages/find.ts";
 import { MORNING, found, worldAt } from "./pages/world.ts";
 import { handed } from "./scene-stand-in.tsx";
 
-const NOWHERE = "There is nothing here. Pikku is on the island.";
+const NOWHERE = "这里什么都没有。Pikku 正在岛上。";
 
 /**
  * Whether the island is being built, as the viewer is told it. Whether there
@@ -30,11 +30,11 @@ const built = process.env[BUILDING];
 
 /** What each page of the almanac is called at its head. */
 const NAMES: Readonly<Record<PanelId, string>> = {
-  brain: "Who Pikku is",
-  diary: "Diary",
-  gallery: "Gallery",
-  gifts: "Gifts",
-  memories: "Memories",
+  brain: "Pikku 是谁",
+  diary: "日记",
+  gallery: "画廊",
+  gifts: "礼物",
+  memories: "记忆",
 };
 
 /** The address of each page of the almanac, and which page it is. */
@@ -114,15 +114,15 @@ describe("the viewer's page for an address", () => {
   it("is the same page for an address with a closing slash", async () => {
     await openAt("/gallery/");
 
-    expect(wordsOf(find("dialog h2"))).toBe("Gallery");
-    expect(document.title).toBe(`Gallery · ${SITE}`);
+    expect(wordsOf(find("dialog h2"))).toBe("画廊");
+    expect(document.title).toBe(`画廊 · ${SITE}`);
   });
 
   it("is the admin page for its address, apart from the island", async () => {
     await openAt("/admin");
 
-    expect(wordsOf(find("main h1"))).toBe("Admin");
-    expect(document.title).toBe(`Admin · ${SITE}`);
+    expect(wordsOf(find("main h1"))).toBe("管理");
+    expect(document.title).toBe(`管理 · ${SITE}`);
     expect(find('nav[aria-label="Pages"] a').getAttribute("href")).toBe("/");
     expect(handed).toHaveLength(0);
   });
@@ -131,7 +131,7 @@ describe("the viewer's page for an address", () => {
     await openAt("/diary/yesterday");
 
     expect(wordsOf(find("main output"))).toBe(NOWHERE);
-    expect(document.title).toBe(`Not found · ${SITE}`);
+    expect(document.title).toBe(`未找到 · ${SITE}`);
     expect(find('nav[aria-label="Pages"] a').getAttribute("href")).toBe("/");
     expect(handed).toHaveLength(0);
   });
@@ -155,7 +155,7 @@ describe("the studio's address", () => {
     await openAt("/studio");
 
     expect(wordsOf(find("main output"))).toBe(NOWHERE);
-    expect(document.title).toBe(`Not found · ${SITE}`);
+    expect(document.title).toBe(`未找到 · ${SITE}`);
     expect(handed).toHaveLength(0);
   });
 });

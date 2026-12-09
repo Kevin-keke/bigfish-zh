@@ -12,31 +12,30 @@ const REFRESH_MS = 60_000;
 
 const TIERS = [
   {
-    blurb: "Kept for a long time. They fade over hundreds of days.",
+    blurb: "保存了很久。它们会在数百天里慢慢淡去。",
     id: "long",
-    label: "Lasting",
+    label: "长久",
   },
   {
-    blurb:
-      "From the last few days. They fade fast unless they come to mind again.",
+    blurb: "来自最近几天。除非再次被想起，否则会很快淡去。",
     id: "short",
-    label: "Recent",
+    label: "近期",
   },
 ] as const;
 
 /** How long ago a memory was kept, in the island's days. */
 const keptText = (days: number): string => {
   if (days <= 0) {
-    return "Kept today";
+    return "今天保存的";
   }
 
-  return days === 1 ? "Kept yesterday" : `Kept ${days} days ago`;
+  return days === 1 ? "昨天保存的" : `${days} 天前保存的`;
 };
 
 /** How a small count of times is said. */
 const TIMES: ReadonlyMap<number, string> = new Map([
-  [1, "once"],
-  [2, "twice"],
+  [1, "一次"],
+  [2, "两次"],
 ]);
 
 /**
@@ -45,8 +44,8 @@ const TIMES: ReadonlyMap<number, string> = new Map([
  */
 const timesText = (recalls: number): string =>
   recalls === 0
-    ? "Has not come back to mind"
-    : `Has come back to mind ${TIMES.get(recalls) ?? `${recalls} times`}`;
+    ? "还没有再次被想起"
+    : `已被想起过 ${TIMES.get(recalls) ?? `${recalls} 次`}`;
 
 /**
  * What is said under a memory: when it was kept, and how often it has come
@@ -129,7 +128,7 @@ const Memory = ({ memory, today }: MemoryProps) => {
         />
       </div>
       <p className={`${SMALL} text-ink/70 tabular-nums`}>
-        {faint ? "Nearly gone. " : ""}
+        {faint ? "快要消失了。 " : ""}
         {lineFor(memory, today)}
       </p>
     </li>
@@ -150,15 +149,12 @@ const Held = ({ page }: HeldProps) => {
         <Stamp className="h-20 w-21.5" src={sleeping} />
         {faintest ? (
           <p className={`${SMALL} text-ink/85`}>
-            <span className="text-ink font-semibold">
-              Closest to being lost:
-            </span>{" "}
+            <span className="text-ink font-semibold">最接近消失的：</span>{" "}
             &ldquo;{faintest.text}&rdquo;
           </p>
         ) : (
           <p className={`${SMALL} text-ink/85`}>
-            Pikku has not kept anything yet. Memories are made while Pikku
-            sleeps.
+            Pikku 还没有留下任何东西。记忆是在 Pikku 睡觉时形成的。
           </p>
         )}
       </div>
@@ -178,7 +174,7 @@ const Held = ({ page }: HeldProps) => {
                 <div className="flex items-baseline justify-between gap-4">
                   <Heading id={`tier-${tier.id}`}>{tier.label}</Heading>
                   <Count>
-                    {memories.length} of {page.slots[tier.id]}
+                    {memories.length} / {page.slots[tier.id]}
                   </Count>
                 </div>
                 <p className={`${SMALL} text-ink/70`}>{tier.blurb}</p>
@@ -210,14 +206,12 @@ export const Memories = () => {
   return (
     <>
       <Intro stamp={null}>
-        Pikku has room for only so many memories. Each one fades unless it comes
-        to mind again, and the faintest are the first to go.
+        Pikku
+        只能记住有限的记忆。每一条都会慢慢淡去，除非再次被想起；而最淡的那些会最先消失。
       </Intro>
-      {loaded.status === "loading" ? <Note>Remembering&hellip;</Note> : null}
+      {loaded.status === "loading" ? <Note>正在回忆&hellip;</Note> : null}
       {loaded.status === "failed" || loaded.status === "missing" ? (
-        <Note>
-          Pikku&rsquo;s memories could not be reached. Try again in a moment.
-        </Note>
+        <Note>无法读取 Pikku 的记忆。请稍后再试。</Note>
       ) : null}
       {loaded.status === "ready" ? <Held page={loaded.data} /> : null}
     </>

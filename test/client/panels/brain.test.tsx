@@ -67,11 +67,11 @@ const GROWN: BrainPage = {
 };
 
 const HEADINGS = [
-  "What Pikku has become",
-  "What Pikku has worked out",
-  "What Pikku is curious about",
-  "What Pikku wonders about",
-  "What Pikku has come to think",
+  "Pikku 变成了什么",
+  "Pikku 琢磨出了什么",
+  "Pikku 好奇的事",
+  "Pikku 感到困惑的事",
+  "Pikku 逐渐形成的看法",
 ] as const;
 
 /** Opens the page on a Pikku, once the server has answered. */
@@ -98,7 +98,7 @@ describe("the page on who Pikku is", () => {
     keepWaiting();
     const within = await draw(<Brain />);
 
-    expect(said(within, "output")).toStrictEqual(["Thinking…"]);
+    expect(said(within, "output")).toStrictEqual(["思考中…"]);
     expect(said(within, "h3")).toStrictEqual([]);
   });
 
@@ -115,7 +115,7 @@ describe("the page on who Pikku is", () => {
     await settle();
 
     expect(said(within, "output")).toStrictEqual([
-      "Pikku could not be reached. Try again in a moment.",
+      "无法联系上 Pikku。请稍后再试。",
     ]);
   });
 
@@ -125,7 +125,7 @@ describe("the page on who Pikku is", () => {
     await settle();
 
     expect(said(within, "output")).toStrictEqual([
-      "Pikku could not be reached. Try again in a moment.",
+      "无法联系上 Pikku。请稍后再试。",
     ]);
   });
 
@@ -142,21 +142,21 @@ describe("the page on who Pikku is", () => {
     expect(
       HEADINGS.map((heading) => said(part(within, heading), "p"))
     ).toStrictEqual([
-      ["Pikku has not changed yet. It happens slowly, a little at a time."],
-      ["Pikku has not worked anything out yet."],
-      ["Nothing has taken Pikku’s interest yet."],
-      ["Pikku has not been left wondering about anything yet."],
-      ["Nothing has settled yet. A view has to stand for some days first."],
+      ["Pikku 还没有改变。它一点一点地慢慢发生。"],
+      ["Pikku 还没有琢磨出什么。"],
+      ["还没有什么引起 Pikku 的兴趣。"],
+      ["Pikku 还没有对什么感到困惑。"],
+      ["还没有什么沉淀下来。一个看法得先经得起一些日子。"],
     ]);
   });
 
   it("lists what Pikku has become and what Pikku has worked out", async () => {
     const within = await open(GROWN);
 
-    expect(listed(within, "What Pikku has become")).toStrictEqual([
+    expect(listed(within, "Pikku 变成了什么")).toStrictEqual([
       ["A test trait."],
     ]);
-    expect(listed(within, "What Pikku has worked out")).toStrictEqual([
+    expect(listed(within, "Pikku 琢磨出了什么")).toStrictEqual([
       ["A first test skill."],
       ["A second test skill."],
     ]);
@@ -165,11 +165,9 @@ describe("the page on who Pikku is", () => {
   it("tells what Pikku keeps coming back to from what is only lately", async () => {
     const within = await open(GROWN);
 
-    expect(
-      said(part(within, "What Pikku is curious about"), "p")
-    ).toStrictEqual([
-      "Keeps coming back to: test tides, test frogs",
-      "Lately: test kites, test moss",
+    expect(said(part(within, "Pikku 好奇的事"), "p")).toStrictEqual([
+      "念念不忘：test tides, test frogs",
+      "最近：test kites, test moss",
     ]);
   });
 
@@ -179,9 +177,9 @@ describe("the page on who Pikku is", () => {
       curious: [{ lasting: false, subject: "test kites" }],
     });
 
-    expect(
-      said(part(within, "What Pikku is curious about"), "p")
-    ).toStrictEqual(["Lately: test kites"]);
+    expect(said(part(within, "Pikku 好奇的事"), "p")).toStrictEqual([
+      "最近：test kites",
+    ]);
   });
 
   it("leaves out the line for lately when all of it has lasted", async () => {
@@ -190,26 +188,26 @@ describe("the page on who Pikku is", () => {
       curious: [{ lasting: true, subject: "test tides" }],
     });
 
-    expect(
-      said(part(within, "What Pikku is curious about"), "p")
-    ).toStrictEqual(["Keeps coming back to: test tides"]);
+    expect(said(part(within, "Pikku 好奇的事"), "p")).toStrictEqual([
+      "念念不忘：test tides",
+    ]);
   });
 
   it("says how far along each question is, with what Pikku thinks so far", async () => {
     const within = await open(GROWN);
 
-    expect(listed(within, "What Pikku wonders about")).toStrictEqual([
-      ["A leaning test question?", "So far: A test view so far."],
-      ["A carried test question?", "Keeps coming back"],
-      ["A passing test question?", "Asked once"],
+    expect(listed(within, "Pikku 感到困惑的事")).toStrictEqual([
+      ["A leaning test question?", "有所倾向: A test view so far."],
+      ["A carried test question?", "念念不忘"],
+      ["A passing test question?", "问过一次"],
     ]);
   });
 
   it("gives each thing Pikku has come to think with the question it began as", async () => {
     const within = await open(GROWN);
 
-    expect(listed(within, "What Pikku has come to think")).toStrictEqual([
-      ["A settled test view.", "It began as: A settled test question?"],
+    expect(listed(within, "Pikku 逐渐形成的看法")).toStrictEqual([
+      ["A settled test view.", "最初是：A settled test question?"],
     ]);
   });
 
@@ -217,6 +215,6 @@ describe("the page on who Pikku is", () => {
     const within = await open(GROWN);
 
     expect(within.textContent).not.toContain(GROWN.persona);
-    expect(within.textContent).toContain("Nobody wrote any of this for Pikku.");
+    expect(within.textContent).toContain("这些都不是别人替 Pikku 写的。");
   });
 });

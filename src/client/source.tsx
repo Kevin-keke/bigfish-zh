@@ -8,7 +8,7 @@ const LINK =
 
 /** The pages of this site that an event can point to, and what to call them. */
 const OWN: ReadonlyMap<string, string> = new Map([
-  ["/gallery", "See it in the gallery"],
+  ["/gallery", "在画廊里看看"],
 ]);
 
 /** The only kinds of address a link out of this site may have. */
@@ -70,7 +70,7 @@ export const Source = ({ link }: SourceProps) => {
       rel="noopener noreferrer nofollow"
       target="_blank"
     >
-      Read it on {site}
+      在 {site} 上阅读
     </a>
   );
 };

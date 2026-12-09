@@ -68,7 +68,7 @@ const Own = ({ mine, open }: OwnProps) => {
   return (
     <section aria-labelledby="yours" className="flex flex-col gap-1.5">
       <div className="flex items-baseline justify-between gap-4">
-        <Heading id="yours">Your gifts</Heading>
+        <Heading id="yours">你的礼物</Heading>
         {page === null || !open ? null : (
           <Count>{describeLeft(page.left)}</Count>
         )}
@@ -99,11 +99,11 @@ interface ShelfProps {
 const Shelf = ({ page }: ShelfProps) => (
   <section aria-labelledby="kept" className="flex flex-col gap-3">
     <div className="flex flex-col gap-1.5">
-      <Heading id="kept">What Pikku has kept</Heading>
+      <Heading id="kept">Pikku 留了些什么</Heading>
       <p className={`${LINE} text-ink/85`}>{describeWaiting(page.waiting)}</p>
     </div>
     {page.kept.length === 0 ? (
-      <p className={`${LINE} text-ink/85`}>Pikku has not kept anything yet.</p>
+      <p className={`${LINE} text-ink/85`}>Pikku 还没有留下任何东西。</p>
     ) : (
       <ul className="grid gap-y-8 pt-2">
         {page.kept.map((gift) => (
@@ -183,7 +183,7 @@ const Door = ({ page, left, onLeft }: DoorProps) => {
         aria-labelledby="leave"
         className="border-coral flex flex-col gap-2 rounded-r-lg border-l-[3px] bg-[#f9e6c5] px-4 py-3.5"
       >
-        <Heading id="leave">Leave something</Heading>
+        <Heading id="leave">留下点什么</Heading>
         <Leaving
           last={left.at(-1) ?? null}
           mine={mine}
@@ -215,14 +215,13 @@ export const Gifts = () => {
   return (
     <>
       <Intro stamp={envelope}>
-        Leave Pikku a short note or a picture, one thing a day. It goes into the
-        letterbox at the Hollow and waits there until Pikku is next home and
-        awake. Pikku keeps what Pikku likes and lets the rest go. Notes and
-        pictures only, never food.
+        给 Pikku 留一张小纸条或一张图，一天一件。它会放进洼地的邮箱里，一直等到
+        Pikku 下次回家醒来。Pikku
+        留下自己喜欢的，放走其余的。只收纸条和图片，不收吃的。
       </Intro>
-      {loaded.status === "loading" ? <Note>Looking&hellip;</Note> : null}
+      {loaded.status === "loading" ? <Note>正在查看&hellip;</Note> : null}
       {loaded.status === "failed" || loaded.status === "missing" ? (
-        <Note>The island could not be reached. Try again in a moment.</Note>
+        <Note>无法联系上小岛。请稍后再试。</Note>
       ) : null}
       {loaded.status === "ready" ? (
         <Door left={left} onLeft={onLeft} page={loaded.data} />

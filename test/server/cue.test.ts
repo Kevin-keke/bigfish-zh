@@ -50,7 +50,7 @@ describe("what is going on, as a memory might share it", () => {
     const observation = atHome(["The ferry came in."]);
 
     expect(cueOf(observation)).toBe(
-      `the Hollow. nap. ${observation.weather}. The ferry came in.`
+      `洼地. nap. ${observation.weather}. The ferry came in.`
     );
   });
 
@@ -70,7 +70,7 @@ describe("what is going on, as a memory might share it", () => {
       []
     );
 
-    expect(cueOf(observation)).toBe(`the old wall. ${observation.weather}`);
+    expect(cueOf(observation)).toBe(`旧石墙. ${observation.weather}`);
   });
 
   it("has the tide in it, where the sea can be seen", () => {
@@ -91,7 +91,7 @@ describe("what is going on, as a memory might share it", () => {
 
     expect(observation.tide).not.toBeNull();
     expect(cueOf(observation)).toBe(
-      `the Cove. paddle. ${observation.weather}. ${observation.tide} tide`
+      `海湾. paddle. ${observation.weather}. ${observation.tide} tide`
     );
     expect(atHome().tide).toBeNull();
   });

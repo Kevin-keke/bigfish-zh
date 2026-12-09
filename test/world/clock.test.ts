@@ -219,20 +219,20 @@ describe("waking through a year", () => {
 
 describe("a length of time in words", () => {
   it("is in seconds when it is short", () => {
-    expect(describeSpan(0)).toBe("0 seconds");
-    expect(describeSpan(SECOND)).toBe("1 second");
-    expect(describeSpan(40 * SECOND + 1)).toBe("41 seconds");
+    expect(describeSpan(0)).toBe("0 秒");
+    expect(describeSpan(SECOND)).toBe("1 秒");
+    expect(describeSpan(40 * SECOND + 1)).toBe("41 秒");
   });
 
   it("is in minutes for most things", () => {
-    expect(describeSpan(90 * SECOND)).toBe("2 minutes");
-    expect(describeSpan(MINUTE * 10)).toBe("10 minutes");
-    expect(describeSpan(MINUTE * 45)).toBe("45 minutes");
+    expect(describeSpan(90 * SECOND)).toBe("2 分钟");
+    expect(describeSpan(MINUTE * 10)).toBe("10 分钟");
+    expect(describeSpan(MINUTE * 45)).toBe("45 分钟");
   });
 
   it("is in hours, to the nearest half, when it is long", () => {
-    expect(describeSpan(2 * HOUR)).toBe("2 hours");
-    expect(describeSpan(HOUR * 7 + MINUTE * 40)).toBe("7.5 hours");
-    expect(describeSpan(HOUR * 16)).toBe("16 hours");
+    expect(describeSpan(2 * HOUR)).toBe("2 小时");
+    expect(describeSpan(HOUR * 7 + MINUTE * 40)).toBe("7.5 小时");
+    expect(describeSpan(HOUR * 16)).toBe("16 小时");
   });
 });

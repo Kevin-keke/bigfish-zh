@@ -138,7 +138,7 @@ describe("a paused Pikku", () => {
     expect(result.woken).toMatchObject({ kind: "idle", placeId: "hollow" });
     expect(seen).toHaveLength(1);
     expect(seen[0]?.news.map((event) => event.text)).toContain(
-      "Pikku woke up."
+      "Pikku 醒了过来。"
     );
   });
 

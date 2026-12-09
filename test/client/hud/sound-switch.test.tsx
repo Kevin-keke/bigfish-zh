@@ -24,22 +24,22 @@ const drawSwitch = async (): Promise<HTMLElement> => {
 describe("the switch for sound", () => {
   it("starts off, and says so", async () => {
     const within = await drawSwitch();
-    const button = named(within, "Sound");
+    const button = named(within, "声音");
 
     expect(button.getAttribute("aria-pressed")).toBe("false");
-    expect(wordsOf(within, "p")).toStrictEqual(["Sound is off"]);
+    expect(wordsOf(within, "p")).toStrictEqual(["声音已关闭"]);
     expect(pictureIn(button)).toBe(await strokesOf(VolumeX));
     expect(played).toStrictEqual([]);
   });
 
   it("turns the island's sound on when it is pressed, and says so", async () => {
     const within = await drawSwitch();
-    const button = named(within, "Sound");
+    const button = named(within, "声音");
     await press(button);
     await settle();
 
     expect(button.getAttribute("aria-pressed")).toBe("true");
-    expect(wordsOf(within, "p")).toStrictEqual(["Sound is on"]);
+    expect(wordsOf(within, "p")).toStrictEqual(["声音已开启"]);
     expect(pictureIn(button)).toBe(await strokesOf(Volume2));
     expect(played.map(({ did }) => did)).toStrictEqual([
       "open",
@@ -50,24 +50,24 @@ describe("the switch for sound", () => {
 
   it("turns it off again when it is pressed a second time", async () => {
     const within = await drawSwitch();
-    const button = named(within, "Sound");
+    const button = named(within, "声音");
     await press(button);
     await settle();
     await press(button);
 
     expect(button.getAttribute("aria-pressed")).toBe("false");
-    expect(wordsOf(within, "p")).toStrictEqual(["Sound is off"]);
+    expect(wordsOf(within, "p")).toStrictEqual(["声音已关闭"]);
     expect(played.at(-1)).toStrictEqual({ did: "stop" });
   });
 
   it("shows what the sound is, wherever it was turned on or off", async () => {
     const one = await drawSwitch();
     const other = await drawSwitch();
-    await press(named(one, "Sound"));
-    const on = named(other, "Sound").getAttribute("aria-pressed");
-    await press(named(one, "Sound"));
+    await press(named(one, "声音"));
+    const on = named(other, "声音").getAttribute("aria-pressed");
+    await press(named(one, "声音"));
 
     expect(on).toBe("true");
-    expect(named(other, "Sound").getAttribute("aria-pressed")).toBe("false");
+    expect(named(other, "声音").getAttribute("aria-pressed")).toBe("false");
   });
 });

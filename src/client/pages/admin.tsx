@@ -524,9 +524,8 @@ export const Admin = () => {
 
   return (
     <>
-      <PageHeading title="Admin">
-        How Pikku is running and what it has cost, with a way to pause Pikku and
-        to make something happen on the island.
+      <PageHeading title="管理">
+        Pikku 的运行状况和花费，以及暂停 Pikku、让小岛上发生点什么的方法。
       </PageHeading>
       {returned === null ? null : (
         <output className={`${LINE} block max-w-[65ch] text-stone-950`}>

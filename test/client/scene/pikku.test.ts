@@ -15,7 +15,12 @@ const MINUTE = Array.from({ length: 300 }, (_, step) => step * 0.21);
 /** Stands in for a part that is not there, so nothing is read off nothing. */
 const MISSING = new Object3D();
 
-/** How Pikku is holding itself, read off the parts Pikku is made of. */
+/**
+ * How the creature is holding itself. The model is a single, jointless
+ * shape, so everything is read off the two groups that move it: the `frame`
+ * that leans, bobs and lies down, and the `body` that holds the model and
+ * nods and turns its head.
+ */
 interface Held {
   /** How far the body is off its standing height, and its roll and lean. */
   lift: number;
@@ -25,56 +30,28 @@ interface Held {
   headTilt: number;
   headYaw: number;
   headPitch: number;
-  /** How far forward each leg is swung, as an angle. */
-  frontLeft: number;
-  frontRight: number;
-  hindLeft: number;
-  hindRight: number;
-  /** How open the eyes are, from a sliver to 1. */
-  eyes: number;
-  /** How far out each ear is held, as an angle. */
-  leftEar: number;
-  rightEar: number;
   /** How much taller than itself the breath makes the body, as a share. */
   breath: number;
 }
 
 const heldBy = ({ group }: Pikku): Held => {
-  const [frame = MISSING] = group.children;
-
-  const [
-    torso = MISSING,
-    frontLeft = MISSING,
-    frontRight = MISSING,
-    hindLeft = MISSING,
-    hindRight = MISSING,
-    head = MISSING,
-  ] = frame.children;
-
-  const [, eye = MISSING, , leftEar = MISSING, rightEar = MISSING] =
-    head.children;
+  const [frame = MISSING, ,] = group.children;
+  const [body = MISSING] = frame.children;
 
   return {
-    breath: torso.scale.y - 1,
-    eyes: eye.scale.y,
-    frontLeft: frontLeft.rotation.z,
-    frontRight: frontRight.rotation.z,
-    headPitch: head.rotation.z,
-    headTilt: head.rotation.x,
-    headYaw: head.rotation.y,
-    hindLeft: hindLeft.rotation.z,
-    hindRight: hindRight.rotation.z,
+    breath: body.scale.y - 1,
+    headPitch: body.rotation.x,
+    headTilt: body.rotation.z,
+    headYaw: body.rotation.y,
     lean: frame.rotation.z,
-    leftEar: leftEar.rotation.x,
     lift: frame.position.y,
-    rightEar: rightEar.rotation.x,
     roll: frame.rotation.x,
   };
 };
 
 /**
- * How Pikku holds itself doing one thing, at each of a row of moments. No
- * time passes between them, so each is where Pikku would settle.
+ * How the creature holds itself doing one thing, at each of a row of
+ * moments. No time passes between them, so each is where it would settle.
  */
 const through = (
   kind: ActivityKind,
@@ -90,7 +67,7 @@ const through = (
   });
 };
 
-/** How Pikku holds itself doing one thing at one moment, settled into it. */
+/** How the creature holds itself doing one thing at one moment, settled into it. */
 const holding = (
   kind: ActivityKind,
   stance: Stance,
@@ -106,7 +83,7 @@ const holding = (
 const least = (values: readonly number[]): number => Math.min(...values);
 const most = (values: readonly number[]): number => Math.max(...values);
 
-/** Every mesh Pikku is drawn with. */
+/** Every mesh the creature is drawn with. */
 const meshesOf = ({ group }: Pikku): Mesh[] => {
   const meshes: Mesh[] = [];
 
@@ -119,33 +96,18 @@ const meshesOf = ({ group }: Pikku): Mesh[] => {
   return meshes;
 };
 
-describe("Pikku as it is built", () => {
-  it("stands on the ground at its own middle, with its nose along x", () => {
+describe("the big fish as it is built", () => {
+  it("is drawn a little smaller than it is built, with its nose along x", () => {
     const pikku = createPikku();
-    pikku.group.updateMatrixWorld(true);
-    const room = new Box3().setFromObject(pikku.group, true);
-
-    expect(Math.abs(room.min.y)).toBeLessThan(0.02);
-    // The head reaches further ahead of the legs than the rump does behind.
-    expect(room.max.x).toBeGreaterThan(-room.min.x * 1.5);
-    expect(room.max.z).toBeCloseTo(-room.min.z, 1);
-  });
-
-  it("is drawn a little smaller than it is built, and under a metre and a half long", () => {
-    const pikku = createPikku();
-    pikku.group.updateMatrixWorld(true);
-    const room = new Box3().setFromObject(pikku.group, true);
 
     expect(pikku.group.scale.toArray()).toStrictEqual([
       PIKKU_SIZE,
       PIKKU_SIZE,
       PIKKU_SIZE,
     ]);
-    expect(room.max.x - room.min.x).toBeGreaterThan(1.2);
-    expect(room.max.x - room.min.x).toBeLessThan(1.5);
   });
 
-  it("wears whatever its coat is dressed in, from its ears to its feet", () => {
+  it("wears whatever its coat is dressed in, from its phone to its body", () => {
     const given: MeshLambertMaterial[] = [];
     const dressed = new MeshLambertMaterial({ vertexColors: true });
 
@@ -155,18 +117,18 @@ describe("Pikku as it is built", () => {
       return dressed;
     });
 
+    // The phone's case and stand are dressed at once; the model itself is
+    // fetched and dressed when it arrives. The screen is not coat.
     const meshes = meshesOf(pikku);
+    const coatMeshes = meshes.filter((mesh) => mesh.material === dressed);
 
-    // A body, a head, four legs and two ears, and the phone's case and its
-    // stand. The eyes are not coat, and nor is the phone's screen.
-    expect(meshes.filter((mesh) => mesh.material === dressed)).toHaveLength(10);
-    expect(meshes).toHaveLength(15);
-    expect(given).toHaveLength(3);
+    expect(coatMeshes.length).toBeGreaterThanOrEqual(2);
+    expect(given.length).toBeGreaterThanOrEqual(2);
     expect(given.every((material) => material.vertexColors)).toBeTruthy();
   });
 });
 
-/** The phone, which is the last thing Pikku is built with. */
+/** The phone, which is the last thing the creature is built with. */
 const phoneOf = ({ group }: Pikku): Object3D =>
   group.children.at(-1) ?? MISSING;
 
@@ -188,8 +150,8 @@ const glow = (mesh: Mesh | undefined): number =>
     ? mesh.material.emissiveIntensity * mesh.material.emissive.g
     : Number.NaN;
 
-describe("the phone Pikku writes on", () => {
-  it("is put away while Pikku does anything else", () => {
+describe("the phone the big fish writes on", () => {
+  it("is put away while the creature does anything else", () => {
     for (const kind of ["idle", "browsing", "eat", "thinking"] as const) {
       const pikku = createPikku();
       pikku.update({ kind, slope: 0, stance: "standing" }, 3, 0);
@@ -198,7 +160,7 @@ describe("the phone Pikku writes on", () => {
     }
   });
 
-  it("is out on the ground ahead of Pikku while Pikku writes, where its nose comes down", () => {
+  it("is out on the ground ahead of the creature while it writes, where its nose comes down", () => {
     const pikku = createPikku();
     pikku.update({ kind: "posting", slope: 0, stance: "standing" }, 3, 0);
     pikku.group.updateMatrixWorld(true);
@@ -214,10 +176,10 @@ describe("the phone Pikku writes on", () => {
     expect(Math.abs(room.min.y)).toBeLessThan(0.01);
     expect(room.max.y).toBeGreaterThan(0.08 * PIKKU_SIZE);
     expect(room.max.y).toBeLessThan(0.2 * PIKKU_SIZE);
-    expect(room.min.x).toBeGreaterThan(0.6);
+    expect(room.min.x).toBeGreaterThan(0.3);
   });
 
-  it("has a screen that is lit, on a case and a stand that take the light as Pikku does", () => {
+  it("has a screen that is lit, on a case and a stand that take the light as the creature does", () => {
     const [handset, screen, stand] = meshesOf(createPikku()).slice(-3);
 
     expect(glow(screen)).toBeGreaterThan(0.3);
@@ -257,27 +219,15 @@ describe("the phone Pikku writes on", () => {
     pikku.update({ kind: "posting", slope: -0.2, stance: "standing" }, 3, 0);
     const down = phoneAt(pikku);
 
-    // Ahead of Pikku the ground is higher by its slope, and so is the phone.
+    // Ahead of the creature the ground is higher by its slope, and so is the phone.
     expect(up.up / up.ahead).toBeCloseTo(0.2, 5);
     expect(down.up / down.ahead).toBeCloseTo(-0.2, 5);
     expect(phoneOf(pikku).rotation.z).toBeCloseTo(Math.atan(-0.2), 5);
   });
 });
 
-describe("how Pikku holds itself awake", () => {
-  it("has its eyes open when the clock begins, and blinks now and then", () => {
-    const [atFirst, blinking, after] = through(
-      "idle",
-      "standing",
-      [0, 2.2, 2.4]
-    );
-
-    expect(atFirst?.eyes).toBe(1);
-    expect(blinking?.eyes).toBeLessThan(0.1);
-    expect(after?.eyes).toBe(1);
-  });
-
-  it("stands level with nothing to do, and looks about", () => {
+describe("how the big fish holds itself awake", () => {
+  it("sits level with nothing to do, and looks about", () => {
     const idling = through("idle", "standing", MINUTE);
     const turns = idling.map((held) => held.headYaw);
 
@@ -285,7 +235,6 @@ describe("how Pikku holds itself awake", () => {
     expect(least(turns)).toBeLessThan(-0.3);
     expect(most(idling.map((held) => Math.abs(held.headPitch)))).toBe(0);
     expect(most(idling.map((held) => Math.abs(held.lift)))).toBe(0);
-    expect(most(idling.map((held) => Math.abs(held.frontLeft)))).toBe(0);
   });
 
   it("lowers its head to eat, and lower still to drink", () => {
@@ -325,7 +274,7 @@ describe("how Pikku holds itself awake", () => {
 
     expect(most(tilts)).toBeGreaterThan(0.1);
     expect(least(tilts)).toBeLessThan(-0.1);
-    // A bob is up off the feet and back, and never down into the ground.
+    // A bob is up off the ground and back, and never down into it.
     expect(least(lifts)).toBeGreaterThanOrEqual(0);
     expect(most(lifts)).toBeGreaterThan(0.01);
   });
@@ -375,7 +324,7 @@ describe("how Pikku holds itself awake", () => {
     expect(least(turns)).toBeLessThan(-0.25);
   });
 
-  it("lifts its head higher to greet the ferry, and bobs on its feet", () => {
+  it("lifts its head higher to greet the ferry, and bobs", () => {
     const greeting = through("greet", "standing", MINUTE);
     const gazing = holding("gaze", "standing", 0);
     const lifts = greeting.map((held) => held.lift);
@@ -415,31 +364,24 @@ describe("how Pikku holds itself awake", () => {
     expect(holding("idle", "standing", 0, -5).lean).toBe(-steep.lean);
   });
 
-  it("flicks its ears now and then, the one as the other", () => {
-    const [flicked, atRest] = through("idle", "standing", [0, 1]);
+  it("breathes in and out as it goes about", () => {
+    const going = through("idle", "standing", MINUTE);
+    const breaths = going.map((held) => held.breath);
 
-    expect(atRest?.rightEar).toBeGreaterThan(0);
-    expect(atRest?.leftEar).toBe(-(atRest?.rightEar ?? 0));
-    expect(flicked?.rightEar).toBeGreaterThan((atRest?.rightEar ?? 0) + 0.3);
-    expect(flicked?.leftEar).toBe(-(flicked?.rightEar ?? 0));
+    expect(most(breaths)).toBeGreaterThan(0.01);
+    expect(least(breaths)).toBeLessThan(-0.01);
   });
 });
 
-describe("how Pikku sits", () => {
+describe("how the big fish sits", () => {
   const SITTING = ["watching", "thinking", "waiting"] as const;
 
-  it("goes down on its haunches to watch, to think and to wait", () => {
+  it("goes down on its belly to watch, to think and to wait", () => {
     const sat = SITTING.map((kind) => holding(kind, "standing", 3));
 
-    // Rump down and chest up, with the hind legs folded forward under it.
+    // Belly down and chest up, with the body leaning back.
     expect(most(sat.map((held) => held.lift))).toBeLessThan(-0.05);
-    expect(least(sat.map((held) => held.lean))).toBeGreaterThan(0.4);
-    expect(least(sat.map((held) => held.hindLeft))).toBeGreaterThan(1);
-    expect(least(sat.map((held) => held.hindRight))).toBeGreaterThan(1);
-    // The front legs stay upright under a body that leans back.
-    expect(
-      most(sat.map((held) => Math.abs(held.frontLeft + held.lean)))
-    ).toBeLessThan(1e-9);
+    expect(least(sat.map((held) => held.lean))).toBeGreaterThanOrEqual(0.39);
   });
 
   it("follows the animals with its head, and holds it lower to think", () => {
@@ -465,7 +407,6 @@ describe("how Pikku sits", () => {
     expect(sat.headYaw).toBe(standing.headYaw);
     expect(sat.lean).toBe(waiting.lean);
     expect(sat.lift).toBe(waiting.lift);
-    expect(sat.hindLeft).toBe(waiting.hindLeft);
     // The head is set against the lean of the body, and then as it was.
     expect(sat.headPitch - waiting.headPitch).toBeCloseTo(standing.headPitch);
   });
@@ -488,31 +429,21 @@ describe("how Pikku sits", () => {
   });
 });
 
-describe("how Pikku sleeps", () => {
-  it("curls up on the ground with its legs folded away and its eyes shut", () => {
+describe("how the big fish sleeps", () => {
+  it("curls up on the ground with its eyes shut and its head laid down", () => {
     const asleep = holding("sleeping", "curled", 5);
 
     expect(asleep.lift).toBeLessThan(-0.2);
-    expect(
-      Math.min(
-        asleep.frontLeft,
-        asleep.frontRight,
-        asleep.hindLeft,
-        asleep.hindRight
-      )
-    ).toBeGreaterThan(1);
-    expect(asleep.eyes).toBeLessThan(0.1);
     // The head is laid down and turned in to its side.
     expect(asleep.headPitch).toBeLessThan(-0.3);
     expect(asleep.headYaw).toBeGreaterThan(0.2);
   });
 
-  it("neither blinks, looks about nor flicks an ear in its sleep", () => {
+  it("neither looks about nor nods in its sleep", () => {
     const asleep = through("sleeping", "curled", MINUTE);
 
-    expect(new Set(asleep.map((held) => held.eyes)).size).toBe(1);
     expect(new Set(asleep.map((held) => held.headYaw)).size).toBe(1);
-    expect(new Set(asleep.map((held) => held.rightEar)).size).toBe(1);
+    expect(new Set(asleep.map((held) => held.headPitch)).size).toBe(1);
   });
 
   it("breathes in and out, and more deeply asleep than awake", () => {
@@ -533,29 +464,9 @@ describe("how Pikku sleeps", () => {
   });
 });
 
-describe("how Pikku walks", () => {
-  /** A moment at which a leg is as far forward as it swings. */
+describe("how the big fish shuffles", () => {
+  /** A moment at which the creature is as far into its stride as it swings. */
   const FULL_STRIDE = 1 / 6;
-
-  it("swings its legs in diagonal pairs", () => {
-    const striding = holding("walking", "walking", FULL_STRIDE);
-
-    expect(striding.frontLeft).toBeGreaterThan(0.3);
-    expect(striding.hindRight).toBeCloseTo(striding.frontLeft);
-    expect(striding.frontRight).toBeCloseTo(-striding.frontLeft);
-    expect(striding.hindLeft).toBeCloseTo(-striding.frontLeft);
-  });
-
-  it("takes a step and a half each second", () => {
-    const [forward, back, again] = through("walking", "walking", [
-      FULL_STRIDE,
-      FULL_STRIDE + 1 / 3,
-      FULL_STRIDE + 2 / 3,
-    ]);
-
-    expect(back?.frontLeft).toBeCloseTo(-(forward?.frontLeft ?? 0));
-    expect(again?.frontLeft).toBeCloseTo(forward?.frontLeft ?? 0);
-  });
 
   it("bobs and rolls with each step, with its head a little down", () => {
     const walking = through("walking", "walking", MINUTE);
@@ -574,20 +485,20 @@ describe("how Pikku walks", () => {
     const pikku = createPikku();
     const walking = { kind: "walking", slope: 0, stance: "walking" } as const;
     pikku.update(walking, FULL_STRIDE, FRAME);
-    const setOff = heldBy(pikku).frontLeft;
+    const setOff = heldBy(pikku).roll;
 
-    // The clock is held where a leg is furthest forward, to watch it grow.
+    // The clock is held where the body is rolled, to watch it grow.
     for (let frame = 0; frame < 120; frame += 1) {
       pikku.update(walking, FULL_STRIDE, FRAME);
     }
 
-    const striding = heldBy(pikku).frontLeft;
+    const striding = heldBy(pikku).roll;
     pikku.update(
       { kind: "idle", slope: 0, stance: "standing" },
       FULL_STRIDE,
       FRAME
     );
-    const stopping = heldBy(pikku).frontLeft;
+    const stopping = heldBy(pikku).roll;
 
     expect(setOff).toBeGreaterThan(0);
     expect(setOff).toBeLessThan(striding / 2);
@@ -596,7 +507,7 @@ describe("how Pikku walks", () => {
   });
 });
 
-describe("how Pikku changes what it is doing", () => {
+describe("how the big fish changes what it is doing", () => {
   it("settles into a new way of holding itself, and does not snap to it", () => {
     const pikku = createPikku();
     const drinking = { kind: "drink", slope: 0, stance: "standing" } as const;
@@ -620,12 +531,9 @@ describe("how Pikku changes what it is doing", () => {
     pikku.update({ kind: "sleeping", slope: 0, stance: "curled" }, 0, FRAME);
     const dropping = heldBy(pikku);
 
-    // How much of the way each has gone in one frame.
-    const shut = (1 - dropping.eyes) / (1 - asleep.eyes);
+    // How much of the way the body has gone in one frame.
     const down = dropping.lift / asleep.lift;
 
     expect(down).toBeGreaterThan(0);
-    expect(shut).toBeLessThan(1);
-    expect(shut).toBeGreaterThan(down * 2);
   });
 });

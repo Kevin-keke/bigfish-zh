@@ -95,7 +95,7 @@ describe("the page of what Pikku remembers", () => {
     keepWaiting();
     const within = await draw(<Memories />);
 
-    expect(said(within, "output")).toStrictEqual(["Remembering…"]);
+    expect(said(within, "output")).toStrictEqual(["正在回忆…"]);
     expect(said(within, "h3")).toStrictEqual([]);
   });
 
@@ -117,7 +117,7 @@ describe("the page of what Pikku remembers", () => {
     await settle();
 
     expect(said(within, "output")).toStrictEqual([
-      "Pikku’s memories could not be reached. Try again in a moment.",
+      "无法读取 Pikku 的记忆。请稍后再试。",
     ]);
   });
 
@@ -127,7 +127,7 @@ describe("the page of what Pikku remembers", () => {
     await settle();
 
     expect(said(within, "output")).toStrictEqual([
-      "Pikku’s memories could not be reached. Try again in a moment.",
+      "无法读取 Pikku 的记忆。请稍后再试。",
     ]);
   });
 
@@ -135,7 +135,7 @@ describe("the page of what Pikku remembers", () => {
     const within = await open(NONE);
 
     expect(within.textContent).toContain(
-      "Pikku has not kept anything yet. Memories are made while Pikku sleeps."
+      "Pikku 还没有留下任何东西。记忆是在 Pikku 睡觉时形成的。"
     );
     expect(within.textContent).not.toContain("Closest to being lost");
     expect(said(within, "li")).toStrictEqual([]);
@@ -144,24 +144,24 @@ describe("the page of what Pikku remembers", () => {
   it("has a part for what lasts and a part for what is recent, with what each is", async () => {
     const within = await open(NONE);
 
-    expect(said(within, "h3")).toStrictEqual(["Lasting", "Recent"]);
-    expect(part(within, "Lasting").textContent).toContain(
-      "Kept for a long time. They fade over hundreds of days."
+    expect(said(within, "h3")).toStrictEqual(["长久", "近期"]);
+    expect(part(within, "长久").textContent).toContain(
+      "保存了很久。它们会在数百天里慢慢淡去。"
     );
-    expect(part(within, "Recent").textContent).toContain(
-      "From the last few days. They fade fast unless they come to mind again."
+    expect(part(within, "近期").textContent).toContain(
+      "来自最近几天。除非再次被想起，否则会很快淡去。"
     );
   });
 
   it("says how much room there is, with a blank square for each memory there is room for", async () => {
     const within = await open(NONE);
 
-    expect(part(within, "Lasting").textContent).toContain("0 of 32");
-    expect(part(within, "Recent").textContent).toContain("0 of 16");
-    expect(squares(within, "Lasting")).toStrictEqual(
+    expect(part(within, "长久").textContent).toContain("0 / 32");
+    expect(part(within, "近期").textContent).toContain("0 / 16");
+    expect(squares(within, "长久")).toStrictEqual(
       Array.from({ length: 32 }, () => "")
     );
-    expect(squares(within, "Recent")).toStrictEqual(
+    expect(squares(within, "近期")).toStrictEqual(
       Array.from({ length: 16 }, () => "")
     );
   });
@@ -170,7 +170,7 @@ describe("the page of what Pikku remembers", () => {
     const within = await open(SOME);
 
     expect(within.textContent).toContain(
-      "Closest to being lost: “A test memory, faint.”"
+      "最接近消失的： “A test memory, faint.”"
     );
     expect(within.textContent).not.toContain("Pikku has not kept anything");
   });
@@ -178,11 +178,11 @@ describe("the page of what Pikku remembers", () => {
   it("puts each memory under its own part, the firmest first", async () => {
     const within = await open(SOME);
 
-    expect(kept(within, "Lasting").map(([words]) => words)).toStrictEqual([
+    expect(kept(within, "长久").map(([words]) => words)).toStrictEqual([
       "A test memory, firm.",
       "A test memory, old.",
     ]);
-    expect(kept(within, "Recent").map(([words]) => words)).toStrictEqual([
+    expect(kept(within, "近期").map(([words]) => words)).toStrictEqual([
       "A test memory, new.",
       "A test memory, faint.",
     ]);
@@ -191,16 +191,16 @@ describe("the page of what Pikku remembers", () => {
   it("counts the memories in each part against the room there is", async () => {
     const within = await open(SOME);
 
-    expect(part(within, "Lasting").textContent).toContain("2 of 32");
-    expect(part(within, "Recent").textContent).toContain("2 of 16");
+    expect(part(within, "长久").textContent).toContain("2 / 32");
+    expect(part(within, "近期").textContent).toContain("2 / 16");
   });
 
   it("stamps a square for each memory, darker the firmer it is held", async () => {
     const within = await open(SOME);
 
-    expect(stamped(within, "Lasting")).toStrictEqual(["90%", "32%"]);
-    expect(squares(within, "Lasting")).toHaveLength(32);
-    expect(squares(within, "Lasting").slice(0, 3)).toStrictEqual([
+    expect(stamped(within, "长久")).toStrictEqual(["90%", "32%"]);
+    expect(squares(within, "长久")).toHaveLength(32);
+    expect(squares(within, "长久").slice(0, 3)).toStrictEqual([
       "90%",
       "32%",
       "",
@@ -210,7 +210,7 @@ describe("the page of what Pikku remembers", () => {
   it("stamps the faintest memory dark enough to be seen", async () => {
     const within = await open(SOME);
 
-    expect(stamped(within, "Recent")).toStrictEqual(["50%", "15%"]);
+    expect(stamped(within, "近期")).toStrictEqual(["50%", "15%"]);
   });
 
   it("measures how firmly each memory is held, out of a hundred", async () => {
@@ -239,12 +239,12 @@ describe("the page of what Pikku remembers", () => {
   it("says how long ago each memory was kept, and how often it has come back to mind", async () => {
     const within = await open(SOME);
 
-    expect(kept(within, "Lasting").map((line) => line[1])).toStrictEqual([
-      "Kept 7 days ago. Has come back to mind 4 times.",
-      "Kept 7 days ago. Has come back to mind once.",
+    expect(kept(within, "长久").map((line) => line[1])).toStrictEqual([
+      "7 天前保存的. 已被想起过 4 次.",
+      "7 天前保存的. 已被想起过 一次.",
     ]);
-    expect(kept(within, "Recent")[0]?.[1]).toBe(
-      "Kept 7 days ago. Has not come back to mind."
+    expect(kept(within, "近期")[0]?.[1]).toBe(
+      "7 天前保存的. 还没有再次被想起."
     );
   });
 
@@ -257,20 +257,20 @@ describe("the page of what Pikku remembers", () => {
       ])
     );
 
-    expect(kept(within, "Recent").map((line) => line[1])).toStrictEqual([
-      "Kept yesterday. Has come back to mind twice.",
-      "Kept today.",
-      "Kept today. Has come back to mind once.",
+    expect(kept(within, "近期").map((line) => line[1])).toStrictEqual([
+      "昨天保存的. 已被想起过 两次.",
+      "今天保存的.",
+      "今天保存的. 已被想起过 一次.",
     ]);
   });
 
   it("says of a memory that is nearly gone that it is, and of no other", async () => {
     const within = await open(SOME);
 
-    expect(kept(within, "Recent")[1]?.[1]).toBe(
-      "Nearly gone. Kept 7 days ago. Has not come back to mind."
+    expect(kept(within, "近期")[1]?.[1]).toBe(
+      "快要消失了。 7 天前保存的. 还没有再次被想起."
     );
-    expect(within.textContent?.split("Nearly gone.")).toHaveLength(2);
+    expect(within.textContent?.split("快要消失了。")).toHaveLength(2);
     expect(within.querySelectorAll("[data-faint]")).toHaveLength(1);
   });
 
@@ -282,7 +282,7 @@ describe("the page of what Pikku remembers", () => {
     pages.set("/api/memories", SOME);
     await comeRound();
 
-    expect(part(within, "Lasting").textContent).toContain("2 of 32");
-    expect(kept(within, "Recent")).toHaveLength(2);
+    expect(part(within, "长久").textContent).toContain("2 / 32");
+    expect(kept(within, "近期")).toHaveLength(2);
   });
 });

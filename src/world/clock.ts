@@ -231,8 +231,7 @@ const MINUTES_UP_TO = 100;
 /** Hours are given to the nearest half. */
 const HOUR_STEPS = 2;
 
-const count = (amount: number, unit: string): string =>
-  `${amount} ${unit}${amount === 1 ? "" : "s"}`;
+const count = (amount: number, unit: string): string => `${amount} ${unit}`;
 
 /**
  * A length of time in plain words, such as "40 seconds", "12 minutes" or
@@ -243,17 +242,17 @@ export const describeSpan = (ms: number): string => {
   const seconds = Math.max(0, Math.ceil(ms / SECOND));
 
   if (seconds < SECONDS_UP_TO) {
-    return count(seconds, "second");
+    return count(seconds, "秒");
   }
 
   const minutes = Math.round(seconds / SECONDS_PER_MINUTE);
 
   if (minutes < MINUTES_UP_TO) {
-    return count(minutes, "minute");
+    return count(minutes, "分钟");
   }
 
   const hours =
     Math.round((minutes / MINUTES_PER_HOUR) * HOUR_STEPS) / HOUR_STEPS;
 
-  return count(hours, "hour");
+  return count(hours, "小时");
 };

@@ -61,7 +61,7 @@ const Made = ({ page }: MadeProps) =>
         <Corners />
       </div>
       <output className={`${LINE} text-ink/85 block text-center font-semibold`}>
-        Pikku has not made anything yet.
+        Pikku 还没有做出任何东西。
       </output>
     </div>
   ) : (
@@ -84,13 +84,12 @@ export const Gallery = () => {
   return (
     <>
       <Intro stamp={null}>
-        Now and then Pikku makes something at the workbench in the Shed, out of
-        whatever is lying about. Pikku decides what to make, and a model draws a
-        picture of it from Pikku&rsquo;s words.
+        有时 Pikku 会在棚屋的工作台上，用随手可得的材料做点东西。Pikku
+        决定做什么，再由一个模型根据它的话画出图来。
       </Intro>
-      {loaded.status === "loading" ? <Note>Looking&hellip;</Note> : null}
+      {loaded.status === "loading" ? <Note>正在查看&hellip;</Note> : null}
       {loaded.status === "failed" || loaded.status === "missing" ? (
-        <Note>The island could not be reached. Try again in a moment.</Note>
+        <Note>无法联系上小岛。请稍后再试。</Note>
       ) : null}
       {loaded.status === "ready" ? <Made page={loaded.data} /> : null}
     </>

@@ -20,7 +20,7 @@ withPage();
 
 const SITE_KEY = "a-site-key-of-the-tests";
 
-const UNREACHED = "The island could not be reached. Try again in a moment.";
+const UNREACHED = "无法联系上小岛。请稍后再试。";
 
 /** How many times the form has said that something was left. */
 let left = 0;
@@ -91,9 +91,7 @@ const told = (within: HTMLElement): string =>
 
 /** The picture the form shows a visitor of what they chose, if it shows one. */
 const preview = (within: HTMLElement): HTMLImageElement | null =>
-  within.querySelector<HTMLImageElement>(
-    'img[alt="What you chose, as it will be sent."]'
-  );
+  within.querySelector<HTMLImageElement>('img[alt="你选中的图，将按此发送。"]');
 
 /** Presses the button that sends the form, and waits for the answer. */
 const leaveIt = async (within: HTMLElement): Promise<void> => {
@@ -108,7 +106,7 @@ const chooseFiles = async (
   within: HTMLElement,
   files: File[]
 ): Promise<void> => {
-  const input = labelled(within, "Your picture");
+  const input = labelled(within, "你的图片");
   Object.defineProperty(input, "files", { configurable: true, value: files });
 
   await act(async () => {
@@ -313,7 +311,7 @@ const formWithNote = async (
   note: string
 ): Promise<HTMLElement> => {
   const within = await draw(<LeaveForm onLeft={onLeft} siteKey={SITE_KEY} />);
-  await type(wordsField(within, "Your note"), note);
+  await type(wordsField(within, "你的纸条"), note);
   await pass(checks, "proof-of-a-person");
 
   return within;
@@ -321,9 +319,9 @@ const formWithNote = async (
 
 /** A form with a picture chosen and a person proved, ready to send. */
 const formWithPicture = async (checks: Checks): Promise<HTMLElement> => {
-  redrawAs("the picture, redrawn small");
+  redrawAs("缩小后的图片");
   const within = await draw(<LeaveForm onLeft={onLeft} siteKey={SITE_KEY} />);
-  await press(labelled(within, "A picture"));
+  await press(labelled(within, "一张图片"));
   await chooseFiles(within, [chosen("holiday.png")]);
   await pass(checks, "proof-of-a-person");
 
@@ -373,53 +371,53 @@ describe("the form a visitor leaves a note with", () => {
     loadCheck();
     const within = await draw(<LeaveForm onLeft={onLeft} siteKey={SITE_KEY} />);
 
-    expect(isChosen(within, "A note")).toBeTruthy();
-    expect(wordsField(within, "Your note").value).toBe("");
-    expect(within.textContent).toContain("140 characters left");
-    expect(sendButton(within).textContent).toBe("Leave it on the island");
+    expect(isChosen(within, "一张纸条")).toBeTruthy();
+    expect(wordsField(within, "你的纸条").value).toBe("");
+    expect(within.textContent).toContain("还能写 140 个字符");
+    expect(sendButton(within).textContent).toBe("留在岛上");
     expect(sendButton(within).disabled).toBeTruthy();
   });
 
   it("says who checks what is left, and what the site keeps", async () => {
     loadCheck();
     const within = await draw(<LeaveForm onLeft={onLeft} siteKey={SITE_KEY} />);
-    const name = wordsField(within, "Your name");
+    const name = wordsField(within, "你的名字");
 
     expect(within.textContent).toContain(
-      "Notes and pictures are sent to OpenAI to be checked before Pikku sees them."
+      "纸条和图片会先发送给 OpenAI 检查，然后 Pikku 才能看到。"
     );
-    expect(within.textContent).toContain("This site keeps one cookie");
-    expect(within.textContent).toContain("Leave it empty to be “a visitor”.");
-    expect(name.getAttribute("placeholder")).toBe("a visitor");
+    expect(within.textContent).toContain("本站只保留一个 cookie");
+    expect(within.textContent).toContain("留空就是「一位访客」。");
+    expect(name.getAttribute("placeholder")).toBe("一位访客");
   });
 
   it("counts down the room left as a note is written", async () => {
     loadCheck();
     const within = await draw(<LeaveForm onLeft={onLeft} siteKey={SITE_KEY} />);
-    await type(wordsField(within, "Your note"), "Hello");
+    await type(wordsField(within, "你的纸条"), "Hello");
 
-    expect(within.textContent).toContain("135 characters left");
-    expect(wordsField(within, "Your note").maxLength).toBe(140);
-    expect(wordsField(within, "Your name").maxLength).toBe(24);
+    expect(within.textContent).toContain("还能写 135 个字符");
+    expect(wordsField(within, "你的纸条").maxLength).toBe(140);
+    expect(wordsField(within, "你的名字").maxLength).toBe(24);
   });
 
   it("says there is room for one character more, not for one characters", async () => {
     loadCheck();
     const within = await draw(<LeaveForm onLeft={onLeft} siteKey={SITE_KEY} />);
-    await type(wordsField(within, "Your note"), "a".repeat(139));
+    await type(wordsField(within, "你的纸条"), "a".repeat(139));
 
-    expect(within.textContent).toContain("1 character left");
+    expect(within.textContent).toContain("还能写 1 个字符");
     expect(within.textContent).not.toContain("1 characters left");
   });
 
   it("can be sent once there is a note and proof of a person", async () => {
     const checks = loadCheck();
     const within = await draw(<LeaveForm onLeft={onLeft} siteKey={SITE_KEY} />);
-    await type(wordsField(within, "Your note"), "Hello");
+    await type(wordsField(within, "你的纸条"), "Hello");
     const unproved = sendButton(within).disabled;
     await pass(checks, "proof-of-a-person");
     const proved = sendButton(within).disabled;
-    await type(wordsField(within, "Your note"), "   ");
+    await type(wordsField(within, "你的纸条"), "   ");
 
     expect(checks.shown[0]?.asked.sitekey).toBe(SITE_KEY);
     expect(unproved).toBeTruthy();
@@ -431,7 +429,7 @@ describe("the form a visitor leaves a note with", () => {
     const checks = loadCheck();
     serve(() => taken("note"));
     const within = await formWithNote(checks, "A note from the tests.");
-    await type(wordsField(within, "Your name"), "Sam");
+    await type(wordsField(within, "你的名字"), "Sam");
     await leaveIt(within);
     const [request] = asked;
 
@@ -453,9 +451,9 @@ describe("the form a visitor leaves a note with", () => {
     await leaveIt(within);
 
     expect(told(within)).toBe(
-      "Your note is in the letterbox at the Hollow. Pikku looks in when Pikku is next home and awake."
+      "一张纸条已经放进洼地的邮箱。Pikku 下次回家醒来时会看。"
     );
-    expect(wordsField(within, "Your note").value).toBe("");
+    expect(wordsField(within, "你的纸条").value).toBe("");
     expect(left).toBe(1);
   });
 
@@ -481,10 +479,10 @@ describe("the form a visitor leaves a note with", () => {
     held.give(taken("note"));
     await settle();
 
-    expect(waiting).toBe("Leaving it…");
+    expect(waiting).toBe("正在留下…");
     expect(stopped).toBeTruthy();
-    expect(told(within)).toContain("Your note is in the letterbox");
-    expect(sendButton(within).textContent).toBe("Leave it on the island");
+    expect(told(within)).toContain("一张纸条已经放进洼地的邮箱");
+    expect(sendButton(within).textContent).toBe("留在岛上");
   });
 
   it("asks for proof of a person afresh after each try, as it can be used once", async () => {
@@ -523,12 +521,8 @@ describe("a note the island will not take", () => {
     const within = await formWithNote(checks, "A note from the tests.");
     await leaveIt(within);
 
-    expect(told(within)).toBe(
-      "Nothing more can be left from here for now. Try again in a day."
-    );
-    expect(wordsField(within, "Your note").value).toBe(
-      "A note from the tests."
-    );
+    expect(told(within)).toBe("现在不能再从这里留东西了。过一天再试。");
+    expect(wordsField(within, "你的纸条").value).toBe("A note from the tests.");
     expect(left).toBe(0);
   });
 
@@ -541,9 +535,7 @@ describe("a note the island will not take", () => {
     await leaveIt(within);
 
     expect(told(within)).toBe(UNREACHED);
-    expect(wordsField(within, "Your note").value).toBe(
-      "A note from the tests."
-    );
+    expect(wordsField(within, "你的纸条").value).toBe("A note from the tests.");
     expect(left).toBe(0);
   });
 
@@ -554,7 +546,7 @@ describe("a note the island will not take", () => {
     await leaveIt(within);
 
     expect(told(within)).toBe(UNREACHED);
-    expect(sendButton(within).textContent).toBe("Leave it on the island");
+    expect(sendButton(within).textContent).toBe("留在岛上");
   });
 });
 
@@ -562,32 +554,32 @@ describe("the form a visitor leaves a picture with", () => {
   it("asks for a picture in place of a note, and for a note again", async () => {
     loadCheck();
     const within = await draw(<LeaveForm onLeft={onLeft} siteKey={SITE_KEY} />);
-    await press(labelled(within, "A picture"));
-    const picture = labelled(within, "Your picture");
+    await press(labelled(within, "一张图片"));
+    const picture = labelled(within, "你的图片");
     const hint = within.textContent;
-    const chose = isChosen(within, "A picture");
-    await press(labelled(within, "A note"));
+    const chose = isChosen(within, "一张图片");
+    await press(labelled(within, "一张纸条"));
 
     expect(chose).toBeTruthy();
     expect(picture.getAttribute("type")).toBe("file");
-    expect(hint).toContain("It is made smaller before it is sent");
+    expect(hint).toContain("发送前会先缩小");
     expect(hint).not.toContain("characters left");
-    expect(wordsField(within, "Your note").value).toBe("");
+    expect(wordsField(within, "你的纸条").value).toBe("");
   });
 
   it("shows the picture as it will be sent, and can then be sent", async () => {
     const checks = loadCheck();
     const { made } = watchAddresses();
-    redrawAs("the picture, redrawn small");
+    redrawAs("缩小后的图片");
     const within = await draw(<LeaveForm onLeft={onLeft} siteKey={SITE_KEY} />);
-    await press(labelled(within, "A picture"));
+    await press(labelled(within, "一张图片"));
     await pass(checks, "proof-of-a-person");
     const empty = sendButton(within).disabled;
     await chooseFiles(within, [chosen("holiday.png")]);
     const shown = await wordsOf(made.mock.calls[0]?.[0]);
 
     expect(empty).toBeTruthy();
-    expect(shown).toBe("the picture, redrawn small");
+    expect(shown).toBe("缩小后的图片");
     expect(preview(within)?.src).toStartWith("blob:");
     expect(made.mock.results[0]?.value).toBe(preview(within)?.src);
     expect(sendButton(within).disabled).toBeFalsy();
@@ -597,7 +589,7 @@ describe("the form a visitor leaves a picture with", () => {
     const checks = loadCheck();
     serve(() => taken("picture"));
     const within = await formWithPicture(checks);
-    await type(wordsField(within, "Your name"), "Sam");
+    await type(wordsField(within, "你的名字"), "Sam");
     await leaveIt(within);
     const sent = await sentIn(asked[0]);
     const picture = pictureIn(sent);
@@ -611,7 +603,7 @@ describe("the form a visitor leaves a picture with", () => {
     ]);
     expect(sent.kind).toBe("picture");
     expect(picture?.type).toBe(PICTURE_TYPE);
-    expect(redrawn).toBe("the picture, redrawn small");
+    expect(redrawn).toBe("缩小后的图片");
   });
 
   it("says where the picture went, and is ready for another", async () => {
@@ -623,7 +615,7 @@ describe("the form a visitor leaves a picture with", () => {
     await leaveIt(within);
 
     expect(told(within)).toBe(
-      "Your picture is in the letterbox at the Hollow. Pikku looks in when Pikku is next home and awake."
+      "一张图片已经放进洼地的邮箱。Pikku 下次回家醒来时会看。"
     );
     expect(preview(within)).toBeNull();
     expect(letGo.mock.calls).toStrictEqual([[shown ?? ""]]);
@@ -635,13 +627,11 @@ describe("the form a visitor leaves a picture with", () => {
     const checks = loadCheck();
     readNothing();
     const within = await draw(<LeaveForm onLeft={onLeft} siteKey={SITE_KEY} />);
-    await press(labelled(within, "A picture"));
+    await press(labelled(within, "一张图片"));
     await pass(checks, "proof-of-a-person");
     await chooseFiles(within, [chosen("notes.txt")]);
 
-    expect(within.textContent).toContain(
-      "That picture could not be read. Try another one."
-    );
+    expect(within.textContent).toContain("那张图片读不出来。换一张试试。");
     expect(preview(within)).toBeNull();
     expect(sendButton(within).disabled).toBeTruthy();
   });
@@ -650,13 +640,13 @@ describe("the form a visitor leaves a picture with", () => {
     const checks = loadCheck();
     readNothing();
     const within = await draw(<LeaveForm onLeft={onLeft} siteKey={SITE_KEY} />);
-    await press(labelled(within, "A picture"));
+    await press(labelled(within, "一张图片"));
     await pass(checks, "proof-of-a-person");
     await chooseFiles(within, [chosen("notes.txt")]);
-    redrawAs("the picture, redrawn small");
+    redrawAs("缩小后的图片");
     await chooseFiles(within, [chosen("holiday.png")]);
 
-    expect(within.textContent).not.toContain("could not be read");
+    expect(within.textContent).not.toContain("无法读取");
     expect(preview(within)?.src).toStartWith("blob:");
     expect(sendButton(within).disabled).toBeFalsy();
   });
@@ -681,7 +671,7 @@ describe("the form a visitor leaves a picture with", () => {
     const { made } = watchAddresses();
     const finish = redrawSlowly("big.png");
     const within = await draw(<LeaveForm onLeft={onLeft} siteKey={SITE_KEY} />);
-    await press(labelled(within, "A picture"));
+    await press(labelled(within, "一张图片"));
     await chooseFiles(within, [chosen("big.png")]);
     await chooseFiles(within, [chosen("small.png")]);
     await act(async () => {
@@ -722,6 +712,6 @@ describe("the form a visitor leaves a picture with", () => {
 
     expect(preview(within)).toBeNull();
     expect(sendButton(within).disabled).toBeTruthy();
-    expect(within.textContent).toContain("It is made smaller");
+    expect(within.textContent).toContain("发送前会先缩小");
   });
 });

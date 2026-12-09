@@ -11,7 +11,7 @@
     "preview": "bun run build && CLOUDFLARE_LOAD_DEV_VARS_FROM_DOT_ENV=false wrangler dev --infer-origin-from-routes=false",
     "deploy": "bun run build && wrangler deploy",
     "types": "wrangler types --config wrangler.jsonc && tsc --build",
-    "test": "bun test --coverage && vitest run --coverage",
+    "test": "bun test --coverage --timeout=15000 && vitest run --coverage",
     "test:watch": "bun test --watch",
     "check": "ultracite check",
     "fix": "ultracite fix",

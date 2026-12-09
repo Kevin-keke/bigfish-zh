@@ -50,13 +50,13 @@ describe("the name on the browser's tab", () => {
 
 describe("what is round a page that is not the island", () => {
   it("names the tab after the page", async () => {
-    await draw(<Shell title="Admin">Nothing yet.</Shell>);
+    await draw(<Shell title="管理">Nothing yet.</Shell>);
 
-    expect(document.title).toBe(`Admin · ${SITE}`);
+    expect(document.title).toBe(`管理 · ${SITE}`);
   });
 
   it("has the way back to the island above the page", async () => {
-    await draw(<Shell title="Admin">Nothing yet.</Shell>);
+    await draw(<Shell title="管理">Nothing yet.</Shell>);
     const back = find('nav[aria-label="Pages"] a');
 
     expect(wordsOf(back)).toBe("← Back to the island");
@@ -65,7 +65,7 @@ describe("what is round a page that is not the island", () => {
 
   it("holds the page's contents as the main part of it", async () => {
     await draw(
-      <Shell title="Admin">
+      <Shell title="管理">
         <p>Something for a test.</p>
       </Shell>
     );

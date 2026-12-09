@@ -16,11 +16,11 @@ export type NeedId = (typeof NEED_IDS)[number];
 export type Needs = Record<NeedId, number>;
 
 export const NEED_LABELS: Readonly<Record<NeedId, string>> = {
-  belly: "Belly",
-  comfort: "Comfort",
-  social: "Social",
-  curiosity: "Curiosity",
-  rest: "Rest",
+  belly: "肚子",
+  comfort: "舒适",
+  social: "社交",
+  curiosity: "好奇",
+  rest: "休息",
 };
 
 const MS_PER_SECOND = 1000;

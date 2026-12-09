@@ -138,7 +138,7 @@ describe("a name Pikku has seen on a gift before", () => {
     expect(asideOf({ name: "Kim" }, [earlier({})])).toBeUndefined();
     // Someone who gave no name could be anybody.
     expect(
-      asideOf({ name: "a visitor" }, [earlier({ name: "a visitor" })])
+      asideOf({ name: "一位访客" }, [earlier({ name: "一位访客" })])
     ).toBeUndefined();
   });
 

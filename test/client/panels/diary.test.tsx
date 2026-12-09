@@ -146,11 +146,11 @@ const markOn = (within: HTMLElement, words: string): string | null =>
 
 /** Which day is open, as the tab at the top of the page gives it. */
 const dayOpen = (within: HTMLElement): string[] =>
-  said(within, 'nav[aria-label="Days"] span');
+  said(within, 'nav[aria-label="日期"] span');
 
 /** The ways there are to another day. */
 const turns = (within: HTMLElement): string[] =>
-  said(within, 'nav[aria-label="Days"] button');
+  said(within, 'nav[aria-label="日期"] button');
 
 /** The tab of the day that is showing. */
 const tabOpen = (within: HTMLElement): string[] =>
@@ -165,7 +165,7 @@ describe("the diary's page", () => {
     keepWaiting();
     const within = await draw(<Diary />);
 
-    expect(said(within, "output")).toStrictEqual(["Opening the diary…"]);
+    expect(said(within, "output")).toStrictEqual(["正在打开日记…"]);
   });
 
   it("says the diary could not be reached when the server is in trouble", async () => {
@@ -174,7 +174,7 @@ describe("the diary's page", () => {
     await settle();
 
     expect(said(within, "output")).toStrictEqual([
-      "The diary could not be reached. Try again in a moment.",
+      "无法读取日记。请稍后再试。",
     ]);
   });
 
@@ -182,8 +182,8 @@ describe("the diary's page", () => {
     const within = await open();
 
     expect(asked.map(addressOf)).toStrictEqual(["/api/diary"]);
-    expect(dayOpen(within)).toStrictEqual(["Today"]);
-    expect(tabOpen(within)).toStrictEqual(["Thoughts"]);
+    expect(dayOpen(within)).toStrictEqual(["今天"]);
+    expect(tabOpen(within)).toStrictEqual(["想法"]);
     expect(said(within, "output")).toStrictEqual([]);
   });
 });
@@ -195,9 +195,9 @@ describe("the thoughts of a day in the diary", () => {
     expect(lines(within).map(([first]) => first)).toStrictEqual([
       "“A plain test thought.”",
       "A test of saying.",
-      "Pikku made “Test Boat” at the workbench in the Shed. A test picture. See it in the gallery",
+      "Pikku made “Test Boat” at the workbench in 棚屋. A test picture. 在画廊里看看",
       "“A test thought on a boat.”",
-      "A test of reading. Read it on example.com",
+      "A test of reading. 在 example.com 上阅读",
       "“A test thought on the tide.”",
     ]);
   });
@@ -207,7 +207,7 @@ describe("the thoughts of a day in the diary", () => {
 
     expect(lines(within)[0]).toStrictEqual([
       "“A plain test thought.”",
-      "Cheerful, at the Cove",
+      "愉快，在海湾",
     ]);
   });
 
@@ -218,9 +218,9 @@ describe("the thoughts of a day in the diary", () => {
       undefined,
       undefined,
       undefined,
-      "Set to work on “a test boat”",
+      "动手做了 “a test boat”",
       undefined,
-      "Sat down to look up “test tides”",
+      "坐下来查了 “test tides”",
     ]);
   });
 
@@ -243,7 +243,7 @@ describe("the thoughts of a day in the diary", () => {
     const within = await open();
     const link = lineSaying(within, "A test of reading.").querySelector("a");
 
-    expect(link?.textContent).toBe("Read it on example.com");
+    expect(link?.textContent).toBe("在 example.com 上阅读");
     expect(link?.getAttribute("href")).toBe(
       "https://www.example.com/test-tides"
     );
@@ -255,7 +255,7 @@ describe("the thoughts of a day in the diary", () => {
     const within = await open();
     const link = lineSaying(within, "Test Boat").querySelector("a");
 
-    expect(link?.textContent).toBe("See it in the gallery");
+    expect(link?.textContent).toBe("在画廊里看看");
     expect(link?.getAttribute("href")).toBe("/gallery");
     expect(link?.target).toBe("");
   });
@@ -290,32 +290,32 @@ describe("the thoughts of a day in the diary", () => {
 describe("the events of a day in the diary", () => {
   it("are everything that happened, newest first, and no thought", async () => {
     const within = await open();
-    await choose(within, "Events");
+    await choose(within, "事件");
 
     expect(lines(within)).toStrictEqual([
       ["A test of a gift."],
       ["A test of saying."],
       [
-        "Pikku made “Test Boat” at the workbench in the Shed. A test picture. See it in the gallery",
+        "Pikku made “Test Boat” at the workbench in 棚屋. A test picture. 在画廊里看看",
       ],
-      ["A test of reading. Read it on example.com"],
+      ["A test of reading. 在 example.com 上阅读"],
       ["A test of arriving."],
     ]);
   });
 
   it("are a tab away, and the tab that is open says so", async () => {
     const within = await open();
-    await choose(within, "Events");
+    await choose(within, "事件");
     const events = tabOpen(within);
-    await choose(within, "Thoughts");
+    await choose(within, "想法");
 
-    expect(events).toStrictEqual(["Events"]);
-    expect(tabOpen(within)).toStrictEqual(["Thoughts"]);
+    expect(events).toStrictEqual(["事件"]);
+    expect(tabOpen(within)).toStrictEqual(["想法"]);
   });
 
   it("carry a mark only where they came of an idea of Pikku's", async () => {
     const within = await open();
-    await choose(within, "Events");
+    await choose(within, "事件");
 
     expect(markOn(within, "A test of a gift.")).toBeNull();
     expect(markOn(within, "A test of arriving.")).toBeNull();
@@ -326,10 +326,10 @@ describe("the events of a day in the diary", () => {
 
   it("stay open when the day is turned", async () => {
     const within = await open();
-    await choose(within, "Events");
-    await choose(within, "Day before");
+    await choose(within, "事件");
+    await choose(within, "前一天");
 
-    expect(tabOpen(within)).toStrictEqual(["Events"]);
+    expect(tabOpen(within)).toStrictEqual(["事件"]);
     expect(lines(within)).toStrictEqual([["A test of waking yesterday."]]);
   });
 });
@@ -360,13 +360,13 @@ describe("what is written on X, in the diary", () => {
 
   it("is among the events, each with a mark, and a post with where to read it", async () => {
     const within = await open(ON_X);
-    await choose(within, "Events");
+    await choose(within, "事件");
     const written = markOn(within, "wrote to Pikku");
     const answered = markOn(within, "answered @sam");
 
     expect(lines(within)).toStrictEqual([
       ["The phone could not send what Pikku wrote for X."],
-      ["Pikku answered @sam on X: “A test of answering.” Read it on x.com"],
+      ["Pikku answered @sam on X: “A test of answering.” 在 x.com 上阅读"],
       ["@sam wrote to Pikku on X: “A test of writing to Pikku.”"],
     ]);
     expect(written).not.toBeNull();
@@ -379,7 +379,7 @@ describe("what is written on X, in the diary", () => {
 
     expect(lines(within)).toStrictEqual([
       ["The phone could not send what Pikku wrote for X."],
-      ["Pikku answered @sam on X: “A test of answering.” Read it on x.com"],
+      ["Pikku answered @sam on X: “A test of answering.” 在 x.com 上阅读"],
     ]);
   });
 });
@@ -389,19 +389,15 @@ describe("a day of the diary with nothing in it", () => {
     const within = await open(new Map([["/api/diary", dayOf(3)]]));
 
     expect(said(within, "li")).toStrictEqual([]);
-    expect(within.textContent).toContain(
-      "No thoughts were written down on this day."
-    );
+    expect(within.textContent).toContain("这一天没有写下任何想法。");
   });
 
   it("says nothing was written down, under the events", async () => {
     const within = await open(new Map([["/api/diary", dayOf(3)]]));
-    await choose(within, "Events");
+    await choose(within, "事件");
 
     expect(said(within, "li")).toStrictEqual([]);
-    expect(within.textContent).toContain(
-      "Nothing was written down on this day."
-    );
+    expect(within.textContent).toContain("这一天没有写下任何事。");
   });
 
   it("says so of the thoughts alone on a day when things only happened", async () => {
@@ -416,9 +412,9 @@ describe("a day of the diary with nothing in it", () => {
     );
 
     const thoughts = within.textContent;
-    await choose(within, "Events");
+    await choose(within, "事件");
 
-    expect(thoughts).toContain("No thoughts were written down on this day.");
+    expect(thoughts).toContain("这一天没有写下任何想法。");
     expect(lines(within)).toStrictEqual([["A test of arriving."]]);
   });
 });
@@ -427,27 +423,27 @@ describe("the days of the diary", () => {
   it("have a day before today and none after it", async () => {
     const within = await open();
 
-    expect(turns(within)).toStrictEqual(["Day before"]);
+    expect(turns(within)).toStrictEqual(["前一天"]);
   });
 
   it("have neither on the first day there is", async () => {
     const first: DiaryPage = { day: 1, entries: [], today: 1 };
     const within = await open(new Map([["/api/diary", first]]));
 
-    expect(dayOpen(within)).toStrictEqual(["Today"]);
+    expect(dayOpen(within)).toStrictEqual(["今天"]);
     expect(turns(within)).toStrictEqual([]);
   });
 
   it("are turned back one at a time, and counted from today", async () => {
     const within = await open();
-    await choose(within, "Day before");
+    await choose(within, "前一天");
     const yesterday = [...dayOpen(within), ...turns(within)];
-    await choose(within, "Day before");
+    await choose(within, "前一天");
 
-    expect(yesterday).toStrictEqual(["Yesterday", "Day before", "Day after"]);
+    expect(yesterday).toStrictEqual(["昨天", "前一天", "后一天"]);
     expect([...dayOpen(within), ...turns(within)]).toStrictEqual([
-      "2 days ago",
-      "Day after",
+      "2 天前",
+      "后一天",
     ]);
     expect(asked.map(addressOf)).toStrictEqual([
       "/api/diary",
@@ -458,23 +454,23 @@ describe("the days of the diary", () => {
 
   it("show what was written on the day turned to", async () => {
     const within = await open();
-    await choose(within, "Day before");
+    await choose(within, "前一天");
 
     expect(lines(within)).toStrictEqual([
-      ["“A test thought from yesterday.”", "Cheerful, at the Cove"],
+      ["“A test thought from yesterday.”", "愉快，在海湾"],
     ]);
   });
 
   it("are turned forward again, and today is asked for as today", async () => {
     const within = await open();
-    await choose(within, "Day before");
-    await choose(within, "Day before");
-    await choose(within, "Day after");
+    await choose(within, "前一天");
+    await choose(within, "前一天");
+    await choose(within, "后一天");
     const yesterday = dayOpen(within);
-    await choose(within, "Day after");
+    await choose(within, "后一天");
 
-    expect(yesterday).toStrictEqual(["Yesterday"]);
-    expect(dayOpen(within)).toStrictEqual(["Today"]);
+    expect(yesterday).toStrictEqual(["昨天"]);
+    expect(dayOpen(within)).toStrictEqual(["今天"]);
     expect(asked.map(addressOf).slice(3)).toStrictEqual([
       "/api/diary?day=2",
       "/api/diary",
@@ -483,13 +479,13 @@ describe("the days of the diary", () => {
 
   it("say when there is no such day, and offer the way back to today", async () => {
     const within = await open(new Map([["/api/diary", dayOf(3)]]));
-    await choose(within, "Day before");
+    await choose(within, "前一天");
     const lost = said(within, "output");
-    await choose(within, "Go to today.");
+    await choose(within, "回到今天。");
 
-    expect(lost).toStrictEqual(["There is no such day yet. Go to today."]);
+    expect(lost).toStrictEqual(["还没有这一天。 回到今天。"]);
     expect(said(within, "output")).toStrictEqual([]);
-    expect(dayOpen(within)).toStrictEqual(["Today"]);
+    expect(dayOpen(within)).toStrictEqual(["今天"]);
     expect(asked.map(addressOf)).toStrictEqual([
       "/api/diary",
       "/api/diary?day=2",
@@ -510,10 +506,10 @@ describe("a day of the diary that could not be reached", () => {
     keepOnlyToday();
     const within = await draw(<Diary />);
     await settle();
-    await choose(within, "Day before");
+    await choose(within, "前一天");
 
     expect(said(within, "output")).toStrictEqual([
-      "That day could not be reached. Go to today.",
+      "那一天无法读取。 回到今天。",
     ]);
     expect(dayOpen(within)).toStrictEqual([]);
   });
@@ -522,13 +518,13 @@ describe("a day of the diary that could not be reached", () => {
     keepOnlyToday();
     const within = await draw(<Diary />);
     await settle();
-    await choose(within, "Day before");
+    await choose(within, "前一天");
     const stopped = rounds();
-    await choose(within, "Go to today.");
+    await choose(within, "回到今天。");
 
     expect(stopped).toStrictEqual([]);
     expect(said(within, "output")).toStrictEqual([]);
-    expect(dayOpen(within)).toStrictEqual(["Today"]);
+    expect(dayOpen(within)).toStrictEqual(["今天"]);
     expect(rounds()).toStrictEqual([15_000]);
   });
 });
@@ -541,7 +537,7 @@ describe("keeping the diary's page up to date", () => {
 
     expect(every).toStrictEqual([15_000]);
     expect(asked.map(addressOf)).toStrictEqual(["/api/diary", "/api/diary"]);
-    expect(dayOpen(within)).toStrictEqual(["Today"]);
+    expect(dayOpen(within)).toStrictEqual(["今天"]);
   });
 
   it("shows what has been written since", async () => {
@@ -554,21 +550,21 @@ describe("keeping the diary's page up to date", () => {
     await comeRound();
 
     expect(lines(within)).toStrictEqual([
-      ["“A test thought since.”", "Cheerful, at the Cove"],
+      ["“A test thought since.”", "愉快，在海湾"],
     ]);
   });
 
   it("does not go on asking for a day that is over", async () => {
     const within = await open();
-    await choose(within, "Day before");
+    await choose(within, "前一天");
 
     expect(rounds()).toStrictEqual([]);
   });
 
   it("goes on asking again once today is turned back to", async () => {
     const within = await open();
-    await choose(within, "Day before");
-    await choose(within, "Day after");
+    await choose(within, "前一天");
+    await choose(within, "后一天");
 
     expect(rounds()).toStrictEqual([15_000]);
   });

@@ -28,13 +28,18 @@ const escape = (text: string): string =>
  * in it. Otherwise "Leafy" and "Patch" would be a pair of subjects that every
  * memory of the Leafy Patch shared.
  */
-const PLACE_NAMES = PLACE_IDS.map((id) => ({
-  id,
-  name: new RegExp(
-    String.raw`\b${escape(PLACES[id].name.replace(/^the /iu, ""))}\b`,
-    "giu"
-  ),
-}));
+const PLACE_NAMES = PLACE_IDS.map((id) => {
+  const name = PLACES[id].name.replace(/^the /iu, "");
+  const hasHan = /[\u4E00-\u9FFF]/u.test(name);
+
+  return {
+    id,
+    name: new RegExp(
+      hasHan ? escape(name) : String.raw`\b${escape(name)}\b`,
+      "giu"
+    ),
+  };
+});
 
 /** "leaves" and "leaf" are still two words, but "snacks" and "snack" are one. */
 const singular = (word: string): string =>

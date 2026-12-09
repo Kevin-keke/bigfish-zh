@@ -54,14 +54,18 @@ describe("what the model is told", () => {
 
   it("describes a turn in a few lines", () => {
     const world = createWorld(1, START);
-    const news = [{ at: START, kind: "woke" as const, text: "Pikku woke up." }];
+
+    const news = [
+      { at: START, kind: "woke" as const, text: "Pikku 醒了过来。" },
+    ];
+
     const text = describeObservation(observe(world, START, 1, news));
 
     expect(text).toContain("6:00 am (dawn). Weather: ");
-    expect(text).toContain("Next sleep in 5.5 hours.");
+    expect(text).toContain("Next sleep in 5.5 小时.");
     expect(text).toContain("You are at hollow, idle.");
     expect(text).toContain("belly 80, rest 80, social 80");
-    expect(text).toContain("Since you last looked: Pikku woke up.");
+    expect(text).toContain("Since you last looked: Pikku 醒了过来。");
   });
 
   it("gives several pieces of news a line each, so none runs on into the next", () => {
@@ -73,13 +77,13 @@ describe("what the model is told", () => {
         kind: "gift" as const,
         text: "Pikku found a picture from Sam in the letterbox and kept it. It shows: a boat with no full stop",
       },
-      { at: START, kind: "woke" as const, text: "Pikku woke up." },
+      { at: START, kind: "woke" as const, text: "Pikku 醒了过来。" },
     ];
 
     const text = describeObservation(observe(world, START, 1, news));
 
     expect(text).toContain(
-      "\nSince you last looked:\n- Pikku found a picture from Sam in the letterbox and kept it. It shows: a boat with no full stop\n- Pikku woke up."
+      "\nSince you last looked:\n- Pikku found a picture from Sam in the letterbox and kept it. It shows: a boat with no full stop\n- Pikku 醒了过来。"
     );
     expect(describeObservation(observe(world, START, 1, []))).not.toContain(
       "Since you last looked"
@@ -117,10 +121,10 @@ describe("what the model is told", () => {
       observe(rested, START + 40 * MINUTE, 1, [])
     );
 
-    expect(before).toContain("(nap, for rest): ready in 40 minutes.");
-    expect(before).toMatch(/Walks from here: patch \d+ seconds, /u);
+    expect(before).toContain("(nap, for rest): ready in 40 分钟.");
+    expect(before).toMatch(/Walks from here: patch \d+ 秒, /u);
     expect(after).toContain("(nap, for rest): ready now.");
-    expect(INSTRUCTIONS).toContain("and takes 10 minutes.");
+    expect(INSTRUCTIONS).toContain("and takes 10 分钟.");
   });
 });
 
@@ -181,7 +185,7 @@ describe("what Pikku is told about leaving the track", () => {
     );
 
     expect(describeObservation(about)).toContain(
-      "A wander off the track from here (wander): ready in 10 minutes."
+      "A wander off the track from here (wander): ready in 10 分钟."
     );
     // A wander that comes across somewhere new sets off whenever it is asked.
     expect(finding.wander).toStrictEqual({ readyInSeconds: 0, to: null });
@@ -196,7 +200,7 @@ describe("what Pikku is told about leaving the track", () => {
     );
 
     expect(text).toMatch(
-      /Off the track from here \(wander\): the old orchard, \d+ seconds\./u
+      /Off the track from here \(wander\): 老果园, \d+ 秒\./u
     );
     expect(text).not.toContain("A wander off the track");
   });
@@ -215,14 +219,14 @@ describe("what Pikku is told about leaving the track", () => {
     const text = describeObservation(seen);
 
     expect(text).toContain(
-      "You are out at the old orchard, off the track from patch, idle."
+      "You are out at 老果园, off the track from patch, idle."
     );
     expect(text).toContain(
       "\nLooking around: ready now. A long think (think): ready now.\n"
     );
     expect(text).not.toContain("Using this place");
     expect(text).not.toContain("(wander)");
-    expect(text).toMatch(/Walks from here: hollow .+?, patch \d+ seconds, /u);
+    expect(text).toMatch(/Walks from here: hollow .+?, patch \d+ 秒, /u);
   });
 
   it("has no animals to sit with and no cover out at a landmark", () => {
@@ -245,7 +249,7 @@ describe("what Pikku is told about leaving the track", () => {
 
     expect(describeFound(none)).toBeNull();
     expect(describeFound(some)).toBe(
-      "Off the tracks, you have come across: the old orchard (a wander from patch), the cairn (a wander from lookout)."
+      "Off the tracks, you have come across: 老果园 (a wander from patch), 石堆 (a wander from lookout)."
     );
   });
 });
@@ -341,10 +345,10 @@ describe("what Pikku is told of the rock pools", () => {
         tide: "low",
       })
     ).toContain(
-      "You are at cove, idle. The tide is low. The sea has left the rock pools dry for another 90 minutes.\n"
+      "You are at cove, idle. The tide is low. The sea has left 岩石池 dry for another 90 分钟.\n"
     );
     expect(describeObservation({ ...under, tide: "rising" })).toContain(
-      "The tide is coming in. The sea is over the rock pools.\n"
+      "The tide is coming in. The sea is over 岩石池.\n"
     );
   });
 
@@ -371,7 +375,7 @@ describe("what Pikku is told of the rock pools", () => {
         tide: "rising",
       })
     ).toContain(
-      "You are out at the rock pools, off the track from cove, idle. The tide is coming in. The sea will be back over the rock pools in 20 minutes.\n"
+      "You are out at 岩石池, off the track from cove, idle. The tide is coming in. The sea will be back over 岩石池 in 20 分钟.\n"
     );
     expect(
       describeObservation({
@@ -379,7 +383,7 @@ describe("what Pikku is told of the rock pools", () => {
         tidal: { drySeconds: 0, landmark: "pools" },
         tide: "rising",
       })
-    ).toContain("The sea is coming back in over the rock pools.");
+    ).toContain("The sea is coming back in over 岩石池.");
   });
 
   it("offers the walk out to them only while they are dry", () => {
@@ -392,7 +396,7 @@ describe("what Pikku is told of the rock pools", () => {
     // A wander that would come across them is not said to lead anywhere.
     expect(unknown.wander?.to).toBeNull();
     expect(describeObservation(out)).toMatch(
-      /Off the track from here \(wander\): the rock pools, \d+ seconds\./u
+      /Off the track from here \(wander\): 岩石池, \d+ 秒\./u
     );
   });
 
@@ -400,7 +404,7 @@ describe("what Pikku is told of the rock pools", () => {
     const seen = observe(atCove(high, ["boat", "pools"]), high, 1, []);
 
     expect(describeFound(seen)).toBe(
-      "Off the tracks, you have come across: the beached boat (a wander from cove), the rock pools (a wander from cove, when the tide is out)."
+      "Off the tracks, you have come across: 搁浅的船 (a wander from cove), 岩石池 (a wander from cove, when the tide is out)."
     );
   });
 });
@@ -418,7 +422,7 @@ describe("what Pikku is told of its own wondering", () => {
       "A long think (think): ready now."
     );
     expect(describeObservation(observe(thought, START, 1, []))).toContain(
-      "A long think (think): ready in 20 minutes."
+      "A long think (think): ready in 20 分钟."
     );
   });
 
@@ -645,7 +649,7 @@ describe("the animals", () => {
     };
 
     expect(describeObservation(observe(shy, START, 1, []))).toContain(
-      "The frogs here (watch, for social): ready in 25 minutes."
+      "The frogs here (watch, for social): ready in 25 分钟."
     );
   });
 
@@ -654,7 +658,7 @@ describe("the animals", () => {
     expect(INSTRUCTIONS).toMatch(
       /- cove: .+ Fish live in the shallows there\.\n/u
     );
-    expect(INSTRUCTIONS).toMatch(/- jetty: .+ minutes\.\n/u);
+    expect(INSTRUCTIONS).toMatch(/- jetty: .+ 分钟\.\n/u);
     expect(INSTRUCTIONS).toContain(
       "- watch: sit a while with the animals that live beside the place you are at"
     );
@@ -699,7 +703,7 @@ describe("the old computer", () => {
     };
 
     expect(describeObservation(seen)).toContain(
-      "The old computer (browse): ready in 25 minutes. Lately you have been curious about: tides, crabs."
+      "The old computer (browse): ready in 25 分钟. Lately you have been curious about: tides, crabs."
     );
   });
 
@@ -875,12 +879,12 @@ describe("a name on X", () => {
   it("is told with how little of it there is to be in a day", () => {
     expect(told).toContain("in 280 characters or fewer, with no web address");
     expect(told).toContain(
-      "You can write 3 a day at the very most, with 60 minutes or more between them, and on plenty of days none"
+      "You can write 3 a day at the very most, with 60 分钟 or more between them, and on plenty of days none"
     );
     expect(told).toContain(
       "Each thing written to you can be answered once, and you can give 100 answers a day."
     );
-    expect(told).toContain("It takes 2 minutes and is good for social.");
+    expect(told).toContain("It takes 2 分钟 and is good for social.");
   });
 
   it("comes with a warning about what strangers write there", () => {
@@ -914,7 +918,7 @@ describe("a name on X", () => {
       "\nYour phone (post): ready now, and you can write 3 more today."
     );
     expect(describeObservation({ ...seen, x: rested })).toContain(
-      "Your phone (post): you wrote one not long ago, and can write another in 25 minutes."
+      "Your phone (post): you wrote one not long ago, and can write another in 25 分钟."
     );
     expect(describeObservation({ ...seen, x: done })).toContain(
       "Your phone (post): you have written all your posts for today."

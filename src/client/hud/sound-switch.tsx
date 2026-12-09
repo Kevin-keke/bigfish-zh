@@ -16,7 +16,7 @@ export const SoundSwitch = () => {
   return (
     <div className="group relative self-end sm:mb-0.5">
       <button
-        aria-label="Sound"
+        aria-label="声音"
         aria-pressed={on}
         className={`paper-disc grid size-10 place-items-center [--paper-turn:-12deg] ${PAPER} ${PRESSED} ${FOCUS}`}
         onClick={() => {
@@ -32,7 +32,7 @@ export const SoundSwitch = () => {
       </button>
       {/* On a narrow screen there is no room under it that is not taken. */}
       <div className="max-sm:hidden">
-        <Tip side="below">{on ? "Sound is on" : "Sound is off"}</Tip>
+        <Tip side="below">{on ? "声音已开启" : "声音已关闭"}</Tip>
       </div>
     </div>
   );

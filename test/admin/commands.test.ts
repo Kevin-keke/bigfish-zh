@@ -164,7 +164,7 @@ describe("the command that removes a gift", () => {
     ]);
     expect(outcome.ok).toBeTruthy();
     expect(outcome.said).toContain(
-      "Removed from https://pikku.example: a note from Sam at the Jetty. It was kept."
+      "Removed from https://pikku.example: a note from Sam at 码头. It was kept."
     );
   });
 

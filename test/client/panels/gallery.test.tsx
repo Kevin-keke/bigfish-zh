@@ -59,7 +59,7 @@ describe("the gallery's page", () => {
     keepWaiting();
     const within = await draw(<Gallery />);
 
-    expect(said(within, "output")).toStrictEqual(["Looking…"]);
+    expect(said(within, "output")).toStrictEqual(["正在查看…"]);
     expect(pictures(within, "src")).toStrictEqual([]);
   });
 
@@ -75,7 +75,7 @@ describe("the gallery's page", () => {
     await settle();
 
     expect(said(within, "output")).toStrictEqual([
-      "The island could not be reached. Try again in a moment.",
+      "无法联系上小岛。请稍后再试。",
     ]);
   });
 
@@ -85,7 +85,7 @@ describe("the gallery's page", () => {
     await settle();
 
     expect(said(within, "output")).toStrictEqual([
-      "The island could not be reached. Try again in a moment.",
+      "无法联系上小岛。请稍后再试。",
     ]);
   });
 
@@ -93,7 +93,7 @@ describe("the gallery's page", () => {
     const within = await open({ things: [], total: 0 });
 
     expect(said(within, "output")).toStrictEqual([
-      "Pikku has not made anything yet.",
+      "Pikku 还没有做出任何东西。",
     ]);
     expect(pictures(within, "src")).toStrictEqual([workbench]);
     expect(said(within, "li")).toStrictEqual([]);
@@ -103,17 +103,15 @@ describe("the gallery's page", () => {
     const two = await open(TWO);
     const one = await open({ things: [made(1, 600, 900)], total: 1 });
 
-    expect(two.textContent).toContain("2 things so far.");
+    expect(two.textContent).toContain("目前有 2 件。");
     expect(two.textContent).not.toContain("are shown");
-    expect(one.textContent).toContain("One thing so far.");
+    expect(one.textContent).toContain("目前有一件。");
   });
 
   it("counts all of it, and says so when it has only the latest to show", async () => {
     const within = await open({ ...TWO, total: 75 });
 
-    expect(within.textContent).toContain(
-      "75 things so far. The latest 2 are shown."
-    );
+    expect(within.textContent).toContain("目前有 75 件。这里展示最新的 2 件。");
     expect(said(within, "h3")).toHaveLength(2);
   });
 
@@ -124,7 +122,7 @@ describe("the gallery's page", () => {
     expect(said(within, "h3")).toStrictEqual(["Test Thing 2", "Test Thing 1"]);
     expect(said(newest ?? within, "p")).toStrictEqual([
       "A test picture, number 2.",
-      "Pikku set out to make “test thing 2”.",
+      "Pikku 想做「test thing 2」。",
     ]);
   });
 

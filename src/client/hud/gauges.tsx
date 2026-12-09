@@ -133,7 +133,7 @@ export const Gauges = ({ needs, mood, energy }: GaugesProps) => (
   <div
     className={`flex items-center gap-3 max-sm:ml-12 max-sm:min-h-10 sm:gap-7 ${RING}`}
   >
-    <ul aria-label="Needs" className="flex gap-1 sm:gap-3">
+    <ul aria-label="需求" className="flex gap-1 sm:gap-3">
       {NEED_IDS.map((id, index) => (
         <Gauge
           edge={index < 2 ? "start" : undefined}
@@ -146,11 +146,11 @@ export const Gauges = ({ needs, mood, energy }: GaugesProps) => (
         />
       ))}
     </ul>
-    <ul aria-label="Feelings" className="flex gap-1 sm:gap-3">
+    <ul aria-label="感受" className="flex gap-1 sm:gap-3">
       <Gauge
         edge="end"
         icon={faceFor(mood)}
-        label="Mood"
+        label="心情"
         level={levelOf(mood)}
         turn={TURNS[5] ?? 0}
         value={describeMood(mood)}
@@ -158,7 +158,7 @@ export const Gauges = ({ needs, mood, energy }: GaugesProps) => (
       <Gauge
         edge="end"
         icon={Zap}
-        label="Energy"
+        label="精力"
         level={levelOf(energy)}
         turn={TURNS[6] ?? 0}
         value={describeEnergy(energy)}

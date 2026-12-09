@@ -67,14 +67,17 @@ describe("the diary of a day", () => {
   it("puts what happened and what Pikku thought in order", () => {
     const diary = composeDay(
       [thought(2, {}), thought(10, { place: "soak", text: "Thirsty work." })],
-      [happened(5, "Pikku arrived at the Soak."), happened(2, "Pikku woke up.")]
+      [
+        happened(5, "Pikku arrived at the Soak."),
+        happened(2, "Pikku 醒了过来。"),
+      ]
     );
 
     expect(diary.split("\n")).toStrictEqual([
-      "6:02 am: Pikku woke up.",
-      `6:02 am, at the Leafy Patch, feeling ${USUAL}: "A good nibble." Did: use_place.`,
+      "6:02 am: Pikku 醒了过来。",
+      `6:02 am, at 绿荫地, feeling ${USUAL}: "A good nibble." Did: use_place.`,
       "6:05 am: Pikku arrived at the Soak.",
-      '6:10 am, at the Soak: "Thirsty work." Did: use_place.',
+      '6:10 am, at 水塘: "Thirsty work." Did: use_place.',
     ]);
   });
 
@@ -90,7 +93,7 @@ describe("the diary of a day", () => {
 
     const feelings = diary
       .split("\n")
-      .map((line) => /feeling (?<word>[a-z ]+):/u.exec(line)?.groups?.word);
+      .map((line) => /feeling (?<word>[^:]+):/u.exec(line)?.groups?.word);
 
     expect(feelings[0]).toBe(USUAL);
     expect(feelings[1]).toBe(describeMood(-0.6).toLowerCase());

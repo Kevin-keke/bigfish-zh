@@ -5,12 +5,12 @@
  * an address added here needs a page added there.
  */
 export const PAGES = [
-  { href: "/", id: "island", label: "Island" },
-  { href: "/diary", id: "diary", label: "Diary" },
-  { href: "/memories", id: "memories", label: "Memories" },
-  { href: "/gallery", id: "gallery", label: "Gallery" },
-  { href: "/gifts", id: "gifts", label: "Gifts" },
-  { href: "/brain", id: "brain", label: "Brain" },
+  { href: "/", id: "island", label: "小岛" },
+  { href: "/diary", id: "diary", label: "日记" },
+  { href: "/memories", id: "memories", label: "记忆" },
+  { href: "/gallery", id: "gallery", label: "画廊" },
+  { href: "/gifts", id: "gifts", label: "礼物" },
+  { href: "/brain", id: "brain", label: "心智" },
 ] as const;
 
 /**
@@ -18,7 +18,7 @@ export const PAGES = [
  * They are not part of the viewer: the menu's last button but one opens them
  * in a tab of their own.
  */
-export const DOCS = { href: "/docs", label: "Docs" } as const;
+export const DOCS = { href: "/docs", label: "文档" } as const;
 
 /**
  * Where to help pay for Pikku's keep. It is somewhere else altogether, and
@@ -26,7 +26,7 @@ export const DOCS = { href: "/docs", label: "Docs" } as const;
  */
 export const SUPPORT = {
   href: "https://github.com/sponsors/haydenbleasel",
-  label: "Support Pikku",
+  label: "支持 Pikku",
 } as const;
 
 /**
@@ -36,7 +36,7 @@ export const SUPPORT = {
  */
 export const CODE = {
   href: "https://github.com/haydenbleasel/pikku",
-  label: "Pikku on GitHub",
+  label: "Pikku 的 GitHub",
 } as const;
 
 /** Pages that have an address and no place in the menu. */

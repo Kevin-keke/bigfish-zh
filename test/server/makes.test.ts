@@ -29,7 +29,7 @@ describe("how a made thing is told", () => {
       at: AT,
       kind: "made",
       link: GALLERY_PATH,
-      text: "Pikku made “Leaf Kite” at the workbench in the Shed. A kite of green leaves on a string.",
+      text: "Pikku made “Leaf Kite” at the workbench in 棚屋. A kite of green leaves on a string.",
     });
     expect(PAGES.map((page) => page.href)).toContain(GALLERY_PATH);
   });
@@ -49,7 +49,7 @@ describe("how a made thing is told", () => {
     expect(news).toStrictEqual({
       at: AT,
       kind: "made",
-      text: "Pikku tried to make a boat at the workbench in the Shed, but it would not come together.",
+      text: "Pikku tried to make a boat at the workbench in 棚屋, but it would not come together.",
     });
   });
 });

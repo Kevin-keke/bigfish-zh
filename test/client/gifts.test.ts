@@ -29,18 +29,18 @@ const own = (fields: Partial<OwnGift>): OwnGift => ({
 describe("what a visitor is told about their own gift", () => {
   it("says it went into the letterbox until Pikku has looked at it", () => {
     expect(describeOwn(own({ place: "hollow" }))).toBe(
-      "It went into the letterbox at the Hollow. Pikku has not looked at it yet."
+      "它被放进了洼地的邮箱。Pikku 还没有看过它。"
     );
   });
 
   it("says what became of it afterwards", () => {
-    expect(describeOwn(own({ fate: "kept" }))).toBe("Pikku kept it.");
+    expect(describeOwn(own({ fate: "kept" }))).toBe("Pikku 把它留了下来。");
     expect(describeOwn(own({ fate: "gone" }))).toBe(
-      "Pikku had a look and let it go."
+      "Pikku 看了一眼，就把它放走了。"
     );
-    expect(describeOwn(own({ fate: "food" }))).toContain("never food");
+    expect(describeOwn(own({ fate: "food" }))).toContain("不收吃的");
     expect(describeOwn(own({ fate: "unfit", place: null }))).toBe(
-      "It could not be left on the island."
+      "它不能留在岛上。"
     );
   });
 
@@ -48,14 +48,14 @@ describe("what a visitor is told about their own gift", () => {
     const sentences = Object.values(REFUSALS);
 
     expect(sentences).toHaveLength(7);
-    expect(sentences.every((sentence) => sentence.endsWith("."))).toBeTruthy();
+    expect(sentences.every((sentence) => sentence.endsWith("。"))).toBeTruthy();
   });
 
   it("says how many more things can be left today", () => {
     expect([0, 1, 2].map((left) => describeLeft(left))).toStrictEqual([
-      "No more today",
-      "One more today",
-      "2 more today",
+      "今天没有了",
+      "今天还能留一件",
+      "今天还能留 2 件",
     ]);
   });
 });
@@ -80,24 +80,24 @@ describe("what anyone is told about the gifts", () => {
       place: "jetty" as const,
     };
 
-    expect(describeKept(kept)).toBe("From Sam, found at the Jetty");
+    expect(describeKept(kept)).toBe("来自 Sam，在码头被找到");
     expect([nameOfKind("note"), nameOfKind("picture")]).toStrictEqual([
-      "A note",
-      "A picture",
+      "一张纸条",
+      "一张图片",
     ]);
   });
 
   it("counts what is waiting in words", () => {
     expect([0, 1, 4].map((waiting) => describeWaiting(waiting))).toStrictEqual([
-      "The letterbox is empty just now.",
-      "One gift is in the letterbox, waiting for Pikku to look in.",
-      "4 gifts are in the letterbox, waiting for Pikku to look in.",
+      "邮箱现在是空的。",
+      "邮箱里有一件礼物，正等着 Pikku 来看。",
+      "邮箱里有 4 件礼物，正等着 Pikku 来看。",
     ]);
   });
 
   it("puts the letterbox and what Pikku kept at a place into words", () => {
     expect(describeLetterbox(2)).toBe(
-      "The letterbox at the Hollow: 2 waiting for Pikku to look in"
+      "The letterbox at 洼地: 2 waiting for Pikku to look in"
     );
     expect(describeMarks("the Cove", 1)).toBe("the Cove: 1 that Pikku kept");
   });
@@ -110,11 +110,11 @@ describe("what anyone is told about the gifts", () => {
         mark("kept", "c"),
       ])
     ).toStrictEqual([
-      "The letterbox at the Hollow: 2 waiting for Pikku to look in",
-      "the Cove: 1 that Pikku kept",
+      "The letterbox at 洼地: 2 waiting for Pikku to look in",
+      "海湾: 1 that Pikku kept",
     ]);
     expect(describeGifts([mark("kept", "c")])).toStrictEqual([
-      "the Cove: 1 that Pikku kept",
+      "海湾: 1 that Pikku kept",
     ]);
     expect(describeGifts([])).toStrictEqual([]);
   });

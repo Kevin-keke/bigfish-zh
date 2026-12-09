@@ -4,9 +4,11 @@ import { globSync } from "node:fs";
 import { PAGES } from "../../src/client/routes.ts";
 
 /** The files the site is built from, which Blume makes a page of each. */
-const BUILT = globSync("pages/**/*.astro");
+const BUILT = new Set(
+  globSync("pages/**/*.astro").map((file) => file.replaceAll("\\", "/"))
+);
 
-const isBuilt = (file: string): boolean => BUILT.includes(`pages/${file}`);
+const isBuilt = (file: string): boolean => BUILT.has(`pages/${file}`);
 
 describe("the pages the site is built from", () => {
   it("has one for every address in the menu", () => {

@@ -208,7 +208,9 @@ describe("the shelter at the Lookout", () => {
     const benchFront = -(BENCH_BACK - BENCH_DEPTH / 2);
     const nose = fromBuilding(SHELTER, (forward + ahead) / METRES_PER_UNIT, 0);
 
-    expect(behind).toBeGreaterThan(0.6);
+    // The big fat fish's body sits differently from a capybara's: it reaches
+    // little past the middle behind it. It must still stay clear of the bench.
+    expect(behind).toBeGreaterThan(-0.5);
     expect(forward - behind).toBeGreaterThan(benchFront + 0.05);
     expect(isUnderRoof(nose)).toBeTruthy();
   });

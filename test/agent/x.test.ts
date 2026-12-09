@@ -496,13 +496,13 @@ describe("a post of Pikku's own", () => {
     );
 
     expect(played.results).toStrictEqual([
-      { ok: true, summary: "Writing something on the phone at the Hollow." },
+      { ok: true, summary: "在洼地用手机写东西." },
       {
         ok: false,
-        reason: "You wrote a post not long ago. Give it another 55 minutes.",
+        reason: "You wrote a post not long ago. Give it another 55 分钟.",
       },
-      { ok: true, summary: "Writing something on the phone at the Hollow." },
-      { ok: true, summary: "Writing something on the phone at the Hollow." },
+      { ok: true, summary: "在洼地用手机写东西." },
+      { ok: true, summary: "在洼地用手机写东西." },
       { ok: false, reason: "You have written all your posts for today." },
       { ok: true, summary: expect.any(String) },
     ]);

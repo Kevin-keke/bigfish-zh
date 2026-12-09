@@ -21,19 +21,19 @@ describe("the switch for only the island", () => {
       <InterfaceSwitch bare={false} onSwitch={onSwitch} />
     );
 
-    const button = named(within, "Only the island");
+    const button = named(within, "只看小岛");
 
     expect(button.getAttribute("aria-pressed")).toBe("false");
-    expect(wordsOf(within, "p")).toStrictEqual(["Show only the island"]);
+    expect(wordsOf(within, "p")).toStrictEqual(["只看小岛"]);
     expect(pictureIn(button)).toBe(await strokesOf(SquareArrowUpRightExit));
   });
 
   it("offers the way back once everything has been put away", async () => {
     const within = await draw(<InterfaceSwitch bare onSwitch={onSwitch} />);
-    const button = named(within, "Only the island");
+    const button = named(within, "只看小岛");
 
     expect(button.getAttribute("aria-pressed")).toBe("true");
-    expect(wordsOf(within, "p")).toStrictEqual(["Show everything"]);
+    expect(wordsOf(within, "p")).toStrictEqual(["显示全部"]);
     expect(pictureIn(button)).toBe(await strokesOf(SquareArrowDownLeftEnter));
   });
 
@@ -44,8 +44,8 @@ describe("the switch for only the island", () => {
       <InterfaceSwitch bare={false} onSwitch={onSwitch} />
     );
 
-    await press(named(within, "Only the island"));
-    await press(named(within, "Only the island"));
+    await press(named(within, "只看小岛"));
+    await press(named(within, "只看小岛"));
 
     expect(pressed.times).toBe(2);
   });

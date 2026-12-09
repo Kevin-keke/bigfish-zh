@@ -137,7 +137,7 @@ describe("going somewhere", () => {
 
     const { events } = advanceWorld(world, START + 5 * MINUTE);
     expect(events).toMatchObject([
-      { kind: "arrived", text: "Pikku reached the Leafy Patch." },
+      { kind: "arrived", text: "Pikku 到达了绿荫地。" },
     ]);
   });
 
@@ -152,7 +152,7 @@ describe("going somewhere", () => {
 
     expect(result).toStrictEqual({
       ok: false,
-      reason: "You are already at the Soak.",
+      reason: "You are already at 水塘.",
     });
     expect(world.creature.moodBump).toBeCloseTo(-REFUSAL_HIT);
     expect(world.creature.activity).toStrictEqual(before.creature.activity);
@@ -195,11 +195,11 @@ describe("going somewhere", () => {
     expect(outcomes).toStrictEqual([true, true, true, true, true, true]);
     expect(again.result).toStrictEqual({
       ok: false,
-      reason: "You keep going back to the Leafy Patch. Try somewhere else.",
+      reason: "You keep going back to 绿荫地. Try somewhere else.",
     });
     expect(again.events.at(-1)).toMatchObject({
       kind: "refused",
-      text: "Pikku nearly went back to the Leafy Patch again, then stopped.",
+      text: "Pikku nearly went back to 绿荫地 again, then stopped.",
     });
     expect(again.world.creature.activity).toMatchObject({
       kind: "idle",
@@ -266,7 +266,7 @@ describe("using a place", () => {
 
     expect(tooSoon.result).toStrictEqual({
       ok: false,
-      reason: "You did that not long ago. Give it another 35 minutes.",
+      reason: "You did that not long ago. Give it another 35 分钟.",
     });
 
     const later = act(
@@ -322,7 +322,7 @@ describe("sitting with the animals", () => {
 
     expect(result).toStrictEqual({
       ok: true,
-      summary: "Watching the frogs at the Soak.",
+      summary: "在水塘看frogs.",
     });
     expect(world.creature.activity).toMatchObject({
       endsAt: START + WATCH_SECONDS * SECOND,
@@ -340,9 +340,7 @@ describe("sitting with the animals", () => {
 
     expect(events).toHaveLength(1);
     expect(events[0]?.kind).toBe("finished");
-    expect(events[0]?.text).toBe(
-      "Pikku sat with the rabbits at the Leafy Patch."
-    );
+    expect(events[0]?.text).toBe("Pikku 在绿荫地和rabbits待在一起。");
     expect(events[0]?.aside).toMatch(/^\S.+\.$/u);
   });
 
@@ -351,7 +349,7 @@ describe("sitting with the animals", () => {
 
     expect(result).toStrictEqual({
       ok: false,
-      reason: "There are no animals to watch at the Jetty.",
+      reason: "There are no animals to watch at 码头.",
     });
     expect(events.at(-1)?.kind).toBe("refused");
   });
@@ -411,11 +409,11 @@ describe("sitting down to think", () => {
 
     expect(set.result).toStrictEqual({
       ok: true,
-      summary: "Sitting and thinking at the Jetty.",
+      summary: "在码头坐着思考.",
     });
     expect((activity.endsAt ?? 0) - START).toBe(THINK_SECONDS * SECOND);
     expect(done.events.map((event) => event.text)).toStrictEqual([
-      "Pikku sat and had a long think at the Jetty.",
+      "Pikku 在码头坐着思考了很久。",
     ]);
     expect(done.world.creature.needs.curiosity).toBeGreaterThan(
       advanceWorld(before, activity.endsAt ?? START).world.creature.needs
@@ -450,7 +448,7 @@ describe("sitting down to think", () => {
 
     expect(set.result).toStrictEqual({
       ok: true,
-      summary: "Sitting and thinking at the bench above the shore.",
+      summary: "在岸边的长椅坐着思考.",
     });
     expect(done.world.creature.activity.landmark).toBe("bench");
   });
@@ -528,12 +526,10 @@ describe("wandering off the track", () => {
 
     expect(set.result).toStrictEqual({
       ok: true,
-      summary: "Wandering off the track from the Leafy Patch.",
+      summary: "从绿荫地偏离小路溜达.",
     });
     expect(activity).toMatchObject({ finding: true, kind: "walking" });
-    expect(arrived?.text).toBe(
-      "Pikku wandered off the track from the Leafy Patch and came across the old orchard."
-    );
+    expect(arrived?.text).toBe("Pikku 从绿荫地偏离小路，途中遇到了老果园。");
     expect(arrived?.aside).toBe(LANDMARKS.orchard.blurb);
     expect(done.world.creature.activity).toMatchObject({
       kind: "idle",
@@ -586,12 +582,12 @@ describe("wandering off the track", () => {
 
     expect(set.result).toStrictEqual({
       ok: true,
-      summary: "Walking to the cairn.",
+      summary: "正往石堆走去.",
     });
     expect(activity.finding).toBeUndefined();
     expect(set.world.cooldowns).toStrictEqual(known.cooldowns);
     expect(done.events.map((event) => event.text)).toStrictEqual([
-      "Pikku reached the cairn.",
+      "Pikku 到达了石堆。",
     ]);
     expect(done.events[0]?.aside).toBeUndefined();
   });
@@ -604,7 +600,7 @@ describe("wandering off the track", () => {
 
     expect(activity.kind).toBe("wandering");
     expect((activity.endsAt ?? 0) - START).toBe(WANDER_SECONDS * SECOND);
-    expect(told?.text).toBe("Pikku had a wander round the Shed.");
+    expect(told?.text).toBe("Pikku 在棚屋四处溜达了一圈。");
     expect(told?.aside).toMatch(/^The wander took in /u);
     expect(done.world.creature.activity.landmark).toBeUndefined();
   });
@@ -644,11 +640,11 @@ describe("wandering off the track", () => {
     expect(again.result).toStrictEqual({
       ok: false,
       reason:
-        "You have wandered off from the Shed a lot lately. Try something different.",
+        "You have wandered off from 棚屋 a lot lately. Try something different.",
     });
     expect(again.events.at(-1)).toMatchObject({
       kind: "refused",
-      text: "Pikku has wandered off from the Shed a lot lately and stayed put.",
+      text: "Pikku has wandered off from 棚屋 a lot lately and stayed put.",
     });
   });
 });
@@ -689,7 +685,7 @@ describe("wandering down to the rock pools", () => {
 
     expect(activity).toMatchObject({ finding: true, landmark: "pools" });
     expect(done.events[0]?.text).toBe(
-      "Pikku wandered off the track from the Cove and came across the rock pools."
+      "Pikku 从海湾偏离小路，途中遇到了岩石池。"
     );
     expect(done.events[0]?.aside).toBe(LANDMARKS.pools.blurb);
     expect(done.world.found).toStrictEqual(["pools"]);
@@ -712,7 +708,7 @@ describe("wandering down to the rock pools", () => {
 
     expect(out.result).toStrictEqual({
       ok: true,
-      summary: "Walking to the rock pools.",
+      summary: "正往岩石池走去.",
     });
     expect(out.world.creature.activity.landmark).toBe("pools");
     expect(up.world.creature.activity.landmark).toBe("boat");
@@ -754,7 +750,7 @@ describe("the sea coming back over the rock pools", () => {
       {
         at: high,
         kind: "happened",
-        text: "The tide came in over the rock pools, and Pikku went back up to the Cove.",
+        text: "The tide came in over 岩石池, and Pikku went back up to 海湾.",
       },
     ]);
     expect(walk).toMatchObject({
@@ -814,9 +810,9 @@ describe("out at a landmark", () => {
 
     expect(set.result).toStrictEqual({
       ok: true,
-      summary: "Having a good look around the beehives.",
+      summary: "在蜂箱仔细打量着周围.",
     });
-    expect(told?.text).toBe("Pikku had a good look around the beehives.");
+    expect(told?.text).toBe("Pikku 在蜂箱仔细打量了周围。");
     expect(told?.aside).toMatch(/^There (?:is|are) /u);
     expect(told?.aside).not.toMatch(/frogs|rabbits|birds|fish/iu);
     expect(done.world.creature.activity.landmark).toBe("hives");
@@ -862,8 +858,7 @@ describe("out at a landmark", () => {
 
     const away: ActionResult = {
       ok: false,
-      reason:
-        "You are out at the beached boat. That can only be done back at the Cove.",
+      reason: "You are out at 搁浅的船. That can only be done back at 海湾.",
     };
 
     expect(act(out, { type: "use_place" }, START).result).toStrictEqual(away);
@@ -916,7 +911,7 @@ describe("out at a landmark", () => {
 
     expect(set.result).toStrictEqual({
       ok: true,
-      summary: "Walking to the Leafy Patch.",
+      summary: "正往绿荫地走去.",
     });
     expect((activity.endsAt ?? 0) - START).toBe(
       walkDuration({ landmark: "orchard", route: ["patch"] })
@@ -976,7 +971,7 @@ describe("looking something up", () => {
 
     expect(result).toStrictEqual({
       ok: true,
-      summary: "Looking something up on the old computer at the Cafe.",
+      summary: "在咖啡馆的旧电脑上查资料.",
     });
     expect(world.creature.activity).toMatchObject({
       endsAt: START + BROWSE_SECONDS * SECOND,
@@ -991,7 +986,7 @@ describe("looking something up", () => {
     expect(result).toStrictEqual({
       ok: false,
       reason:
-        "There is nothing to look things up on here. The old computer is at the Cafe.",
+        "There is nothing to look things up on here. The old computer is at 咖啡馆.",
     });
     expect(events.map((event) => event.kind)).toStrictEqual(["refused"]);
     expect(world.creature.activity.kind).toBe("idle");
@@ -1023,7 +1018,7 @@ describe("looking something up", () => {
     expect(soon.result).toStrictEqual({
       ok: false,
       reason:
-        "The old computer is having a rest after last time. Give it another 45 minutes.",
+        "The old computer is having a rest after last time. Give it another 45 分钟.",
     });
     expect(later.result.ok).toBeTruthy();
   });
@@ -1052,7 +1047,7 @@ describe("writing something for X", () => {
 
     expect(result).toStrictEqual({
       ok: true,
-      summary: "Writing something on the phone at the Shed.",
+      summary: "在棚屋用手机写东西.",
     });
     expect(events).toStrictEqual([]);
     expect(world.creature.activity).toStrictEqual({
@@ -1172,7 +1167,7 @@ describe("bedtime", () => {
     const asleep = putToBed(worldAt(HOME, bedtime), bedtime).world;
     const { world, events } = advanceWorld(asleep, bedtime + SLEEP_MS);
     expect(world.creature.activity.kind).toBe("idle");
-    expect(events).toMatchObject([{ kind: "woke", text: "Pikku woke up." }]);
+    expect(events).toMatchObject([{ kind: "woke", text: "Pikku 醒了过来。" }]);
   });
 
   it("keeps Pikku in bed for as long as asked, to the first waking after", () => {
@@ -1197,7 +1192,7 @@ describe("bedtime", () => {
       placeId: HOME,
     });
     expect(events).toStrictEqual([
-      { at: midday, kind: "woke", text: "Pikku woke up." },
+      { at: midday, kind: "woke", text: "Pikku 醒了过来。" },
     ]);
   });
 
@@ -1258,7 +1253,7 @@ describe("making something", () => {
 
     expect(result).toStrictEqual({
       ok: true,
-      summary: "Making something at the workbench in the Shed.",
+      summary: "在棚屋的工作台上做东西.",
     });
     expect(world.creature.activity).toMatchObject({
       endsAt: START + MAKE_SECONDS * SECOND,
@@ -1267,7 +1262,7 @@ describe("making something", () => {
     });
     expect(after.world.creature.needs.curiosity).toBeCloseTo(0.7);
     expect(after.events.map((event) => event.text)).toContain(
-      "Pikku put the tools down at the workbench in the Shed."
+      "Pikku 在棚屋的工作台上放下了工具。"
     );
   });
 
@@ -1277,7 +1272,7 @@ describe("making something", () => {
     expect(result).toStrictEqual({
       ok: false,
       reason:
-        "There is nothing to make things with here. The workbench is in the Shed.",
+        "There is nothing to make things with here. The workbench is in 棚屋.",
     });
     expect(events.map((event) => event.kind)).toStrictEqual(["refused"]);
     expect(world.creature.activity.kind).toBe("idle");
@@ -1321,7 +1316,7 @@ describe("making something", () => {
 
     expect(tinkering.result).toStrictEqual({
       ok: true,
-      summary: "Tinkering in the Shed.",
+      summary: "在棚屋摆弄.",
     });
   });
 });

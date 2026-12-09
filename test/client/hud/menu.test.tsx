@@ -26,23 +26,23 @@ describe("the buttons in the top corner", () => {
 
   it("has a way to each page of the almanac, then to the docs, to supporting Pikku and to its code", async () => {
     const within = await draw(<Menu onOpen={onOpen} open={null} waiting={0} />);
-    const menu = named(within, "More about Pikku");
+    const menu = named(within, "更多关于 Pikku");
 
     expect([...menu.querySelectorAll("a")].map(way)).toStrictEqual([
-      "Diary at /diary",
-      "Memories at /memories",
-      "Gallery at /gallery",
-      "Gifts at /gifts",
-      "Brain at /brain",
-      "Docs, in a new tab at /docs",
-      `Support Pikku, in a new tab at ${SUPPORT.href}`,
-      `Pikku on GitHub, in a new tab at ${CODE.href}`,
+      "日记 at /diary",
+      "记忆 at /memories",
+      "画廊 at /gallery",
+      "礼物 at /gifts",
+      "心智 at /brain",
+      "文档，在新标签页打开 at /docs",
+      `支持 Pikku，在新标签页打开 at ${SUPPORT.href}`,
+      `Pikku 的 GitHub，在新标签页打开 at ${CODE.href}`,
     ]);
   });
 
   it("opens a page over the island when its button is pressed, and goes nowhere", async () => {
     const within = await draw(<Menu onOpen={onOpen} open={null} waiting={0} />);
-    const pressed = await click(named(within, "Diary"));
+    const pressed = await click(named(within, "日记"));
 
     expect(opened).toStrictEqual(["diary"]);
     expect(pressed.defaultPrevented).toBeTruthy();
@@ -53,7 +53,7 @@ describe("the buttons in the top corner", () => {
       <Menu onOpen={onOpen} open="diary" waiting={0} />
     );
 
-    await click(named(within, "Gallery"));
+    await click(named(within, "画廊"));
 
     expect(opened).toStrictEqual(["gallery"]);
   });
@@ -63,7 +63,7 @@ describe("the buttons in the top corner", () => {
       <Menu onOpen={onOpen} open="diary" waiting={0} />
     );
 
-    await click(named(within, "Diary"));
+    await click(named(within, "日记"));
 
     expect(opened).toStrictEqual([null]);
   });
@@ -75,7 +75,7 @@ describe("the buttons in the top corner", () => {
 
     const current = [...within.querySelectorAll('[aria-current="page"]')];
 
-    expect(current).toStrictEqual([named(within, "Gallery")]);
+    expect(current).toStrictEqual([named(within, "画廊")]);
   });
 
   it("names each button for whoever points at it, but the one whose page is open", async () => {
@@ -84,19 +84,19 @@ describe("the buttons in the top corner", () => {
     );
 
     expect(wordsOf(within, "p")).toStrictEqual([
-      "Diary",
-      "Memories",
-      "Gifts",
-      "Brain",
-      "Docs",
-      "Support Pikku",
-      "Pikku on GitHub",
+      "日记",
+      "记忆",
+      "礼物",
+      "心智",
+      "文档",
+      "支持 Pikku",
+      "Pikku 的 GitHub",
     ]);
   });
 
   it("leaves a click that asks for a new tab or window to the browser", async () => {
     const within = await draw(<Menu onOpen={onOpen} open={null} waiting={0} />);
-    const diary = named(within, "Diary");
+    const diary = named(within, "日记");
 
     const clicks = [
       await click(diary, { metaKey: true }),
@@ -112,8 +112,8 @@ describe("the buttons in the top corner", () => {
   it("prints how many gifts are in the letterbox on the way to the gifts", async () => {
     const within = await draw(<Menu onOpen={onOpen} open={null} waiting={3} />);
 
-    expect(named(within, "Gifts, 3 in the letterbox").textContent).toBe("3");
-    expect(wordsOf(within, "p")).toContain("Gifts: 3 in the letterbox");
+    expect(named(within, "礼物，邮箱里有 3 件").textContent).toBe("3");
+    expect(wordsOf(within, "p")).toContain("礼物：邮箱里有 3 件");
   });
 
   it("prints nothing on it while the letterbox is empty, or on any other button", async () => {
@@ -123,17 +123,17 @@ describe("the buttons in the top corner", () => {
       <Menu onOpen={onOpen} open={null} waiting={3} />
     );
 
-    expect(named(within, "Gifts").textContent).toBe("");
-    expect(named(waiting, "Diary").textContent).toBe("");
+    expect(named(within, "礼物").textContent).toBe("");
+    expect(named(waiting, "日记").textContent).toBe("");
   });
 
   it("opens the docs, the way to support Pikku and its code in a tab of their own", async () => {
     const within = await draw(<Menu onOpen={onOpen} open={null} waiting={0} />);
 
     const apart = [
-      named(within, "Docs, in a new tab"),
-      named(within, "Support Pikku, in a new tab"),
-      named(within, "Pikku on GitHub, in a new tab"),
+      named(within, "文档，在新标签页打开"),
+      named(within, "支持 Pikku，在新标签页打开"),
+      named(within, "Pikku 的 GitHub，在新标签页打开"),
     ];
 
     expect(apart.map((link) => link.getAttribute("target"))).toStrictEqual([

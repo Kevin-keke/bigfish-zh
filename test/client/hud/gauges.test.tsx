@@ -46,7 +46,7 @@ const marksOf = ({ dataset }: SVGElement) => ({
 /** The face in the mood's ring when Pikku's mood is this. */
 const faceAt = async (mood: number): Promise<string> => {
   const within = await draw(<Gauges energy={0} mood={mood} needs={NEEDS} />);
-  const ring = found(named(within, "Mood").parentElement);
+  const ring = found(named(within, "心情").parentElement);
 
   // The ring itself is drawn first, and what is printed in it after.
   return found([...ring.querySelectorAll("svg")].at(-1)).innerHTML;
@@ -56,12 +56,12 @@ describe("the rings along the bottom", () => {
   it("has one for each of Pikku's five needs, saying how full it is", async () => {
     const within = await draw(<Gauges energy={0} mood={0} needs={NEEDS} />);
 
-    expect(rings(within, "Needs")).toStrictEqual([
-      "Belly: 72%",
-      "Rest: 100%",
-      "Social: 20%",
-      "Curiosity: 40%",
-      "Comfort: 55%",
+    expect(rings(within, "需求")).toStrictEqual([
+      "肚子: 72%",
+      "休息: 100%",
+      "社交: 20%",
+      "好奇: 40%",
+      "舒适: 55%",
     ]);
   });
 
@@ -70,9 +70,9 @@ describe("the rings along the bottom", () => {
       <Gauges energy={-0.6} mood={0.5} needs={NEEDS} />
     );
 
-    expect(rings(within, "Feelings")).toStrictEqual([
-      "Mood: Cheerful",
-      "Energy: Worn out",
+    expect(rings(within, "感受")).toStrictEqual([
+      "心情: 愉快",
+      "精力: 筋疲力尽",
     ]);
   });
 
@@ -80,36 +80,36 @@ describe("the rings along the bottom", () => {
     const within = await draw(<Gauges energy={0.3} mood={0.5} needs={NEEDS} />);
 
     expect(wordsOf(within, "p")).toStrictEqual([
-      "Belly · 72%",
-      "Rest · 100%",
-      "Social · 20%",
-      "Curiosity · 40%",
-      "Comfort · 55%",
-      "Mood · Cheerful",
-      "Energy · Lively",
+      "肚子 · 72%",
+      "休息 · 100%",
+      "社交 · 20%",
+      "好奇 · 40%",
+      "舒适 · 55%",
+      "心情 · 愉快",
+      "精力 · 活泼",
     ]);
   });
 
   it("fills a ring as far as the need is met, and a feeling from its worst", async () => {
     const within = await draw(<Gauges energy={-1} mood={0.5} needs={NEEDS} />);
 
-    expect(named(within, "Belly").getAttribute("value")).toBe("72");
-    expect(arcOf(within, "Belly").getAttribute("stroke-dasharray")).toBe(
+    expect(named(within, "肚子").getAttribute("value")).toBe("72");
+    expect(arcOf(within, "肚子").getAttribute("stroke-dasharray")).toBe(
       "72 100"
     );
-    expect(arcOf(within, "Mood").getAttribute("stroke-dasharray")).toBe(
+    expect(arcOf(within, "心情").getAttribute("stroke-dasharray")).toBe(
       "75 100"
     );
-    expect(arcOf(within, "Energy").getAttribute("stroke-dasharray")).toBe(
+    expect(arcOf(within, "精力").getAttribute("stroke-dasharray")).toBe(
       "0 100"
     );
   });
 
   it("is jade while all is well, amber once a need weighs and red when it presses", async () => {
     const within = await draw(<Gauges energy={0} mood={0} needs={NEEDS} />);
-    const well = arcOf(within, "Belly");
-    const weighing = arcOf(within, "Curiosity");
-    const pressing = arcOf(within, "Social");
+    const well = arcOf(within, "肚子");
+    const weighing = arcOf(within, "好奇");
+    const pressing = arcOf(within, "社交");
 
     expect(marksOf(well)).toStrictEqual({ low: false, middling: false });
     expect(marksOf(weighing)).toStrictEqual({ low: false, middling: true });

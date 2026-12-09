@@ -284,7 +284,7 @@ describe("the admin page, before it is opened", () => {
     const within = await visit(islandWith());
     const secret = field(within, "Admin secret");
 
-    expect(within.querySelector("h1")?.textContent).toBe("Admin");
+    expect(within.querySelector("h1")?.textContent).toBe("管理");
     expect(secret.getAttribute("type")).toBe("password");
     expect(button(within, "Open").disabled).toBeTruthy();
     expect(told(within)).toStrictEqual([]);
