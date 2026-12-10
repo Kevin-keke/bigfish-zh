@@ -7,7 +7,7 @@
 // which requests reach it. `wrangler deploy` finds that file by itself.
 {
   "$schema": "node_modules/wrangler/config-schema.json",
-  "name": "pikku",
+  "name": "bigfish-zh",
   // The world, and beside it the site's own server code (the docs' assistant
   // and search). In development and in the tests the world runs alone, from
   // `src/server/index.ts`.
@@ -15,8 +15,7 @@
   "compatibility_date": "2026-11-17",
   // The `agents` package needs Node.js APIs.
   "compatibility_flags": ["nodejs_compat"],
-  // A Workers Custom Domain: Cloudflare manages its DNS record and certificate.
-  "routes": [{ "pattern": "pikku.world", "custom_domain": true }],
+  // No custom domain: the Worker is served from its workers.dev address.
   // The site's pages are plain files, which `blume build` writes to
   // `dist/client/`. The paths listed always reach the Worker. A build adds
   // every page to them, so that a docs page can be asked for as Markdown.

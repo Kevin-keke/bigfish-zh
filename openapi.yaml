@@ -56,8 +56,8 @@ info:
     identifier: MIT
 
 servers:
-  - url: https://pikku.world
-    description: Pikku's own island
+  - url: https://bigfish-zh.pacoshop.workers.dev
+    description: 大肥鱼的岛
 
 tags:
   - name: Reading

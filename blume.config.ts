@@ -147,7 +147,7 @@ export default defineConfig({
   // Worker named in wrangler.jsonc, beside the world. Workers gives a build
   // no address for the site, so canonical links and the sitemap take it
   // from here.
-  deployment: cloudflare({ site: "https://pikku.world" }),
+  deployment: cloudflare({ site: "https://bigfish-zh.pacoshop.workers.dev" }),
 
   description:
     "Pikku is a capybara living on a small island and deciding what to do next. Come and watch.",
