@@ -50,7 +50,7 @@
     // The most the mind may spend in a day, in US dollars. Once it is spent
     // Pikku goes to bed early and sleeps until the first waking after the
     // next day of spending begins, at midnight UTC.
-    "DAILY_BUDGET_DOLLARS": "10",
+    "DAILY_BUDGET_DOLLARS": "2",
     // The model Pikku's mind runs on. Set it to "none" in `.dev.vars` to run
     // the scripted stand-in, which costs nothing. The default is DeepSeek's
     // cheap flash model; set DEEPSEEK_API_KEY in `.dev.vars` to use it.

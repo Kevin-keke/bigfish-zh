@@ -373,7 +373,11 @@ describe("the admin page", () => {
       island: { clockScale: 1, day: 1 },
       loop: { failures: 0, lastTurn: { ok: true }, standIn: true },
       models: { mind: "none" },
-      money: { budget: 10, spent: false, spentToday: 0 },
+      money: {
+        budget: Number(env.DAILY_BUDGET_DOLLARS),
+        spent: false,
+        spentToday: 0,
+      },
       paused: null,
       sessions: { making: null, mind: null },
     });

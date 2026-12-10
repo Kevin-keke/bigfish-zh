@@ -18,9 +18,9 @@ const ORIGIN = "http://pikku.test";
 /** The secret the tests' configuration sets. */
 const SECRET = "a-secret-only-the-tests-know";
 
-/** What is sent when the day's money is spent, at the tests' limit of $10. */
-const SPENT =
-  "Pikku has spent the day's $10.00, and stays in bed until the first waking after the spending day ends, at midnight UTC.";
+/** What is sent when the day's money is spent, at whatever limit is configured. */
+const SPENT = (): string =>
+  `Pikku has spent the day's $${Number(env.DAILY_BUDGET_DOLLARS).toFixed(2)}, and stays in bed until the first waking after the spending day ends, at midnight UTC.`;
 
 /** A mind that cannot take a turn. */
 const broken: Mind = {
@@ -207,8 +207,8 @@ describe("the watch kept over Pikku", () => {
       }
     );
 
-    expect(lines).toStrictEqual([SPENT]);
-    expect(seen).toStrictEqual({ tells: true, trouble: SPENT });
+    expect(lines).toStrictEqual([SPENT()]);
+    expect(seen).toStrictEqual({ tells: true, trouble: SPENT() });
   });
 
   it("sends a test line when asked, and says if it was taken", async () => {
@@ -272,7 +272,7 @@ describe("the Worker's cron", () => {
 
     expect([off.status, tried.status]).toStrictEqual([409, 200]);
     await expect(off.json()).resolves.toStrictEqual({ ok: false, why: "off" });
-    expect(lines).toStrictEqual([SPENT, TEST_LINE]);
-    expect(page.watch).toStrictEqual({ tells: true, trouble: SPENT });
+    expect(lines).toStrictEqual([SPENT(), TEST_LINE]);
+    expect(page.watch).toStrictEqual({ tells: true, trouble: SPENT() });
   });
 });
