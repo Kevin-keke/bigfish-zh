@@ -1542,12 +1542,12 @@ describe("sitting with the animals", () => {
 
     const told = seen.at(-1)?.news.find((event) => event.kind === "finished");
 
-    expect(told?.text).toBe("Bigfish 在洼地和frogs待在一起。");
+    expect(told?.text).toBe("Bigfish 在洼地和青蛙待在一起。");
     expect(told?.aside).toMatch(/^\S.+\.$/u);
     expect(result.kept).toStrictEqual([
-      { text: "Bigfish 在洼地和frogs待在一起。" },
+      { text: "Bigfish 在洼地和青蛙待在一起。" },
     ]);
-    expect(result.shown).toContain("Bigfish 在洼地和frogs待在一起。");
+    expect(result.shown).toContain("Bigfish 在洼地和青蛙待在一起。");
     expect(result.shown).not.toContain(told?.aside);
   });
 });

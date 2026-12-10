@@ -322,7 +322,7 @@ describe("sitting with the animals", () => {
 
     expect(result).toStrictEqual({
       ok: true,
-      summary: "在水塘看frogs.",
+      summary: "在水塘看青蛙.",
     });
     expect(world.creature.activity).toMatchObject({
       endsAt: START + WATCH_SECONDS * SECOND,
@@ -340,7 +340,7 @@ describe("sitting with the animals", () => {
 
     expect(events).toHaveLength(1);
     expect(events[0]?.kind).toBe("finished");
-    expect(events[0]?.text).toBe("Bigfish 在绿荫地和rabbits待在一起。");
+    expect(events[0]?.text).toBe("Bigfish 在绿荫地和兔子待在一起。");
     expect(events[0]?.aside).toMatch(/^\S.+\.$/u);
   });
 

@@ -63,8 +63,14 @@ describe("describing what Bigfish is doing", () => {
   it("names the animals Bigfish is sitting with", () => {
     const watching: Activity = { ...nap, kind: "watching", placeId: "cove" };
 
-    expect(describeDoing(watching)).toBe("在海湾看fish");
-    expect(describeDone(watching)).toBe("Bigfish 在海湾和fish待在一起。");
+    expect(describeDoing(watching)).toBe("在海湾看鱼");
+    expect(describeDone(watching)).toBe("Bigfish 在海湾和鱼待在一起。");
+  });
+
+  it("says only that animals are there where none live", () => {
+    const watching: Activity = { ...nap, kind: "watching", placeId: "jetty" };
+
+    expect(describeDoing(watching)).toBe("在码头看小动物");
   });
 
   it("keeps what the animals were up to for Bigfish alone", () => {

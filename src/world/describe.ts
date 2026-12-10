@@ -1,4 +1,5 @@
 import type { Activity, ActivityKind } from "./activities.ts";
+import type { AnimalKind } from "./animals.ts";
 import { animalsAt } from "./animals.ts";
 import { DAY_MS, describeSpan } from "./clock.ts";
 import type { DayPhase } from "./clock.ts";
@@ -95,9 +96,20 @@ const placeName = (activity: Activity): string =>
     ? placeOf(activity).name
     : LANDMARKS[activity.landmark].name;
 
+/** What the animals beside a place are called, in a word or two. */
+const ANIMAL_NAMES: Readonly<Record<AnimalKind, string>> = {
+  birds: "鸟",
+  fish: "鱼",
+  frogs: "青蛙",
+  rabbits: "兔子",
+};
+
 /** A word for the animals where an activity is, if it should need one. */
-const animalsNear = (activity: Activity): string =>
-  animalsAt(activity.placeId) ?? "animals";
+const animalsNear = (activity: Activity): string => {
+  const kind = animalsAt(activity.placeId);
+
+  return kind === null ? "小动物" : ANIMAL_NAMES[kind];
+};
 
 /**
  * What Bigfish is doing right now, such as "Walking to the Lookout". A walk
