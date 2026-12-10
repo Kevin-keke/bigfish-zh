@@ -12,7 +12,7 @@ import { PLACE_IDS } from "../../src/world/map.ts";
 /**
  * The two kinds of turn the test compares. In the `structured` kind the
  * model answers once with an action and a thought together, which is how
- * Pikku's mind works. In the `tool` kind, kept here to measure against, the
+ * Bigfish's mind works. In the `tool` kind, kept here to measure against, the
  * model calls a tool, sees how it went and ends with a thought, so a turn is
  * two model calls.
  */

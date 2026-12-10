@@ -19,7 +19,7 @@ const world = {
   madePicture: (id: number) => Promise.resolve(id === 3 ? "made/3.png" : null),
 };
 
-describe("the picture of something Pikku made", () => {
+describe("the picture of something Bigfish made", () => {
   it("is asked for by the thing's number", () => {
     expect(madeIdOf("/api/gallery/3.png")).toBe(3);
     expect(madeIdOf("/api/gallery/120.png")).toBe(120);

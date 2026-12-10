@@ -190,7 +190,7 @@ const cookieOf = (sealed: string | null): string =>
   `${VISITOR_COOKIE}=${sealed ?? ""}`;
 
 /**
- * Walks Pikku to where it is pointed, lets it take out what is in the
+ * Walks Bigfish to where it is pointed, lets it take out what is in the
  * letterbox if that is where it is, has the first of it looked at and told,
  * and gives the mind one more turn to hear of it.
  */
@@ -206,8 +206,8 @@ const visit = async (agent: CreatureAgent, morning: number) => {
   return { started, there, told };
 };
 
-describe("a note left for Pikku", () => {
-  it("waits in the letterbox until Pikku is home and awake, then is told as news", async () => {
+describe("a note left for Bigfish", () => {
+  it("waits in the letterbox until Bigfish is home and awake, then is told as news", async () => {
     const seen: Observation[] = [];
     const shown: Offering[] = [];
 
@@ -215,7 +215,7 @@ describe("a note left for Pikku", () => {
       env.CreatureAgent.getByName("gifted"),
       async (agent: CreatureAgent, state) => {
         await agent.onStart();
-        // Pikku is off at the Cove when the note is left.
+        // Bigfish is off at the Cove when the note is left.
         const target: Target = { place: "cove" };
         agent.useMind(seeker(seen, target));
         agent.useGiftChecks(TRUSTING);
@@ -262,7 +262,7 @@ describe("a note left for Pikku", () => {
       },
     ]);
     expect(result.news).toContain(
-      "Pikku found a note from Sam in the letterbox and kept it. It says: “Hello from the mainland!”"
+      "Bigfish found a note from Sam in the letterbox and kept it. It says: “Hello from the mainland!”"
     );
     expect([result.waiting, result.kept, result.gifts]).toMatchObject([
       [{ kind: "note", place: result.place, state: "waiting" }],
@@ -280,7 +280,7 @@ describe("a note left for Pikku", () => {
     ]);
   });
 
-  it("is shown to its own visitor, and to everyone once Pikku has kept it", async () => {
+  it("is shown to its own visitor, and to everyone once Bigfish has kept it", async () => {
     const result = await runInDurableObject(
       env.CreatureAgent.getByName("gifted"),
       async (agent: CreatureAgent) => {
@@ -311,7 +311,7 @@ describe("a note left for Pikku", () => {
 });
 
 describe("a second gift under the same name", () => {
-  it("is told to Pikku as one more from that name, and to nobody else", async () => {
+  it("is told to Bigfish as one more from that name, and to nobody else", async () => {
     const seen: Observation[] = [];
 
     const result = await runInDurableObject(
@@ -359,13 +359,13 @@ describe("a second gift under the same name", () => {
     expect(result.heard).toStrictEqual([
       [undefined],
       [
-        "Sam has left Pikku one thing before this: a note Pikku kept, earlier today.",
+        "Sam has left Bigfish one thing before this: a note Bigfish kept, earlier today.",
       ],
     ]);
     // The diary and the viewers have the plain line, and nothing of before.
     expect(result.diary).toStrictEqual([
-      "Pikku found a note from Sam in the letterbox and kept it. It says: “One.”",
-      "Pikku found a note from Sam in the letterbox and kept it. It says: “Two.”",
+      "Bigfish found a note from Sam in the letterbox and kept it. It says: “One.”",
+      "Bigfish found a note from Sam in the letterbox and kept it. It says: “Two.”",
     ]);
     expect(result.shown.every((aside) => aside === undefined)).toBeTruthy();
   });
@@ -395,11 +395,11 @@ describe("a letterbox with several things in it", () => {
         const onMap = agent.state?.gifts;
         await agent.whenJudged();
         // The next is not looked at before the first is told, nor before
-        // Pikku has heard of it.
+        // Bigfish has heard of it.
         looks.push(agent.startJudging(morning + 2000));
         agent.tellGifts(morning + 3000);
         looks.push(agent.startJudging(morning + 4000));
-        // Pikku hears, and sets off for the Cove with the rest still in hand.
+        // Bigfish hears, and sets off for the Cove with the rest still in hand.
         target.place = "cove";
         const setOff = morning + 2 * MINUTE;
         await agent.beatAt(setOff);
@@ -435,7 +435,7 @@ describe("a letterbox with several things in it", () => {
     );
   });
 
-  it("has the mind's turn wait for the look, so that Pikku hears at once", async () => {
+  it("has the mind's turn wait for the look, so that Bigfish hears at once", async () => {
     const seen: Observation[] = [];
 
     const result = await runInDurableObject(
@@ -448,7 +448,7 @@ describe("a letterbox with several things in it", () => {
         const morning = nextDayAt(Date.now());
         await agent.beatAt(morning);
         await agent.leaveGift(aNote("Hello."));
-        // Pikku's minute of sitting is up, so a turn is due.
+        // Bigfish's minute of sitting is up, so a turn is due.
         const due = morning + MINUTE;
         const looking = agent.startJudging(due);
         const held = agent.startBeat(due);
@@ -470,7 +470,7 @@ describe("a letterbox with several things in it", () => {
     expect(result).toMatchObject({ begun: true, held: false, looking: true });
     expect(result.turns).toBe(2);
     expect(result.heard).toStrictEqual([
-      "Pikku found a note from Sam in the letterbox and kept it. It says: “Hello.”",
+      "Bigfish found a note from Sam in the letterbox and kept it. It says: “Hello.”",
     ]);
   });
 
@@ -526,7 +526,7 @@ describe("a letterbox with several things in it", () => {
     });
   });
 
-  it("is left as it is while Pikku is asleep beside it", async () => {
+  it("is left as it is while Bigfish is asleep beside it", async () => {
     const result = await runInDurableObject(
       env.CreatureAgent.getByName("sound-asleep"),
       async (agent: CreatureAgent, state) => {
@@ -550,7 +550,7 @@ describe("a letterbox with several things in it", () => {
     expect(result).toStrictEqual({ asleep: false, waiting: 1 });
   });
 
-  it("is left as it is while Pikku is paused, and emptied once Pikku is let up", async () => {
+  it("is left as it is while Bigfish is paused, and emptied once Bigfish is let up", async () => {
     const shown: Offering[] = [];
 
     const result = await runInDurableObject(
@@ -564,7 +564,7 @@ describe("a letterbox with several things in it", () => {
         const morning = nextDayAt(Date.now());
         await agent.beatAt(morning);
         agent.pause();
-        // Looking costs money, and a paused Pikku spends none.
+        // Looking costs money, and a paused Bigfish spends none.
         const paused = agent.startJudging(morning + 1000);
         const held = agent.readGifts()?.waiting;
         const looked = shown.length;
@@ -1123,7 +1123,7 @@ describe("what may be left from one address", () => {
   });
 });
 
-describe("a picture left for Pikku", () => {
+describe("a picture left for Bigfish", () => {
   it("is kept without the camera's notes, and shown to the judge alone", async () => {
     const shown: Offering[] = [];
     const checked: string[] = [];
@@ -1181,7 +1181,7 @@ describe("a picture left for Pikku", () => {
     });
   });
 
-  it("is served to anyone once Pikku has kept it, and the page says so", async () => {
+  it("is served to anyone once Bigfish has kept it, and the page says so", async () => {
     const page = await exports.default.fetch(
       new Request(`${ORIGIN}/api/gifts`)
     );
@@ -1282,7 +1282,7 @@ describe("a picture left for Pikku", () => {
     ]);
   });
 
-  it("is deleted when Pikku lets it go", async () => {
+  it("is deleted when Bigfish lets it go", async () => {
     const result = await runInDurableObject(
       env.CreatureAgent.getByName("picky"),
       async (agent: CreatureAgent) => {
@@ -1311,7 +1311,7 @@ describe("a picture left for Pikku", () => {
     expect(result).toMatchObject({ after: null, before: true, shown: null });
     expect(result.onMap).toStrictEqual([]);
     expect(result.news).toContain(
-      "Pikku found a picture from Sam in the letterbox, had a look and let the wind take it."
+      "Bigfish found a picture from Sam in the letterbox, had a look and let the wind take it."
     );
   });
 
@@ -1536,7 +1536,7 @@ describe("a picture left for Pikku", () => {
         agent.useMind(seeker([], { place: "hollow" }));
         agent.useGiftChecks(TRUSTING);
         agent.useJudge(judging(KEEPS));
-        // Pikku is home and awake, beside the letterbox, before it comes.
+        // Bigfish is home and awake, beside the letterbox, before it comes.
         const morning = nextDayAt(Date.now());
         await agent.beatAt(morning);
         const there = morning + WALK_MS;
@@ -1582,7 +1582,7 @@ describe("a picture left for Pikku", () => {
 });
 
 describe("a gift an admin takes off the island", () => {
-  it("goes from the map, the diary and what Pikku has yet to be told", async () => {
+  it("goes from the map, the diary and what Bigfish has yet to be told", async () => {
     const seen: Observation[] = [];
 
     const result = await runInDurableObject(
@@ -1694,7 +1694,7 @@ describe("a gift an admin takes off the island", () => {
     expect(result.mine.left).toBe(GIFTS_PER_VISITOR);
   });
 
-  it("is never found if it goes before Pikku comes by", async () => {
+  it("is never found if it goes before Bigfish comes by", async () => {
     const seen: Observation[] = [];
     const shown: Offering[] = [];
 
@@ -1746,7 +1746,7 @@ describe("a gift an admin takes off the island", () => {
   });
 });
 
-describe("a gift that is removed while Pikku is looking at it", () => {
+describe("a gift that is removed while Bigfish is looking at it", () => {
   it("waits for the look to end, and goes all the same", async () => {
     const seen: Observation[] = [];
     const looking = heldLook();
@@ -1861,7 +1861,7 @@ describe("a gift that cannot be looked at", () => {
       },
     ]);
     expect(result.text).toBe(
-      "Something was left in the letterbox for Pikku, but the wind took it before Pikku could look."
+      "Something was left in the letterbox for Bigfish, but the wind took it before Bigfish could look."
     );
   });
 });

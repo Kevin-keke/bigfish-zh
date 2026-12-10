@@ -14,11 +14,13 @@ import type { QuestionState } from "../memory/questions.ts";
 import { emptyQuestions } from "../memory/questions.ts";
 import type { Settled, Spend } from "../mind/mind.ts";
 import type { SessionState } from "../mind/session-mind.ts";
+import type { Settings } from "../settings.ts";
+import { NO_SETTINGS } from "../settings.ts";
 import type { XState } from "../x.ts";
 import { NO_X } from "../x.ts";
 
 /**
- * Pikku's tables in the Durable Object's SQLite database. The Agents SDK
+ * Bigfish's tables in the Durable Object's SQLite database. The Agents SDK
  * keeps its own tables alongside, all prefixed `cf_agents_`.
  */
 
@@ -272,7 +274,7 @@ const MIGRATIONS: readonly string[] = [
   CREATE INDEX events_gift ON events (gift) WHERE gift IS NOT NULL;
   `,
   // The Milk Bar became the Cafe. Its ID is changed wherever one is kept, and
-  // its name in what Pikku remembers, which is matched to places by name. The
+  // its name in what Bigfish remembers, which is matched to places by name. The
   // diary keeps the name it had: what was written then is left as written.
   `
   UPDATE world SET state = replace(state, 'milk-bar', 'cafe');
@@ -300,7 +302,7 @@ const MIGRATIONS: readonly string[] = [
     real_at INTEGER NOT NULL
   );
   `,
-  // What Pikku wonders about, and what it has come to think.
+  // What Bigfish wonders about, and what it has come to think.
   `
   CREATE TABLE questions (
     id INTEGER PRIMARY KEY CHECK (id = 1),
@@ -309,7 +311,7 @@ const MIGRATIONS: readonly string[] = [
   `,
   // The letterbox went up at the Hollow, and everything a visitor leaves
   // goes into it. Whatever was lying about the island waiting to be come
-  // across is in it now, and one Pikku had begun to look at is put back.
+  // across is in it now, and one Bigfish had begun to look at is put back.
   `
   UPDATE gifts SET place = 'hollow', found_at = NULL
   WHERE status != 'judged' AND place IS NOT NULL;
@@ -320,8 +322,8 @@ const MIGRATIONS: readonly string[] = [
   ALTER TABLE gifts ADD COLUMN source TEXT;
   CREATE INDEX gifts_source ON gifts (source) WHERE source IS NOT NULL;
   `,
-  // Pikku's name on X: the sign-in, what has been written to Pikku there,
-  // what Pikku has written, and who has asked not to be written to.
+  // Bigfish's name on X: the sign-in, what has been written to Bigfish there,
+  // what Bigfish has written, and who has asked not to be written to.
   `
   CREATE TABLE x (
     id INTEGER PRIMARY KEY CHECK (id = 1),
@@ -363,6 +365,15 @@ const MIGRATIONS: readonly string[] = [
   CREATE TABLE x_quiet (
     author TEXT PRIMARY KEY,
     real_at INTEGER NOT NULL
+  );
+  `,
+  // The settings an admin may change while the island runs: how fast the
+  // clock goes, and the most a day may cost. A row with no value leaves the
+  // setting as `wrangler.jsonc` gives it.
+  `
+  CREATE TABLE settings (
+    id INTEGER PRIMARY KEY CHECK (id = 1),
+    state TEXT NOT NULL
   );
   `,
 ];
@@ -413,6 +424,7 @@ interface Saved {
   mind: SessionState;
   questions: QuestionState;
   seal: string;
+  settings: Settings;
   world: World;
   x: XState;
 }
@@ -464,7 +476,20 @@ export const loadClock = (sql: SqlStorage): ClockAnchor | null =>
   loadState(sql, "clock");
 
 /**
- * What is kept about Pikku's name on X. A Pikku that has never had one has
+ * What an admin has changed about how the island runs. An island nobody has
+ * changed anything on has the settings `wrangler.jsonc` gives.
+ */
+export const loadSettings = (sql: SqlStorage): Settings => ({
+  ...NO_SETTINGS,
+  ...loadState(sql, "settings"),
+});
+
+export const saveSettings = (sql: SqlStorage, settings: Settings): void => {
+  saveState(sql, "settings", settings);
+};
+
+/**
+ * What is kept about Bigfish's name on X. A Bigfish that has never had one has
  * nothing kept, and one kept before a field was added is given its default.
  */
 export const loadX = (sql: SqlStorage): XState => ({
@@ -499,7 +524,7 @@ export const saveMind = (sql: SqlStorage, state: SessionState): void => {
   saveState(sql, "mind", state);
 };
 
-/** What Pikku remembers. Before the first sleep, that is nothing. */
+/** What Bigfish remembers. Before the first sleep, that is nothing. */
 export const loadMemory = (sql: SqlStorage): MemoryState => {
   // A memory saved before a field was added is given that field's default.
   const stored: Partial<MemoryState> | null = loadState(sql, "memory");
@@ -511,7 +536,7 @@ export const saveMemory = (sql: SqlStorage, state: MemoryState): void => {
   saveState(sql, "memory", state);
 };
 
-/** What Pikku wonders about. Before the first sleep, that is nothing. */
+/** What Bigfish wonders about. Before the first sleep, that is nothing. */
 export const loadQuestions = (sql: SqlStorage): QuestionState => {
   const stored: Partial<QuestionState> | null = loadState(sql, "questions");
 
@@ -633,7 +658,7 @@ export const logThought = (sql: SqlStorage, thought: Thought): void => {
 };
 
 /**
- * Everything Pikku thought on one day, oldest first. Every turn's thought is
+ * Everything Bigfish thought on one day, oldest first. Every turn's thought is
  * on record as it was given. One given again word for word on the very next
  * turn is read back as one thought.
  */
@@ -844,7 +869,7 @@ export const abandonSleeps = (sql: SqlStorage): void => {
 };
 
 /**
- * A day before a given one that Pikku thought on and that nothing has gone
+ * A day before a given one that Bigfish thought on and that nothing has gone
  * over, or null if there is none. It is the latest such day, and it has to
  * be later than every day that was begun on: a day that failed is not gone
  * back to, and a world that went a long while with nothing remembered is
@@ -859,7 +884,7 @@ export const missedDay = (sql: SqlStorage, before: number): number | null =>
     )
     .one().day;
 
-/** Something Pikku sat down at the old computer to look up. */
+/** Something Bigfish sat down at the old computer to look up. */
 export interface Asked {
   /** The call that asked for it. One call is one look. */
   callId: string;
@@ -987,7 +1012,7 @@ export interface Looked {
   reading: Reading | null;
 }
 
-/** The looks that are over and that Pikku has not been told about. */
+/** The looks that are over and that Bigfish has not been told about. */
 export const untoldReads = (sql: SqlStorage): Looked[] =>
   sql
     .exec<ReadRow>(
@@ -1022,7 +1047,7 @@ export const markTold = (sql: SqlStorage, id: number, at: number): void => {
 };
 
 /**
- * What Pikku has been curious about. An interest saved before the days it
+ * What Bigfish has been curious about. An interest saved before the days it
  * came up on were counted is taken to have come up on one.
  */
 export const loadInterests = (sql: SqlStorage): Interest[] =>

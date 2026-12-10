@@ -47,7 +47,7 @@ import type { Staged } from "./staging.ts";
  * The rabbits, the frogs and the birds. The fish are drawn in a file of
  * their own, since they are never still. Each is a few lumps with broad
  * facets, built facing along x and standing on the ground at the origin,
- * like Pikku. Where each one is comes from `roaming`; this is what it looks
+ * like Bigfish. Where each one is comes from `roaming`; this is what it looks
  * like, and what it does with itself while it sits.
  */
 
@@ -518,7 +518,7 @@ const POSES: Readonly<
 /**
  * How long the animals that sleep take to settle for the night, and to get
  * up again, in hours. The world says when each begins, since a look round
- * tells Pikku's mind of it at the same hours.
+ * tells Bigfish's mind of it at the same hours.
  */
 const SETTLING = 0.75;
 const NOON = 12;
@@ -529,17 +529,17 @@ export const settledAt = (hour: number): number =>
     ? smoothstep((hour - SETTLE_FROM) / SETTLING)
     : 1 - smoothstep((hour - STIR_FROM) / SETTLING);
 
-/** How much of the time an animal being watched looks back at Pikku. */
+/** How much of the time an animal being watched looks back at Bigfish. */
 const LOOKS_BACK = 0.6;
 
-/** The place whose animals Pikku is sat watching, if Pikku is. */
+/** The place whose animals Bigfish is sat watching, if Bigfish is. */
 const watchedBy = (pikku: Staged): PlaceId | null =>
   pikku.kind === "watching" && pikku.stance !== "walking"
     ? (hauntWatchedFrom(pikku.at)?.place ?? null)
     : null;
 
 export interface Roaming {
-  /** The hour on Pikku's clock. */
+  /** The hour on Bigfish's clock. */
   hour: number;
   /** How dark it is, from 0 to 1. */
   dark: number;

@@ -14,8 +14,8 @@ import { STRENGTH } from "./wind.ts";
 
 /**
  * What the island sounds like from where the camera is. Close in, it is what
- * is near Pikku: the sea if the shore is, leaves if trees are, whoever lives
- * by, and the radio while Pikku listens to it. Pulled back to take in the
+ * is near Bigfish: the sea if the shore is, leaves if trees are, whoever lives
+ * by, and the radio while Bigfish listens to it. Pulled back to take in the
  * whole island, it is mostly the sea.
  */
 
@@ -30,13 +30,13 @@ export interface Heard extends Ear {
   /** The hour on the island's clock, from 0 up to 24. */
   hour: number;
   weather: Weather;
-  /** Whether the radio at the Cafe is on, which it is while Pikku listens. */
+  /** Whether the radio at the Cafe is on, which it is while Bigfish listens. */
   radio: boolean;
-  /** Whether Pikku is eating, which is where the camera is looking. */
+  /** Whether Bigfish is eating, which is where the camera is looking. */
   eating: boolean;
-  /** Whether Pikku has the phone out, and is writing on it. */
+  /** Whether Bigfish has the phone out, and is writing on it. */
   writing: boolean;
-  /** Whether Pikku is at the old computer, looking something up. */
+  /** Whether Bigfish is at the old computer, looking something up. */
   browsing: boolean;
 }
 
@@ -142,7 +142,7 @@ const nearRadio = (point: Point): number =>
   );
 
 /**
- * What Pikku is busy with makes a small sound: eating, the phone, the old
+ * What Bigfish is busy with makes a small sound: eating, the phone, the old
  * computer. Each is heard from as close as the camera usually is, and not
  * at all from this far back, in metres.
  */

@@ -29,7 +29,7 @@ import { renderReport } from "./spike/report.ts";
 
 /**
  * Milestone 0: a paid test of OpenAI's Agents API, to find out whether it is
- * quick and cheap enough to be Pikku's mind before anything is built on it.
+ * quick and cheap enough to be Bigfish's mind before anything is built on it.
  *
  *   bun run spike                   says what would be run, and sends nothing
  *   bun run spike --budget 5        runs it, spending no more than five dollars

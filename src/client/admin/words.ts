@@ -79,7 +79,7 @@ const BUSY: Readonly<Record<Busy, string>> = {
   gift: "looking at a gift",
   heartbeat: "a turn",
   make: "making something",
-  mentions: "reading what was written to Pikku on X",
+  mentions: "reading what was written to Bigfish on X",
   post: "sending a post to X",
   read: "looking something up",
   sleep: "going over the day",
@@ -95,14 +95,14 @@ export const describeTick = (page: AdminPage): string =>
     ? "Not since the last restart"
     : ago(page.now, page.loop.tickedAt);
 
-/** Whether Pikku is running, and if not why not, in a sentence. */
+/** Whether Bigfish is running, and if not why not, in a sentence. */
 export const describeState = (page: AdminPage): string => {
   if (page.paused !== null) {
-    return `Paused ${ago(page.now, page.paused.since)}. Pikku sleeps until resumed, and nothing that costs money is started.`;
+    return `Paused ${ago(page.now, page.paused.since)}. Bigfish sleeps until resumed, and nothing that costs money is started.`;
   }
 
   if (page.money.spent) {
-    return "The day’s money is spent. Pikku is in bed until the next day begins.";
+    return "The day’s money is spent. Bigfish is in bed until the next day begins.";
   }
 
   return page.loop.standIn
@@ -114,17 +114,17 @@ export const describeState = (page: AdminPage): string => {
 const NOBODY = "ALERT_WEBHOOK_URL is not set";
 
 /**
- * What the watch over Pikku makes of things, and whether anyone is told. A
- * Pikku from before there was a watch keeps none, and a paused Pikku is as
+ * What the watch over Bigfish makes of things, and whether anyone is told. A
+ * Bigfish from before there was a watch keeps none, and a paused Bigfish is as
  * its keeper left it, so it is not watched.
  */
 export const describeWatch = ({ paused, watch }: AdminPage): string => {
   if (watch === undefined) {
-    return "This Pikku keeps no watch yet.";
+    return "This Bigfish keeps no watch yet.";
   }
 
   if (paused !== null) {
-    return "Not kept while Pikku is paused.";
+    return "Not kept while Bigfish is paused.";
   }
 
   if (watch.trouble !== null) {
@@ -144,18 +144,18 @@ export const describeSpent = (money: AdminPage["money"]): string =>
     ? `${dollars(money.spentToday)}, with no limit`
     : `${dollars(money.spentToday)} of ${dollars(money.budget)}`;
 
-/** The island's time and the day of Pikku's life. */
+/** The island's time and the day of Bigfish's life. */
 export const describeIsland = (island: AdminPage["island"]): string =>
   `${formatClock(island.at)}, day ${island.day}`;
 
-/** Whether Pikku has a name on X and is signed in under it, in a line. */
+/** Whether Bigfish has a name on X and is signed in under it, in a line. */
 export const describeX = (x: XSeen, now: number): string => {
   if (x.handle === null) {
-    return "Not set up. Pikku has no name there until X_HANDLE and the app\u2019s two keys are set.";
+    return "Not set up. Bigfish has no name there until X_HANDLE and the app\u2019s two keys are set.";
   }
 
   return x.account === null
-    ? `Not signed in. Pikku is to be @${x.handle} there.`
+    ? `Not signed in. Bigfish is to be @${x.handle} there.`
     : `Signed in as @${x.account.handle}, ${ago(now, x.account.since)}.`;
 };
 
@@ -163,7 +163,7 @@ export const describeX = (x: XSeen, now: number): string => {
 export const describeXTrouble = (x: XSeen, now: number): string | null =>
   x.trouble === null ? null : `${x.trouble.why} (${ago(now, x.trouble.at)})`;
 
-/** What has been written on X today, by Pikku and to Pikku, in a line. */
+/** What has been written on X today, by Bigfish and to Bigfish, in a line. */
 export const describeXDay = (x: XSeen): string =>
   `${x.posts} of ${POSTS_PER_DAY} posts and ${x.replies} of ${REPLIES_PER_DAY} answers written. ${x.waiting} waiting for an answer. ${x.read} read from X.`;
 
@@ -173,7 +173,7 @@ export const describeXDay = (x: XSeen): string =>
  * as it came.
  */
 const RETURNED: ReadonlyMap<string, string> = new Map([
-  ["connected", "Pikku is signed in to X."],
+  ["connected", "Bigfish is signed in to X."],
   [
     "expired",
     "That sign-in to X was no longer under way, so nothing has changed. Begin it again from here.",
@@ -185,7 +185,7 @@ const RETURNED: ReadonlyMap<string, string> = new Map([
   ["refused", "The sign-in was turned down at X, so nothing has changed."],
   [
     "wrong",
-    "That was not the account Pikku is to have, so nothing was kept. Sign in to X as the right one, and begin again from here.",
+    "That was not the account Bigfish is to have, so nothing was kept. Sign in to X as the right one, and begin again from here.",
   ],
 ]);
 

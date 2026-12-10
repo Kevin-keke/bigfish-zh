@@ -170,7 +170,7 @@ describe("the ground as it is drawn", () => {
     expect(Math.max(...off)).toBeLessThan(0.08);
   });
 
-  it("stands Pikku on the jetty's planks, over the water", () => {
+  it("stands Bigfish on the jetty's planks, over the water", () => {
     const end = toGround(onJetty(JETTY.length - 10, 0));
     const beside = toGround(onJetty(JETTY.length - 10, JETTY.halfWidth + 6));
 
@@ -179,7 +179,7 @@ describe("the ground as it is drawn", () => {
     expect(ground.standingAt(beside.x, beside.z)).toBeLessThan(-1);
   });
 
-  it("lays Pikku on the bed in the Hollow, and not on the earth under it", () => {
+  it("lays Bigfish on the bed in the Hollow, and not on the earth under it", () => {
     const bed = toGround(BED_AT);
     const beside = toGround({ x: BED_AT.x + 20, y: BED_AT.y });
 
@@ -191,7 +191,7 @@ describe("the ground as it is drawn", () => {
     );
   });
 
-  it("has Pikku step up to the shelter's floor at the Lookout from the lower ground beside it", () => {
+  it("has Bigfish step up to the shelter's floor at the Lookout from the lower ground beside it", () => {
     const inside = toGround(SHELTER.at);
     const near = toGround(fromBuilding(SHELTER, 0, -(SHELTER.width / 2 + 1)));
 
@@ -203,7 +203,7 @@ describe("the ground as it is drawn", () => {
     const step = ground.standingAt(near.x, near.z);
 
     expect(floor).toBeGreaterThan(ground.heightAt(near.x, near.z) + 0.2);
-    // One unit of the map out from its edge, Pikku is part of the way up.
+    // One unit of the map out from its edge, Bigfish is part of the way up.
     expect(step).toBeGreaterThan(ground.heightAt(near.x, near.z) + 0.1);
     expect(step).toBeLessThan(floor - 0.1);
     expect(ground.standingAt(further.x, further.z)).toBeLessThan(step);
@@ -214,7 +214,7 @@ describe("the ground as it is drawn", () => {
     const towel = toGround(TOWEL_AT);
     const level = ground.heightAt(towel.x, towel.z);
 
-    // A ring a little past the towel's corners, which Pikku lies well within.
+    // A ring a little past the towel's corners, which Bigfish lies well within.
     const off = Array.from({ length: 24 }, (_, step) => {
       const round = (step / 24) * TAU;
 

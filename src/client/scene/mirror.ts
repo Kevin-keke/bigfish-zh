@@ -11,7 +11,7 @@ import type { Scene, Texture, WebGLRenderer } from "three";
 /**
  * What the sea shows of the world above it. The world is drawn a second
  * time, from as far under the water as the camera is over it, and the sea
- * lays that picture over itself. It is how a post, a boat or Pikku comes to
+ * lays that picture over itself. It is how a post, a boat or Bigfish comes to
  * stand in the water and not just in front of it.
  */
 

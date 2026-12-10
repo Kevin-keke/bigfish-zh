@@ -22,7 +22,7 @@ export const readBudget = (value: string | undefined): number | null => {
 };
 
 /**
- * The world time until which Pikku must rest because the day's money is
+ * The world time until which Bigfish must rest because the day's money is
  * spent, or null if there is still some left. It is the moment the next
  * spending day begins.
  */

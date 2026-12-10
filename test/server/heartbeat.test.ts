@@ -25,7 +25,7 @@ import { createWorld } from "../../src/world/world.ts";
 
 const SEED = 5;
 
-/** A morning, as Pikku wakes. */
+/** A morning, as Bigfish wakes. */
 const START = dayStartAt(200 * DAY_MS);
 
 /** A mind that does as it is told and keeps a record of what it was shown. */
@@ -114,7 +114,7 @@ const fresh = (at = START): Fresh => ({
 });
 
 describe("heartbeat", () => {
-  it("gives the mind a turn when Pikku has nothing on", async () => {
+  it("gives the mind a turn when Bigfish has nothing on", async () => {
     const { world, loop } = fresh();
     const { mind, seen } = scripted([{ place: "patch", type: "go_to" }]);
     const next = await beat(world, loop, mind, START);
@@ -181,7 +181,7 @@ describe("heartbeat", () => {
     });
   });
 
-  it("comes back sooner when Pikku is lively than when Pikku is worn out", async () => {
+  it("comes back sooner when Bigfish is lively than when Bigfish is worn out", async () => {
     const lively = fresh();
     lively.world.creature.needs.rest = 1;
     const tired = fresh();
@@ -210,7 +210,7 @@ describe("heartbeat", () => {
     ]);
   });
 
-  it("sends Pikku to bed at bedtime without asking the mind", async () => {
+  it("sends Bigfish to bed at bedtime without asking the mind", async () => {
     const bedtime = START + AWAKE_MS;
     const { world, loop } = fresh(bedtime);
     const { mind, seen } = scripted([{ place: "cove", type: "go_to" }]);
@@ -241,7 +241,7 @@ describe("heartbeat", () => {
     expect(woken.world.creature.activity.kind).toBe("walking");
   });
 
-  it("sends Pikku to bed four times in a day", async () => {
+  it("sends Bigfish to bed four times in a day", async () => {
     const { mind, seen } = scripted([]);
     const beds: string[] = [];
 
@@ -302,7 +302,7 @@ describe("heartbeat", () => {
 });
 
 describe("the record of a turn", () => {
-  it("says what Pikku did and whether the world allowed it", async () => {
+  it("says what Bigfish did and whether the world allowed it", async () => {
     const { world, loop } = fresh();
     const { mind } = scripted([{ place: "patch", type: "go_to" }]);
     const { turn } = await beat(world, loop, mind, START);
@@ -319,7 +319,7 @@ describe("the record of a turn", () => {
     });
   });
 
-  it("says what Pikku thought, unless the thought was not fit to show", async () => {
+  it("says what Bigfish thought, unless the thought was not fit to show", async () => {
     const { world, loop } = fresh();
     const shown = await beat(world, loop, scripted([]).mind, START);
 
@@ -401,7 +401,7 @@ describe("the record of a turn", () => {
   });
 });
 
-/** A waking moment with the sea over the rock pools, and Pikku out at them. */
+/** A waking moment with the sea over the rock pools, and Bigfish out at them. */
 const caught = (): Fresh & { at: number } => {
   const at = Array.from(
     { length: 60 },
@@ -437,7 +437,7 @@ const caught = (): Fresh & { at: number } => {
 };
 
 describe("the tide", () => {
-  it("walks Pikku back from the rock pools as it comes in, without asking the mind", async () => {
+  it("walks Bigfish back from the rock pools as it comes in, without asking the mind", async () => {
     const { at, world, loop } = caught();
     const { mind, seen } = scripted([{ type: "wander" }]);
 
@@ -449,7 +449,7 @@ describe("the tide", () => {
     expect(walk).toMatchObject({ kind: "walking", leaving: "pools" });
     expect(turned.loop.nextBeatAt).toBe<number | null>(walk.endsAt);
     expect(turned.events.map((event) => event.text)).toStrictEqual([
-      "The tide came in over 岩石池, and Pikku went back up to 海湾.",
+      "The tide came in over 岩石池, and Bigfish went back up to 海湾.",
     ]);
   });
 
@@ -468,7 +468,7 @@ describe("the tide", () => {
 });
 
 describe("resting", () => {
-  it("puts Pikku to bed without asking the mind, however early it is", async () => {
+  it("puts Bigfish to bed without asking the mind, however early it is", async () => {
     const { world, loop } = fresh();
     const { mind, seen } = scripted([{ place: "cove", type: "go_to" }]);
     const restUntil = START + 2.5 * DAY_MS;
@@ -479,7 +479,7 @@ describe("resting", () => {
     // The first waking after the rest is over.
     expect(next.loop.nextBeatAt).toBe(START + 2.5 * DAY_MS + WAKE_EVERY_MS);
     expect(next.events).toMatchObject([
-      { text: "Pikku was worn out and turned in early." },
+      { text: "Bigfish was worn out and turned in early." },
     ]);
   });
 
@@ -527,17 +527,17 @@ describe("the pace", () => {
   });
 });
 
-describe("news that comes while Pikku is in the middle of something", () => {
-  /** A few seconds into whatever Pikku began at the start. */
+describe("news that comes while Bigfish is in the middle of something", () => {
+  /** A few seconds into whatever Bigfish began at the start. */
   const SOON = START + 10 * SECOND;
 
   const gift: WorldEvent = {
     at: SOON,
     kind: "gift",
-    text: "Pikku found a note from Sam in the letterbox and kept it.",
+    text: "Bigfish found a note from Sam in the letterbox and kept it.",
   };
 
-  /** Pikku part-way through something, with news the mind has not heard. */
+  /** Bigfish part-way through something, with news the mind has not heard. */
   const midway = async (action: Action, news: WorldEvent) => {
     const { world, loop } = fresh();
     const began = await beat(world, loop, scripted([action]).mind, START);
@@ -554,7 +554,7 @@ describe("news that comes while Pikku is in the middle of something", () => {
     const next = await beat(sitting.world, sitting.loop, mind, SOON);
 
     expect(seen[0]?.news).toStrictEqual([gift]);
-    // A sit can be dropped, so Pikku is free to do something about it.
+    // A sit can be dropped, so Bigfish is free to do something about it.
     expect(next.turn).toMatchObject({ accepted: true, action: "go_to patch" });
     expect(next.loop.inbox).toHaveLength(0);
   });
@@ -572,7 +572,12 @@ describe("news that comes while Pikku is in the middle of something", () => {
   });
 
   it("does not cut a sit short for news of any other kind", async () => {
-    const read: WorldEvent = { ...gift, kind: "read", text: "Pikku read it." };
+    const read: WorldEvent = {
+      ...gift,
+      kind: "read",
+      text: "Bigfish read it.",
+    };
+
     const sitting = await midway({ minutes: 10, type: "wait" }, read);
     const { mind, seen } = scripted([]);
     const next = await beat(sitting.world, sitting.loop, mind, SOON);
@@ -582,7 +587,7 @@ describe("news that comes while Pikku is in the middle of something", () => {
   });
 });
 
-describe("checking Pikku's words", () => {
+describe("checking Bigfish's words", () => {
   const hello: Action = { text: "Hello there!", type: "say" };
 
   it("says words that pass the check", async () => {
@@ -595,7 +600,7 @@ describe("checking Pikku's words", () => {
     expect(next.events).toMatchObject([{ kind: "said" }]);
   });
 
-  it("takes down what Pikku said as the next turn begins", async () => {
+  it("takes down what Bigfish said as the next turn begins", async () => {
     const { world, loop } = fresh();
     const { mind } = scripted([hello]);
     const spoke = await beat(world, loop, mind, START);
@@ -616,7 +621,7 @@ describe("checking Pikku's words", () => {
     expect(next.world.said).toBeNull();
   });
 
-  it("takes it down when the world sends Pikku to bed", async () => {
+  it("takes it down when the world sends Bigfish to bed", async () => {
     const bedtime = START + AWAKE_MS;
     const { world, loop } = fresh(bedtime);
     const spoken = { ...world, said: { at: bedtime, text: "Hello there!" } };
@@ -626,7 +631,7 @@ describe("checking Pikku's words", () => {
     expect(asleep.world.said).toBeNull();
   });
 
-  it("leaves it up while Pikku is part-way through something", async () => {
+  it("leaves it up while Bigfish is part-way through something", async () => {
     const { world, loop } = fresh();
     const { mind } = scripted([{ place: "patch", type: "go_to" }]);
     const walking = await beat(world, loop, mind, START);
@@ -721,7 +726,7 @@ describe("checking Pikku's words", () => {
     expect(done.world.creature.activity.kind).toBe("posting");
   });
 
-  it("keeps a thought that fails it to Pikku", async () => {
+  it("keeps a thought that fails it to Bigfish", async () => {
     const { world, loop } = fresh();
     const { mind } = scripted([], "Something unkind.", unfit);
 

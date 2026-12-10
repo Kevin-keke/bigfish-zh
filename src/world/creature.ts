@@ -9,7 +9,7 @@ import { driftNeeds } from "./needs.ts";
 import { nextWeatherChangeAt, weatherAt } from "./weather.ts";
 
 /**
- * Pikku at one moment in time. Nothing here ticks: a snapshot says what was
+ * Bigfish at one moment in time. Nothing here ticks: a snapshot says what was
  * true at `at`, and `advanceCreature` works out what is true at any later
  * moment. The server and the viewer both use it, so they always agree.
  */
@@ -48,7 +48,7 @@ const fadeMoodBump = (bump: number, ms: number): number => {
   return bump > 0 ? Math.max(0, bump - fade) : Math.min(0, bump + fade);
 };
 
-/** Where an activity leaves Pikku standing once it is over. */
+/** Where an activity leaves Bigfish standing once it is over. */
 const placeAfter = (activity: Activity) =>
   activity.route?.at(-1) ?? activity.placeId;
 
@@ -80,7 +80,7 @@ export const advanceCreature = (
         moodBump = clampMoodBump(moodBump + SUCCESS_LIFT);
       }
 
-      // Whatever was done out at a landmark leaves Pikku out at it.
+      // Whatever was done out at a landmark leaves Bigfish out at it.
       activity = outAt(
         {
           endsAt: null,
@@ -111,15 +111,15 @@ export const advanceCreature = (
 };
 
 export interface Pose extends Point {
-  /** Which way Pikku faces: 1 is right, -1 is left. */
+  /** Which way Bigfish faces: 1 is right, -1 is left. */
   facing: 1 | -1;
   moving: boolean;
 }
 
-/** A little way further along a walk, to tell which way Pikku is heading. */
+/** A little way further along a walk, to tell which way Bigfish is heading. */
 const LOOK_AHEAD = 0.02;
 
-/** Where Pikku is on the map at a moment during the current activity. */
+/** Where Bigfish is on the map at a moment during the current activity. */
 export const poseAt = (creature: Creature, at: number): Pose => {
   const { activity } = creature;
 
@@ -152,13 +152,13 @@ export const poseAt = (creature: Creature, at: number): Pose => {
   };
 };
 
-/** Which day of Pikku's life it is, starting from 1. */
+/** Which day of Bigfish's life it is, starting from 1. */
 export const dayNumber = (creature: Creature, at: number): number =>
   dayIndex(at) - dayIndex(creature.bornAt) + 1;
 
 /**
- * When a day of Pikku's life began, by its number. The first is the day
- * Pikku was born on, which began before Pikku did.
+ * When a day of Bigfish's life began, by its number. The first is the day
+ * Bigfish was born on, which began before Bigfish did.
  */
 export const dayBeganAt = (creature: Creature, day: number): number =>
   dayStartOf(dayIndex(creature.bornAt) + day - 1);

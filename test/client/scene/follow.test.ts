@@ -14,7 +14,7 @@ const sat: Staged = {
   stance: "standing",
 };
 
-/** Follows a staging that holds still, frame by frame, until Pikku is there. */
+/** Follows a staging that holds still, frame by frame, until Bigfish is there. */
 const framesToReach = (from: Drawn, staged: Staged): number => {
   let drawn = from;
 
@@ -33,7 +33,7 @@ const framesToReach = (from: Drawn, staged: Staged): number => {
 };
 
 describe("making a walk of a jump", () => {
-  it("puts Pikku where the staging says on the first frame", () => {
+  it("puts Bigfish where the staging says on the first frame", () => {
     expect(follow(null, sat, 5000)).toBe(sat);
   });
 

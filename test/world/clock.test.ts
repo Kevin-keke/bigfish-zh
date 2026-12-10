@@ -43,7 +43,7 @@ describe("clock", () => {
     expect(dayPhase(MORNING)).toBe("dawn");
   });
 
-  it("makes a day for Pikku last a real day", () => {
+  it("makes a day for Bigfish last a real day", () => {
     expect(dayIndex(MORNING + DAY_MS - 1)).toBe(dayIndex(MORNING));
     expect(dayIndex(MORNING + DAY_MS)).toBe(dayIndex(MORNING) + 1);
     expect(dayIndex(MORNING - 1)).toBe(dayIndex(MORNING) - 1);
@@ -197,7 +197,7 @@ describe("the island's clock, which is California's", () => {
 });
 
 describe("waking through a year", () => {
-  it("wakes Pikku at six and at twelve, four times every day", () => {
+  it("wakes Bigfish at six and at twelve, four times every day", () => {
     const newYear = Date.UTC(2027, 0, 1, 14);
     const hours = new Set<string>();
     let wakings = 0;

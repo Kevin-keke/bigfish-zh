@@ -1,11 +1,11 @@
 ---
 title: The admin page
-description: The page for whoever runs Pikku. It shows how the loop is doing and what has been spent, and can pause Pikku or make something happen. Whoever holds its secret can also see every gift and remove one.
+description: The page for whoever runs Bigfish. It shows how the loop is doing and what has been spent, and can pause Bigfish or make something happen. Whoever holds its secret can also see every gift and remove one.
 sidebar:
   icon: shield
 ---
 
-The page at `/admin` is for whoever runs Pikku. It is not in the menu, it is not in the sitemap, and search engines are asked to leave it out. Without the admin secret it shows nothing.
+The page at `/admin` is for whoever runs Bigfish. It is not in the menu, it is not in the sitemap, and search engines are asked to leave it out. Without the admin secret it shows nothing.
 
 ## The admin secret
 
@@ -17,7 +17,7 @@ Locally, add one of at least sixteen characters to `.dev.vars`:
 ADMIN_SECRET=something-long-and-random
 ```
 
-A deployed Pikku has to have one, so that there is always a way to pause it. It is set with the first deploy, and changed afterwards with `bunx wrangler secret put ADMIN_SECRET`. See [Deploying](/docs/running/deploying).
+A deployed Bigfish has to have one, so that there is always a way to pause it. It is set with the first deploy, and changed afterwards with `bunx wrangler secret put ADMIN_SECRET`. See [Deploying](/docs/running/deploying).
 
 Make it long and random, such as the output of `openssl rand -base64 32`.
 
@@ -28,13 +28,13 @@ Make it long and random, such as the output of `openssl rand -base64 32`.
 
 ## What it shows
 
-**The island.** The island's time, which day of Pikku's life it is and what Pikku is doing.
+**The island.** The island's time, which day of Bigfish's life it is and what Bigfish is doing.
 
 **The loop.**
 
 - When the loop last ticked, and when the next heartbeat is due.
 - How many turns the mind has been given, ever.
-- The last turn: when, how long it took, what Pikku did, and whether it worked.
+- The last turn: when, how long it took, what Bigfish did, and whether it worked.
 - How many turns in a row have gone wrong, and the last five that did, with why. An answer that could not be read is quoted, and a turn that ended with no answer says what it produced in its place.
 - What is under way beside the mind: a night's remembering, a look at the web, a gift being judged, a thing being made.
 - The share of recent input that came from the prompt cache.
@@ -45,21 +45,21 @@ Make it long and random, such as the output of `openssl rand -base64 32`.
 
 - The daily limit, what has been spent today and when the spending day ends.
 - The last fourteen days, each split by what the money went on: the mind, sleeping, reading, gifts and making.
-- Everything spent since Pikku was born.
+- Everything spent since Bigfish was born.
 
 **Sessions and models.** Which session the mind is in and the day it was opened, any session that is making something, and the model each job runs on.
 
-**X.** Whether Pikku is signed in to [X](/docs/running/x), and as whom. How many posts and answers Pikku has written today, how many things are waiting for an answer, and how many posts have been read from X today, which is what X charges for. The last thing that went wrong there, and when. A button signs Pikku in or out. The tokens are never shown.
+**X.** Whether Bigfish is signed in to [X](/docs/running/x), and as whom. How many posts and answers Bigfish has written today, how many things are waiting for an answer, and how many posts have been read from X today, which is what X charges for. The last thing that went wrong there, and when. A button signs Bigfish in or out. The tokens are never shown.
 
 The page asks the island again every ten seconds. If the island cannot be reached, the page keeps what it last heard and says so at the top, until an answer comes.
 
-## Pausing Pikku
+## Pausing Bigfish
 
-**Pause** puts Pikku to bed. Pikku finishes what Pikku is doing, walks home and sleeps. Nothing that costs money is started until Pikku is resumed: no turns, no reading, no making, no judging and no going over of the day.
+**Pause** puts Bigfish to bed. Bigfish finishes what Bigfish is doing, walks home and sleeps. Nothing that costs money is started until Bigfish is resumed: no turns, no reading, no making, no judging and no going over of the day.
 
-The world keeps its clock. Time passes on the island while Pikku sleeps through it. A day whose last sleep goes by like this is [gone over](/docs/mind/memory) once Pikku is resumed.
+The world keeps its clock. Time passes on the island while Bigfish sleeps through it. A day whose last sleep goes by like this is [gone over](/docs/mind/memory) once Bigfish is resumed.
 
-**Resume** lets Pikku up at once. If it is one of the day's [four times for sleep](/docs/island/a-day#four-short-sleeps), Pikku sleeps on to the end of it, as at any other. If the day's money is spent, Pikku stays in bed until the first waking after the spending day ends, as [the daily limit](/docs/running/costs#what-keeps-the-bill-small) has it.
+**Resume** lets Bigfish up at once. If it is one of the day's [four times for sleep](/docs/island/a-day#four-short-sleeps), Bigfish sleeps on to the end of it, as at any other. If the day's money is spent, Bigfish stays in bed until the first waking after the spending day ends, as [the daily limit](/docs/running/costs#what-keeps-the-bill-small) has it.
 
 Use it when something is wrong and you want it to stop while you look, or before a change you are not sure of.
 
@@ -67,22 +67,22 @@ Use it when something is wrong and you want it to stop while you look, or before
 
 The page can make something happen on the island, in one sentence of up to 200 characters, such as a boat going past or a change in the wind. A longer one is turned away whole, and nothing happens.
 
-The sentence is checked like anything else that is shown. Then it goes in the diary for everyone to read, and Pikku is told of it at the next turn, as news.
+The sentence is checked like anything else that is shown. Then it goes in the diary for everyone to read, and Bigfish is told of it at the next turn, as news.
 
-This is the one way to put words in front of the mind by hand, so it is worth being careful with. It tells Pikku what happened. It does not tell Pikku what to do, think or say, and what Pikku makes of it is Pikku's own.
+This is the one way to put words in front of the mind by hand, so it is worth being careful with. It tells Bigfish what happened. It does not tell Bigfish what to do, think or say, and what Bigfish makes of it is Bigfish's own.
 
 ## Removing a gift
 
-Everything a visitor leaves is checked before it reaches the island, and judged when Pikku looks at it. Something can still get through that you would rather not show. So whoever holds the admin secret can see every gift, whatever became of it, and take any of them off the island.
+Everything a visitor leaves is checked before it reaches the island, and judged when Bigfish looks at it. Something can still get through that you would rather not show. So whoever holds the admin secret can see every gift, whatever became of it, and take any of them off the island.
 
 Neither is on the page. Both are [commands](#from-the-command-line), and requests under [its API](#its-api).
 
 Removing a gift is for good:
 
-- It goes from the map and from the page of what Pikku has kept.
+- It goes from the map and from the page of what Bigfish has kept.
 - The line that told of it goes from the diary and from the viewer.
 - Its picture is deleted.
-- If Pikku has not found it yet, Pikku never does. If Pikku has found it but not yet been told of it, Pikku never is.
+- If Bigfish has not found it yet, Bigfish never does. If Bigfish has found it but not yet been told of it, Bigfish never is.
 - Nothing of what it said is kept, nor who it was from. It still counts as the one thing its visitor may leave that day, and as one of the three that may be left from its address, and its visitor is shown that it could not be left.
 
 If the gift is being looked at when you ask, the removal waits for the look to end.
@@ -91,7 +91,7 @@ A try that was turned away at the door is listed with the gifts, as `refused`. N
 
 Two things stay as they are:
 
-- **What Pikku already knows.** Once a turn has been told of a gift, it has been told. What Pikku thought of it, said of it or remembers of it is Pikku's own, and stays.
+- **What Bigfish already knows.** Once a turn has been told of a gift, it has been told. What Bigfish thought of it, said of it or remembers of it is Bigfish's own, and stays.
 - **A picture someone has already loaded.** Their browser may go on showing its own copy for up to an hour.
 
 ## From the command line
@@ -106,21 +106,21 @@ bun run admin remove-gift 0b9f6c1e-52a7-4d0c-9e8b-3a1f5c7d2e4b
 
 | Command | What it does |
 | --- | --- |
-| `status` | How Pikku is doing: the loop, the money and what is under way, and how Pikku stands at X where it has an account |
+| `status` | How Bigfish is doing: the loop, the money and what is under way, and how Bigfish stands at X where it has an account |
 | `gifts` | The latest twenty gifts, whatever became of them, each with its ID. `--limit` asks for more, up to 100 |
 | `remove-gift <id>` | Takes a gift off the island for good, and says what went |
-| `pause` | Puts Pikku to bed until resumed |
-| `resume` | Lets Pikku up |
+| `pause` | Puts Bigfish to bed until resumed |
+| `resume` | Lets Bigfish up |
 | `happen "<sentence>"` | Makes something happen on the island |
 | `test-alert` | Sends a test line to where [word of trouble](/docs/running/watching) goes |
-| `look-back <hours>` | Has Pikku read what was written to it on X in the hours [before it was signed in](/docs/running/x#what-was-written-before-the-sign-in) |
+| `look-back <hours>` | Has Bigfish read what was written to it on X in the hours [before it was signed in](/docs/running/x#what-was-written-before-the-sign-in) |
 
-With nothing else said, it asks the Pikku on your own machine, with the `ADMIN_SECRET` in `.dev.vars`. If you moved the world's port with `WORLD_PORT`, set it here too.
+With nothing else said, it asks the Bigfish on your own machine, with the `ADMIN_SECRET` in `.dev.vars`. If you moved the world's port with `WORLD_PORT`, set it here too.
 
-To ask a deployed Pikku, put its address and its admin secret in a file named `.env.live`, which git ignores, and add `--live`:
+To ask a deployed Bigfish, put its address and its admin secret in a file named `.env.live`, which git ignores, and add `--live`:
 
 ```sh title=".env.live"
-PIKKU_URL=https://your-pikku.example
+PIKKU_URL=https://your-bigfish.example
 ADMIN_SECRET=the-deployed-pikku's-admin-secret
 ```
 
@@ -128,9 +128,9 @@ ADMIN_SECRET=the-deployed-pikku's-admin-secret
 bun run admin gifts --live
 ```
 
-`--to <url>` asks the Pikku at another address, given whole, as in `https://your-pikku.example`. `PIKKU_URL`, `ADMIN_SECRET` and `WORLD_PORT` in the environment come before the same names in a file. `--json` prints the answer as it came.
+`--to <url>` asks the Bigfish at another address, given whole, as in `https://your-bigfish.example`. `PIKKU_URL`, `ADMIN_SECRET` and `WORLD_PORT` in the environment come before the same names in a file. `--json` prints the answer as it came.
 
-Without `--live`, only a Pikku on your own machine is asked. An address anywhere else is turned away, whether it came from `--to`, the environment or a file, so that the secret in `.dev.vars` never leaves the machine, and a command meant for the Pikku beside you never reaches the deployed one.
+Without `--live`, only a Bigfish on your own machine is asked. An address anywhere else is turned away, whether it came from `--to`, the environment or a file, so that the secret in `.dev.vars` never leaves the machine, and a command meant for the Bigfish beside you never reaches the deployed one.
 
 The secret is never printed. It is only sent over https, or to your own machine. It has to be on one line: one with a line break in it is turned away before anything is sent.
 
@@ -140,20 +140,20 @@ What the commands print is plain lines, so they suit an assistant as well as a p
 
 ## Its API
 
-The page is a thin layer over six requests, which you can make yourself: four for Pikku and two that begin and end [a sign-in to X](/docs/running/x#what-the-sign-in-is). Two more are for gifts, and one sends a test line to where word of trouble goes. Each has to carry the secret as a bearer token.
+The page is a thin layer over six requests, which you can make yourself: four for Bigfish and two that begin and end [a sign-in to X](/docs/running/x#what-the-sign-in-is). Two more are for gifts, and one sends a test line to where word of trouble goes. Each has to carry the secret as a bearer token.
 
 ```sh
-curl https://your-pikku.example/api/admin \
+curl https://your-bigfish.example/api/admin \
   -H "Authorization: Bearer $ADMIN_SECRET"
 ```
 
 To see the latest gifts, and to remove one by its ID:
 
 ```sh
-curl https://your-pikku.example/api/admin/gifts \
+curl https://your-bigfish.example/api/admin/gifts \
   -H "Authorization: Bearer $ADMIN_SECRET"
 
-curl https://your-pikku.example/api/admin/gifts/remove \
+curl https://your-bigfish.example/api/admin/gifts/remove \
   -H "Authorization: Bearer $ADMIN_SECRET" \
   -d '{ "id": "0b9f6c1e-52a7-4d0c-9e8b-3a1f5c7d2e4b" }'
 ```

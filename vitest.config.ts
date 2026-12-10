@@ -11,19 +11,19 @@ const refuse = (request: { url: string }): Response =>
   });
 
 // The clock is pinned to real time, whatever a local .dev.vars has set, and
-// the admin secret is one made up for the tests. So is the name Pikku is to
+// the admin secret is one made up for the tests. So is the name Bigfish is to
 // have on X.
 const BINDINGS = {
   ADMIN_SECRET: "a-secret-only-the-tests-know",
   CLOCK_SCALE: "1",
-  X_HANDLE: "pikku_world",
+  X_HANDLE: "bigfish_world",
 };
 
 // The mind is pinned to the stand-in and there is no key, whatever a local
 // .dev.vars has set, so that no test can spend money.
 //
 // This is the lot that takes itself to have an app at X, so that signing in,
-// posting and reading what is written to Pikku are tested. The app is made
+// posting and reading what is written to Bigfish are tested. The app is made
 // up, and what it shows X for a secret is not one. A world that signs in is
 // given a pretend X to talk to (`test/fake-x-api.ts`), and one that is given
 // none is refused the network like anything else.
@@ -64,7 +64,7 @@ const KEYED = {
   READER_MODEL: "gpt-6.2-astra",
   SLEEP_MODEL: "gpt-6.1-terra",
   // This lot has no app at X, whatever a local .dev.vars has set: it is the
-  // Pikku most people run, which knows nothing of X.
+  // Bigfish most people run, which knows nothing of X.
   X_CLIENT_ID: "",
   X_CLIENT_SECRET: "",
 };

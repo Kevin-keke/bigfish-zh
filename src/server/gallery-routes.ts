@@ -3,11 +3,11 @@ import type { PictureStore } from "./gift-routes.ts";
 import { servePicture } from "./gift-routes.ts";
 
 /**
- * The requests a browser makes about what Pikku has made: the picture of one
+ * The requests a browser makes about what Bigfish has made: the picture of one
  * thing. They only ever read.
  */
 
-/** The part of Pikku's world these requests use. */
+/** The part of Bigfish's world these requests use. */
 export interface GalleryWorld {
   madePicture: (id: number) => Promise<string | null>;
 }
@@ -21,7 +21,7 @@ export const madeIdOf = (path: string): number | null => {
   return id === undefined ? null : Number(id);
 };
 
-/** The picture of something Pikku made, once Pikku has been told of it. */
+/** The picture of something Bigfish made, once Bigfish has been told of it. */
 export const showMade = async (
   id: number,
   world: GalleryWorld,

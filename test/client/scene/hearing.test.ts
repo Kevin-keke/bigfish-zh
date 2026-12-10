@@ -122,7 +122,7 @@ describe("what the island sounds like", () => {
     expect(mixFor(heard({ weather: "breezy" })).rain).toBe(0);
   });
 
-  it("has Pikku heard eating only while it eats, and only from near by", () => {
+  it("has Bigfish heard eating only while it eats, and only from near by", () => {
     expect(mixFor(heard()).munching).toBe(0);
     expect(mixFor(heard({ eating: true })).munching).toBe(1);
     expect(mixFor(heard({ back: 15, eating: true })).munching).toBeLessThan(1);
@@ -134,7 +134,7 @@ describe("what the island sounds like", () => {
     );
   });
 
-  it("has the phone heard only while Pikku writes on it, and only from near by", () => {
+  it("has the phone heard only while Bigfish writes on it, and only from near by", () => {
     expect(mixFor(heard()).phone).toBe(0);
     expect(mixFor(heard({ browsing: true, eating: true })).phone).toBe(0);
     expect(mixFor(heard({ writing: true })).phone).toBe(1);
@@ -143,7 +143,7 @@ describe("what the island sounds like", () => {
     expect(mixFor(heard({ back: WHOLE_ISLAND, writing: true })).phone).toBe(0);
   });
 
-  it("has the old computer heard only while Pikku is at it, and only from near by", () => {
+  it("has the old computer heard only while Bigfish is at it, and only from near by", () => {
     expect(mixFor(heard()).computer).toBe(0);
     expect(mixFor(heard({ eating: true, writing: true })).computer).toBe(0);
     expect(mixFor(heard({ browsing: true })).computer).toBe(1);

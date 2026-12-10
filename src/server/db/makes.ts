@@ -4,13 +4,13 @@ import type { Spend } from "../mind/mind.ts";
 import { spendColumns } from "./store.ts";
 
 /**
- * What Pikku has set out to make at the workbench, and what came of each
+ * What Bigfish has set out to make at the workbench, and what came of each
  * thing. One is queued with the action that asked for it, made by a session
- * that is looked in on until it is over, and then told to Pikku and to
+ * that is looked in on until it is over, and then told to Bigfish and to
  * anyone watching.
  */
 
-/** Something Pikku stood at the workbench to make. */
+/** Something Bigfish stood at the workbench to make. */
 export interface Wanted {
   /** The call that asked for it. One call is one thing made. */
   callId: string;
@@ -100,7 +100,7 @@ export const endMake = (sql: SqlStorage, id: number, end: MakeEnd): void => {
   );
 };
 
-/** The things that are over and that Pikku has not been told about. */
+/** The things that are over and that Bigfish has not been told about. */
 export const untoldMakes = (sql: SqlStorage): Finished[] =>
   sql
     .exec<Finished>(
@@ -113,7 +113,7 @@ export const markMakeTold = (sql: SqlStorage, id: number, at: number): void => {
   sql.exec("UPDATE makes SET told_at = ? WHERE id = ?", at, id);
 };
 
-/** What Pikku has made and been told of, newest first. */
+/** What Bigfish has made and been told of, newest first. */
 export const madeThings = (sql: SqlStorage, limit: number): MadeRow[] =>
   sql
     .exec<MadeRow>(
@@ -124,7 +124,7 @@ export const madeThings = (sql: SqlStorage, limit: number): MadeRow[] =>
     )
     .toArray();
 
-/** How many things Pikku has made and been told of, in all. */
+/** How many things Bigfish has made and been told of, in all. */
 export const madeCount = (sql: SqlStorage): number =>
   sql
     .exec<{ total: number }>(
@@ -134,8 +134,8 @@ export const madeCount = (sql: SqlStorage): number =>
     .one().total;
 
 /**
- * What the thing Pikku made on a day is called, once Pikku has been told of
- * it. Null on a day with nothing made, and on one when what Pikku set out
+ * What the thing Bigfish made on a day is called, once Bigfish has been told of
+ * it. Null on a day with nothing made, and on one when what Bigfish set out
  * to make would not come together.
  */
 export const thingMadeOn = (sql: SqlStorage, day: number): string | null =>
@@ -148,13 +148,13 @@ export const thingMadeOn = (sql: SqlStorage, day: number): string | null =>
     )
     .toArray()[0]?.title ?? null;
 
-/** What the last few things Pikku made are called, newest first. */
+/** What the last few things Bigfish made are called, newest first. */
 export const madeTitles = (sql: SqlStorage, limit: number): string[] =>
   madeThings(sql, limit).map((row) => row.title);
 
 /**
  * Where the picture of a made thing is kept, if it may be shown: only once
- * Pikku and anyone watching have been told of it.
+ * Bigfish and anyone watching have been told of it.
  */
 export const shownMade = (sql: SqlStorage, id: number): string | null =>
   sql

@@ -1,5 +1,5 @@
 /**
- * Who a visitor is, as far as Pikku's world ever knows: a random ID in a
+ * Who a visitor is, as far as Bigfish's world ever knows: a random ID in a
  * signed cookie. There are no accounts. The signature stops one visitor
  * from passing as another.
  *

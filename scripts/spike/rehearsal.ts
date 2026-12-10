@@ -30,7 +30,7 @@ export interface Rehearsal {
 
 const SEED = 20_261_203;
 
-/** The start of a day, which is when Pikku wakes. */
+/** The start of a day, which is when Bigfish wakes. */
 const START = dayStartOf(200);
 
 /** Stop when this many turns in a row go wrong. */

@@ -26,7 +26,7 @@ import { createTuner, rangeFor, startingSharpness } from "./sharpness.ts";
 import type { Tuner } from "./sharpness.ts";
 import { createStage } from "./stage.ts";
 import type { Stage } from "./stage.ts";
-import { stage as stagePikku } from "./staging.ts";
+import { stage as stageBigfish } from "./staging.ts";
 
 /** Where the camera starts off, away from where it would be left alone. */
 export interface Shot {
@@ -66,7 +66,7 @@ const seaSkyAt = (
 interface IslandSceneProps {
   state: ViewerState;
   getNow: () => number;
-  /** The place Pikku is at or heading for, which is picked out by name. */
+  /** The place Bigfish is at or heading for, which is picked out by name. */
   activePlace?: PlaceId;
   shot?: Shot;
   held?: SeaSky;
@@ -83,11 +83,11 @@ interface IslandSceneProps {
    * it to scroll, so a wheel and a finger both move the camera.
    */
   whole?: boolean;
-  /** What hangs in the air over Pikku's head, such as a thought. */
+  /** What hangs in the air over Bigfish's head, such as a thought. */
   overhead?: ReactNode;
   /**
    * How many pixels down the right-hand side are covered by something, so
-   * that Pikku can be kept out from behind it.
+   * that Bigfish can be kept out from behind it.
    */
   covered?: number;
 }
@@ -187,7 +187,7 @@ const dropStill = (still: HTMLCanvasElement | null): void => {
 /** How much of the top of the picture the page keeps for its own things. */
 const TAKEN = 64;
 
-/** Keeps what hangs over Pikku's head over Pikku's head. */
+/** Keeps what hangs over Bigfish's head over Bigfish's head. */
 const hangOverhead = (holder: HTMLElement, built: Stage): void => {
   const frame = holder.parentElement;
 
@@ -326,7 +326,7 @@ const canDraw = (): boolean => {
 };
 
 /**
- * The island, with Pikku on it, drawn in three dimensions. It fills whatever
+ * The island, with Bigfish on it, drawn in three dimensions. It fills whatever
  * it is put in.
  */
 export const IslandScene = ({
@@ -462,7 +462,7 @@ export const IslandScene = ({
 
       const pikku = follow(
         drawn,
-        stagePikku(current, now, weather === "rain", seaSky.tide),
+        stageBigfish(current, now, weather === "rain", seaSky.tide),
         now
       );
 
@@ -515,7 +515,7 @@ export const IslandScene = ({
 
         turned = thisMonth;
         setOwnMonth(thisMonth);
-        // What Pikku is busy with is heard once Pikku has got to it, and
+        // What Bigfish is busy with is heard once Bigfish has got to it, and
         // not on the way over.
         const doing = pikku.stance === "walking" ? null : pikku.kind;
 
@@ -559,7 +559,7 @@ export const IslandScene = ({
     return (
       <p className="grid size-full place-items-center bg-sky-100 p-6 text-center text-base/7 text-pretty text-stone-700 sm:text-sm/6">
         This browser cannot draw the island. Everything else here still says
-        what Pikku is up to.
+        what Bigfish is up to.
       </p>
     );
   }
@@ -579,7 +579,7 @@ export const IslandScene = ({
         key={`${tier} ${month}`}
         ref={canvas}
       >
-        The island, with Pikku on it.
+        The island, with Bigfish on it.
       </canvas>
       <ul className="pointer-events-none absolute inset-0" ref={names}>
         {LABELS.map((label) => (

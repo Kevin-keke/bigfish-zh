@@ -154,7 +154,7 @@ const Held = ({ page }: HeldProps) => {
           </p>
         ) : (
           <p className={`${SMALL} text-ink/85`}>
-            Pikku 还没有留下任何东西。记忆是在 Pikku 睡觉时形成的。
+            Bigfish 还没有留下任何东西。记忆是在 Bigfish 睡觉时形成的。
           </p>
         )}
       </div>
@@ -199,19 +199,19 @@ const Held = ({ page }: HeldProps) => {
   );
 };
 
-/** What Pikku remembers, and how firmly. */
+/** What Bigfish remembers, and how firmly. */
 export const Memories = () => {
   const loaded = usePage<MemoriesPage>("/api/memories", REFRESH_MS);
 
   return (
     <>
       <Intro stamp={null}>
-        Pikku
+        Bigfish
         只能记住有限的记忆。每一条都会慢慢淡去，除非再次被想起；而最淡的那些会最先消失。
       </Intro>
       {loaded.status === "loading" ? <Note>正在回忆&hellip;</Note> : null}
       {loaded.status === "failed" || loaded.status === "missing" ? (
-        <Note>无法读取 Pikku 的记忆。请稍后再试。</Note>
+        <Note>无法读取 Bigfish 的记忆。请稍后再试。</Note>
       ) : null}
       {loaded.status === "ready" ? <Held page={loaded.data} /> : null}
     </>

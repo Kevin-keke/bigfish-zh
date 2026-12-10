@@ -1,14 +1,14 @@
 import { hourOfDay } from "./clock.ts";
 
 /**
- * The hours at which the island's light turns, on Pikku's clock. They are
+ * The hours at which the island's light turns, on Bigfish's clock. They are
  * the same all year. Two things go by them and have to agree: the scene,
  * which draws the sun, the lamps, the stars and the animals at each hour,
- * and a look round, which tells Pikku's mind how they are. So they are kept
+ * and a look round, which tells Bigfish's mind how they are. So they are kept
  * here, in the world, and neither has hours of its own.
  *
  * They are not the six parts of a day in `clock.ts`. Those say how lively
- * Pikku feels and whether it can be hot, and the island's evening is a long
+ * Bigfish feels and whether it can be hot, and the island's evening is a long
  * one: the sun is still up for a while after the clock's night has begun.
  */
 

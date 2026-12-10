@@ -3,7 +3,7 @@ import { globSync } from "node:fs";
 import path from "node:path";
 
 // Two things the viewer loads cannot be loaded here: the island as it is
-// drawn, and the line to a running Pikku. These stand in for both, as they
+// drawn, and the line to a running Bigfish. These stand in for both, as they
 // do in the viewer's own tests, and have to be in place before it is loaded.
 import "../client/agent-stand-in.ts";
 import "../client/scene-stand-in.tsx";

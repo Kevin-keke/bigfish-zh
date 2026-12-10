@@ -5,7 +5,7 @@ import { belowFor, tideAt } from "./tide.ts";
 /**
  * The landmarks: things that stand on the island away from the tracks. No
  * track leads to one and none is for anything. Each is a short walk over
- * open ground from one of the places, and Pikku knows of none of them until
+ * open ground from one of the places, and Bigfish knows of none of them until
  * a wander off the track from that place comes across it.
  *
  * One of them is under the sea for most of the day. It can only be come
@@ -30,11 +30,11 @@ const KNOWN_LANDMARKS = new Set<string>(LANDMARK_IDS);
 export const isLandmarkId = (value: string): value is LandmarkId =>
   KNOWN_LANDMARKS.has(value);
 
-/** A landmark. Its point on the map is where Pikku stands at it. */
+/** A landmark. Its point on the map is where Bigfish stands at it. */
 export interface Landmark extends Point {
   id: LandmarkId;
   name: string;
-  /** What it is, in a sentence, as Pikku is told on first coming across it. */
+  /** What it is, in a sentence, as Bigfish is told on first coming across it. */
   blurb: string;
   /** The place it is a wander from. */
   near: PlaceId;
@@ -174,7 +174,7 @@ export interface Walk {
   landmark?: LandmarkId;
 }
 
-/** The line Pikku walks along on a walk, as map points. */
+/** The line Bigfish walks along on a walk, as map points. */
 export const walkLine = (walk: Walk): Point[] => {
   const back =
     walk.leaving === undefined

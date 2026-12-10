@@ -1,6 +1,6 @@
 /**
- * Pikku's five needs. Each is a number from 0 (desperate) to 1 (content), and
- * each runs down over time until Pikku does something about it.
+ * Bigfish's five needs. Each is a number from 0 (desperate) to 1 (content), and
+ * each runs down over time until Bigfish does something about it.
  */
 
 export const NEED_IDS = [
@@ -27,14 +27,14 @@ const MS_PER_SECOND = 1000;
 const SECONDS_PER_HOUR = 3600;
 
 /**
- * How many hours each need takes to run from content to desperate while Pikku
- * is awake and not doing anything about it. A need starts to weigh on Pikku
+ * How many hours each need takes to run from content to desperate while Bigfish
+ * is awake and not doing anything about it. A need starts to weigh on Bigfish
  * at about half way. Curiosity and hunger come round soonest. Tiredness
  * builds slowly, and never gets half way between one sleep and the next:
  * five and a half hours awake take a little over a quarter of it.
  *
  * These are long on purpose. Looking after all five takes a few hours of a
- * day, and the rest of the day is Pikku's own.
+ * day, and the rest of the day is Bigfish's own.
  */
 export const HOURS_TO_EMPTY: Readonly<Needs> = {
   belly: 6,

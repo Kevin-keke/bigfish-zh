@@ -106,7 +106,7 @@ describe("the ferry", () => {
     expect(ferryDistance(1)).toBeCloseTo(1);
   });
 
-  it("is only there while Pikku is meeting it", () => {
+  it("is only there while Bigfish is meeting it", () => {
     const idle: Activity = { ...visit, kind: "idle" };
 
     expect(ferryAt(idle, 50_000)).toBeNull();
@@ -115,7 +115,7 @@ describe("the ferry", () => {
     expect(ferryAt(visit, 0)).toMatchObject(FERRY_OFFING);
   });
 
-  it("ties up beside the jetty, not on it, where Pikku stands to meet it", () => {
+  it("ties up beside the jetty, not on it, where Bigfish stands to meet it", () => {
     const greet = SPOTS.greet?.at ?? FERRY_BERTH;
 
     expect(isOnJetty(FERRY_BERTH)).toBeFalsy();

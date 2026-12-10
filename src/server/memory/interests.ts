@@ -1,17 +1,17 @@
 import { subjectsOf } from "./words.ts";
 
 /**
- * What Pikku has been curious about. Each thing Pikku reads adds to the
- * subjects it was about, and so does each night's going over of what Pikku
+ * What Bigfish has been curious about. Each thing Bigfish reads adds to the
+ * subjects it was about, and so does each night's going over of what Bigfish
  * thought about, made and was given. Every subject fades with the days, so
- * the list follows what Pikku has actually been taken up with, and one that
+ * the list follows what Bigfish has actually been taken up with, and one that
  * keeps coming up fades slowly. It is offered to the mind as a nudge. What
- * to look up or make is still Pikku's choice.
+ * to look up or make is still Bigfish's choice.
  */
 
 export interface Interest {
   subject: string;
-  /** How keen Pikku was on the day it was last added to. */
+  /** How keen Bigfish was on the day it was last added to. */
   weight: number;
   touchedOn: number;
   /** How many different days it has come up on. */
@@ -23,10 +23,10 @@ export interface Interest {
 /** A subject loses half its pull in this many days. */
 export const INTEREST_HALF_LIFE_DAYS = 3;
 
-/** A subject that has come up on this many days is one Pikku keeps. */
+/** A subject that has come up on this many days is one Bigfish keeps. */
 export const DAYS_TO_LAST = 4;
 
-/** A subject Pikku keeps loses half its pull in this many days. */
+/** A subject Bigfish keeps loses half its pull in this many days. */
 export const LASTING_HALF_LIFE_DAYS = 30;
 
 /** How many subjects are taken from one night's going over of the day. */
@@ -43,11 +43,11 @@ const WEIGHT_CEILING = 4;
 const SUBJECT_MAX_LENGTH = 24;
 const SUBJECT_MAX_WORDS = 2;
 
-/** Whether a subject is one Pikku keeps coming back to. */
+/** Whether a subject is one Bigfish keeps coming back to. */
 export const isLasting = (interest: Interest): boolean =>
   interest.days >= DAYS_TO_LAST;
 
-/** How keen Pikku is on a subject on a given day. */
+/** How keen Bigfish is on a subject on a given day. */
 export const weightOn = (interest: Interest, day: number): number => {
   const halfLife = isLasting(interest)
     ? LASTING_HALF_LIFE_DAYS
@@ -85,7 +85,7 @@ export const tidySubject = (text: string): string | null => {
  * The subjects a night's going over of the day may add to: each tidied, and
  * kept only if the day's own diary has every word of it. The model that
  * names them is not taken at its word, so a subject the day never touched
- * cannot be given to Pikku as an interest.
+ * cannot be given to Bigfish as an interest.
  */
 export const takenFrom = (
   subjects: readonly string[],
@@ -150,7 +150,7 @@ export const feed = (
     .slice(0, INTEREST_SLOTS);
 };
 
-/** The subjects Pikku is keenest on today, keenest first. */
+/** The subjects Bigfish is keenest on today, keenest first. */
 export const keenest = (
   interests: readonly Interest[],
   day: number,
@@ -168,7 +168,7 @@ export const keenest = (
     .slice(0, limit)
     .map((interest) => interest.subject);
 
-/** The subjects Pikku keeps coming back to, the keenest today first. */
+/** The subjects Bigfish keeps coming back to, the keenest today first. */
 export const lastingOf = (
   interests: readonly Interest[],
   day: number,

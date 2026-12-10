@@ -1,5 +1,6 @@
 import { useCallback, useEffect, useState } from "react";
 
+import type { Json } from "../../server/json.ts";
 import type {
   AdminPage,
   HappeningAnswer,
@@ -37,7 +38,7 @@ interface Asking {
   secret: string;
   path: string;
   /** What to send. A request that sends nothing only reads. */
-  body?: unknown;
+  body?: Json;
   post?: boolean;
 }
 
@@ -100,14 +101,22 @@ export interface AdminTools {
   lock: () => void;
   pause: () => Promise<void>;
   resume: () => Promise<void>;
+  /**
+   * Changes how the island runs: how fast its clock goes, and the most a day
+   * may cost. A field left out is left as it was.
+   */
+  configure: (asked: {
+    clockScale?: number | null;
+    budget?: number | null;
+  }) => Promise<void>;
   /** Asks for something to happen. Null if no answer came back. */
   happen: (text: string) => Promise<HappeningAnswer | null>;
   /**
-   * Begins signing Pikku in to X, and answers with the address at X to go
+   * Begins signing Bigfish in to X, and answers with the address at X to go
    * to. Null if X is not set up, or no answer came back.
    */
   connectX: () => Promise<string | null>;
-  /** Signs Pikku out of X. */
+  /** Signs Bigfish out of X. */
   disconnectX: () => Promise<void>;
 }
 
@@ -179,9 +188,9 @@ export const useAdmin = (): AdminTools => {
   }, []);
 
   const change = useCallback(
-    async (path: string): Promise<void> => {
+    async (path: string, body?: Json): Promise<void> => {
       const response =
-        secret === null ? null : await ask({ path, post: true, secret });
+        secret === null ? null : await ask({ body, path, post: true, secret });
 
       if (response?.ok) {
         // SAFETY: as in `read`. The server answers a change with the page.
@@ -201,6 +210,12 @@ export const useAdmin = (): AdminTools => {
 
   const pause = useCallback(() => change("/pause"), [change]);
   const resume = useCallback(() => change("/resume"), [change]);
+
+  const configure = useCallback(
+    (asked: { clockScale?: number | null; budget?: number | null }) =>
+      change("/settings", asked),
+    [change]
+  );
 
   const happen = useCallback(
     async (text: string): Promise<HappeningAnswer | null> => {
@@ -239,5 +254,15 @@ export const useAdmin = (): AdminTools => {
     return answer.ok ? answer.url : null;
   }, [secret]);
 
-  return { connectX, disconnectX, door, happen, lock, open, pause, resume };
+  return {
+    configure,
+    connectX,
+    disconnectX,
+    door,
+    happen,
+    lock,
+    open,
+    pause,
+    resume,
+  };
 };

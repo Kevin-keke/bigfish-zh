@@ -51,7 +51,7 @@ const FRONT = -HALF_DEPTH;
 const HATCH_AT = -2;
 const DOOR_AT = 1.9;
 
-/** How high the counter is: low enough for Pikku to see the radio. */
+/** How high the counter is: low enough for Bigfish to see the radio. */
 const COUNTER = 0.74;
 
 const shell = (piece: Piece): void => {
@@ -372,7 +372,7 @@ const stool = (piece: Piece, [x, z]: readonly [number, number]): void => {
 
 /**
  * A table out the front with a coffee and a bun on it, a parasol over it
- * and two stools. The side of it nearest the hatch is left for Pikku.
+ * and two stools. The side of it nearest the hatch is left for Bigfish.
  */
 const seating = (piece: Piece): void => {
   const z = FRONT - TABLE_OUT;
@@ -598,7 +598,7 @@ const leanTo = (piece: Piece): void => {
       [out, 1.8, 0.9],
     ]
   );
-  // One post, at the back, so that nothing stands in front of Pikku.
+  // One post, at the back, so that nothing stands in front of Bigfish.
   box(piece.solid, [out - 0.2, 0, 0.8], [0.14, 1.78, 0.14], TIMBER);
   beam(
     piece.solid,

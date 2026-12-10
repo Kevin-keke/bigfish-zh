@@ -1,4 +1,4 @@
-/** One of the bubbles over Pikku's head, and whether it is still up. */
+/** One of the bubbles over Bigfish's head, and whether it is still up. */
 export interface Shown {
   text: string;
   /** Whether it is up. Once it is not, it fades where it is. */
@@ -11,13 +11,13 @@ interface BubbleProps {
   text: string;
   open: boolean;
   /**
-   * Whether it is the one nearest Pikku. That one's tail points at Pikku.
+   * Whether it is the one nearest Bigfish. That one's tail points at Bigfish.
    * The tail of one above it only joins it to the one below.
    */
   nearest: boolean;
 }
 
-/** A thought longer than this is one Pikku sat down to think. */
+/** A thought longer than this is one Bigfish sat down to think. */
 const LONG = 160;
 
 /** A long thought gets a wider bubble and smaller words, to stay a bubble. */
@@ -29,7 +29,7 @@ const ROOM = {
 /**
  * Where a bubble's tail is and how wide the bubble has to be. Whatever holds
  * the bubbles sets `--tail` to move the tail along, so that it still points
- * at Pikku when they have had to move over. That is worked out for the
+ * at Bigfish when they have had to move over. That is worked out for the
  * widest of them, so the one with the tail is always as wide as that.
  */
 const TAIL = {
@@ -62,14 +62,14 @@ const Bubble = ({ text, open, nearest }: BubbleProps) => {
 };
 
 interface OverheadProps {
-  /** What Pikku is thinking, if anything. */
+  /** What Bigfish is thinking, if anything. */
   thought: Shown | null;
-  /** What Pikku has just said out loud, if anything. */
+  /** What Bigfish has just said out loud, if anything. */
   said: Shown | null;
 }
 
 /**
- * What hangs over Pikku's head: what Pikku thinks, and under it what Pikku
+ * What hangs over Bigfish's head: what Bigfish thinks, and under it what Bigfish
  * says out loud. A thought has no quotation marks round it, as the tail says
  * whose it is. Something said has them, which is how the two are told apart.
  */

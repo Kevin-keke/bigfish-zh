@@ -3,7 +3,7 @@ import type { Settled } from "./mind.ts";
 import type { Earlier } from "./session-mind.ts";
 
 /**
- * Pikku's Chat Completions mind keeps its conversation in the Durable Object's
+ * Bigfish's Chat Completions mind keeps its conversation in the Durable Object's
  * SQLite database. This module lives beside the mind, rather than in the
  * database layer, so the mind can be read and tested in Node without pulling
  * in Workers-only types.

@@ -109,21 +109,21 @@ interface MenuProps {
   open: PanelId | null;
   /** Asks for a panel to be opened, or for the open one to be shut. */
   onOpen: (panel: PanelId | null) => void;
-  /** How many gifts are in the letterbox, for Pikku to take out. */
+  /** How many gifts are in the letterbox, for Bigfish to take out. */
   waiting: number;
 }
 
 /**
- * The way to everything else there is to see about Pikku. Each is a link to
+ * The way to everything else there is to see about Bigfish. Each is a link to
  * its own address, which opens it over the island. The way to the gifts has
  * how many are in the letterbox printed at its corner. The last three are
  * apart from the island and open in a tab of their own: the docs, the way
- * to help pay for Pikku's keep, and Pikku's code. The button for the code
+ * to help pay for Bigfish's keep, and Bigfish's code. The button for the code
  * is in the row only on a narrow screen, and has a corner to itself
  * anywhere wider.
  */
 export const Menu = ({ open, onOpen, waiting }: MenuProps) => (
-  <nav aria-label="更多关于 Pikku" className="flex gap-2.5 max-sm:flex-col">
+  <nav aria-label="更多关于 Bigfish" className="flex gap-2.5 max-sm:flex-col">
     {PANELS.map((panel, index) => (
       <Way
         count={panel.id === "gifts" ? waiting : 0}

@@ -20,7 +20,7 @@ const REFRESH_MS = 15_000;
 
 /**
  * What came of an idea is marked, so that it is found among the rest, and
- * so is what was written to Pikku on X and what Pikku wrote there.
+ * so is what was written to Bigfish on X and what Bigfish wrote there.
  */
 const MARKS: ReadonlyMap<DiaryEntry["kind"], LucideIcon> = new Map([
   ["made", Hammer],
@@ -57,7 +57,7 @@ interface LedToProps {
   errand: Errand;
 }
 
-/** What a thought had Pikku look up or make, under the thought itself. */
+/** What a thought had Bigfish look up or make, under the thought itself. */
 const LedTo = ({ errand }: LedToProps) => (
   <p className="text-ink/85 text-pretty">
     <Mark icon={ERRAND_MARKS[errand.kind]} />
@@ -128,7 +128,7 @@ interface PartsProps {
 
 /**
  * The two parts of a day, as tabs along the top of its page: what was on
- * Pikku's mind, and everything that happened.
+ * Bigfish's mind, and everything that happened.
  */
 const Parts = ({ part, onPart }: PartsProps) => (
   <div className="border-rule mt-3 flex gap-5 border-b">
@@ -240,7 +240,7 @@ const Today = ({ onDay }: TodayProps) => (
 );
 
 /**
- * What Pikku thought and what happened, a day at a time, and kept apart:
+ * What Bigfish thought and what happened, a day at a time, and kept apart:
  * the thoughts show first, and the events are a tab away.
  */
 export const Diary = () => {
@@ -255,7 +255,7 @@ export const Diary = () => {
   return (
     <>
       <Intro stamp={lookout}>
-        用 Pikku
+        用 Bigfish
         自己的话写下它想了什么，以及它查了什么、做了什么。周围发生的事单独放。最新的在最上面。
       </Intro>
       {loaded.status === "loading" ? <Note>正在打开日记&hellip;</Note> : null}

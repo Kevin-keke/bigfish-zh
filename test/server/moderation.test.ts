@@ -27,7 +27,7 @@ const pretend = (flags: boolean[]) => {
   return { asked, client };
 };
 
-describe("the check on Pikku's words", () => {
+describe("the check on Bigfish's words", () => {
   it("passes words the endpoint has no trouble with", async () => {
     const { asked, client } = pretend([false]);
 

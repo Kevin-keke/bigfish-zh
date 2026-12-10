@@ -9,7 +9,7 @@ import { benchForm } from "./things.ts";
 
 /**
  * The shelter at the Lookout: a tiled roof on four posts, with a bench
- * under it. It is open all round, so that Pikku can be seen in it from any
+ * under it. It is open all round, so that Bigfish can be seen in it from any
  * side, and walks in at its end. It is built about its own middle, with the
  * way the bench looks towards -z.
  */
@@ -17,7 +17,7 @@ import { benchForm } from "./things.ts";
 const HALF_WIDTH = (SHELTER.width * METRES_PER_UNIT) / 2;
 const HALF_DEPTH = (SHELTER.depth * METRES_PER_UNIT) / 2;
 
-/** How high its posts and its ridge are: Pikku is not tall. */
+/** How high its posts and its ridge are: Bigfish is not tall. */
 const EAVES = 1.55;
 const RIDGE = 2.08;
 
@@ -91,7 +91,7 @@ export const raiseShelter = (site: Site): void => {
     width: HALF_WIDTH * 2 + 0.6,
   });
 
-  // It is set down on its floor, which is where Pikku stands in it.
+  // It is set down on its floor, which is where Bigfish stands in it.
   const [x, , z] = onGround(site, SHELTER.at);
   setDown(site, piece, [x, site.ground.standingAt(x, z), z], turnOf(SHELTER));
 };

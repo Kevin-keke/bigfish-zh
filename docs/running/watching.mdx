@@ -1,15 +1,15 @@
 ---
 title: Keeping watch
-description: Knowing how a deployed Pikku is going. Cloudflare counts its visitors, and Pikku sends word when turns stop or the day's money is spent.
+description: Knowing how a deployed Bigfish is going. Cloudflare counts its visitors, and Bigfish sends word when turns stop or the day's money is spent.
 sidebar:
   icon: bell
 ---
 
-To a visitor, a Pikku that has stopped looks like a Pikku having a quiet day. So there are two things worth knowing once Pikku is [deployed](/docs/running/deploying): where its visitors are counted, and how to be sent word when something is wrong.
+To a visitor, a Bigfish that has stopped looks like a Bigfish having a quiet day. So there are two things worth knowing once Bigfish is [deployed](/docs/running/deploying): where its visitors are counted, and how to be sent word when something is wrong.
 
 ## Counting visitors
 
-Pikku itself counts nobody. Nothing in it keeps track of who came to look.
+Bigfish itself counts nobody. Nothing in it keeps track of who came to look.
 
 Cloudflare already does, for a domain of your own. The domain's **Analytics** page in the dashboard counts requests and visits as Cloudflare serves them, with nothing added to your pages and nothing to set up. Those counts take in crawlers as well as people.
 
@@ -25,7 +25,7 @@ In the Cloudflare dashboard, go to **Web Analytics**.
   </Step>
   <Step title="Add your site">
 
-Select **Add a site**, choose your Pikku's hostname from the list, and select **Done**.
+Select **Add a site**, choose your Bigfish's hostname from the list, and select **Done**.
 
   </Step>
   <Step title="See that it took">
@@ -50,7 +50,7 @@ Every five minutes Cloudflare runs the Worker's cron, and the cron has the world
 | --- | --- |
 | The heartbeat has stopped | The next heartbeat is ten minutes overdue |
 | The mind is failing | Five turns in a row have gone wrong |
-| The money is spent | The day's limit is reached, and Pikku is in bed for it |
+| The money is spent | The day's limit is reached, and Bigfish is in bed for it |
 
 A turn fails now and then, and [the loop tries again](/docs/mind/loop#when-a-turn-fails), so one or two failures say nothing. Five in a row take more than a minute and mean something is wrong: most often the key, the model's name or OpenAI itself.
 
@@ -62,7 +62,7 @@ Word is sent when what is wrong changes, and not again while it stays the same:
 
 If the line cannot be sent, it is sent at the next look instead.
 
-A [paused](/docs/running/admin#pausing-pikku) Pikku is not watched. It is as you left it.
+A [paused](/docs/running/admin#pausing-pikku) Bigfish is not watched. It is as you left it.
 
 The cron is no part of the loop it watches, so a loop that has stopped cannot keep quiet about it.
 
@@ -104,19 +104,19 @@ Without the secret the look is still taken, and nobody is told. [The admin page]
 
 ### What is sent
 
-Each is a line or two in plain words. They are the watch's own, and none of them is Pikku's.
+Each is a line or two in plain words. They are the watch's own, and none of them is Bigfish's.
 
-- "Pikku's heartbeat is 12 minutes overdue. Nothing on the island is moving."
-- "Pikku's mind has failed 5 turns in a row, so Pikku is doing nothing. The last one said: 401 Incorrect API key provided."
-- "Pikku has spent the day's $10.00, and stays in bed until the first waking after the spending day ends, at midnight UTC."
-- "Pikku is well again."
-- "Pikku's world did not answer when asked how it is, so nothing on the island is moving. It said: …"
+- "Bigfish's heartbeat is 12 minutes overdue. Nothing on the island is moving."
+- "Bigfish's mind has failed 5 turns in a row, so Bigfish is doing nothing. The last one said: 401 Incorrect API key provided."
+- "Bigfish has spent the day's $10.00, and stays in bed until the first waking after the spending day ends, at midnight UTC."
+- "Bigfish is well again."
+- "Bigfish's world did not answer when asked how it is, so nothing on the island is moving. It said: …"
 
 What a failed turn said, or a world that would not answer, is cut to 200 characters.
 
 ### What it cannot tell you
 
-The watch runs in the same Worker as Pikku. If Cloudflare is not running the Worker at all, or the cron has stopped, nothing is there to send word. A check from somewhere else that your site answers covers that.
+The watch runs in the same Worker as Bigfish. If Cloudflare is not running the Worker at all, or the cron has stopped, nothing is there to send word. A check from somewhere else that your site answers covers that.
 
 After a deploy that changes the cron, Cloudflare can take up to fifteen minutes to pick the change up.
 
@@ -124,7 +124,7 @@ It does not watch [X](/docs/running/x#when-something-goes-wrong). A post that X 
 
 ### On your own machine
 
-The watch is for a deployed Pikku. Locally Wrangler runs no cron by itself, and `ALERT_WEBHOOK_URL` is not read from `.dev.vars`, so nobody is told of anything.
+The watch is for a deployed Bigfish. Locally Wrangler runs no cron by itself, and `ALERT_WEBHOOK_URL` is not read from `.dev.vars`, so nobody is told of anything.
 
 To have the local world look itself over once, ask Wrangler to run the cron:
 

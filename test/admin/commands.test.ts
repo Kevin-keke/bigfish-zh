@@ -4,10 +4,10 @@ import type { Command, Context } from "../../scripts/admin/commands.ts";
 import { isCommand, run } from "../../scripts/admin/commands.ts";
 import { A_NOTE, A_PAGE } from "./fixtures.ts";
 
-const ORIGIN = "https://pikku.example";
+const ORIGIN = "https://bigfish.example";
 const SECRET = "a-long-enough-secret";
 
-/** What a pretend Pikku was sent. */
+/** What a pretend Bigfish was sent. */
 interface Sent {
   url: string;
   method: string;
@@ -15,7 +15,7 @@ interface Sent {
   body: string | null;
 }
 
-/** A pretend Pikku that answers everything the same way, and keeps what came. */
+/** A pretend Bigfish that answers everything the same way, and keeps what came. */
 const pikku = (status: number, body: string) => {
   const sent: Sent[] = [];
 
@@ -41,7 +41,7 @@ const pikku = (status: number, body: string) => {
   return { context, sent };
 };
 
-/** Runs a command against a pretend Pikku, with the words that follow it. */
+/** Runs a command against a pretend Bigfish, with the words that follow it. */
 const asking = async (
   command: Command,
   answer: { status: number; body: string },
@@ -54,7 +54,7 @@ const asking = async (
   return { outcome, sent };
 };
 
-/** What a Pikku answers with, as it comes over the wire. */
+/** What a Bigfish answers with, as it comes over the wire. */
 const PAGE = JSON.stringify(A_PAGE);
 const GIFTS = JSON.stringify({ gifts: [A_NOTE], total: 9 });
 const REMOVED = JSON.stringify({ gift: A_NOTE, lines: 1, ok: true });
@@ -80,7 +80,7 @@ describe("the admin commands", () => {
     ]);
   });
 
-  it("each ask one thing of a Pikku, carrying the secret", async () => {
+  it("each ask one thing of a Bigfish, carrying the secret", async () => {
     const ok = { body: PAGE, status: 200 };
 
     const asked = await Promise.all([
@@ -164,7 +164,7 @@ describe("the command that removes a gift", () => {
     ]);
     expect(outcome.ok).toBeTruthy();
     expect(outcome.said).toContain(
-      "Removed from https://pikku.example: a note from Sam at 码头. It was kept."
+      "Removed from https://bigfish.example: a note from Sam at 码头. It was kept."
     );
   });
 
@@ -244,7 +244,7 @@ describe("the command that makes something happen", () => {
       unfit.outcome.said,
       long.outcome.said,
     ]).toStrictEqual([
-      "It happened at https://pikku.example, and Pikku is told at the next turn: “A boat went past.”",
+      "It happened at https://bigfish.example, and Bigfish is told at the next turn: “A boat went past.”",
       "That is not something that can happen on the island.",
       "That is too long. Say what happens in 200 characters or fewer.",
     ]);
@@ -278,15 +278,15 @@ describe("the command that tries the way word of trouble goes", () => {
       off.outcome.said,
       unsent.outcome.said,
     ]).toStrictEqual([
-      "https://pikku.example sent a test line to where word of trouble goes. Check that it arrived.",
-      "https://pikku.example has nowhere to send word: ALERT_WEBHOOK_URL is not set there, or is not an HTTPS address.",
-      "https://pikku.example could not send it: the address set as ALERT_WEBHOOK_URL did not take it.",
+      "https://bigfish.example sent a test line to where word of trouble goes. Check that it arrived.",
+      "https://bigfish.example has nowhere to send word: ALERT_WEBHOOK_URL is not set there, or is not an HTTPS address.",
+      "https://bigfish.example could not send it: the address set as ALERT_WEBHOOK_URL did not take it.",
     ]);
   });
 });
 
-describe("the command that has Pikku read back over what was written on X", () => {
-  /** Midday and three in the afternoon, on the day Pikku was signed in. */
+describe("the command that has Bigfish read back over what was written on X", () => {
+  /** Midday and three in the afternoon, on the day Bigfish was signed in. */
   const AGREED = JSON.stringify({
     from: Date.UTC(2026, 11, 7, 12),
     ok: true,
@@ -306,14 +306,14 @@ describe("the command that has Pikku read back over what was written on X", () =
     expect(agreed.outcome.ok).toBeTruthy();
     expect(agreed.outcome.said).toBe(
       [
-        "https://pikku.example will read what was written to Pikku on X between 7 Dec, 12:00 and 7 Dec, 15:00, when it was signed in.",
-        "It asks X the next time it looks, for the 10 written last in that time at most. Each is checked and judged as anything written to Pikku is, and what is kept is told to Pikku.",
+        "https://bigfish.example will read what was written to Bigfish on X between 7 Dec, 12:00 and 7 Dec, 15:00, when it was signed in.",
+        "It asks X the next time it looks, for the 10 written last in that time at most. Each is checked and judged as anything written to Bigfish is, and what is kept is told to Bigfish.",
         "The status shows what has been read from X today, and what is waiting for an answer.",
       ].join("\n")
     );
   });
 
-  it("says so when the hours are no good, or Pikku is not signed in", async () => {
+  it("says so when the hours are no good, or Bigfish is not signed in", async () => {
     const refusal = { body: no("hours"), status: 422 };
     const none = await asking("look-back", refusal);
     const words = await asking("look-back", refusal, ["a few"]);
@@ -339,12 +339,12 @@ describe("the command that has Pikku read back over what was written on X", () =
       other.outcome.said,
     ]).toStrictEqual([
       "Say how many hours before the sign-in to read back over: a whole number, from 1 to 168.",
-      "https://pikku.example is not signed in to X, so there is nothing to read back over.",
-      "https://pikku.example will not look back: busy.",
+      "https://bigfish.example is not signed in to X, so there is nothing to read back over.",
+      "https://bigfish.example will not look back: busy.",
     ]);
   });
 
-  it("says so when a Pikku will not answer it", async () => {
+  it("says so when a Bigfish will not answer it", async () => {
     const wrong = await asking(
       "look-back",
       { body: "Unauthorized", status: 401 },
@@ -353,12 +353,12 @@ describe("the command that has Pikku read back over what was written on X", () =
 
     expect(wrong.outcome).toStrictEqual({
       ok: false,
-      said: "https://pikku.example did not take the admin secret. Check that it is that Pikku's own.",
+      said: "https://bigfish.example did not take the admin secret. Check that it is that Bigfish's own.",
     });
   });
 });
 
-describe("a Pikku that will not answer the admin commands", () => {
+describe("a Bigfish that will not answer the admin commands", () => {
   it("is said to have refused, without the secret being repeated", async () => {
     const wrong = await asking("status", { body: "Unauthorized", status: 401 });
     const none = await asking("gifts", { body: "Not found", status: 404 });
@@ -367,9 +367,9 @@ describe("a Pikku that will not answer the admin commands", () => {
     const said = [wrong.outcome.said, none.outcome.said, broken.outcome.said];
 
     expect(said).toStrictEqual([
-      "https://pikku.example did not take the admin secret. Check that it is that Pikku's own.",
-      "https://pikku.example has no admin requests: no admin secret is set there, or it is not a Pikku.",
-      "https://pikku.example answered 500.",
+      "https://bigfish.example did not take the admin secret. Check that it is that Bigfish's own.",
+      "https://bigfish.example has no admin requests: no admin secret is set there, or it is not a Bigfish.",
+      "https://bigfish.example answered 500.",
     ]);
     expect(said.join("\n")).not.toContain(SECRET);
   });
@@ -392,13 +392,13 @@ describe("a Pikku that will not answer the admin commands", () => {
     expect([removal.outcome, happening.outcome, alert.outcome]).toStrictEqual([
       {
         ok: false,
-        said: "https://pikku.example did not take the admin secret. Check that it is that Pikku's own.",
+        said: "https://bigfish.example did not take the admin secret. Check that it is that Bigfish's own.",
       },
       {
         ok: false,
-        said: "https://pikku.example has no admin requests: no admin secret is set there, or it is not a Pikku.",
+        said: "https://bigfish.example has no admin requests: no admin secret is set there, or it is not a Bigfish.",
       },
-      { ok: false, said: "https://pikku.example answered 500." },
+      { ok: false, said: "https://bigfish.example answered 500." },
     ]);
     expect([
       removal.sent.length,
@@ -417,7 +417,7 @@ describe("a Pikku that will not answer the admin commands", () => {
       run("status", { limit: undefined, words: [] }, context)
     ).resolves.toStrictEqual({
       ok: false,
-      said: "https://pikku.example could not be reached: fetch failed",
+      said: "https://bigfish.example could not be reached: fetch failed",
     });
   });
 
@@ -437,7 +437,7 @@ describe("a Pikku that will not answer the admin commands", () => {
     );
 
     expect(outcome.said).toBe(
-      'https://pikku.example could not be reached: "Bearer (the admin secret)" is an invalid header value.'
+      'https://bigfish.example could not be reached: "Bearer (the admin secret)" is an invalid header value.'
     );
   });
 });

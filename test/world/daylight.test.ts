@@ -12,7 +12,7 @@ import {
   isDark,
 } from "../../src/world/daylight.ts";
 
-/** Midnight by Pikku's clock on some day: six hours before Pikku's day begins. */
+/** Midnight by Bigfish's clock on some day: six hours before Bigfish's day begins. */
 const MIDNIGHT = dayStartOf(20_000) - 6 * HOUR;
 
 /** A moment at an hour of that day, a little way into it. */

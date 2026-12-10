@@ -32,7 +32,7 @@ const distanceBetween = (
 ): number => Math.hypot(a[0] - b[0], a[1] - b[1], a[2] - b[2]);
 
 describe("which side the camera stands on", () => {
-  it("stands side-on and a little behind Pikku", () => {
+  it("stands side-on and a little behind Bigfish", () => {
     const heading = 40 * DEGREES;
 
     const standing = sideAt(PLACES.jetty, heading, false);
@@ -44,7 +44,7 @@ describe("which side the camera stands on", () => {
     ).toBeCloseTo(100);
   });
 
-  it("takes the side of Pikku that the place likes", () => {
+  it("takes the side of Bigfish that the place likes", () => {
     const facingSouth = 90 * DEGREES;
 
     // At the Cove the camera likes the east, looking along the sand.
@@ -54,14 +54,14 @@ describe("which side the camera stands on", () => {
   });
 });
 
-describe("which side the camera stands on as Pikku turns", () => {
-  it("goes round to Pikku's other side when Pikku turns about, to keep the side the place likes", () => {
+describe("which side the camera stands on as Bigfish turns", () => {
+  it("goes round to Bigfish's other side when Bigfish turns about, to keep the side the place likes", () => {
     const facingSouth = 90 * DEGREES;
     const facingNorth = -90 * DEGREES;
     const fromSouth = sideAt(PLACES.cove, facingSouth, false);
     const fromNorth = sideAt(PLACES.cove, facingNorth, false);
 
-    // East of Pikku both times, along the sand, which is one side of Pikku
+    // East of Bigfish both times, along the sand, which is one side of Bigfish
     // facing south and the other facing north.
     expect(Math.cos(fromSouth)).toBeGreaterThan(0);
     expect(Math.cos(fromNorth)).toBeGreaterThan(0);
@@ -72,7 +72,7 @@ describe("which side the camera stands on as Pikku turns", () => {
 });
 
 describe("the camera", () => {
-  it("looks at Pikku from close by, about level with Pikku's eye", () => {
+  it("looks at Bigfish from close by, about level with Bigfish's eye", () => {
     const framing = createRig().frame(SUBJECT, 0, FLAT);
 
     expect(framing.target[0]).toBeCloseTo(SUBJECT.x);
@@ -82,7 +82,7 @@ describe("the camera", () => {
     expect(framing.position[1] - SUBJECT.y).toBeLessThan(1.8);
   });
 
-  it("leaves Pikku room in the picture to look into", () => {
+  it("leaves Bigfish room in the picture to look into", () => {
     const facingEast = createRig().frame({ ...SUBJECT, heading: 0 }, 0, FLAT);
 
     const facingSouth = createRig().frame(
@@ -96,7 +96,7 @@ describe("the camera", () => {
     expect(facingSouth.target[2] - SUBJECT.z).toBeCloseTo(1.3);
   });
 
-  it("looks further ahead to take in something near that Pikku is watching", () => {
+  it("looks further ahead to take in something near that Bigfish is watching", () => {
     const watching = createRig().frame(
       { ...SUBJECT, ahead: 4, heading: 0 },
       0,
@@ -169,8 +169,8 @@ describe("the camera", () => {
     expect(framing.position[1]).toBeGreaterThan(60);
   });
 
-  it("never jumps across the island as Pikku turns, however far back it is", () => {
-    // Pikku's turn takes the camera's side past due north, where the short
+  it("never jumps across the island as Bigfish turns, however far back it is", () => {
+    // Bigfish's turn takes the camera's side past due north, where the short
     // way round to the south changes from one side to the other.
     const northward = -90 * DEGREES;
     const frame = 1 / 60;

@@ -1,4 +1,4 @@
-// Pikku runs as one Worker: it serves the site that Blume builds, which is the
+// Bigfish runs as one Worker: it serves the site that Blume builds, which is the
 // viewer and the docs, and routes everything else to a single Durable Object
 // that holds the whole world.
 //
@@ -27,8 +27,8 @@
     "not_found_handling": "404-page",
     "run_worker_first": ["/agents/*", "/api/*"],
   },
-  // Pictures: the ones visitors leave for Pikku, of which only those Pikku
-  // keeps stay here, and the ones of what Pikku makes.
+  // Pictures: the ones visitors leave for Bigfish, of which only those Bigfish
+  // keeps stay here, and the ones of what Bigfish makes.
   "r2_buckets": [{ "binding": "PICTURES", "bucket_name": "pikku-pictures" }],
   "durable_objects": {
     "bindings": [{ "name": "CreatureAgent", "class_name": "CreatureAgent" }],
@@ -48,27 +48,27 @@
     // to watch a whole day go by in a few minutes.
     "CLOCK_SCALE": "1",
     // The most the mind may spend in a day, in US dollars. Once it is spent
-    // Pikku goes to bed early and sleeps until the first waking after the
+    // Bigfish goes to bed early and sleeps until the first waking after the
     // next day of spending begins, at midnight UTC.
     "DAILY_BUDGET_DOLLARS": "2",
-    // The model Pikku's mind runs on. Set it to "none" in `.dev.vars` to run
+    // The model Bigfish's mind runs on. Set it to "none" in `.dev.vars` to run
     // the scripted stand-in, which costs nothing. The default is DeepSeek's
     // cheap flash model; set DEEPSEEK_API_KEY in `.dev.vars` to use it.
     "MIND_MODEL": "deepseek-flash",
     // Where the Chat Completions API lives. DeepSeek's OpenAI-compatible
     // endpoint is the default. Only used when a DEEPSEEK_API_KEY is set.
     "DEEPSEEK_BASE_URL": "https://api.deepseek.com",
-    // The model that goes over each day while Pikku sleeps and proposes what
-    // to remember. It runs once a day of Pikku's, so it can be a stronger one.
+    // The model that goes over each day while Bigfish sleeps and proposes what
+    // to remember. It runs once a day of Bigfish's, so it can be a stronger one.
     "SLEEP_MODEL": "deepseek-flash",
-    // The model that searches the web when Pikku looks something up. It only
+    // The model that searches the web when Bigfish looks something up. It only
     // reads and sums up, so a small one does.
     "READER_MODEL": "deepseek-flash",
     // The model that looks at what a visitor has left, and decides whether
-    // Pikku keeps it. It answers a few yes-or-no questions, so a small one
+    // Bigfish keeps it. It answers a few yes-or-no questions, so a small one
     // does, but it must be able to see pictures.
     "JUDGE_MODEL": "deepseek-flash",
-    // The model that draws what Pikku makes at the workbench, on a small
+    // The model that draws what Bigfish makes at the workbench, on a small
     // computer of its own. A bigger one draws no better and costs far more.
     "MAKER_MODEL": "deepseek-flash",
     // The site key of the Turnstile widget that checks a visitor is a person
@@ -77,31 +77,31 @@
     // can be left, except on a developer's own machine, where Cloudflare's
     // testing keys are used.
     "TURNSTILE_SITE_KEY": "0x4AAAAAAGg5Rf8GG8ZHk3Lt",
-    // The one name on X that Pikku may be signed in under, without the @.
-    // A sign-in as anyone else is turned away, so Pikku can never post as
+    // The one name on X that Bigfish may be signed in under, without the @.
+    // A sign-in as anyone else is turned away, so Bigfish can never post as
     // whoever happens to be signed in to X in the browser it is done from.
     // It does nothing until the app's two keys are set, with
     // `wrangler secret put X_CLIENT_ID` and `wrangler secret put
-    // X_CLIENT_SECRET`, and Pikku is signed in from the admin page. Leave
-    // it empty for a Pikku with no name there.
-    "X_HANDLE": "pikku_world",
+    // X_CLIENT_SECRET`, and Bigfish is signed in from the admin page. Leave
+    // it empty for a Bigfish with no name there.
+    "X_HANDLE": "bigfish_world",
   },
   // Both are set with `wrangler secret put`, and for local development in
   // `.dev.vars`, which only hands over the secrets named here.
   //
   // DEEPSEEK_API_KEY is the key for DeepSeek's Chat Completions API. When it
-  // is set, Pikku's mind runs on DeepSeek. OPENAI_API_KEY is the alternative
-  // for OpenAI's Agents API. With neither set, Pikku runs on the stand-in.
+  // is set, Bigfish's mind runs on DeepSeek. OPENAI_API_KEY is the alternative
+  // for OpenAI's Agents API. With neither set, Bigfish runs on the stand-in.
   //
-  // ADMIN_SECRET opens the admin page, where Pikku can be paused. Make it
+  // ADMIN_SECRET opens the admin page, where Bigfish can be paused. Make it
   // long and random: one shorter than sixteen characters opens nothing.
   "secrets": {
     "required": ["OPENAI_API_KEY", "DEEPSEEK_API_KEY", "ADMIN_SECRET"],
   },
   // How often one address may ask the world for anything. The world is one
-  // Durable Object, which answers one thing at a time and gives Pikku's mind
+  // Durable Object, which answers one thing at a time and gives Bigfish's mind
   // its turns in between, so asking without end from one place would crowd
-  // out everybody else, and Pikku. Cloudflare keeps the count where a
+  // out everybody else, and Bigfish. Cloudflare keeps the count where a
   // request arrives, and the Worker turns away what is over it before
   // anything is asked of the object (src/server/limits.ts).
   //

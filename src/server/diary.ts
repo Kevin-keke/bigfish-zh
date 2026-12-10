@@ -2,35 +2,35 @@ import type { DiaryEntry, Errand } from "../world/pages.ts";
 import type { WorldEvent } from "../world/world.ts";
 
 /**
- * One thing Pikku thought, with what Pikku did about it and how Pikku felt
+ * One thing Bigfish thought, with what Bigfish did about it and how Bigfish felt
  * then. The diary is these, in order.
  */
 // A type alias, not an interface, so it fits the row type SQLite expects.
 // oxlint-disable-next-line typescript/consistent-type-definitions
 export type Thought = {
   heartbeat: number;
-  /** The day of Pikku's life it was thought on. */
+  /** The day of Bigfish's life it was thought on. */
   day: number;
   at: number;
   place: string;
   text: string;
-  /** What Pikku did, in a few words, if anything. */
+  /** What Bigfish did, in a few words, if anything. */
   action: string | null;
-  /** Whether the world let Pikku do it: 1 or 0, or null if nothing was tried. */
+  /** Whether the world let Bigfish do it: 1 or 0, or null if nothing was tried. */
   accepted: number | null;
   mood: number;
   energy: number;
 };
 
 /**
- * What Pikku did is kept with a thought as a few words, the way
- * `labelAction` writes them: these are the two that carry words of Pikku's.
+ * What Bigfish did is kept with a thought as a few words, the way
+ * `labelAction` writes them: these are the two that carry words of Bigfish's.
  */
 const ERRAND = /^(?<kind>browse|make) "(?<words>.*)"$/su;
 
 /**
- * What a thought had Pikku look up or make. It is only ever something the
- * world let Pikku start: words that fail the check are refused before
+ * What a thought had Bigfish look up or make. It is only ever something the
+ * world let Bigfish start: words that fail the check are refused before
  * anything is started, and they are never shown.
  */
 export const errandOf = (thought: Thought): Errand | null => {
@@ -52,7 +52,7 @@ export const errandOf = (thought: Thought): Errand | null => {
  * A day's thoughts with one that was said again counted once. A mind whose
  * action the world refused often gives the very same thought with its next
  * try, word for word, and that is one thought, had once. It is kept as it
- * was first had, with what Pikku did about it in the end. Only the turn
+ * was first had, with what Bigfish did about it in the end. Only the turn
  * straight after counts: the same words come back to later are a thought
  * had again.
  */
@@ -83,7 +83,7 @@ export const withoutRepeats = (thoughts: readonly Thought[]): Thought[] => {
 };
 
 /**
- * A day as the diary page shows it: what happened and what Pikku thought, in
+ * A day as the diary page shows it: what happened and what Bigfish thought, in
  * order. Where the times are the same, what happened comes first.
  */
 export const diaryOf = (

@@ -3,15 +3,15 @@ import type { Dropped, Sent } from "../x.ts";
 import { spendColumns } from "./store.ts";
 
 /**
- * What has been written to Pikku on X, and what Pikku has written there.
+ * What has been written to Bigfish on X, and what Bigfish has written there.
  *
- * Something written to Pikku is taken in, looked at as a note in the
+ * Something written to Bigfish is taken in, looked at as a note in the
  * letterbox is, and then either waits for an answer or is let go. A post of
- * Pikku's is queued with the action that asked for it, sent once, and told
- * to Pikku and to anyone watching.
+ * Bigfish's is queued with the action that asked for it, sent once, and told
+ * to Bigfish and to anyone watching.
  */
 
-/** Something written to Pikku, as it is taken in. */
+/** Something written to Bigfish, as it is taken in. */
 export interface Taken {
   /** What X calls the post. */
   id: string;
@@ -27,7 +27,7 @@ export interface Taken {
 }
 
 /**
- * Writes down a post that names Pikku: one to be looked at, or one that was
+ * Writes down a post that names Bigfish: one to be looked at, or one that was
  * let go at the door, which is kept without its words so that it is counted
  * and never read twice.
  */
@@ -104,7 +104,7 @@ export const hush = (sql: SqlStorage, author: string, realAt: number): void => {
   );
 };
 
-/** Something written to Pikku that is to be looked at. */
+/** Something written to Bigfish that is to be looked at. */
 // A type alias, not an interface, so it fits the row type SQLite expects.
 // oxlint-disable-next-line typescript/consistent-type-definitions
 export type Mention = {
@@ -148,7 +148,7 @@ export const abandonWeighing = (sql: SqlStorage): void => {
   sql.exec("UPDATE x_mentions SET status = 'new' WHERE status = 'judging'");
 };
 
-/** How looking at something written to Pikku ended. */
+/** How looking at something written to Bigfish ended. */
 export interface Weighed {
   /** Why it is let go, or null if it is to wait for an answer. */
   why: Dropped | null;
@@ -222,7 +222,7 @@ export const endWeighing = (
   );
 };
 
-/** Something written to Pikku, as it is told and shown. */
+/** Something written to Bigfish, as it is told and shown. */
 // oxlint-disable-next-line typescript/consistent-type-definitions
 export type Waiting = {
   id: string;
@@ -230,7 +230,7 @@ export type Waiting = {
   text: string;
 };
 
-/** What is waiting for an answer that Pikku has not been told of. */
+/** What is waiting for an answer that Bigfish has not been told of. */
 export const untoldMentions = (sql: SqlStorage): Waiting[] =>
   sql
     .exec<Waiting>(
@@ -285,7 +285,7 @@ export const lapseMentions = (sql: SqlStorage, before: number): number =>
   ).rowsWritten;
 
 /**
- * Forgets what was written to Pikku before a real time and is done with:
+ * Forgets what was written to Bigfish before a real time and is done with:
  * answered, let go or never taken in. One that was looked at is kept as what
  * looking at it cost and nothing more, under a name of the store's own in
  * place of the one X gave it, so that what has been spent never grows less.
@@ -311,7 +311,7 @@ export const forgetMentions = (sql: SqlStorage, before: number): number => {
   return emptied + gone;
 };
 
-/** Something Pikku got the phone out to write for X. */
+/** Something Bigfish got the phone out to write for X. */
 export interface Drafted {
   /** The call that asked for it. One call is one post. */
   callId: string;
@@ -407,7 +407,7 @@ export const abandonPosts = (sql: SqlStorage): void => {
 // oxlint-disable-next-line typescript/consistent-type-definitions
 type SentRow = Sent & { id: number };
 
-/** The posts that are over, sent or not, that Pikku has not been told about. */
+/** The posts that are over, sent or not, that Bigfish has not been told about. */
 export const untoldPosts = (sql: SqlStorage): SentRow[] =>
   sql
     .exec<SentRow>(
@@ -420,7 +420,7 @@ export const markPostTold = (sql: SqlStorage, id: number, at: number): void => {
   sql.exec("UPDATE x_posts SET told_at = ? WHERE id = ?", at, id);
 };
 
-/** How much Pikku has written for X on one day of its life. */
+/** How much Bigfish has written for X on one day of its life. */
 // oxlint-disable-next-line typescript/consistent-type-definitions
 export type Written = {
   /** Posts of its own. */
@@ -432,7 +432,7 @@ export type Written = {
 };
 
 /**
- * What Pikku has got the phone out to write on a day. Every one counts,
+ * What Bigfish has got the phone out to write on a day. Every one counts,
  * whether or not it went out: the day's share is of goes at writing one.
  */
 export const writtenOn = (sql: SqlStorage, day: number): Written =>

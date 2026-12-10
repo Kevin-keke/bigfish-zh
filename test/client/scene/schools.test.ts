@@ -187,7 +187,7 @@ describe("the schools of fish", () => {
     expect(SEEN.islets).toBeGreaterThan(40);
   });
 
-  it("are the Cove's own where Pikku sits with them", () => {
+  it("are the Cove's own where Bigfish sits with them", () => {
     const haunt = HAUNTS.cove ?? { at: { x: 0, y: 0 }, reach: 0 };
     let furthest = 0;
 

@@ -232,7 +232,7 @@ describe("speaking the Chat Completions dialect", () => {
   });
 });
 
-describe("Pikku in Chinese", () => {
+describe("Bigfish in Chinese", () => {
   it("knows who she is and what she may do", () => {
     const signedIn = chineseInstructionsWith(
       { skills: ["游泳"], traits: ["勇敢"], views: ["海很大"] },

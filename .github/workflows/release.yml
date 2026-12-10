@@ -95,7 +95,7 @@ jobs:
       - name: Install dependencies
         run: bun install --frozen-lockfile --ignore-scripts
 
-      # Pikku is not published to npm. "Publishing" here is tagging the
+      # Bigfish is not published to npm. "Publishing" here is tagging the
       # version, which is what the deploy below waits for.
       - name: Open the release pull request, or tag the release
         id: changesets

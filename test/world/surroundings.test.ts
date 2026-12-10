@@ -23,7 +23,7 @@ import { WEATHER_SLOT_MS, weatherAt } from "../../src/world/weather.ts";
 
 const SEED = 7;
 
-/** Six in the morning on some day, when Pikku wakes. */
+/** Six in the morning on some day, when Bigfish wakes. */
 const WAKING = dayStartOf(20_000);
 const MID_MORNING = WAKING + 3 * HOUR;
 const LATE = WAKING + 15 * HOUR;

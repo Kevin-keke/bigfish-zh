@@ -13,7 +13,7 @@ import {
 } from "./almanac.ts";
 import { rounds, withRounds } from "./rounds.ts";
 
-/** A Pikku that has added nothing yet to who it began as. */
+/** A Bigfish that has added nothing yet to who it began as. */
 const NEW: BrainPage = {
   curious: [],
   persona: "A test persona, which no page shows.",
@@ -23,7 +23,7 @@ const NEW: BrainPage = {
   wonders: [],
 };
 
-/** A Pikku some days on, with something under every heading. */
+/** A Bigfish some days on, with something under every heading. */
 const GROWN: BrainPage = {
   ...NEW,
   curious: [
@@ -67,14 +67,14 @@ const GROWN: BrainPage = {
 };
 
 const HEADINGS = [
-  "Pikku 变成了什么",
-  "Pikku 琢磨出了什么",
-  "Pikku 好奇的事",
-  "Pikku 感到困惑的事",
-  "Pikku 逐渐形成的看法",
+  "Bigfish 变成了什么",
+  "Bigfish 琢磨出了什么",
+  "Bigfish 好奇的事",
+  "Bigfish 感到困惑的事",
+  "Bigfish 逐渐形成的看法",
 ] as const;
 
-/** Opens the page on a Pikku, once the server has answered. */
+/** Opens the page on a Bigfish, once the server has answered. */
 const open = async (page: BrainPage): Promise<HTMLElement> => {
   keep(new Map([["/api/brain", page]]));
   const within = await draw(<Brain />);
@@ -93,7 +93,7 @@ withPage();
 
 withRounds();
 
-describe("the page on who Pikku is", () => {
+describe("the page on who Bigfish is", () => {
   it("says it is thinking until the server answers", async () => {
     keepWaiting();
     const within = await draw(<Brain />);
@@ -102,20 +102,20 @@ describe("the page on who Pikku is", () => {
     expect(said(within, "h3")).toStrictEqual([]);
   });
 
-  it("asks the server who Pikku is, once and no more", async () => {
+  it("asks the server who Bigfish is, once and no more", async () => {
     await open(NEW);
 
     expect(asked.map(addressOf)).toStrictEqual(["/api/brain"]);
     expect(rounds()).toStrictEqual([]);
   });
 
-  it("says Pikku could not be reached when the server is in trouble", async () => {
+  it("says Bigfish could not be reached when the server is in trouble", async () => {
     keepFailing();
     const within = await draw(<Brain />);
     await settle();
 
     expect(said(within, "output")).toStrictEqual([
-      "无法联系上 Pikku。请稍后再试。",
+      "无法联系上 Bigfish。请稍后再试。",
     ]);
   });
 
@@ -125,7 +125,7 @@ describe("the page on who Pikku is", () => {
     await settle();
 
     expect(said(within, "output")).toStrictEqual([
-      "无法联系上 Pikku。请稍后再试。",
+      "无法联系上 Bigfish。请稍后再试。",
     ]);
   });
 
@@ -136,48 +136,48 @@ describe("the page on who Pikku is", () => {
     expect(said(within, "output")).toStrictEqual([]);
   });
 
-  it("says of each part of a new Pikku that there is nothing there yet", async () => {
+  it("says of each part of a new Bigfish that there is nothing there yet", async () => {
     const within = await open(NEW);
 
     expect(
       HEADINGS.map((heading) => said(part(within, heading), "p"))
     ).toStrictEqual([
-      ["Pikku 还没有改变。它一点一点地慢慢发生。"],
-      ["Pikku 还没有琢磨出什么。"],
-      ["还没有什么引起 Pikku 的兴趣。"],
-      ["Pikku 还没有对什么感到困惑。"],
+      ["Bigfish 还没有改变。它一点一点地慢慢发生。"],
+      ["Bigfish 还没有琢磨出什么。"],
+      ["还没有什么引起 Bigfish 的兴趣。"],
+      ["Bigfish 还没有对什么感到困惑。"],
       ["还没有什么沉淀下来。一个看法得先经得起一些日子。"],
     ]);
   });
 
-  it("lists what Pikku has become and what Pikku has worked out", async () => {
+  it("lists what Bigfish has become and what Bigfish has worked out", async () => {
     const within = await open(GROWN);
 
-    expect(listed(within, "Pikku 变成了什么")).toStrictEqual([
+    expect(listed(within, "Bigfish 变成了什么")).toStrictEqual([
       ["A test trait."],
     ]);
-    expect(listed(within, "Pikku 琢磨出了什么")).toStrictEqual([
+    expect(listed(within, "Bigfish 琢磨出了什么")).toStrictEqual([
       ["A first test skill."],
       ["A second test skill."],
     ]);
   });
 
-  it("tells what Pikku keeps coming back to from what is only lately", async () => {
+  it("tells what Bigfish keeps coming back to from what is only lately", async () => {
     const within = await open(GROWN);
 
-    expect(said(part(within, "Pikku 好奇的事"), "p")).toStrictEqual([
+    expect(said(part(within, "Bigfish 好奇的事"), "p")).toStrictEqual([
       "念念不忘：test tides, test frogs",
       "最近：test kites, test moss",
     ]);
   });
 
-  it("leaves out the line for what Pikku keeps coming back to when there is none", async () => {
+  it("leaves out the line for what Bigfish keeps coming back to when there is none", async () => {
     const within = await open({
       ...NEW,
       curious: [{ lasting: false, subject: "test kites" }],
     });
 
-    expect(said(part(within, "Pikku 好奇的事"), "p")).toStrictEqual([
+    expect(said(part(within, "Bigfish 好奇的事"), "p")).toStrictEqual([
       "最近：test kites",
     ]);
   });
@@ -188,33 +188,33 @@ describe("the page on who Pikku is", () => {
       curious: [{ lasting: true, subject: "test tides" }],
     });
 
-    expect(said(part(within, "Pikku 好奇的事"), "p")).toStrictEqual([
+    expect(said(part(within, "Bigfish 好奇的事"), "p")).toStrictEqual([
       "念念不忘：test tides",
     ]);
   });
 
-  it("says how far along each question is, with what Pikku thinks so far", async () => {
+  it("says how far along each question is, with what Bigfish thinks so far", async () => {
     const within = await open(GROWN);
 
-    expect(listed(within, "Pikku 感到困惑的事")).toStrictEqual([
+    expect(listed(within, "Bigfish 感到困惑的事")).toStrictEqual([
       ["A leaning test question?", "有所倾向: A test view so far."],
       ["A carried test question?", "念念不忘"],
       ["A passing test question?", "问过一次"],
     ]);
   });
 
-  it("gives each thing Pikku has come to think with the question it began as", async () => {
+  it("gives each thing Bigfish has come to think with the question it began as", async () => {
     const within = await open(GROWN);
 
-    expect(listed(within, "Pikku 逐渐形成的看法")).toStrictEqual([
+    expect(listed(within, "Bigfish 逐渐形成的看法")).toStrictEqual([
       ["A settled test view.", "最初是：A settled test question?"],
     ]);
   });
 
-  it("does not show the persona Pikku began with", async () => {
+  it("does not show the persona Bigfish began with", async () => {
     const within = await open(GROWN);
 
     expect(within.textContent).not.toContain(GROWN.persona);
-    expect(within.textContent).toContain("这些都不是别人替 Pikku 写的。");
+    expect(within.textContent).toContain("这些都不是别人替 Bigfish 写的。");
   });
 });

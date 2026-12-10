@@ -1,8 +1,8 @@
 /**
  * How often one address may ask the world for anything. The world is one
- * Durable Object, which answers one thing at a time and gives Pikku's mind
+ * Durable Object, which answers one thing at a time and gives Bigfish's mind
  * its turns in between. Asking without end from one place would crowd out
- * everybody else, and Pikku, so the Worker counts before it asks the object
+ * everybody else, and Bigfish, so the Worker counts before it asks the object
  * anything, and turns away what is over the count.
  *
  * There are two counts: one of the requests that only read, and a far

@@ -3,44 +3,44 @@ import type { PlaceId } from "./map.ts";
 import type { WorldEventKind } from "./world.ts";
 
 /**
- * What the pages beside the map are sent: the diary, what Pikku remembers,
- * what Pikku has made, who Pikku is, and what visitors have left. Each is
+ * What the pages beside the map are sent: the diary, what Bigfish remembers,
+ * what Bigfish has made, who Bigfish is, and what visitors have left. Each is
  * asked for when its page is opened.
  */
 
 /**
- * Something a thought had Pikku start on: a thing to look up on the old
+ * Something a thought had Bigfish start on: a thing to look up on the old
  * computer, or a thing to make at the workbench.
  */
 export interface Errand {
   kind: "browse" | "make";
-  /** What it was, in Pikku's own words. */
+  /** What it was, in Bigfish's own words. */
   words: string;
 }
 
-/** One line of a day: a thought of Pikku's, or something that happened. */
+/** One line of a day: a thought of Bigfish's, or something that happened. */
 export interface DiaryEntry {
   at: number;
   kind: "thought" | WorldEventKind;
   text: string;
-  /** Where Pikku was when Pikku thought it. Null for something that happened. */
+  /** Where Bigfish was when Bigfish thought it. Null for something that happened. */
   place: string | null;
-  /** How Pikku felt then, from -1 to 1. Null for something that happened. */
+  /** How Bigfish felt then, from -1 to 1. Null for something that happened. */
   mood: number | null;
   /**
-   * The page it is about: the one read, for something Pikku read on the web,
-   * and the gallery, for something Pikku made.
+   * The page it is about: the one read, for something Bigfish read on the web,
+   * and the gallery, for something Bigfish made.
    */
   link: string | null;
   /**
-   * What the thought had Pikku sit down to look up, or set to work on. Null
+   * What the thought had Bigfish sit down to look up, or set to work on. Null
    * for a thought that led to neither, and for something that happened.
    */
   errand: Errand | null;
 }
 
 export interface DiaryPage {
-  /** The day of Pikku's life these lines are from. */
+  /** The day of Bigfish's life these lines are from. */
   day: number;
   /** The day it is now. */
   today: number;
@@ -48,56 +48,56 @@ export interface DiaryPage {
   entries: DiaryEntry[];
 }
 
-/** A line Pikku has added to who Pikku is, or to what Pikku knows. */
+/** A line Bigfish has added to who Bigfish is, or to what Bigfish knows. */
 export interface NoteView {
   text: string;
-  /** The day Pikku added it. */
+  /** The day Bigfish added it. */
   madeOn: number;
 }
 
-/** A question Pikku has asked and not settled, and how far along it is. */
+/** A question Bigfish has asked and not settled, and how far along it is. */
 export interface WonderView {
-  /** The question, as Pikku asked it. */
+  /** The question, as Bigfish asked it. */
   text: string;
   /**
    * Asked once, come back to on another day, or come to with a view that is
    * being tried against the days.
    */
   stage: "passing" | "carried" | "leaning";
-  /** What Pikku thinks about it so far, once Pikku thinks anything. */
+  /** What Bigfish thinks about it so far, once Bigfish thinks anything. */
   view: string | null;
-  /** The day Pikku first asked it. */
+  /** The day Bigfish first asked it. */
   askedOn: number;
 }
 
-/** Something Pikku has come to think, and the question it began as. */
+/** Something Bigfish has come to think, and the question it began as. */
 export interface SettledView {
   text: string;
   about: string;
-  /** The day Pikku came to think so. */
+  /** The day Bigfish came to think so. */
   heldSince: number;
 }
 
-/** Something Pikku has been curious about. */
+/** Something Bigfish has been curious about. */
 export interface CuriousView {
   /** A word or two. */
   subject: string;
-  /** Whether it is one Pikku keeps coming back to. */
+  /** Whether it is one Bigfish keeps coming back to. */
   lasting: boolean;
 }
 
 export interface BrainPage {
-  /** The persona Pikku began with, which never changes. */
+  /** The persona Bigfish began with, which never changes. */
   persona: string;
-  /** What Pikku has been curious about, the keenest today first. */
+  /** What Bigfish has been curious about, the keenest today first. */
   curious: CuriousView[];
-  /** How Pikku has changed since. */
+  /** How Bigfish has changed since. */
   traits: NoteView[];
-  /** What Pikku has worked out. */
+  /** What Bigfish has worked out. */
   skills: NoteView[];
-  /** What Pikku wonders about, the ones furthest along first. */
+  /** What Bigfish wonders about, the ones furthest along first. */
   wonders: WonderView[];
-  /** What Pikku has come to think. */
+  /** What Bigfish has come to think. */
   views: SettledView[];
 }
 
@@ -121,7 +121,7 @@ export interface MemoriesPage {
   memories: MemoryView[];
 }
 
-/** Something a visitor left that Pikku kept, as anyone may see it. */
+/** Something a visitor left that Bigfish kept, as anyone may see it. */
 export interface KeptGift {
   id: string;
   /** The name the visitor goes by. */
@@ -131,9 +131,9 @@ export interface KeptGift {
   note: string | null;
   /** What a picture shows, in a line. Null for a note. */
   caption: string | null;
-  /** Where Pikku found it. */
+  /** Where Bigfish found it. */
   place: PlaceId;
-  /** The day of Pikku's life it was found on. */
+  /** The day of Bigfish's life it was found on. */
   day: number;
   at: number;
 }
@@ -143,7 +143,7 @@ export interface GiftsPage {
   open: boolean;
   /** The public key for the check that a visitor is a person, when open. */
   siteKey: string | null;
-  /** How many gifts are in the letterbox, for Pikku to take out. */
+  /** How many gifts are in the letterbox, for Bigfish to take out. */
   waiting: number;
   /** Newest first. */
   kept: KeptGift[];
@@ -160,7 +160,7 @@ export interface OwnGift {
   place: PlaceId | null;
   /** When it was left, in real time. */
   leftAt: number;
-  /** What became of it, once Pikku has come across it. Null until then. */
+  /** What became of it, once Bigfish has come across it. Null until then. */
   fate: GiftFate | null;
 }
 
@@ -190,14 +190,14 @@ export type GiftAnswer =
   | { ok: true; gift: OwnGift }
   | { ok: false; why: GiftRefusal };
 
-/** One thing Pikku made at the workbench, as it is shown to anyone. */
+/** One thing Bigfish made at the workbench, as it is shown to anyone. */
 export interface MadeThing {
   id: number;
-  /** What Pikku called it. */
+  /** What Bigfish called it. */
   title: string;
   /** One line saying what its picture shows. */
   shows: string;
-  /** What Pikku set out to make, in Pikku's own words. */
+  /** What Bigfish set out to make, in Bigfish's own words. */
   what: string;
   /** How big its picture is, in pixels. */
   width: number;
@@ -208,8 +208,8 @@ export interface MadeThing {
 }
 
 export interface GalleryPage {
-  /** The latest things Pikku made, newest first. */
+  /** The latest things Bigfish made, newest first. */
   things: MadeThing[];
-  /** How many things Pikku has made in all, which may be more than those. */
+  /** How many things Bigfish has made in all, which may be more than those. */
   total: number;
 }

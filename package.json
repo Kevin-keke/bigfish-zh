@@ -2,7 +2,7 @@
   "name": "pikku",
   "version": "1.0.5",
   "private": true,
-  "description": "Pikku is an autonomous capybara: an always-on AI creature living in a small simulated world.",
+  "description": "Bigfish is an autonomous whale girl: an always-on AI creature living on a small simulated island.",
   "license": "MIT",
   "type": "module",
   "scripts": {

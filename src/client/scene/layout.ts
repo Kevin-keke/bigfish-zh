@@ -8,8 +8,8 @@ import { BED, METRES_PER_UNIT, PATCH, POOL, onJetty } from "./island.ts";
 
 /**
  * Where things stand on the island, on the world's flat map: the buildings,
- * and the spot Pikku steps over to for each thing Pikku does. The world only
- * knows which place Pikku is at; this is the staging on top of it.
+ * and the spot Bigfish steps over to for each thing Bigfish does. The world only
+ * knows which place Bigfish is at; this is the staging on top of it.
  */
 
 export interface Building {
@@ -127,7 +127,7 @@ const fromParasol = (out: number): Point => ({
   y: PARASOL.at.y + Math.sin(PARASOL.towards) * out,
 });
 
-/** The middle of the towel under the parasol, where Pikku sits at the Cove. */
+/** The middle of the towel under the parasol, where Bigfish sits at the Cove. */
 export const TOWEL_AT: Point = fromParasol(TOWEL_OUT);
 
 /** The post with the flag on it, up at the Lookout. */
@@ -152,9 +152,9 @@ export const FERRY_LINE_UP: Point = onJetty(226, -17);
 export const PAPER_BOAT_AT: Point = onJetty(38, 27);
 
 export interface Stand {
-  /** Where Pikku stands. */
+  /** Where Bigfish stands. */
   at: Point;
-  /** What Pikku looks at from there. */
+  /** What Bigfish looks at from there. */
   facing: Point;
 }
 
@@ -174,7 +174,7 @@ const reaching = (
 });
 
 /**
- * The tarp pitched over Pikku's bed in the Hollow, as the ground it covers.
+ * The tarp pitched over Bigfish's bed in the Hollow, as the ground it covers.
  * Its high side, the front, looks south, and it reaches further that way
  * than the bed does: there is dry ground to sit on in front of the cushion.
  * It stops short of the track on its east side.
@@ -225,11 +225,11 @@ export const COMPUTER_AT: Point = fromBuilding(CAFE, 3, CAFE.width / 2 + 5);
 
 /**
  * The fire at the Leafy Patch, with a pot hung over it. It is straight
- * ahead of Pikku at the spot Pikku eats from, a few steps into the leaves.
+ * ahead of Bigfish at the spot Bigfish eats from, a few steps into the leaves.
  */
 export const HEARTH_AT: Point = { x: 379, y: 195 };
 
-/** The workbench in the Shed, which Pikku stands at the end of. */
+/** The workbench in the Shed, which Bigfish stands at the end of. */
 export const BENCH_AT: Point = fromBuilding(SHED, 2, 6.5);
 
 const SHED_SPOT: Stand = {
@@ -238,19 +238,19 @@ const SHED_SPOT: Stand = {
 };
 
 /**
- * Where Pikku lies on the bed. Pikku's nose reaches further forward than the
+ * Where Bigfish lies on the bed. Bigfish's nose reaches further forward than the
  * rump does back, so the spot is a little short of the cushion's middle, and
- * it is the whole of Pikku that lies in the middle of it.
+ * it is the whole of Bigfish that lies in the middle of it.
  */
 const BED_SPOT: Stand = {
   at: { x: BED_AT.x - 1.1, y: BED_AT.y },
   facing: PLACES.hollow,
 };
 
-/** Where Pikku stands to eat: a few steps into the leaves, with the fire beyond. */
+/** Where Bigfish stands to eat: a few steps into the leaves, with the fire beyond. */
 const EAT_SPOT: Stand = { at: { x: 386, y: 207 }, facing: PATCH };
 
-/** How far ahead of its feet Pikku's nose comes down to eat, in metres. */
+/** How far ahead of its feet Bigfish's nose comes down to eat, in metres. */
 const NOSE_DOWN = 0.74;
 
 /** A point so far from where something stands, towards what it faces. */
@@ -265,12 +265,12 @@ const aheadOf = ({ at, facing }: Stand, metres: number): Point => {
 };
 
 /**
- * Pikku's bowl: on the ground just where Pikku's nose comes down at the
- * spot Pikku eats from, so that it is the bowl Pikku eats out of.
+ * Bigfish's bowl: on the ground just where Bigfish's nose comes down at the
+ * spot Bigfish eats from, so that it is the bowl Bigfish eats out of.
  */
 export const BOWL_AT: Point = aheadOf(EAT_SPOT, NOSE_DOWN);
 
-/** The spot each thing Pikku does happens at, where it is not the place. */
+/** The spot each thing Bigfish does happens at, where it is not the place. */
 export const SPOTS: Readonly<Partial<Record<ActivityKind, Stand>>> = {
   browsing: {
     at: fromBuilding(CAFE, 3, CAFE.width / 2 + 12),
@@ -292,7 +292,7 @@ export const SPOTS: Readonly<Partial<Record<ActivityKind, Stand>>> = {
 };
 
 /**
- * What Pikku looks at when standing at a place with nothing in particular
+ * What Bigfish looks at when standing at a place with nothing in particular
  * to do: the thing the place is for.
  */
 export const OUTLOOK: Readonly<Record<PlaceId, Point>> = {
@@ -312,11 +312,11 @@ export interface Seat extends Stand {
   covered: boolean;
 }
 
-/** How far from the middle of the Cafe's table Pikku sits, in map units. */
+/** How far from the middle of the Cafe's table Bigfish sits, in map units. */
 const AT_TABLE = 4.75;
 
 /**
- * Where Pikku sits down at each place with nothing in particular to do. Five
+ * Where Bigfish sits down at each place with nothing in particular to do. Five
  * of them have something overhead, and the other three are out in the open.
  */
 export const SEATS: Readonly<Record<PlaceId, Seat>> = {
@@ -341,7 +341,7 @@ export const SEATS: Readonly<Record<PlaceId, Seat>> = {
   // On the planks of the jetty, between two of its posts, looking out to sea.
   jetty: { at: onJetty(39, -3), covered: false, facing: onJetty(200, -3) },
   // Under the shelter, looking out of it, and far enough in front of its
-  // bench that Pikku's rump, which is 0.73 m behind it, is clear of the seat.
+  // bench that Bigfish's rump, which is 0.73 m behind it, is clear of the seat.
   lookout: {
     at: fromBuilding(SHELTER, 2.75, 0),
     covered: true,
@@ -368,7 +368,7 @@ export interface Haunt {
   at: Point;
   /** How far from the middle they stray, in map units. */
   reach: number;
-  /** Where Pikku sits to watch them. */
+  /** Where Bigfish sits to watch them. */
   from: Point;
 }
 
@@ -421,7 +421,7 @@ const withTide = (point: Point, tide: number): Point => ({
 });
 
 /**
- * Where Pikku paddles at the Cove: as deep in the water wherever the tide
+ * Where Bigfish paddles at the Cove: as deep in the water wherever the tide
  * has it. `tide` is how high the sea stands, from -1 to 1.
  */
 const paddlingAt = (spot: Stand, tide: number): Stand =>
@@ -452,7 +452,7 @@ export const hauntAt = (place: PlaceId, tide = 0): Haunt | undefined => {
 const SAT_WITHIN = 3;
 
 /**
- * The haunt Pikku is sat watching from a point on the map, if any. `tide`
+ * The haunt Bigfish is sat watching from a point on the map, if any. `tide`
  * is how high the sea stands, from -1 to 1.
  */
 export const hauntWatchedFrom = (
@@ -474,8 +474,8 @@ export const hauntWatchedFrom = (
 };
 
 /**
- * What Pikku comes in out of the rain to do, where the place's seat has
- * something over it: the things with nothing to keep Pikku out in the open.
+ * What Bigfish comes in out of the rain to do, where the place's seat has
+ * something over it: the things with nothing to keep Bigfish out in the open.
  */
 const UNDER_COVER: ReadonlySet<ActivityKind> = new Set([
   "gaze",
@@ -484,7 +484,7 @@ const UNDER_COVER: ReadonlySet<ActivityKind> = new Set([
 ]);
 
 /**
- * Where Pikku sits out of the rain to do a thing at a place, or null where
+ * Where Bigfish sits out of the rain to do a thing at a place, or null where
  * there is nothing overhead or the thing cannot be done sat down.
  */
 export const shelterFor = (kind: ActivityKind, place: PlaceId): Seat | null => {
@@ -494,8 +494,8 @@ export const shelterFor = (kind: ActivityKind, place: PlaceId): Seat | null => {
 };
 
 /**
- * The spot Pikku steps over to for a thing done at a place, or null where
- * it is done at the place itself. Pikku waits sat down at the place's seat.
+ * The spot Bigfish steps over to for a thing done at a place, or null where
+ * it is done at the place itself. Bigfish waits sat down at the place's seat.
  * `tide` is how high the sea stands, from -1 to 1: what is done at the
  * water's edge follows it up and down the sand.
  */
@@ -532,11 +532,11 @@ export const standFor = (
 export const ROCK_POOLS_AT: Point = { x: 327, y: 589 };
 
 /**
- * What Pikku looks at from each landmark. The world says where Pikku
+ * What Bigfish looks at from each landmark. The world says where Bigfish
  * stands at one; this is the thing itself, a step or two off.
  */
 const LANDMARK_FACES: Readonly<Record<LandmarkId, Point>> = {
-  // Out to sea, with the bench at Pikku's back.
+  // Out to sea, with the bench at Bigfish's back.
   bench: { x: 932, y: 601 },
   // The boat, pulled up on the sand.
   boat: { x: 246, y: 548 },
@@ -552,7 +552,7 @@ const LANDMARK_FACES: Readonly<Record<LandmarkId, Point>> = {
   wall: { x: 298, y: 261 },
 };
 
-/** Where Pikku stands at each landmark, and what Pikku looks at from there. */
+/** Where Bigfish stands at each landmark, and what Bigfish looks at from there. */
 export const LANDMARK_STANDS: Readonly<Record<LandmarkId, Stand>> = {
   bench: { at: LANDMARKS.bench, facing: LANDMARK_FACES.bench },
   boat: { at: LANDMARKS.boat, facing: LANDMARK_FACES.boat },
@@ -573,7 +573,7 @@ const partWay = (from: Point, to: Point, share: number): Point => ({
 });
 
 /**
- * Where a wander that goes nowhere in particular takes Pikku from each
+ * Where a wander that goes nowhere in particular takes Bigfish from each
  * place: part of the way towards its landmark for most, and to the washing
  * line, the stacked barrels and the stores on the shore for the rest.
  */
@@ -605,7 +605,7 @@ export const WANDERS: Readonly<Record<PlaceId, Stand>> = {
   },
 };
 
-/** Every spot Pikku steps over to, for whatever it is. */
+/** Every spot Bigfish steps over to, for whatever it is. */
 export const STANDS: readonly Stand[] = [
   ...Object.values(SPOTS),
   ...PLACE_IDS.flatMap((place) => standFor("watching", place) ?? []),
@@ -614,7 +614,7 @@ export const STANDS: readonly Stand[] = [
   ...PLACE_IDS.map((place) => WANDERS[place]),
 ];
 
-/** How far a point is from the nearest spot Pikku steps over to. */
+/** How far a point is from the nearest spot Bigfish steps over to. */
 export const offStands = (point: Point): number => {
   let least = Number.POSITIVE_INFINITY;
 

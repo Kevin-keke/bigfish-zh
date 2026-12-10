@@ -1,6 +1,6 @@
 /**
  * For `bun run spike:worker` only: runs the Agents API test inside the local
- * Workers runtime. It is not part of Pikku and is never deployed.
+ * Workers runtime. It is not part of Bigfish and is never deployed.
  */
 {
   "$schema": "node_modules/wrangler/config-schema.json",

@@ -3,7 +3,7 @@ import { MADE_MAX_BYTES, MADE_MAX_SIDE } from "../world/made.ts";
 
 /**
  * Pictures, made safe to keep. A picture from a visitor has to be a JPEG, and
- * a picture of something Pikku made has to be a PNG. Each one is read from
+ * a picture of something Bigfish made has to be a PNG. Each one is read from
  * end to end, and everything in it that is not needed to show the picture is
  * left out: where and when it was taken or made, and with what, comments, any
  * small copy of the picture tucked inside it, and anything tacked on after

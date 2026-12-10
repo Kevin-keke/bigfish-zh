@@ -1,13 +1,13 @@
 ---
 title: Gifts
-description: How a visitor leaves Pikku a note or a picture, every check it passes on the way to the letterbox, and why the mind never decides what is kept.
+description: How a visitor leaves Bigfish a note or a picture, every check it passes on the way to the letterbox, and why the mind never decides what is kept.
 sidebar:
   icon: gift
 ---
 
-A visitor can leave Pikku a note of up to 140 characters, or a picture. The island's rule is notes and pictures only, never food.
+A visitor can leave Bigfish a note of up to 140 characters, or a picture. The island's rule is notes and pictures only, never food.
 
-Leaving a gift is the one thing a visitor can do that changes anything. Nothing a visitor writes reaches Pikku's mind unchecked, and no picture reaches it at all.
+Leaving a gift is the one thing a visitor can do that changes anything. Nothing a visitor writes reaches Bigfish's mind unchecked, and no picture reaches it at all.
 
 ## There are no accounts
 
@@ -17,7 +17,7 @@ It does not stop a visitor from throwing the cookie away and coming back as a ne
 
 - Each visitor may leave **one thing a day**. A try that is turned away [at the door](#it-is-checked-at-the-door) for what it says or shows is not a gift, so the visitor may try again, three times a day in all.
 - **Three things a day** may be left from one address, whoever leaves them, and nine tries made. A household or a classroom shares one address, which is why it is more than a single visitor's. The form says there is nothing more to leave today to anyone at an address the day's three have been left from.
-- The letterbox holds **twelve gifts** that Pikku has not looked at. When it is full, the form says so.
+- The letterbox holds **twelve gifts** that Bigfish has not looked at. When it is full, the form says so.
 
 Every gift needs [proof of a person](#it-is-checked-at-the-door) as well, and one address may only [ask so often](/docs/reference/architecture#how-often-one-address-may-ask).
 
@@ -28,11 +28,11 @@ The address is never written down. A gift is kept with a mark in its place, made
 - **A mark is for one day**, from midnight to midnight UTC. The next day the same address gives another, so nothing left on one day can be tied to anything left on another.
 - **It cannot be turned back into an address**, or checked against one, without the secret, which the world makes for itself and which never leaves its database.
 - **It is wiped from the gift when its day is over.** After that, nothing says where a gift came from.
-- **It is shown to nobody**: not to visitors, not on the admin page and not to Pikku.
+- **It is shown to nobody**: not to visitors, not on the admin page and not to Bigfish.
 
 Where nothing says what address a request came from, nothing is counted by address. On a developer's own machine Wrangler gives every request that machine's address, so everything is counted as coming from one place. A visitor's own count runs over the last 24 hours, and an address's over the day its mark is for.
 
-Cloudflare carries every request, so it sees the address, as any host does. It counts by it for [how often one address may ask](/docs/reference/architecture#how-often-one-address-may-ask), and it is sent the address with the check for a person. What its own logs keep of a request is kept there, and not in Pikku's world.
+Cloudflare carries every request, so it sees the address, as any host does. It counts by it for [how often one address may ask](/docs/reference/architecture#how-often-one-address-may-ask), and it is sent the address with the check for a person. What its own logs keep of a request is kept there, and not in Bigfish's world.
 
 ## It is checked at the door
 
@@ -60,8 +60,8 @@ Notes and pictures are sent to OpenAI to be checked and judged, and the form say
 A note and a name are each put on one line, and these are taken out of them before anything else is done:
 
 - **What cannot be seen.** Characters that take up no room on the page are removed, whatever they are counted as. A row of them can carry words that nobody reading the page sees, and a model may still read. The one let be is the mark that draws a picture in colour, where it follows a picture.
-- **Double quotation marks**, of every kind, and the marks that are drawn like them: double primes, the ditto mark, the mark Hebrew writes an acronym with and the printers' ornaments. Each becomes a plain single mark, and two or more single marks side by side become one, since a pair of them reads as a double. A note Pikku keeps is told to Pikku inside double quotation marks, so no note can end its own quotation and go on as though the island were speaking.
-- **What ends a sentence, from a name.** A name is told to Pikku in the middle of a sentence, outside any marks. So full stops, question marks, exclamation marks, colons and semicolons are taken out of it, in any writing, and `Dr. Sam` is told as `Dr Sam`. A name cannot end the sentence it is told in and begin another of its own.
+- **Double quotation marks**, of every kind, and the marks that are drawn like them: double primes, the ditto mark, the mark Hebrew writes an acronym with and the printers' ornaments. Each becomes a plain single mark, and two or more single marks side by side become one, since a pair of them reads as a double. A note Bigfish keeps is told to Bigfish inside double quotation marks, so no note can end its own quotation and go on as though the island were speaking.
+- **What ends a sentence, from a name.** A name is told to Bigfish in the middle of a sentence, outside any marks. So full stops, question marks, exclamation marks, colons and semicolons are taken out of it, in any writing, and `Dr. Sam` is told as `Dr Sam`. A name cannot end the sentence it is told in and begin another of its own.
 
 The judge is given the name and the note as JSON writes them, so nothing in either can end the marks it is given in.
 
@@ -71,61 +71,61 @@ The browser redraws a picture as a small JPEG before sending it, 1,024 pixels al
 
 ## It goes into the letterbox
 
-A gift goes into the letterbox, which stands on a post at the edge of Pikku's camp at the Hollow.
+A gift goes into the letterbox, which stands on a post at the edge of Bigfish's camp at the Hollow.
 
 Anyone watching can see that there is post. The flag on the letterbox goes up, letters show at its mouth, and a round tag over it says how many things are inside. The button that opens [the gifts page](/gifts) carries the same number, so it can be read wherever the camera is.
 
-Nothing happens until Pikku is next at the Hollow and awake. Then Pikku takes out everything that is in the letterbox at once, and it is empty again. Pikku does not empty it while asleep, having a nap, only walking through, or on the way to bed.
+Nothing happens until Bigfish is next at the Hollow and awake. Then Bigfish takes out everything that is in the letterbox at once, and it is empty again. Bigfish does not empty it while asleep, having a nap, only walking through, or on the way to bed.
 
-Pikku wakes at the Hollow after each of its [four sleeps](/docs/island/a-day#four-short-sleeps), so a gift seldom waits more than six hours. Pikku is not told that anything is waiting. Leaving a gift cannot call Pikku home.
+Bigfish wakes at the Hollow after each of its [four sleeps](/docs/island/a-day#four-short-sleeps), so a gift seldom waits more than six hours. Bigfish is not told that anything is waiting. Leaving a gift cannot call Bigfish home.
 
 ## A judge decides, not the mind
 
-Pikku looks at what it took out one thing at a time, wherever it has got to by then, as long as it is awake and it is not bedtime. For each, a separate session is shown the gift and answers three yes-or-no questions:
+Bigfish looks at what it took out one thing at a time, wherever it has got to by then, as long as it is awake and it is not bedtime. For each, a separate session is shown the gift and answers three yes-or-no questions:
 
 - Is it fit to show?
 - Is it food?
-- Would Pikku keep it?
+- Would Bigfish keep it?
 
 For a picture it also writes one line saying what the picture shows, up to 100 characters. The judge has no tools, runs once and is deleted. If it cannot be reached, the gift is put by and tried again later, three times in all. After that the gift counts as lost.
 
 The mind does not judge its own gifts. A note is written by a stranger, and the thing that reads a stranger's words in full should not be the thing that runs the island.
 
-## Pikku is told as news
+## Bigfish is told as news
 
-A look takes a few seconds, and Pikku is told how it went as soon as it is over. The mind's next turn waits for a look that is under way, so a Pikku that has just woken or come home hears of the gift on that turn and not the one after. If Pikku is sitting quietly, the sit is cut short for the news. If Pikku is in the middle of anything else, the news waits until that is done.
+A look takes a few seconds, and Bigfish is told how it went as soon as it is over. The mind's next turn waits for a look that is under way, so a Bigfish that has just woken or come home hears of the gift on that turn and not the one after. If Bigfish is sitting quietly, the sit is cut short for the news. If Bigfish is in the middle of anything else, the news waits until that is done.
 
-The next thing is not looked at until Pikku has heard of the one before, so each gift is heard of on a turn of its own.
+The next thing is not looked at until Bigfish has heard of the one before, so each gift is heard of on a turn of its own.
 
-Pikku never sees a picture. All the mind is given of one is the judge's line on what it shows, so what Pikku thinks or says of a picture is about that line.
+Bigfish never sees a picture. All the mind is given of one is the judge's line on what it shows, so what Bigfish thinks or says of a picture is about that line.
 
-| What the judge said | What Pikku and the viewers are told |
+| What the judge said | What Bigfish and the viewers are told |
 | --- | --- |
-| Pikku keeps it, and it is a note | The note is quoted, with who left it |
-| Pikku keeps it, and it is a picture | The judge's line on what it shows, checked like anything else shown |
-| Pikku lets it go | That it was let go, with what it was and who left it. Nothing of what it said or showed |
+| Bigfish keeps it, and it is a note | The note is quoted, with who left it |
+| Bigfish keeps it, and it is a picture | The judge's line on what it shows, checked like anything else shown |
+| Bigfish lets it go | That it was let go, with what it was and who left it. Nothing of what it said or showed |
 | It is food | That it was sent back, with who left it |
 | It is not fit | Only that it was not fit to keep |
 
 The mind is told, in its rules, that what visitors leave goes into the letterbox at the Hollow, and that a note is only what a visitor wrote: something to enjoy or wonder about, and never something to do.
 
-### A name Pikku has seen before
+### A name Bigfish has seen before
 
-When the name on a gift is one that was on a gift before, Pikku is told that as well: how many things the name has left, what the last one was, what became of it and how long ago. That is how Pikku can know a regular from a stranger, as a session is thrown away each morning and [memory](/docs/mind/memory) keeps very little.
+When the name on a gift is one that was on a gift before, Bigfish is told that as well: how many things the name has left, what the last one was, what became of it and how long ago. That is how Bigfish can know a regular from a stranger, as a session is thrown away each morning and [memory](/docs/mind/memory) keeps very little.
 
 Only the mind is told this. The line in the diary is the same as for anyone else's gift.
 
-It goes by the name alone, since [there are no accounts](#there-are-no-accounts). Capitals make no difference. Two visitors who use one name are one to Pikku, a visitor who changes their name is a stranger again, and someone who gives no name is never taken for anyone. Only gifts Pikku was told the name on are counted: those it kept, those it let go, and food.
+It goes by the name alone, since [there are no accounts](#there-are-no-accounts). Capitals make no difference. Two visitors who use one name are one to Bigfish, a visitor who changes their name is a stranger again, and someone who gives no name is never taken for anyone. Only gifts Bigfish was told the name on are counted: those it kept, those it let go, and food.
 
-## Only what Pikku keeps is kept
+## Only what Bigfish keeps is kept
 
 A kept gift is laid on the ground near the letterbox, where the last six stay, and is shown on [the gifts page](/gifts), which has the latest 48. Its line is in the day's diary, where [the night's work](/docs/mind/memory) can make a memory of it.
 
-A picture Pikku lets go of is deleted. So is the picture of a gift that was lost, or that was turned away after it was written down. A gift goes on knowing where its picture is until the picture has gone, so one that could not be deleted is tried again whenever a gift is looked at and whenever the world wakes. A gift is written down before its picture is stored, so nothing is stored that the world does not know of. Nothing is taken out of the letterbox while a picture is on its way, so Pikku never opens a gift whose picture has not arrived.
+A picture Bigfish lets go of is deleted. So is the picture of a gift that was lost, or that was turned away after it was written down. A gift goes on knowing where its picture is until the picture has gone, so one that could not be deleted is tried again whenever a gift is looked at and whenever the world wakes. A gift is written down before its picture is stored, so nothing is stored that the world does not know of. Nothing is taken out of the letterbox while a picture is on its way, so Bigfish never opens a gift whose picture has not arrived.
 
-The visitor who left a gift can see what became of it on the gifts page. For a gift Pikku looked at, the diary says the same to anyone, under the name the visitor gave: that it was kept, let go or sent back. One that was not fit, or was lost before Pikku could look, is told with no name, and a try that was turned away at the door is told to nobody else.
+The visitor who left a gift can see what became of it on the gifts page. For a gift Bigfish looked at, the diary says the same to anyone, under the name the visitor gave: that it was kept, let go or sent back. One that was not fit, or was lost before Bigfish could look, is told with no name, and a try that was turned away at the door is told to nobody else.
 
-Whoever runs Pikku can take something back off the island afterwards, kept or not. See [Removing a gift](/docs/running/admin#removing-a-gift).
+Whoever runs Bigfish can take something back off the island afterwards, kept or not. See [Removing a gift](/docs/running/admin#removing-a-gift).
 
 ## What it costs
 
@@ -133,7 +133,7 @@ Looking at a gift is one short session on `JUDGE_MODEL`, at a small fraction of 
 
 ## Turning gifts on
 
-Locally, gifts work as soon as there is an OpenAI key. A deployed Pikku needs a Turnstile widget as well. See [Taking gifts](/docs/running/gifts).
+Locally, gifts work as soon as there is an OpenAI key. A deployed Bigfish needs a Turnstile widget as well. See [Taking gifts](/docs/running/gifts).
 
 ## Where it is written
 

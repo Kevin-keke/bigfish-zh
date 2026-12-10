@@ -235,7 +235,7 @@ export const LeaveForm = ({ siteKey, onLeft }: LeaveFormProps) => {
           type="text"
         />
         <p className={HINT}>
-          会显示在 Pikku 留下的每样东西旁边。留空就是「
+          会显示在 Bigfish 留下的每样东西旁边。留空就是「
           {NO_NAME}」。
         </p>
       </div>
@@ -289,7 +289,7 @@ export const LeaveForm = ({ siteKey, onLeft }: LeaveFormProps) => {
       )}
       <PersonCheck key={round} onToken={setToken} siteKey={siteKey} />
       <p className={HINT}>
-        纸条和图片会先发送给 OpenAI 检查，然后 Pikku 才能看到。Pikku
+        纸条和图片会先发送给 OpenAI 检查，然后 Bigfish 才能看到。Bigfish
         放走的图片会被删除。本站只保留一个
         cookie，用来统计你今天留下了几件东西。
       </p>

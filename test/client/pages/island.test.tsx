@@ -36,20 +36,20 @@ import { MORNING, doing, found, worldAt } from "./world.ts";
 /** A little longer than a thought takes to fade once it is no longer up. */
 const FADED = 340;
 
-const LOOKING = "Looking for Pikku…";
+const LOOKING = "Looking for Bigfish…";
 const LOST = "Lost touch with the island. Trying again.";
 const TROUBLE = "This page could not be shown just now. Try again.";
 
 /** The ways to things on the page, as a visitor would pick them out. */
-const MENU = 'nav[aria-label="更多关于 Pikku"]';
+const MENU = 'nav[aria-label="更多关于 Bigfish"]';
 const SWITCH = 'button[aria-label="只看小岛"]';
-const CODE = 'a[aria-label="Pikku 的 GitHub，在新标签页打开"]';
+const CODE = 'a[aria-label="Bigfish 的 GitHub，在新标签页打开"]';
 const NOTE = '[aria-labelledby="welcome-title"]';
 const PAGE = "dialog";
 
 /** What each page of the almanac is called at its head. */
 const NAMES: Readonly<Record<PanelId, string>> = {
-  brain: "Pikku 是谁",
+  brain: "Bigfish 是谁",
   diary: "日记",
   gallery: "画廊",
   gifts: "礼物",
@@ -62,10 +62,10 @@ const WAYS = PANELS.map(({ id, label }) => [label, id] as const);
 /** The island's page, which is loaded once the stand-ins are there. */
 let Island: typeof IslandPage;
 
-/** The world most of the tests show: Pikku pottering about at home. */
+/** The world most of the tests show: Bigfish pottering about at home. */
 const world = worldAt(MORNING);
 
-/** The same with Pikku asleep, and twenty minutes of the sleep to go. */
+/** The same with Bigfish asleep, and twenty minutes of the sleep to go. */
 const asleep = doing(world, {
   endsAt: MORNING + 20 * MINUTE,
   kind: "sleeping",
@@ -90,7 +90,7 @@ const scene = (): Handed => {
   return last;
 };
 
-/** The words in each bubble the scene was last handed to hold over Pikku. */
+/** The words in each bubble the scene was last handed to hold over Bigfish. */
 const bubblesOver = async (): Promise<string[]> => {
   const over = await draw(scene().overhead);
 
@@ -116,7 +116,7 @@ const visit = async (
 const beenBefore = async (): Promise<void> => {
   const on = await draw(<Island opened={null} />);
   await found(world);
-  await press(find("button", "去看 Pikku"));
+  await press(find("button", "去看 Bigfish"));
   await draw(null, on);
   handed.length = 0;
 };
@@ -177,8 +177,8 @@ afterEach(() => {
   }
 });
 
-describe("the island before Pikku is found", () => {
-  it("says it is looking for Pikku until the world and its clock arrive", async () => {
+describe("the island before Bigfish is found", () => {
+  it("says it is looking for Bigfish until the world and its clock arrive", async () => {
     await open();
     const looking = seek("output", LOOKING);
     const drawn = handed.length;
@@ -201,10 +201,10 @@ describe("the island before Pikku is found", () => {
   });
 });
 
-describe("the island with Pikku on it", () => {
+describe("the island with Bigfish on it", () => {
   beforeEach(beenBefore);
 
-  it("hands the scene the world, the island's clock and the place Pikku is at", async () => {
+  it("hands the scene the world, the island's clock and the place Bigfish is at", async () => {
     await visit(world);
     const { activePlace, covered, getNow, overhead, state, whole } = scene();
     const now = getNow();
@@ -232,7 +232,7 @@ describe("the island with Pikku on it", () => {
     expect(seek("p", describeDoing(walking.creature.activity))).not.toBeNull();
   });
 
-  it("lays the time, the weather and what Pikku is doing along the top", async () => {
+  it("lays the time, the weather and what Bigfish is doing along the top", async () => {
     const weather = describeWeather(weatherAt(MORNING, world.seed));
     await visit(world);
 
@@ -258,7 +258,7 @@ describe("the island with Pikku on it", () => {
     ).toStrictEqual(["心情", "精力"]);
   });
 
-  it("has the scene hold up what Pikku is thinking, and under it what Pikku said", async () => {
+  it("has the scene hold up what Bigfish is thinking, and under it what Bigfish said", async () => {
     await visit({
       ...world,
       said: { at: MORNING, text: "A test word." },
@@ -271,13 +271,13 @@ describe("the island with Pikku on it", () => {
     ]);
   });
 
-  it("holds up what Pikku said on a turn with no thought", async () => {
+  it("holds up what Bigfish said on a turn with no thought", async () => {
     await visit({ ...world, said: { at: MORNING, text: "A test word." } });
 
     expect(await bubblesOver()).toStrictEqual(["“A test word.”"]);
   });
 
-  it("takes a thought down once Pikku has finished what it was about", async () => {
+  it("takes a thought down once Bigfish has finished what it was about", async () => {
     const finished = doing(
       { ...world, thought: "A test thought." },
       {
@@ -335,13 +335,13 @@ describe("the note for a first visit", () => {
   it("is shown to someone who has not been before, where the switch in the corner goes", async () => {
     await visit(world);
 
-    expect(wordsOf(find(`${NOTE} h2`))).toBe("这就是 Pikku");
+    expect(wordsOf(find(`${NOTE} h2`))).toBe("这就是 Bigfish");
     expect(seek(SWITCH)).toBeNull();
   });
 
-  it("is put away by Watch Pikku, and the switch takes its place", async () => {
+  it("is put away by Watch Bigfish, and the switch takes its place", async () => {
     await visit(world);
-    await press(find("button", "去看 Pikku"));
+    await press(find("button", "去看 Bigfish"));
 
     expect(seek(NOTE)).toBeNull();
     expect(seek(SWITCH)).not.toBeNull();
@@ -366,7 +366,7 @@ describe("the note for a first visit", () => {
     expect(seek(NOTE)).not.toBeNull();
   });
 
-  it("is not shown on a narrow screen, where it would cover Pikku", async () => {
+  it("is not shown on a narrow screen, where it would cover Bigfish", async () => {
     narrow();
     await visit(world);
     await press(find(SWITCH));
@@ -426,7 +426,7 @@ describe("a page of the almanac", () => {
     expect(asked.map(pathOf)).toStrictEqual(["/api/memories"]);
   });
 
-  it("has Pikku's portrait stamped beside the name of the one on who Pikku is, and of no other", async () => {
+  it("has Bigfish's portrait stamped beside the name of the one on who Bigfish is, and of no other", async () => {
     await visit(world, "brain");
     const stamp = find(`${PAGE} header img`).getAttribute("src");
     await pressWay("日记");
@@ -435,7 +435,7 @@ describe("a page of the almanac", () => {
     expect(seek(`${PAGE} header img`)).toBeNull();
   });
 
-  it("has the picture moved over, to keep Pikku out from behind it", async () => {
+  it("has the picture moved over, to keep Bigfish out from behind it", async () => {
     await visit(world);
     const alone = scene().covered;
     await pressWay("画廊");
@@ -493,7 +493,7 @@ describe("a page of the almanac", () => {
     expect(location.pathname).toBe("/diary");
   });
 
-  it("is the diary when the slip under a sleeping Pikku is pressed, and the slip then says only when Pikku wakes", async () => {
+  it("is the diary when the slip under a sleeping Bigfish is pressed, and the slip then says only when Bigfish wakes", async () => {
     const waking = describeWaking(asleep.creature.activity, MORNING) ?? "";
     await visit(asleep);
     const slip = seek("p", `${waking}. 读今天的日记`);
@@ -550,7 +550,7 @@ describe("the switch in the bottom corner", () => {
     expect(find(SWITCH).getAttribute("aria-pressed")).toBe("false");
   });
 
-  it("leaves the island, what Pikku is thinking and the word that touch is lost", async () => {
+  it("leaves the island, what Bigfish is thinking and the word that touch is lost", async () => {
     await visit({ ...world, thought: "A test thought." });
     await closeLine();
     await press(find(SWITCH));

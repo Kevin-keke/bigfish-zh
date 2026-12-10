@@ -38,7 +38,7 @@ import { weatherAt } from "../../world/weather.ts";
 import type { World, WorldEvent } from "../../world/world.ts";
 
 /**
- * What the mind is shown at the start of a turn: how Pikku is, where Pikku is,
+ * What the mind is shown at the start of a turn: how Bigfish is, where Bigfish is,
  * what can be done from here, and what has happened since the last look.
  */
 export interface Observation {
@@ -49,16 +49,16 @@ export interface Observation {
   clock: string;
   phase: DayPhase;
   weather: Weather;
-  /** How the tide is, where Pikku is near enough to the sea to see it. */
+  /** How the tide is, where Bigfish is near enough to the sea to see it. */
   tide: TideState | null;
   /**
-   * A landmark near by that the sea covers, once Pikku has come across it:
+   * A landmark near by that the sea covers, once Bigfish has come across it:
    * how long it stays out of the water, which is 0 while it is under it.
    */
   tidal: { landmark: LandmarkId; drySeconds: number } | null;
   secondsUntilBedtime: number;
   place: PlaceId;
-  /** The landmark Pikku is out at, off the track from the place, if any. */
+  /** The landmark Bigfish is out at, off the track from the place, if any. */
   landmark: LandmarkId | null;
   activity: ActivityKind;
   needs: Needs;
@@ -68,45 +68,45 @@ export interface Observation {
   use: { kind: UseKind; serves: NeedId; readyInSeconds: number };
   /** How long until looking around this place would turn up anything new. */
   lookReadyInSeconds: number;
-  /** How long until Pikku can sit down for another long think. */
+  /** How long until Bigfish can sit down for another long think. */
   thinkReadyInSeconds: number;
   /**
-   * A question of Pikku's own that this moment brings back to mind, with
-   * what Pikku has come to think about it, if anything. Memory fills it in.
+   * A question of Bigfish's own that this moment brings back to mind, with
+   * what Bigfish has come to think about it, if anything. Memory fills it in.
    */
   wondering: { text: string; view: string | null } | null;
-  /** The questions Pikku carries, for a session that has not heard them. */
+  /** The questions Bigfish carries, for a session that has not heard them. */
   wonders: string[];
-  /** The animals that live beside this place, if any, and when they will sit for Pikku again. */
+  /** The animals that live beside this place, if any, and when they will sit for Bigfish again. */
   animals: { kind: AnimalKind; readyInSeconds: number } | null;
-  /** The old computer, if Pikku is where it is, and when it can be used. */
+  /** The old computer, if Bigfish is where it is, and when it can be used. */
   computer: { readyInSeconds: number } | null;
   /**
-   * What there is to do on X, on the phone Pikku carries, if Pikku has a
+   * What there is to do on X, on the phone Bigfish carries, if Bigfish has a
    * name there. The world knows nothing of X, so the server fills it in.
    */
   x: {
-    /** How many more posts of its own Pikku may write today. */
+    /** How many more posts of its own Bigfish may write today. */
     postsLeft: number;
-    /** How long until Pikku may write another. */
+    /** How long until Bigfish may write another. */
     postReadyInSeconds: number;
-    /** How many more answers Pikku may give today. */
+    /** How many more answers Bigfish may give today. */
     repliesLeft: number;
-    /** Who has written to Pikku and not been answered, oldest first. */
+    /** Who has written to Bigfish and not been answered, oldest first. */
     waiting: { from: string; text: string }[];
   } | null;
-  /** The workbench, if Pikku is where it is, and when it can be used. */
+  /** The workbench, if Bigfish is where it is, and when it can be used. */
   workbench: { readyInSeconds: number } | null;
   /**
    * A wander off the track from this place: when one can next be had, and
-   * the landmark it leads to, where there is one that Pikku has found. Null
+   * the landmark it leads to, where there is one that Bigfish has found. Null
    * out at a landmark, where there is no further to go.
    */
   wander: {
     readyInSeconds: number;
     to: { landmark: LandmarkId; walkSeconds: number } | null;
   } | null;
-  /** Every landmark Pikku has come across, in the order they were found. */
+  /** Every landmark Bigfish has come across, in the order they were found. */
   found: LandmarkId[];
   /**
    * Every other place, with how long the walk there takes. Out at a
@@ -117,17 +117,17 @@ export interface Observation {
   news: WorldEvent[];
   /** Memories that what is going on brings to mind. */
   recalled: string[];
-  /** What Pikku remembers best, for a mind that is starting afresh. */
+  /** What Bigfish remembers best, for a mind that is starting afresh. */
   known: string[];
-  /** What Pikku has been curious about lately, keenest first. */
+  /** What Bigfish has been curious about lately, keenest first. */
   curious: string[];
-  /** What Pikku keeps coming back to, for a mind that is starting afresh. */
+  /** What Bigfish keeps coming back to, for a mind that is starting afresh. */
   lasting: string[];
-  /** What the last few things Pikku made are called, newest first. */
+  /** What the last few things Bigfish made are called, newest first. */
   made: string[];
   /**
-   * What the thing Pikku made today is called, if today's thing is made.
-   * It is told wherever Pikku is, and memory fills it in.
+   * What the thing Bigfish made today is called, if today's thing is made.
+   * It is told wherever Bigfish is, and memory fills it in.
    */
   madeToday: string | null;
 }
@@ -149,13 +149,13 @@ export type Remembered = Pick<Observation, "recalled" | "known"> &
 
 const toSeconds = (ms: number): number => Math.max(0, Math.ceil(ms / SECOND));
 
-/** A walk along a route, setting out from a landmark if Pikku is at one. */
+/** A walk along a route, setting out from a landmark if Bigfish is at one. */
 const walkBack = (
   route: readonly PlaceId[],
   leaving: LandmarkId | undefined
 ): Walk => (leaving === undefined ? { route } : { leaving, route });
 
-/** How the tide is, if Pikku is near enough to the sea to see it. */
+/** How the tide is, if Bigfish is near enough to the sea to see it. */
 const tideSeenBy = (world: World, at: number): TideState | null => {
   const { landmark, placeId } = world.creature.activity;
 
@@ -168,7 +168,7 @@ const tideSeenBy = (world: World, at: number): TideState | null => {
   return tide === null ? null : tide.state;
 };
 
-/** What is near by that the sea covers and Pikku knows of, if anything. */
+/** What is near by that the sea covers and Bigfish knows of, if anything. */
 const tidalNear = (world: World, at: number): Observation["tidal"] => {
   const known = landmarksNear(world.creature.activity.placeId).find(
     (id) => isTidal(id) && world.found.includes(id)
@@ -184,8 +184,8 @@ const tidalNear = (world: World, at: number): Observation["tidal"] => {
 
 /**
  * What a wander from here would be. Only a turn about the ground waits for
- * the one before it: a wander that leads out to a landmark, one Pikku knows
- * or one Pikku is about to come across, sets off whenever it is asked for,
+ * the one before it: a wander that leads out to a landmark, one Bigfish knows
+ * or one Bigfish is about to come across, sets off whenever it is asked for,
  * and is said to be ready.
  */
 const wanderFrom = (
@@ -206,7 +206,7 @@ const wanderFrom = (
 
   return {
     readyInSeconds: 0,
-    // What Pikku has not come across is not named before it is found.
+    // What Bigfish has not come across is not named before it is found.
     to: lead.finding
       ? null
       : {

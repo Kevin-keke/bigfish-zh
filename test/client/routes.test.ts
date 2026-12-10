@@ -88,18 +88,18 @@ describe("the docs", () => {
   });
 });
 
-describe("the way to support Pikku", () => {
+describe("the way to support Bigfish", () => {
   it("is somewhere else, and no page or panel of the viewer", () => {
     expect(SUPPORT.href).toBe("https://github.com/sponsors/haydenbleasel");
-    expect(SUPPORT.label).toBe("支持 Pikku");
+    expect(SUPPORT.label).toBe("支持 Bigfish");
     expect(pageFor(new URL(SUPPORT.href).pathname)).toBeNull();
   });
 });
 
-describe("the way to Pikku's code", () => {
+describe("the way to Bigfish's code", () => {
   it("is somewhere else, and no page or panel of the viewer", () => {
     expect(CODE.href).toBe("https://github.com/haydenbleasel/pikku");
-    expect(CODE.label).toBe("Pikku 的 GitHub");
+    expect(CODE.label).toBe("Bigfish 的 GitHub");
     expect(pageFor(new URL(CODE.href).pathname)).toBeNull();
   });
 });

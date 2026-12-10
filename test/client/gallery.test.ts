@@ -14,9 +14,9 @@ const KITE: MadeThing = {
   width: 800,
 };
 
-describe("the words beside something Pikku made", () => {
-  it("say what Pikku set out to make, and not which day it was", () => {
-    expect(describeMade(KITE)).toBe("Pikku 想做「a kite out of leaves」。");
+describe("the words beside something Bigfish made", () => {
+  it("say what Bigfish set out to make, and not which day it was", () => {
+    expect(describeMade(KITE)).toBe("Bigfish 想做「a kite out of leaves」。");
   });
 
   it("count the things in plain words", () => {

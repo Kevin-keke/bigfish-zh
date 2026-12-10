@@ -4,8 +4,8 @@ import { hang } from "../../../src/client/scene/overhead.ts";
 
 const BUBBLE = { across: 1000, height: 60, taken: 64, width: 200 };
 
-describe("hanging a thought over Pikku", () => {
-  it("hangs it straight over Pikku when there is room", () => {
+describe("hanging a thought over Bigfish", () => {
+  it("hangs it straight over Bigfish when there is room", () => {
     expect(hang({ ...BUBBLE, x: 500, y: 300 })).toStrictEqual({
       left: 500,
       tail: 0,
@@ -13,7 +13,7 @@ describe("hanging a thought over Pikku", () => {
     });
   });
 
-  it("keeps it on the page at either side, with its tail still on Pikku", () => {
+  it("keeps it on the page at either side, with its tail still on Bigfish", () => {
     const left = hang({ ...BUBBLE, x: 40, y: 300 });
     const right = hang({ ...BUBBLE, x: 980, y: 300 });
 
@@ -23,7 +23,7 @@ describe("hanging a thought over Pikku", () => {
     expect(right.tail).toBe(72);
   });
 
-  it("keeps its tail on it when Pikku is off the page altogether", () => {
+  it("keeps its tail on it when Bigfish is off the page altogether", () => {
     const hung = hang({ ...BUBBLE, x: -400, y: 300 });
 
     expect(hung.left).toBe(112);

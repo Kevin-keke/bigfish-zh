@@ -17,9 +17,9 @@ import { NO_PROGRAMS } from "../mind/session-mind.ts";
 import { clip } from "../text.ts";
 
 /**
- * What happens when Pikku looks something up on the old computer. A session
+ * What happens when Bigfish looks something up on the old computer. A session
  * of its own searches the web and reads, and gives back a few short lines
- * about one page. Nothing from the web ever reaches Pikku's mind as it was
+ * about one page. Nothing from the web ever reaches Bigfish's mind as it was
  * written: only those lines do, cut to length and checked.
  */
 
@@ -27,7 +27,7 @@ import { clip } from "../text.ts";
 export const READING_MAX = { address: 200, summary: 240, title: 80 };
 const SUBJECTS_MAX = 3;
 
-export const READER_INSTRUCTIONS = `You look things up on the web for Pikku, a big fat fish who lives alone on a small island. Pikku is sitting at an old computer and wants to know about one thing. Search for it, choose the one page a curious big fat fish would most enjoy, and answer with four things.
+export const READER_INSTRUCTIONS = `You look things up on the web for Bigfish, a big fat fish who lives alone on a small island. Bigfish is sitting at an old computer and wants to know about one thing. Search for it, choose the one page a curious big fat fish would most enjoy, and answer with four things.
 
 title: the page's own title, shortened if it is long, under ${READING_MAX.title} characters.
 url: the page's address, exactly as it is.
@@ -49,7 +49,7 @@ export const READING_SCHEMA: Schema = {
   type: "object",
 };
 
-/** One page Pikku read, as it is kept and shown. */
+/** One page Bigfish read, as it is kept and shown. */
 export interface Reading {
   title: string;
   url: string;
@@ -59,7 +59,7 @@ export interface Reading {
   subjects: string[];
 }
 
-/** What Pikku asked to look up, as it is sent on and shown. */
+/** What Bigfish asked to look up, as it is sent on and shown. */
 export const tidyTopic = (text: string): string => clip(text, TOPIC_MAX_LENGTH);
 
 const TRACKING = /^utm_/u;
@@ -169,7 +169,7 @@ export const parseReading = (text: string): Parsed<Reading | null> => {
 };
 
 /**
- * Checks a reading as Pikku's own words are checked. One whose title or
+ * Checks a reading as Bigfish's own words are checked. One whose title or
  * summary fails is not kept at all, and a subject that fails is left out.
  */
 export const fitReading = async (
@@ -230,7 +230,7 @@ export const createReader =
         tools: [{ context_size: "low", type: "web_search" }, NO_PROGRAMS],
       },
       client: options.client,
-      input: `Pikku wants to know about: ${tidyTopic(topic)}`,
+      input: `Bigfish wants to know about: ${tidyTopic(topic)}`,
       limitCents: LOOK_LIMIT_CENTS,
       log: options.log,
       metadata: { purpose: "pikku-reader", world: options.world },

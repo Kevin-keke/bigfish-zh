@@ -1,21 +1,21 @@
 ---
 title: The mind and what it costs
-description: Giving Pikku a real mind, which model does which job, what each costs, and the limits that keep the bill small.
+description: Giving Bigfish a real mind, which model does which job, what each costs, and the limits that keep the bill small.
 sidebar:
   icon: coins
 ---
 
-With a DeepSeek or OpenAI key, Pikku thinks with a model. This costs money, though not much: at the real pace, a few tens of cents a day, and more of that goes on what Pikku reads on the web than on its thinking.
+With a DeepSeek or OpenAI key, Bigfish thinks with a model. This costs money, though not much: at the real pace, a few tens of cents a day, and more of that goes on what Bigfish reads on the web than on its thinking.
 
-## Giving Pikku a mind
+## Giving Bigfish a mind
 
-By default Pikku's mind talks to DeepSeek's Chat Completions API, in Chinese as 大肥鱼. Locally, put a DeepSeek key in `.dev.vars`:
+By default Bigfish's mind talks to DeepSeek's Chat Completions API, in Chinese as 大肥鱼. Locally, put a DeepSeek key in `.dev.vars`:
 
 ```sh title=".dev.vars"
 DEEPSEEK_API_KEY=sk-...
 ```
 
-To use OpenAI's Agents API instead, put `OPENAI_API_KEY=sk-...` there and leave the DeepSeek key out. For a deployed Pikku, set whichever key you use as a secret. See [Deploying](/docs/running/deploying).
+To use OpenAI's Agents API instead, put `OPENAI_API_KEY=sk-...` there and leave the DeepSeek key out. For a deployed Bigfish, set whichever key you use as a secret. See [Deploying](/docs/running/deploying).
 
 Without a key, or with `MIND_MODEL=none`, the [stand-in](/docs/mind/turns#the-stand-in) runs in its place and everything costs nothing. The tests never use the key.
 
@@ -25,10 +25,10 @@ Each job has its own setting in `wrangler.jsonc`, so each can be given a model t
 
 | Setting | The job | Default | How often | About what it costs |
 | --- | --- | --- | --- | --- |
-| `MIND_MODEL` | [Pikku's turns](/docs/mind/turns) | `deepseek-flash` | A few hundred times a day | Under ten cents a day in all |
+| `MIND_MODEL` | [Bigfish's turns](/docs/mind/turns) | `deepseek-flash` | A few hundred times a day | Under ten cents a day in all |
 | `SLEEP_MODEL` | [Going over the day](/docs/mind/memory) | `deepseek-flash` | Once a day | One call on the day's diary |
 | `READER_MODEL` | [Reading the web](/docs/mind/web) | `deepseek-flash` | Twenty times a day at most | A cent or two a look |
-| `JUDGE_MODEL` | [Judging a gift](/docs/mind/gifts), and what is written to Pikku on [X](/docs/mind/x) | `deepseek-flash` | Once for each gift Pikku finds, and for each thing taken in from X: two hundred a day at the very most | A small fraction of a cent |
+| `JUDGE_MODEL` | [Judging a gift](/docs/mind/gifts), and what is written to Bigfish on [X](/docs/mind/x) | `deepseek-flash` | Once for each gift Bigfish finds, and for each thing taken in from X: two hundred a day at the very most | A small fraction of a cent |
 | `MAKER_MODEL` | [Making a thing](/docs/mind/making) | `deepseek-flash` | Once a day at most | Well under a cent |
 
 The DeepSeek prices in `src/server/mind/cost.ts` are approximate, converted from its published yuan prices. On the OpenAI path, going over the day can afford a stronger model, as it runs once a day, and the judge has to be a model that can see pictures. Its maker pays about three cents a call for the hosted container; DeepSeek has no such container, so its picture is drawn here from the flat pieces it describes.
@@ -37,7 +37,7 @@ Neither DeepSeek's moderation nor OpenAI's moderation endpoint adds to the figur
 
 ## Where the mind's figure comes from
 
-Before the mind was built, a script [measured the Agents API](/docs/reference/agents-api) by rehearsing real turns. It put 5,000 turns on `gpt-6-luna` at about a dollar. Pikku now lives in real time, is up for twenty-two hours of the day and takes a few hundred turns in it, so the mind comes to under ten cents a day.
+Before the mind was built, a script [measured the Agents API](/docs/reference/agents-api) by rehearsing real turns. It put 5,000 turns on `gpt-6-luna` at about a dollar. Bigfish now lives in real time, is up for twenty-two hours of the day and takes a few hundred turns in it, so the mind comes to under ten cents a day.
 
 Two whole days were rehearsed on the real mind in December 2026, with [four short sleeps](/docs/island/a-day#four-short-sleeps) in each. A day came to about 23 cents: 8 for the mind's 270 turns, 14 for nine or ten look-ups on the old computer, and a cent and a half for going over the day. The rehearsal's turns came seconds apart, so every one was read from the prompt cache. A real day's turns are minutes apart and some of them miss it, so a real day costs more than that.
 
@@ -48,22 +48,22 @@ Two things would change that:
 
 ## What keeps the bill small
 
-- **A daily limit.** `DAILY_BUDGET_DOLLARS` is the most that may be spent in a day, and is 10 by default. Once it is reached Pikku goes to bed and sleeps until the first waking after the next day of spending begins, at midnight UTC.
+- **A daily limit.** `DAILY_BUDGET_DOLLARS` is the most that may be spent in a day, and is 10 by default. Once it is reached Bigfish goes to bed and sleeps until the first waking after the next day of spending begins, at midnight UTC.
 - **A limit on every session.** Each session carries a spending limit that the API itself enforces, from five cents for judging a gift to a dollar for a day of turns.
 - **A slower pace when the cache stops helping.** See [The loop](/docs/mind/loop#spending-has-a-ceiling).
-- **A pause.** From [the admin page](/docs/running/admin), Pikku can be put to bed until resumed. Nothing that costs money is started while Pikku is paused.
+- **A pause.** From [the admin page](/docs/running/admin), Bigfish can be put to bed until resumed. Nothing that costs money is started while Bigfish is paused.
 
 The admin page shows what has been spent each day, by job, and in total.
 
 ## X is paid for apart
 
-A Pikku with [a name on X](/docs/mind/x) pays X as well, for each post it writes and each one it reads, from credit bought at X. With the limits Pikku keeps to, that is about a dollar and a quarter a day at the very most, nearly all of it for answers on a day when a hundred people get one. See [what X costs](/docs/running/x#what-it-costs).
+A Bigfish with [a name on X](/docs/mind/x) pays X as well, for each post it writes and each one it reads, from credit bought at X. With the limits Bigfish keeps to, that is about a dollar and a quarter a day at the very most, nearly all of it for answers on a day when a hundred people get one. See [what X costs](/docs/running/x#what-it-costs).
 
-None of it is counted in the daily limit or shown on the admin page, which know only what OpenAI is paid. What is counted is the judge's look at each thing written to Pikku there: a small fraction of a cent, with the gifts.
+None of it is counted in the daily limit or shown on the admin page, which know only what OpenAI is paid. What is counted is the judge's look at each thing written to Bigfish there: a small fraction of a cent, with the gifts.
 
 ## The docs' assistant
 
-These docs have an assistant, which answers a reader's questions from the pages. It uses the same key as the mind, and it is the site's and not Pikku's: a question goes to the model that answers it and nowhere else, and never reaches the island.
+These docs have an assistant, which answers a reader's questions from the pages. It uses the same key as the mind, and it is the site's and not Bigfish's: a question goes to the model that answers it and nowhere else, and never reaches the island.
 
 - **It runs on `gpt-6-luna`,** set under `ai.assistant` in `blume.config.ts`. The model searches the docs and reads a page or two before it answers, which comes to a fraction of a cent a question.
 - **It is not counted in the daily limit.** `DAILY_BUDGET_DOLLARS` is the world's, and the admin page shows nothing of what the assistant spends.
@@ -74,7 +74,7 @@ Without a key the assistant answers that it is not configured, and the rest of t
 
 ## Using another model
 
-What a turn costs is worked out from the tokens it used and a table of prices in `src/server/mind/cost.ts`. A model that is not in that table has no known price, so Pikku will not run on it: with `MIND_MODEL` set to a model the table does not have, the stand-in runs and the Worker logs why.
+What a turn costs is worked out from the tokens it used and a table of prices in `src/server/mind/cost.ts`. A model that is not in that table has no known price, so Bigfish will not run on it: with `MIND_MODEL` set to a model the table does not have, the stand-in runs and the Worker logs why.
 
 To use another model, add its prices to the table, in US dollars per million tokens, and then name it in `wrangler.jsonc`.
 

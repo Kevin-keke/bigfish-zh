@@ -22,7 +22,7 @@ const ORIGIN = "http://pikku.test";
 /** Longer than the walk from the Hollow to the Shed. */
 const WALK_MS = 5 * MINUTE;
 
-/** Longer than a thing takes to make, in Pikku's time. */
+/** Longer than a thing takes to make, in Bigfish's time. */
 const MAKING_MS = 31 * MINUTE;
 
 /** A real moment, and how long after one look the next may be. */
@@ -100,7 +100,7 @@ const kiteMaker = (seen: Observation[]): Mind => ({
 });
 
 /**
- * Starts a world, walks Pikku to the Shed the next morning and sets Pikku to
+ * Starts a world, walks Bigfish to the Shed the next morning and sets Bigfish to
  * work. It answers with the world time at which the making began.
  */
 const setToWork = async (
@@ -168,9 +168,9 @@ const flaky = (asked: Asked): Maker => {
 };
 
 const NOT_MADE =
-  "Pikku tried to make a kite out of leaves at the workbench in 棚屋, but it would not come together.";
+  "Bigfish tried to make a kite out of leaves at the workbench in 棚屋, but it would not come together.";
 
-describe("something Pikku makes", () => {
+describe("something Bigfish makes", () => {
   it("is started, looked in on until it is over, and told as news", async () => {
     const seen: Observation[] = [];
     const asked = newAsked();
@@ -193,7 +193,7 @@ describe("something Pikku makes", () => {
         ];
 
         const hidden = agent.madePicture(1);
-        // Pikku is still at the workbench, so nothing is said of it yet.
+        // Bigfish is still at the workbench, so nothing is said of it yet.
         const early = agent.tellMakes(at + 10 * MINUTE);
         const stored = await env.PICTURES.head("made/1.png");
         const told = agent.tellMakes(at + MAKING_MS);
@@ -245,11 +245,11 @@ describe("something Pikku makes", () => {
       },
     ]);
     expect(result.news).toContain(
-      "Pikku made “Leaf Kite” at the workbench in 棚屋. A kite of green leaves on a string."
+      "Bigfish made “Leaf Kite” at the workbench in 棚屋. A kite of green leaves on a string."
     );
   });
 
-  it("is in the gallery, with its picture, and Pikku is reminded of it", async () => {
+  it("is in the gallery, with its picture, and Bigfish is reminded of it", async () => {
     const seen: Observation[] = [];
 
     const result = await runInDurableObject(
@@ -324,7 +324,7 @@ describe("something Pikku makes", () => {
 });
 
 describe("something that does not come together", () => {
-  it("is told to Pikku as that, and still counted in what was spent", async () => {
+  it("is told to Bigfish as that, and still counted in what was spent", async () => {
     const seen: Observation[] = [];
     const asked = newAsked();
 
@@ -374,7 +374,7 @@ describe("something that does not come together", () => {
     expect(result.stored).toBeNull();
   });
 
-  it("is told to Pikku as that when it could not even be started", async () => {
+  it("is told to Bigfish as that when it could not even be started", async () => {
     const seen: Observation[] = [];
     const asked = newAsked();
 

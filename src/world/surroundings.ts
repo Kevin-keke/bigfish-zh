@@ -17,7 +17,7 @@ import type { Bees, Berries, Gourds, Oranges } from "./year.ts";
 import { yearAt } from "./year.ts";
 
 /**
- * What there is to see from where Pikku stands. The mind is told where it
+ * What there is to see from where Bigfish stands. The mind is told where it
  * is and what can be done there, and nothing of what the place looks like.
  * Having a look round tells it: the things that stand there, how
  * the light is, what the weather has left and what the animals are up to.
@@ -26,7 +26,7 @@ import { yearAt } from "./year.ts";
  *
  * All of it is worked out from the place, the time and the world's seed, so
  * it is true of the island as anyone watching sees it. These are plain
- * statements of what is there. What Pikku makes of them is Pikku's own.
+ * statements of what is there. What Bigfish makes of them is Bigfish's own.
  */
 
 /**
@@ -377,7 +377,7 @@ const ONE = /^(?:an?|the) /u;
 
 /**
  * Everything that stands somewhere, as one sentence. A look tells all of it
- * every time: told only some, Pikku takes what is left out to have gone.
+ * every time: told only some, Bigfish takes what is left out to have gone.
  */
 const standingSeen = (standing: readonly string[]): string => {
   // The sentence agrees with the first thing in it.
@@ -444,7 +444,7 @@ const beesSeen = (at: number, seed: number): string => {
 };
 
 /**
- * What is in flower or in fruit where Pikku is, at this time of the year:
+ * What is in flower or in fruit where Bigfish is, at this time of the year:
  * the orange trees out at the orchard, the bees out at the hives, and the
  * bushes and the bed at the Leafy Patch. Nowhere else keeps the year.
  */
@@ -469,7 +469,7 @@ const yearSeen = (from: Outlook, at: number, seed: number): string | null => {
 };
 
 /**
- * What Pikku sees on having a look round, at a place or out at a landmark:
+ * What Bigfish sees on having a look round, at a place or out at a landmark:
  * everything that stands there, and how the sea, the year, the sky and the
  * animals are. It goes by when the look began, so the same look is always
  * told the same way, and a look at another hour or in other weather is told
@@ -492,7 +492,7 @@ export const lookAround = (from: Outlook, at: number, seed: number): string =>
     .join(" ");
 
 /**
- * What Pikku takes in on a wander round a place that goes nowhere in
+ * What Bigfish takes in on a wander round a place that goes nowhere in
  * particular: some of what stands there, and how the day is.
  */
 export const lookAbout = (place: PlaceId, at: number, seed: number): string =>

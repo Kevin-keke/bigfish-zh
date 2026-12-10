@@ -12,7 +12,7 @@ import {
 } from "./palette.ts";
 
 /**
- * The letterbox at the Hollow, where everything a visitor leaves for Pikku
+ * The letterbox at the Hollow, where everything a visitor leaves for Bigfish
  * goes: a tin box with a round top, on a post. With something in it the flag
  * is up, the door hangs open and letters show at its mouth. Empty, the flag
  * is down and the door is shut.

@@ -1,6 +1,7 @@
 import type {
   AdminGifts,
   AdminPage,
+  Configured,
   GiftRemoval,
   HappeningAnswer,
   LookBack,
@@ -10,7 +11,8 @@ import type {
 import { ADMIN_GIFTS_MOST, ADMIN_GIFTS_SHOWN } from "../world/admin.ts";
 import { accessFor } from "./admin.ts";
 import { isNumber, isText, readRecord } from "./json.ts";
-import type { Json } from "./json.ts";
+import type { Json, JsonObject } from "./json.ts";
+import type { SettingsAsked } from "./settings.ts";
 
 /**
  * The requests an admin makes, from the admin page or from the command
@@ -18,11 +20,12 @@ import type { Json } from "./json.ts";
  * is there at all until a secret is set.
  */
 
-/** The part of Pikku's world these requests use. */
+/** The part of Bigfish's world these requests use. */
 export interface AdminWorld {
   readAdmin: () => Promise<AdminPage | null>;
   pause: () => Promise<AdminPage | null>;
   resume: () => Promise<AdminPage | null>;
+  configure: (asked: SettingsAsked) => Promise<Configured>;
   placeEvent: (text: string) => Promise<HappeningAnswer>;
   listGifts: (limit: number) => Promise<AdminGifts>;
   removeGift: (id: string) => Promise<GiftRemoval>;
@@ -46,16 +49,27 @@ const notFound = (): Response =>
 const shown = (page: AdminPage | null): Response =>
   page === null ? notFound() : Response.json(page, { headers: PRIVATE });
 
+/**
+ * A request's JSON, as fields to be taken one by one. A body may only be
+ * read once, so anything that takes more than one field from it has to ask
+ * for it here rather than field by field.
+ */
+const recordOf = async (request: Request): Promise<JsonObject | null> => {
+  try {
+    return readRecord(await request.text());
+  } catch {
+    return null;
+  }
+};
+
 /** One field of a request's JSON, if it has it. */
 const read = async (
   request: Request,
   field: string
 ): Promise<Json | undefined> => {
-  try {
-    return readRecord(await request.text())?.[field];
-  } catch {
-    return undefined;
-  }
+  const record = await recordOf(request);
+
+  return record?.[field];
 };
 
 /** One field of a request's JSON, if it has it and it is text. */
@@ -94,8 +108,8 @@ const REMOVAL_STATUS = { refused: 409, removed: 409, unknown: 404 } as const;
 const UNTOLD_STATUS = { off: 409, unsent: 502 } as const;
 
 /**
- * Why Pikku will not read back over what was written before a sign-in, as
- * a status: the hours asked for are no good, or Pikku is not signed in.
+ * Why Bigfish will not read back over what was written before a sign-in, as
+ * a status: the hours asked for are no good, or Bigfish is not signed in.
  */
 const NO_LOOK_BACK_STATUS = { hours: 422, off: 409 } as const;
 
@@ -122,8 +136,15 @@ export const answerAdmin = async (
     });
   }
 
-  const world = await find();
+  return routeAdmin(await find(), request, path);
+};
 
+/** Answers a request under the admin path, for a world it is allowed to reach. */
+const routeAdmin = async (
+  world: AdminWorld,
+  request: Request,
+  path: string
+): Promise<Response> => {
   switch (`${request.method} ${path}`) {
     case `GET ${ADMIN_PATH}`: {
       return shown(await world.readAdmin());
@@ -135,6 +156,22 @@ export const answerAdmin = async (
 
     case `POST ${ADMIN_PATH}/resume`: {
       return shown(await world.resume());
+    }
+
+    case `POST ${ADMIN_PATH}/settings`: {
+      const asked = await recordOf(request);
+
+      const answer = await world.configure({
+        budget: asked?.budget,
+        clockScale: asked?.clockScale,
+      });
+
+      return answer.ok
+        ? shown(answer.page)
+        : Response.json(
+            { ok: false, why: answer.why },
+            { headers: PRIVATE, status: 422 }
+          );
     }
 
     case `POST ${ADMIN_PATH}/event`: {

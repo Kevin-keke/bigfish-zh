@@ -6,7 +6,7 @@ import type { Random, Sound } from "./samples.ts";
 
 /**
  * The two machines on the island, and the little noises they make: the
- * phone Pikku writes on, and the old computer at the Cafe. Like the rest of
+ * phone Bigfish writes on, and the old computer at the Cafe. Like the rest of
  * the island's sounds they are made here and not recorded. Each is a few
  * soft notes with quiet between them, the same every time, and starts and
  * ends on nothing so that it goes round without a join.
@@ -104,14 +104,14 @@ const bleep = (sheet: Float32Array, voice: Beeper, note: Bleep): void => {
 };
 
 /**
- * Pikku has no thumbs, and writes with a prod of the nose every so often.
+ * Bigfish has no thumbs, and writes with a prod of the nose every so often.
  * This is how often, in seconds, and it is the pace `scene/pikku.ts` has
  * the head come down at.
  */
 export const PROD_EVERY = 0.9;
 
 /**
- * What Pikku writes: the note each prod of the nose sounds, or null for a
+ * What Bigfish writes: the note each prod of the nose sounds, or null for a
  * prod that is thought about and not made.
  */
 export const PRODS: readonly (Key | null)[] = [
@@ -162,8 +162,8 @@ const PROD_STRAYS = 0.02;
 const SOFTEST_PROD = 0.75;
 
 /**
- * Pikku writing on the phone: a soft note for each prod of the nose, and
- * now and then the phone's own lower one after it. Pikku is in the middle
+ * Bigfish writing on the phone: a soft note for each prod of the nose, and
+ * now and then the phone's own lower one after it. Bigfish is in the middle
  * of the picture, so both ears hear the same.
  */
 export const phone = (random: Random): Sound => {
@@ -215,7 +215,7 @@ const TELLING = 0.2;
 const IN_A_RUN = 0.6;
 
 /**
- * What the old computer says while Pikku looks something up: a run of
+ * What the old computer says while Bigfish looks something up: a run of
  * quick notes as it works, a bleep or a bloop when it has something, and a
  * good few seconds of quiet between.
  */
@@ -254,7 +254,7 @@ export const COMPUTER_SECONDS = 21;
 const NOTE_STRAYS = 0.15;
 
 /**
- * The old computer at work. It is in front of Pikku, which is the middle of
+ * The old computer at work. It is in front of Bigfish, which is the middle of
  * the picture, so both ears hear the same.
  */
 export const computer = (random: Random): Sound => {

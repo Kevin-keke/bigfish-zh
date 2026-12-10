@@ -42,7 +42,7 @@ const doingOn = (turn: number) => {
   return { action: "make", what: "a kite out of leaves" };
 };
 
-/** A chat client that walks Pikku to the shed, then draws what it asks for. */
+/** A chat client that walks Bigfish to the shed, then draws what it asks for. */
 const pretendDeepSeek = () => {
   const prompts: string[] = [];
   let turns = 0;

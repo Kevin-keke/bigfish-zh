@@ -37,7 +37,7 @@ import type { Point } from "../../../src/world/map.ts";
 import { yearOf } from "../../../src/world/year.ts";
 
 /**
- * Where Pikku goes to look at a thing: out at a landmark, and on a wander
+ * Where Bigfish goes to look at a thing: out at a landmark, and on a wander
  * that goes nowhere in particular. The thing is in the picture there, as it
  * is meant to be.
  */
@@ -46,7 +46,7 @@ const LOOKS: readonly Stand[] = [
   ...Object.values(WANDERS),
 ];
 
-/** How near a thing is to where Pikku stands or looks, to be what is looked at. */
+/** How near a thing is to where Bigfish stands or looks, to be what is looked at. */
 const LOOKED_AT_WITHIN = 22;
 
 const apart = (one: Point, other: Point): number =>
@@ -60,7 +60,7 @@ const looksAt = (thing: Point): Stand[] =>
       LOOKED_AT_WITHIN
   );
 
-/** Whether a thing stands between the camera and Pikku at a look. */
+/** Whether a thing stands between the camera and Bigfish at a look. */
 const hides = (thing: Point, look: Stand): boolean => {
   const camera = cameraFor(look);
 
@@ -127,9 +127,9 @@ describe("the things set out on the island", () => {
     expect(indoors).toStrictEqual([]);
   });
 
-  it("leave the camera a clear sight of Pikku wherever Pikku stops", () => {
-    // The parasol at the Cove is what Pikku sits under there, so it is in
-    // the picture, but it has to be on the far side of Pikku.
+  it("leave the camera a clear sight of Bigfish wherever Bigfish stops", () => {
+    // The parasol at the Cove is what Bigfish sits under there, so it is in
+    // the picture, but it has to be on the far side of Bigfish.
     const blocking = THINGS.filter(
       (thing) =>
         thing !== PARASOL.at &&
@@ -144,16 +144,16 @@ describe("the things set out on the island", () => {
       PARASOL.at.y - camera.y
     );
 
-    const toPikku = Math.hypot(
+    const toBigfish = Math.hypot(
       SEATS.cove.at.x - camera.x,
       SEATS.cove.at.y - camera.y
     );
 
     expect(blocking).toStrictEqual([]);
-    expect(toParasol).toBeGreaterThan(toPikku);
+    expect(toParasol).toBeGreaterThan(toBigfish);
   });
 
-  it("are in the picture where Pikku goes to look at them, and not in the way", () => {
+  it("are in the picture where Bigfish goes to look at them, and not in the way", () => {
     const hiding = THINGS.filter((thing) =>
       looksAt(thing).some((look) => hides(thing, look))
     );

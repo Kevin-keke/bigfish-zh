@@ -1,23 +1,23 @@
 ---
 title: Reading the web
-description: How Pikku looks one thing up at the old computer, and why no text from a web page ever reaches the mind as it was written.
+description: How Bigfish looks one thing up at the old computer, and why no text from a web page ever reaches the mind as it was written.
 sidebar:
   icon: globe
 ---
 
-Pikku's mind never touches the web. It asks, and something else does the reading. What comes back is a few short lines about one page, cut to length and checked.
+Bigfish's mind never touches the web. It asks, and something else does the reading. What comes back is a few short lines about one page, cut to length and checked.
 
-This is the main way anything new gets into Pikku's head, so it is also the main way something unwanted could. The design is there to keep a web page from being able to tell Pikku what to do.
+This is the main way anything new gets into Bigfish's head, so it is also the main way something unwanted could. The design is there to keep a web page from being able to tell Bigfish what to do.
 
 ## Asking is an action like any other
 
 `browse` works only at the Cafe, where the old computer is. The mind says what it wants to know about in a few words, up to 80 characters.
 
-It takes five minutes of Pikku's time, and then the old computer needs an hour's rest, so Pikku reads twenty things a day at most. What Pikku asks for is checked like anything Pikku says before it is sent anywhere.
+It takes five minutes of Bigfish's time, and then the old computer needs an hour's rest, so Bigfish reads twenty things a day at most. What Bigfish asks for is checked like anything Bigfish says before it is sent anywhere.
 
 ## A separate session reads
 
-While Pikku sits at the computer, a session of its own does the looking. It has web search and nothing else. It runs once and is deleted.
+While Bigfish sits at the computer, a session of its own does the looking. It has web search and nothing else. It runs once and is deleted.
 
 It is asked to search, choose one page and answer with four things:
 
@@ -28,7 +28,7 @@ It is asked to search, choose one page and answer with four things:
 | A summary, in plain words | 240 characters |
 | Up to three subjects      | Two words each |
 
-If it finds nothing suitable, Pikku is told that nothing worth reading turned up. If it takes longer than thirty seconds or fails, Pikku is told that the old computer froze.
+If it finds nothing suitable, Bigfish is told that nothing worth reading turned up. If it takes longer than thirty seconds or fails, Bigfish is told that the old computer froze.
 
 ## Only short, plain lines come back
 
@@ -43,13 +43,13 @@ Text from a page never reaches the mind as it was written. The mind gets the rea
 
 ## It arrives as news
 
-When Pikku's five minutes are up, the mind hears what was found at its next turn, the same way it hears that a walk has ended. Viewers see the same line in the diary, with a link to the page.
+When Bigfish's five minutes are up, the mind hears what was found at its next turn, the same way it hears that a walk has ended. Viewers see the same line in the diary, with a link to the page.
 
-## Reading shapes what Pikku reads next
+## Reading shapes what Bigfish reads next
 
-The subjects of each page add to [the list of what Pikku is curious about](/docs/mind/memory#what-pikku-is-curious-about), which fades over days and is also fed by what Pikku thinks about, makes and is given. The three strongest are shown to the mind at the old computer as a nudge: "Lately you have been curious about".
+The subjects of each page add to [the list of what Bigfish is curious about](/docs/mind/memory#what-pikku-is-curious-about), which fades over days and is also fed by what Bigfish thinks about, makes and is given. The three strongest are shown to the mind at the old computer as a nudge: "Lately you have been curious about".
 
-What to look up is still Pikku's choice.
+What to look up is still Bigfish's choice.
 
 ## What it costs
 
@@ -57,4 +57,4 @@ Each look is one short session on `READER_MODEL` with one web search, at a cent 
 
 ## Where it is written
 
-`src/server/jobs/reader.ts` is the reading session and every check on what it returns. `src/server/memory/interests.ts` keeps what Pikku has been curious about.
+`src/server/jobs/reader.ts` is the reading session and every check on what it returns. `src/server/memory/interests.ts` keeps what Bigfish has been curious about.

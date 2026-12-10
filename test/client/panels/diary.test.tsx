@@ -24,7 +24,7 @@ import {
 import { comeRound, rounds, withRounds } from "./rounds.ts";
 
 /**
- * Nine in the morning on Pikku's clock, on a day in the middle of winter. A
+ * Nine in the morning on Bigfish's clock, on a day in the middle of winter. A
  * day on the island begins at six.
  */
 const NINE = dayStartAt(1_800_000_000_000) + 3 * HOUR;
@@ -32,7 +32,7 @@ const NINE = dayStartAt(1_800_000_000_000) + 3 * HOUR;
 /** A time that many minutes after nine. */
 const past = (minutes: number): number => NINE + minutes * MINUTE;
 
-/** Something Pikku thought at the Cove, with what Pikku did about it. */
+/** Something Bigfish thought at the Cove, with what Bigfish did about it. */
 const thought = (
   minutes: number,
   text: string,
@@ -178,7 +178,7 @@ describe("the diary's page", () => {
     ]);
   });
 
-  it("opens on today, at what Pikku thought", async () => {
+  it("opens on today, at what Bigfish thought", async () => {
     const within = await open();
 
     expect(asked.map(addressOf)).toStrictEqual(["/api/diary"]);
@@ -189,20 +189,20 @@ describe("the diary's page", () => {
 });
 
 describe("the thoughts of a day in the diary", () => {
-  it("are what Pikku thought, said, read and made, newest first", async () => {
+  it("are what Bigfish thought, said, read and made, newest first", async () => {
     const within = await open();
 
     expect(lines(within).map(([first]) => first)).toStrictEqual([
       "“A plain test thought.”",
       "A test of saying.",
-      "Pikku made “Test Boat” at the workbench in 棚屋. A test picture. 在画廊里看看",
+      "Bigfish made “Test Boat” at the workbench in 棚屋. A test picture. 在画廊里看看",
       "“A test thought on a boat.”",
       "A test of reading. 在 example.com 上阅读",
       "“A test thought on the tide.”",
     ]);
   });
 
-  it("give a thought with how Pikku felt and where Pikku was", async () => {
+  it("give a thought with how Bigfish felt and where Bigfish was", async () => {
     const within = await open();
 
     expect(lines(within)[0]).toStrictEqual([
@@ -211,7 +211,7 @@ describe("the thoughts of a day in the diary", () => {
     ]);
   });
 
-  it("say under a thought what it had Pikku look up or make", async () => {
+  it("say under a thought what it had Bigfish look up or make", async () => {
     const within = await open();
 
     expect(lines(within).map((line) => line[2])).toStrictEqual([
@@ -224,7 +224,7 @@ describe("the thoughts of a day in the diary", () => {
     ]);
   });
 
-  it("put the time on Pikku's clock beside each line", async () => {
+  it("put the time on Bigfish's clock beside each line", async () => {
     const within = await open();
     const [newest] = within.querySelectorAll("time");
 
@@ -239,7 +239,7 @@ describe("the thoughts of a day in the diary", () => {
     expect(newest?.dateTime).toBe(new Date(past(7)).toISOString());
   });
 
-  it("link what Pikku read to where it is, apart from this site", async () => {
+  it("link what Bigfish read to where it is, apart from this site", async () => {
     const within = await open();
     const link = lineSaying(within, "A test of reading.").querySelector("a");
 
@@ -251,7 +251,7 @@ describe("the thoughts of a day in the diary", () => {
     expect(link?.rel).toBe("noopener noreferrer nofollow");
   });
 
-  it("link what Pikku made to the gallery, on this site", async () => {
+  it("link what Bigfish made to the gallery, on this site", async () => {
     const within = await open();
     const link = lineSaying(within, "Test Boat").querySelector("a");
 
@@ -296,7 +296,7 @@ describe("the events of a day in the diary", () => {
       ["A test of a gift."],
       ["A test of saying."],
       [
-        "Pikku made “Test Boat” at the workbench in 棚屋. A test picture. 在画廊里看看",
+        "Bigfish made “Test Boat” at the workbench in 棚屋. A test picture. 在画廊里看看",
       ],
       ["A test of reading. 在 example.com 上阅读"],
       ["A test of arriving."],
@@ -313,7 +313,7 @@ describe("the events of a day in the diary", () => {
     expect(tabOpen(within)).toStrictEqual(["想法"]);
   });
 
-  it("carry a mark only where they came of an idea of Pikku's", async () => {
+  it("carry a mark only where they came of an idea of Bigfish's", async () => {
     const within = await open();
     await choose(within, "事件");
 
@@ -344,7 +344,7 @@ describe("what is written on X, in the diary", () => {
           [],
           [
             newsOfMention(
-              { handle: "sam", text: "A test of writing to Pikku." },
+              { handle: "sam", text: "A test of writing to Bigfish." },
               past(1)
             ),
             newsOfPost(
@@ -361,25 +361,25 @@ describe("what is written on X, in the diary", () => {
   it("is among the events, each with a mark, and a post with where to read it", async () => {
     const within = await open(ON_X);
     await choose(within, "事件");
-    const written = markOn(within, "wrote to Pikku");
+    const written = markOn(within, "wrote to Bigfish");
     const answered = markOn(within, "answered @sam");
 
     expect(lines(within)).toStrictEqual([
-      ["The phone could not send what Pikku wrote for X."],
-      ["Pikku answered @sam on X: “A test of answering.” 在 x.com 上阅读"],
-      ["@sam wrote to Pikku on X: “A test of writing to Pikku.”"],
+      ["The phone could not send what Bigfish wrote for X."],
+      ["Bigfish answered @sam on X: “A test of answering.” 在 x.com 上阅读"],
+      ["@sam wrote to Bigfish on X: “A test of writing to Bigfish.”"],
     ]);
     expect(written).not.toBeNull();
     expect(answered).not.toBeNull();
     expect(written).not.toBe(answered);
   });
 
-  it("has what Pikku wrote there among the thoughts, and not what was written to Pikku", async () => {
+  it("has what Bigfish wrote there among the thoughts, and not what was written to Bigfish", async () => {
     const within = await open(ON_X);
 
     expect(lines(within)).toStrictEqual([
-      ["The phone could not send what Pikku wrote for X."],
-      ["Pikku answered @sam on X: “A test of answering.” 在 x.com 上阅读"],
+      ["The phone could not send what Bigfish wrote for X."],
+      ["Bigfish answered @sam on X: “A test of answering.” 在 x.com 上阅读"],
     ]);
   });
 });

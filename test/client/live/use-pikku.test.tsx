@@ -2,7 +2,7 @@ import { afterEach, beforeAll, describe, expect, it, spyOn } from "bun:test";
 
 import type {
   Live,
-  usePikku as UsePikku,
+  useBigfish as UseBigfish,
 } from "../../../src/client/live/use-pikku.ts";
 import { toWorldTime } from "../../../src/world/clock.ts";
 import { CLOCK_MESSAGE, CREATURE_NAME } from "../../../src/world/viewer.ts";
@@ -42,14 +42,14 @@ const NOT_THE_CLOCK: readonly (readonly [string, string | ArrayBuffer])[] = [
 ];
 
 /** The hook, which is loaded once the stand-in for the connection is there. */
-let usePikku: typeof UsePikku;
+let useBigfish: typeof UseBigfish;
 
 /** What the hook gave each time the page was drawn, latest last. */
 const seen: Live[] = [];
 
 /** A page with nothing on it, which listens to the island. */
 const Watcher = (): null => {
-  seen.push(usePikku());
+  seen.push(useBigfish());
 
   return null;
 };
@@ -73,7 +73,7 @@ let device: ReturnType<typeof deviceClock> | undefined;
 withPage();
 
 beforeAll(async () => {
-  ({ usePikku } = await import("../../../src/client/live/use-pikku.ts"));
+  ({ useBigfish } = await import("../../../src/client/live/use-pikku.ts"));
 });
 
 afterEach(() => {

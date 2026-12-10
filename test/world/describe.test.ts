@@ -30,11 +30,22 @@ const nap: Activity = {
   startedAt: 0,
 };
 
-describe("describing what Pikku is doing", () => {
+/** A meal at the green patch, begun at a moment. */
+const cooking = (at: number): Activity => ({
+  ...nap,
+  kind: "eat",
+  placeId: "patch",
+  startedAt: at,
+});
+
+/** Noon on the fifteenth of a month, counted from 0 for January. */
+const inMonth = (month: number): number => Date.UTC(2026, month, 15, 12);
+
+describe("describing what Bigfish is doing", () => {
   it("names where a walk is heading, not where it began", () => {
     expect(placeOf(walk).id).toBe("lookout");
     expect(describeDoing(walk)).toBe("正往瞭望台走去");
-    expect(describeDone(walk)).toBe("Pikku 到达了瞭望台。");
+    expect(describeDone(walk)).toBe("Bigfish 到达了瞭望台。");
   });
 
   it("names the place where anything else happens", () => {
@@ -42,21 +53,21 @@ describe("describing what Pikku is doing", () => {
     expect(describeDoing(nap)).toBe("在洼地打盹");
   });
 
-  it("says that Pikku is on the phone, and where, and when it is put away", () => {
+  it("says that Bigfish is on the phone, and where, and when it is put away", () => {
     const posting: Activity = { ...nap, kind: "posting", placeId: "cove" };
 
     expect(describeDoing(posting)).toBe("在海湾用手机写东西");
-    expect(describeDone(posting)).toBe("Pikku 在海湾收起了手机。");
+    expect(describeDone(posting)).toBe("Bigfish 在海湾收起了手机。");
   });
 
-  it("names the animals Pikku is sitting with", () => {
+  it("names the animals Bigfish is sitting with", () => {
     const watching: Activity = { ...nap, kind: "watching", placeId: "cove" };
 
     expect(describeDoing(watching)).toBe("在海湾看fish");
-    expect(describeDone(watching)).toBe("Pikku 在海湾和fish待在一起。");
+    expect(describeDone(watching)).toBe("Bigfish 在海湾和fish待在一起。");
   });
 
-  it("keeps what the animals were up to for Pikku alone", () => {
+  it("keeps what the animals were up to for Bigfish alone", () => {
     const watching: Activity = { ...nap, kind: "watching", placeId: "cove" };
 
     expect(describeSeen(watching, 1)).toMatch(/^\S.+\.$/u);
@@ -64,14 +75,14 @@ describe("describing what Pikku is doing", () => {
     expect(describeSeen(nap, 1)).toBeNull();
   });
 
-  it("keeps what a look round turned up for Pikku alone", () => {
+  it("keeps what a look round turned up for Bigfish alone", () => {
     const looking: Activity = { ...nap, kind: "inspecting", placeId: "cove" };
 
     expect(describeSeen(looking, 1)).toMatch(/^There is .+\.$/u);
-    expect(describeDone(looking)).toBe("Pikku 在海湾仔细打量了周围。");
+    expect(describeDone(looking)).toBe("Bigfish 在海湾仔细打量了周围。");
   });
 
-  it("names the landmark Pikku is out at, or is walking out to", () => {
+  it("names the landmark Bigfish is out at, or is walking out to", () => {
     const out: Activity = {
       ...walk,
       landmark: "cairn",
@@ -87,13 +98,13 @@ describe("describing what Pikku is doing", () => {
     };
 
     expect(describeDoing(out)).toBe("正往石堆走去");
-    expect(describeDone(out)).toBe("Pikku 到达了石堆。");
+    expect(describeDone(out)).toBe("Bigfish 到达了石堆。");
     expect(describeSeen(out, 1)).toBeNull();
     expect(describeDoing(looking)).toBe("在石堆仔细打量着周围");
     expect(describeSeen(looking, 1)).toMatch(/^There is .+\.$/u);
   });
 
-  it("does not say where a wander ends until Pikku has come across it", () => {
+  it("does not say where a wander ends until Bigfish has come across it", () => {
     const finding: Activity = {
       ...walk,
       finding: true,
@@ -105,19 +116,29 @@ describe("describing what Pikku is doing", () => {
     expect(describeDoing(finding)).toBe("从海湾偏离小路溜达");
     expect(describeDoing(finding)).not.toContain("boat");
     expect(describeDone(finding)).toBe(
-      "Pikku 从海湾偏离小路，途中遇到了搁浅的船。"
+      "Bigfish 从海湾偏离小路，途中遇到了搁浅的船。"
     );
     expect(describeSeen(finding, 1)).toBe(
       "一条蓝色的旧船，被拖上沙滩，留在那里。"
     );
   });
 
-  it("keeps what a wander round a place took in for Pikku alone", () => {
+  it("keeps what a wander round a place took in for Bigfish alone", () => {
     const wandering: Activity = { ...nap, kind: "wandering", placeId: "shed" };
 
     expect(describeDoing(wandering)).toBe("在棚屋四处溜达");
-    expect(describeDone(wandering)).toBe("Pikku 在棚屋四处溜达了一圈。");
+    expect(describeDone(wandering)).toBe("Bigfish 在棚屋四处溜达了一圈。");
     expect(describeSeen(wandering, 1)).toMatch(/^The wander took in .+\.$/u);
+  });
+
+  it("makes a meal out of whatever the island is heaviest with", () => {
+    expect(describeDoing(cooking(inMonth(6)))).toBe("在绿荫地做莓果派");
+    expect(describeDoing(cooking(inMonth(9)))).toBe("在绿荫地做南瓜浓汤");
+    expect(describeDoing(cooking(inMonth(0)))).toBe("在绿荫地做橙子吐司");
+    expect(describeDoing(cooking(inMonth(2)))).toBe("在绿荫地做热汤面");
+    expect(describeDone(cooking(inMonth(6)))).toBe(
+      "Bigfish 在绿荫地吃了莓果派，吃得暖乎乎的。"
+    );
   });
 
   it("has nothing to say about pottering", () => {
@@ -126,17 +147,17 @@ describe("describing what Pikku is doing", () => {
     expect(describeDone(idle)).toBeNull();
   });
 
-  it("says when Pikku is at a loose end, and when Pikku is asleep", () => {
+  it("says when Bigfish is at a loose end, and when Bigfish is asleep", () => {
     const idle: Activity = { ...nap, endsAt: null, kind: "idle" };
     const asleep: Activity = { ...nap, kind: "sleeping" };
 
     expect(describeDoing(idle)).toBe("在洼地闲逛");
     expect(describeDoing(asleep)).toBe("在洼地酣睡");
-    expect(describeDone(asleep)).toBe("Pikku 醒了过来。");
+    expect(describeDone(asleep)).toBe("Bigfish 醒了过来。");
   });
 });
 
-describe("describing when Pikku will wake", () => {
+describe("describing when Bigfish will wake", () => {
   const BEDTIME = 1000 * DAY_MS;
 
   const asleepFor = (ms: number): Activity => ({
@@ -170,18 +191,18 @@ describe("describing when Pikku will wake", () => {
     );
   });
 
-  it("says nothing of a Pikku kept in bed with no morning set", () => {
+  it("says nothing of a Bigfish kept in bed with no morning set", () => {
     expect(describeWaking(asleepFor(30 * DAY_MS), BEDTIME)).toBeNull();
   });
 
-  it("says nothing of a Pikku that is up, or due up", () => {
+  it("says nothing of a Bigfish that is up, or due up", () => {
     expect(describeWaking(nap, 0)).toBeNull();
     expect(describeWaking(walk, 0)).toBeNull();
     expect(describeWaking(asleepFor(8 * HOUR), BEDTIME + 8 * HOUR)).toBeNull();
   });
 });
 
-describe("describing how Pikku feels", () => {
+describe("describing how Bigfish feels", () => {
   it("calls the resting mood cheerful", () => {
     expect(describeMood(RESTING_MOOD)).toBe("愉快");
   });

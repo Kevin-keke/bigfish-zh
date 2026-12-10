@@ -288,7 +288,7 @@ const redrawn = (width: number, height: number): Uint8Array => {
   return bytes;
 };
 
-describe("a picture of something Pikku made", () => {
+describe("a picture of something Bigfish made", () => {
   it("is read for its size", () => {
     expect(cleanDrawing(tinyPng())).toMatchObject({
       height: 12,

@@ -3,7 +3,7 @@ import { PLACES, PLACE_IDS } from "../../world/map.ts";
 import { approach, clamp, mix, smoothstep, turnBetween } from "./maths.ts";
 
 /**
- * Where the camera stands. It keeps close to Pikku and near Pikku's eye
+ * Where the camera stands. It keeps close to Bigfish and near Bigfish's eye
  * level, and at each place it stands where that place looks its best. A
  * visitor can swing it round and pull it back to see the whole island.
  */
@@ -11,9 +11,9 @@ import { approach, clamp, mix, smoothstep, turnBetween } from "./maths.ts";
 const DEGREES = Math.PI / 180;
 
 /**
- * Which side of Pikku the camera likes to stand on at each place, as an
- * angle on the map from Pikku to the camera: 0 is east of Pikku, 90 is
- * south. Each is picked so that what the place is for shows behind Pikku.
+ * Which side of Bigfish the camera likes to stand on at each place, as an
+ * angle on the map from Bigfish to the camera: 0 is east of Bigfish, 90 is
+ * south. Each is picked so that what the place is for shows behind Bigfish.
  */
 const SIDE: Readonly<Record<PlaceId, number>> = {
   cove: -20 * DEGREES,
@@ -29,7 +29,7 @@ const SIDE: Readonly<Record<PlaceId, number>> = {
 /**
  * Which side the camera stands on anywhere on the map: each place pulls it
  * towards its own side, the nearer the stronger, so it swings round
- * smoothly as Pikku walks from one place to the next.
+ * smoothly as Bigfish walks from one place to the next.
  */
 const likedSideAt = (point: Point): number => {
   let x = 0;
@@ -46,13 +46,13 @@ const likedSideAt = (point: Point): number => {
   return Math.atan2(y, x);
 };
 
-/** How far round from the way Pikku faces the camera stands. */
+/** How far round from the way Bigfish faces the camera stands. */
 const BESIDE_STANDING = 106 * DEGREES;
 const BESIDE_WALKING = 100 * DEGREES;
 
 /**
- * Which side of Pikku the camera stands on: side-on and a little behind, so
- * that Pikku shows in profile and what Pikku is looking at shows beyond. Of
+ * Which side of Bigfish the camera stands on: side-on and a little behind, so
+ * that Bigfish shows in profile and what Bigfish is looking at shows beyond. Of
  * the two sides that leaves, it takes the one nearer to the side the place
  * likes.
  */
@@ -72,11 +72,11 @@ export const sideAt = (
     : right;
 };
 
-/** How near and how far the camera can be from Pikku, in metres. */
+/** How near and how far the camera can be from Bigfish, in metres. */
 export const NEAREST = 3.2;
 export const FURTHEST = 215;
 
-/** How far from Pikku it stands when nobody has moved it. */
+/** How far from Bigfish it stands when nobody has moved it. */
 export const USUAL = 6.5;
 
 /** How high the camera looks down from, close in and far out. */
@@ -87,24 +87,24 @@ const TILT_FAR = 50 * DEGREES;
 const TILT_DOWN = -4 * DEGREES;
 const TILT_UP = 40 * DEGREES;
 
-/** How far above the ground Pikku is looked at, in metres. */
+/** How far above the ground Bigfish is looked at, in metres. */
 const EYE_LEVEL = 0.52;
 
 /**
- * How far ahead of Pikku the camera looks, as a share of how far back it
- * is, so that Pikku has room in the picture to look into. And the most that
+ * How far ahead of Bigfish the camera looks, as a share of how far back it
+ * is, so that Bigfish has room in the picture to look into. And the most that
  * can come to, in metres.
  */
 const LEAD = 0.2;
 const LONGEST_LEAD = 2.4;
 
 /**
- * How much of the way to something near that Pikku is looking at the camera
+ * How much of the way to something near that Bigfish is looking at the camera
  * looks: a little past half, so that the two of them share the picture.
  */
 const SHARED = 0.55;
 
-/** How far ahead of Pikku the camera looks from so far back, in metres. */
+/** How far ahead of Bigfish the camera looks from so far back, in metres. */
 export const leadFrom = (distance: number): number =>
   Math.min(LONGEST_LEAD, distance * LEAD);
 
@@ -127,7 +127,7 @@ const FIELD_TALLEST = 62;
 /**
  * How wide the camera sees up and down, in degrees, for a picture so many
  * times wider than it is high. A tall picture, such as a phone held upright,
- * is given more, so that there is still some island either side of Pikku.
+ * is given more, so that there is still some island either side of Bigfish.
  */
 export const fieldFor = (aspect: number): number => {
   if (aspect >= WIDE_FROM) {
@@ -139,7 +139,7 @@ export const fieldFor = (aspect: number): number => {
   return clamp((2 * Math.atan(across)) / DEGREES, FIELD_TALL, FIELD_TALLEST);
 };
 
-/** How far back the camera is before it looks at the island, not at Pikku. */
+/** How far back the camera is before it looks at the island, not at Bigfish. */
 const WHOLE_ISLAND_FROM = 45;
 
 /** How far above the ground or the sea the camera keeps. */
@@ -176,16 +176,16 @@ export interface Framing {
 }
 
 export interface Subject {
-  /** Where Pikku stands, in metres. */
+  /** Where Bigfish stands, in metres. */
   x: number;
   y: number;
   z: number;
   /** Which side the camera should stand on, from `sideAt`. */
   side: number;
-  /** The way Pikku faces, as an angle on the map. Left out, it is ignored. */
+  /** The way Bigfish faces, as an angle on the map. Left out, it is ignored. */
   heading?: number;
   /**
-   * How far ahead of Pikku what Pikku is looking at is, in metres, where
+   * How far ahead of Bigfish what Bigfish is looking at is, in metres, where
    * it is something near. The camera looks far enough ahead to take it in.
    */
   ahead?: number;

@@ -22,7 +22,7 @@ import {
 import type { Target } from "./target.ts";
 
 /**
- * The admin commands: what each asks a Pikku for, and what it makes of the
+ * The admin commands: what each asks a Bigfish for, and what it makes of the
  * answer. Each is one of the admin requests, carrying the secret.
  */
 
@@ -58,11 +58,11 @@ export interface Outcome {
   ok: boolean;
   /** What to tell whoever asked, in lines. */
   said: string;
-  /** What the Pikku answered, as it came, if it answered in JSON. */
+  /** What the Bigfish answered, as it came, if it answered in JSON. */
   answer?: Json;
 }
 
-/** How long a Pikku is given to answer. A removal may wait for a turn to end. */
+/** How long a Bigfish is given to answer. A removal may wait for a turn to end. */
 const ANSWER_LIMIT_MS = 120_000;
 
 interface Asking {
@@ -106,16 +106,16 @@ const ask = async (context: Context, asking: Asking): Promise<Reply> => {
 const UNAUTHORIZED = 401;
 const NOT_FOUND = 404;
 
-/** Why a Pikku would not answer, for the reasons any request can meet. */
+/** Why a Bigfish would not answer, for the reasons any request can meet. */
 const refusalOf = (reply: Reply, context: Context): string => {
   const { origin } = context.target;
 
   if (reply.status === UNAUTHORIZED) {
-    return `${origin} did not take the admin secret. Check that it is that Pikku's own.`;
+    return `${origin} did not take the admin secret. Check that it is that Bigfish's own.`;
   }
 
   if (reply.status === NOT_FOUND) {
-    return `${origin} has no admin requests: no admin secret is set there, or it is not a Pikku.`;
+    return `${origin} has no admin requests: no admin secret is set there, or it is not a Bigfish.`;
   }
 
   return `${origin} answered ${reply.status}.`;
@@ -271,7 +271,7 @@ const happen = async (context: Context, text: string): Promise<Outcome> => {
   return {
     answer: reply.body,
     ok: true,
-    said: `It happened at ${context.target.origin}, and Pikku is told at the next turn: “${kept.text}”`,
+    said: `It happened at ${context.target.origin}, and Bigfish is told at the next turn: “${kept.text}”`,
   };
 };
 
@@ -366,7 +366,7 @@ export interface Asks {
 }
 
 /**
- * Runs one command against a Pikku. A Pikku that cannot be reached is an
+ * Runs one command against a Bigfish. A Bigfish that cannot be reached is an
  * outcome like any other, said in a line.
  */
 export const run = async (

@@ -11,7 +11,7 @@ import type { Rgb } from "./palette.ts";
 import { blend, hex, shade } from "./palette.ts";
 
 /**
- * The light over the island at each hour on Pikku's clock. There is one sun.
+ * The light over the island at each hour on Bigfish's clock. There is one sun.
  * It rises in the east, crosses the south and sets in the west, and after
  * dark the moon stands in for it, brighter the more of it is lit. The rest
  * is the glow of the sky above
@@ -331,7 +331,7 @@ const underMoon = (
 /** How much a full moon takes from the stars. */
 const MOON_HIDES = 0.4;
 
-/** The light at an hour on Pikku's clock, in the given weather. */
+/** The light at an hour on Bigfish's clock, in the given weather. */
 export const lightAt = (
   hour: number,
   weather: Weather,

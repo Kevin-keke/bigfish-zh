@@ -219,7 +219,7 @@ describe("looking something up with a model", () => {
       spend_control: { limit: 10 },
     });
     expect(api.messages[0]).toBe(
-      "Pikku wants to know about: what lives in tide pools"
+      "Bigfish wants to know about: what lives in tide pools"
     );
   });
 

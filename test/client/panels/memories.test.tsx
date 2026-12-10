@@ -90,7 +90,7 @@ withPage();
 
 withRounds();
 
-describe("the page of what Pikku remembers", () => {
+describe("the page of what Bigfish remembers", () => {
   it("says it is remembering until the server answers", async () => {
     keepWaiting();
     const within = await draw(<Memories />);
@@ -117,7 +117,7 @@ describe("the page of what Pikku remembers", () => {
     await settle();
 
     expect(said(within, "output")).toStrictEqual([
-      "无法读取 Pikku 的记忆。请稍后再试。",
+      "无法读取 Bigfish 的记忆。请稍后再试。",
     ]);
   });
 
@@ -127,7 +127,7 @@ describe("the page of what Pikku remembers", () => {
     await settle();
 
     expect(said(within, "output")).toStrictEqual([
-      "无法读取 Pikku 的记忆。请稍后再试。",
+      "无法读取 Bigfish 的记忆。请稍后再试。",
     ]);
   });
 
@@ -135,7 +135,7 @@ describe("the page of what Pikku remembers", () => {
     const within = await open(NONE);
 
     expect(within.textContent).toContain(
-      "Pikku 还没有留下任何东西。记忆是在 Pikku 睡觉时形成的。"
+      "Bigfish 还没有留下任何东西。记忆是在 Bigfish 睡觉时形成的。"
     );
     expect(within.textContent).not.toContain("Closest to being lost");
     expect(said(within, "li")).toStrictEqual([]);
@@ -172,7 +172,7 @@ describe("the page of what Pikku remembers", () => {
     expect(within.textContent).toContain(
       "最接近消失的： “A test memory, faint.”"
     );
-    expect(within.textContent).not.toContain("Pikku has not kept anything");
+    expect(within.textContent).not.toContain("Bigfish has not kept anything");
   });
 
   it("puts each memory under its own part, the firmest first", async () => {

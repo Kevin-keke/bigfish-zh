@@ -16,12 +16,12 @@ const thought = (at: number, text: string): Thought => ({
   text,
 });
 
-/** What a thought is said to have led to, given what Pikku did about it. */
+/** What a thought is said to have led to, given what Bigfish did about it. */
 const led = (action: string | null, accepted: number | null = 1) =>
   errandOf({ ...thought(10, "I wonder."), accepted, action });
 
 describe("what a thought led to", () => {
-  it("is what Pikku sat down to look up, in Pikku's own words", () => {
+  it("is what Bigfish sat down to look up, in Bigfish's own words", () => {
     const topic = 'why the tide goes "out" at all';
 
     expect(led(labelAction({ topic, type: "browse" }))).toStrictEqual({
@@ -30,20 +30,20 @@ describe("what a thought led to", () => {
     });
   });
 
-  it("is what Pikku set to work on at the workbench", () => {
+  it("is what Bigfish set to work on at the workbench", () => {
     expect(
       led(labelAction({ type: "make", what: "a boat of shells" }))
     ).toStrictEqual({ kind: "make", words: "a boat of shells" });
   });
 
-  it("is nothing for anything else Pikku did, or for doing nothing", () => {
+  it("is nothing for anything else Bigfish did, or for doing nothing", () => {
     expect(led(labelAction({ place: "cove", type: "go_to" }))).toBeNull();
     expect(led(labelAction({ text: "Hello, frogs.", type: "say" }))).toBeNull();
     expect(led(labelAction({ type: "use_place" }))).toBeNull();
     expect(led(null, null)).toBeNull();
   });
 
-  it("is never shown for what the world did not let Pikku start", () => {
+  it("is never shown for what the world did not let Bigfish start", () => {
     // Words that fail the check are refused, and so are kept from the page.
     const refused = labelAction({ topic: "something unkind", type: "browse" });
 
@@ -59,7 +59,7 @@ describe("what a thought led to", () => {
           action: labelAction({ topic: "tides", type: "browse" }),
         },
       ],
-      [{ at: 10, kind: "arrived", text: "Pikku reached the Cafe." }]
+      [{ at: 10, kind: "arrived", text: "Bigfish reached the Cafe." }]
     );
 
     expect(entries.map((entry) => entry.errand)).toStrictEqual([
@@ -69,7 +69,7 @@ describe("what a thought led to", () => {
   });
 });
 
-/** A thought on a turn, with what Pikku tried and whether the world let it. */
+/** A thought on a turn, with what Bigfish tried and whether the world let it. */
 const had = (
   heartbeat: number,
   text: string,
@@ -83,7 +83,7 @@ const had = (
 });
 
 describe("a thought given again with the next try", () => {
-  it("is one thought, kept as it was first had, with what Pikku did in the end", () => {
+  it("is one thought, kept as it was first had, with what Bigfish did in the end", () => {
     const refused = had(7, "Who piled that cairn?", "think", 0);
     const retried = had(8, "Who piled that cairn?", "wait 15m", 1);
 
@@ -92,7 +92,7 @@ describe("a thought given again with the next try", () => {
     ]);
   });
 
-  it("keeps what Pikku did the first time, if the world let Pikku do it", () => {
+  it("keeps what Bigfish did the first time, if the world let Bigfish do it", () => {
     const first = had(7, "Nice out.", 'browse "clouds"', 1);
     const second = had(8, "Nice out.", "wait 5m", 1);
 
@@ -131,23 +131,23 @@ describe("a thought given again with the next try", () => {
 });
 
 describe("a day in the diary", () => {
-  it("is what happened and what Pikku thought, in order", () => {
+  it("is what happened and what Bigfish thought, in order", () => {
     const entries = diaryOf(
       [thought(20, "A good nibble."), thought(5, "Off for a snack.")],
-      [{ at: 10, kind: "arrived", text: "Pikku 到达了绿荫地。" }]
+      [{ at: 10, kind: "arrived", text: "Bigfish 到达了绿荫地。" }]
     );
 
     expect(entries.map((entry) => entry.text)).toStrictEqual([
       "Off for a snack.",
-      "Pikku 到达了绿荫地。",
+      "Bigfish 到达了绿荫地。",
       "A good nibble.",
     ]);
   });
 
-  it("puts what happened before what Pikku thought of it", () => {
+  it("puts what happened before what Bigfish thought of it", () => {
     const entries = diaryOf(
       [thought(10, "Here at last.")],
-      [{ at: 10, kind: "arrived", text: "Pikku 到达了绿荫地。" }]
+      [{ at: 10, kind: "arrived", text: "Bigfish 到达了绿荫地。" }]
     );
 
     expect(entries.map((entry) => entry.kind)).toStrictEqual([
@@ -156,17 +156,17 @@ describe("a day in the diary", () => {
     ]);
   });
 
-  it("says where Pikku was and how Pikku felt, for a thought only", () => {
+  it("says where Bigfish was and how Bigfish felt, for a thought only", () => {
     const [happened, thinking] = diaryOf(
       [thought(10, "Here at last.")],
-      [{ at: 10, kind: "arrived", text: "Pikku 到达了绿荫地。" }]
+      [{ at: 10, kind: "arrived", text: "Bigfish 到达了绿荫地。" }]
     );
 
     expect(happened).toMatchObject({ mood: null, place: null });
     expect(thinking).toMatchObject({ mood: 0.4, place: "patch" });
   });
 
-  it("carries the page that something Pikku read was on", () => {
+  it("carries the page that something Bigfish read was on", () => {
     const entries = diaryOf(
       [thought(20, "Fancy that.")],
       [
@@ -174,9 +174,9 @@ describe("a day in the diary", () => {
           at: 10,
           kind: "read",
           link: "https://example.org/tides",
-          text: "Pikku read about tides.",
+          text: "Bigfish read about tides.",
         },
-        { at: 15, kind: "finished", text: "Pikku got up." },
+        { at: 15, kind: "finished", text: "Bigfish got up." },
       ]
     );
 

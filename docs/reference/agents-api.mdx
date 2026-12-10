@@ -5,7 +5,7 @@ sidebar:
   icon: flask-conical
 ---
 
-Pikku's mind runs on OpenAI's Agents API, which is in beta and publishes no figures for how fast it is or what a long session costs. Before the mind was built on it, a script measured both by rehearsing real heartbeats against the real world. It is kept so that the figures can be checked again.
+Bigfish's mind runs on OpenAI's Agents API, which is in beta and publishes no figures for how fast it is or what a long session costs. Before the mind was built on it, a script measured both by rehearsing real heartbeats against the real world. It is kept so that the figures can be checked again.
 
 :::warning
 
@@ -45,7 +45,7 @@ curl "http://localhost:8799/run?budget=0.5"
 
 ## What it found
 
-Run in December 2026 with version 7.69 of the `openai` package: 100 heartbeats for each row, with a day's cost worked out at 5,000 heartbeats. That was the pace planned at the time. Pikku now lives in real time and takes a few hundred turns a day, so a day costs a small fraction of these figures.
+Run in December 2026 with version 7.69 of the `openai` package: 100 heartbeats for each row, with a day's cost worked out at 5,000 heartbeats. That was the pace planned at the time. Bigfish now lives in real time and takes a few hundred turns a day, so a day costs a small fraction of these figures.
 
 | Model | Kind of turn | Median | 95th percentile | Cost a day |
 | --- | --- | --- | --- | --- |
@@ -54,7 +54,7 @@ Run in December 2026 with version 7.69 of the `openai` package: 100 heartbeats f
 | `gpt-6.1-terra` | Tool call | 6.0s | 8.7s | $10 |
 | `gpt-6.1-terra` | Answer is the action | 4.0s | 5.8s | $5.53 |
 
-Pikku's mind uses `gpt-6-luna` with the answer as the action. It was the quickest and the cheapest, and the thoughts read best: written together with the action, a thought says why Pikku is doing something. Written after a tool call, it tends to describe what Pikku is already doing.
+Bigfish's mind uses `gpt-6-luna` with the answer as the action. It was the quickest and the cheapest, and the thoughts read best: written together with the action, a thought says why Bigfish is doing something. Written after a tool call, it tends to describe what Bigfish is already doing.
 
 ## What the documentation does not say
 

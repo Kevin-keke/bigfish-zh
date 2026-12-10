@@ -47,7 +47,7 @@ import type { AdvancedWorld, World, WorldEvent } from "./world.ts";
 import { advanceWorld } from "./world.ts";
 
 /**
- * The things the mind can ask Pikku to do. The mind never changes the world
+ * The things the mind can ask Bigfish to do. The mind never changes the world
  * itself: it asks, and `act` either does it or refuses with a reason.
  */
 export type Action =
@@ -82,7 +82,7 @@ export const TOPIC_MAX_LENGTH = 80;
 /** The key that using the old computer goes by in the cooldowns. */
 export const BROWSE_KEY = "browse";
 
-/** The most Pikku may say about the thing to be made. */
+/** The most Bigfish may say about the thing to be made. */
 export const WHAT_MAX_LENGTH = 80;
 
 /** The key that using the workbench goes by in the cooldowns. */
@@ -158,7 +158,7 @@ export const wanderKeyFor = (place: PlaceId): string => `wander:${place}`;
 /** The key that sitting with a place's animals goes by in the cooldowns. */
 export const watchKeyFor = (place: PlaceId): string => `watch:${place}`;
 
-/** Whether Pikku is in the middle of something that can't be dropped. */
+/** Whether Bigfish is in the middle of something that can't be dropped. */
 const isBusy = (activity: Activity, at: number): boolean =>
   activity.kind !== "idle" &&
   activity.kind !== "waiting" &&
@@ -225,11 +225,11 @@ const refuseAway = (world: World, out: LandmarkId, at: number): Acted => {
     world,
     at,
     `You are out at ${name}. That can only be done back at ${here}.`,
-    `Pikku went to do at ${name} what can only be done at ${here}.`
+    `Bigfish went to do at ${name} what can only be done at ${here}.`
   );
 };
 
-/** A walk between two places, from a landmark if Pikku is out at one. */
+/** A walk between two places, from a landmark if Bigfish is out at one. */
 const walkFrom = (
   from: PlaceId,
   to: PlaceId,
@@ -257,7 +257,7 @@ const startWalk = (world: World, place: string, at: number): Acted => {
       world,
       at,
       `There is no place called "${place}".`,
-      "Pikku set off for somewhere that doesn't exist, then thought better of it."
+      "Bigfish set off for somewhere that doesn't exist, then thought better of it."
     );
   }
 
@@ -266,7 +266,7 @@ const startWalk = (world: World, place: string, at: number): Acted => {
       world,
       at,
       `You are already at ${PLACES[place].name}.`,
-      `Pikku meant to head to ${PLACES[place].name}, but was already there.`
+      `Bigfish meant to head to ${PLACES[place].name}, but was already there.`
     );
   }
 
@@ -277,7 +277,7 @@ const startWalk = (world: World, place: string, at: number): Acted => {
       world,
       at,
       `You keep going back to ${PLACES[place].name}. Try somewhere else.`,
-      `Pikku nearly went back to ${PLACES[place].name} again, then stopped.`
+      `Bigfish nearly went back to ${PLACES[place].name} again, then stopped.`
     );
   }
 
@@ -302,7 +302,7 @@ const startUse = (world: World, at: number): Acted => {
       world,
       at,
       `You did that not long ago. Give it another ${describeSpan(readyAt - at)}.`,
-      `Pikku went to do the same thing again at ${PLACES[here].name}, too soon.`
+      `Bigfish went to do the same thing again at ${PLACES[here].name}, too soon.`
     );
   }
 
@@ -311,7 +311,7 @@ const startUse = (world: World, at: number): Acted => {
       world,
       at,
       "You have been doing that a lot lately. Try something different.",
-      `Pikku has been at ${PLACES[here].name} a lot lately and lost interest.`
+      `Bigfish has been at ${PLACES[here].name} a lot lately and lost interest.`
     );
   }
 
@@ -342,7 +342,7 @@ const startInspect = (world: World, at: number): Acted => {
       world,
       at,
       `You have just looked around ${name}. Nothing has changed.`,
-      `Pikku looked around ${name} again and found nothing new.`
+      `Bigfish looked around ${name} again and found nothing new.`
     );
   }
 
@@ -382,13 +382,13 @@ const isReachable = (id: LandmarkId, at: number, seed: number): boolean =>
 /** Where a wander leads: to a landmark, and whether it is a new one. */
 export interface Lead {
   landmark: LandmarkId;
-  /** Whether Pikku comes across it for the first time. */
+  /** Whether Bigfish comes across it for the first time. */
   finding: boolean;
 }
 
 /**
  * Where a wander off the track from a place would lead at a moment: out to
- * a landmark Pikku knows, or across one Pikku does not, though never more
+ * a landmark Bigfish knows, or across one Bigfish does not, though never more
  * than one in a day. Null is a turn about the ground near the place. One
  * that the sea covers is only led to while the tide has left it dry.
  */
@@ -411,8 +411,8 @@ export const wanderLeadsTo = (
 };
 
 /**
- * Takes Pikku off the track. From a place with a landmark Pikku knows, it
- * is the walk out to it. From one with a landmark Pikku does not know, it
+ * Takes Bigfish off the track. From a place with a landmark Bigfish knows, it
+ * is the walk out to it. From one with a landmark Bigfish does not know, it
  * comes across it, though never more than one in a day. Otherwise it is a
  * turn about the ground near the place, and back.
  */
@@ -425,7 +425,7 @@ const startWander = (world: World, at: number): Acted => {
       world,
       at,
       `You are already off the track, out at ${LANDMARKS[out].name}. There is no further to go from here.`,
-      `Pikku looked for somewhere further to wander to from ${LANDMARKS[out].name}.`
+      `Bigfish looked for somewhere further to wander to from ${LANDMARKS[out].name}.`
     );
   }
 
@@ -436,7 +436,7 @@ const startWander = (world: World, at: number): Acted => {
       world,
       at,
       `You have wandered off from ${PLACES[here].name} a lot lately. Try something different.`,
-      `Pikku has wandered off from ${PLACES[here].name} a lot lately and stayed put.`
+      `Bigfish has wandered off from ${PLACES[here].name} a lot lately and stayed put.`
     );
   }
 
@@ -467,7 +467,7 @@ const startWander = (world: World, at: number): Acted => {
       world,
       at,
       `You have just had a wander round ${PLACES[here].name}. Give it another ${describeSpan(readyAt - at)}.`,
-      `Pikku set off for another wander round ${PLACES[here].name}, too soon.`
+      `Bigfish set off for another wander round ${PLACES[here].name}, too soon.`
     );
   }
 
@@ -482,8 +482,8 @@ const startWander = (world: World, at: number): Acted => {
 };
 
 /**
- * Sits Pikku down with the animals that live beside a place. They are
- * always there, but they go shy if Pikku comes back too soon.
+ * Sits Bigfish down with the animals that live beside a place. They are
+ * always there, but they go shy if Bigfish comes back too soon.
  */
 const startWatch = (world: World, at: number): Acted => {
   const here = world.creature.activity.placeId;
@@ -500,7 +500,7 @@ const startWatch = (world: World, at: number): Acted => {
       world,
       at,
       `There are no animals to watch at ${PLACES[here].name}.`,
-      `Pikku looked about for someone to sit with at ${PLACES[here].name}, but nobody lives there.`
+      `Bigfish looked about for someone to sit with at ${PLACES[here].name}, but nobody lives there.`
     );
   }
 
@@ -512,7 +512,7 @@ const startWatch = (world: World, at: number): Acted => {
       world,
       at,
       `The ${animals} have gone shy after last time. Give them another ${describeSpan(readyAt - at)}.`,
-      `Pikku went to sit with the ${animals} again, but they had gone shy.`
+      `Bigfish went to sit with the ${animals} again, but they had gone shy.`
     );
   }
 
@@ -521,7 +521,7 @@ const startWatch = (world: World, at: number): Acted => {
       world,
       at,
       `You have spent a lot of time with the ${animals} lately. Try something different.`,
-      `Pikku has sat with the ${animals} a lot lately and left them to it.`
+      `Bigfish has sat with the ${animals} a lot lately and left them to it.`
     );
   }
 
@@ -542,8 +542,8 @@ const startWatch = (world: World, at: number): Acted => {
 };
 
 /**
- * Sits Pikku down at the old computer. The world knows nothing of the web:
- * it only says whether Pikku may look, and how long the looking takes.
+ * Sits Bigfish down at the old computer. The world knows nothing of the web:
+ * it only says whether Bigfish may look, and how long the looking takes.
  */
 const startBrowse = (world: World, topic: string, at: number): Acted => {
   const here = world.creature.activity.placeId;
@@ -554,7 +554,7 @@ const startBrowse = (world: World, topic: string, at: number): Acted => {
       world,
       at,
       `There is nothing to look things up on here. The old computer is at ${computer}.`,
-      `Pikku wanted to look something up, but the old computer is at ${computer}.`
+      `Bigfish wanted to look something up, but the old computer is at ${computer}.`
     );
   }
 
@@ -567,7 +567,7 @@ const startBrowse = (world: World, topic: string, at: number): Acted => {
       wanted.length === 0
         ? "You sat down at the old computer with nothing to look up."
         : `That is too much to look up at once. Keep it to ${TOPIC_MAX_LENGTH} characters or fewer.`,
-      "Pikku sat down at the old computer and forgot what for."
+      "Bigfish sat down at the old computer and forgot what for."
     );
   }
 
@@ -578,7 +578,7 @@ const startBrowse = (world: World, topic: string, at: number): Acted => {
       world,
       at,
       `The old computer is having a rest after last time. Give it another ${describeSpan(readyAt - at)}.`,
-      "Pikku tried the old computer again, but it needs a rest."
+      "Bigfish tried the old computer again, but it needs a rest."
     );
   }
 
@@ -593,8 +593,8 @@ const startBrowse = (world: World, topic: string, at: number): Acted => {
 };
 
 /**
- * Sets Pikku to work at the workbench. The world knows nothing of how a
- * thing gets made: it only says whether Pikku may start, and how long the
+ * Sets Bigfish to work at the workbench. The world knows nothing of how a
+ * thing gets made: it only says whether Bigfish may start, and how long the
  * making takes.
  */
 const startMake = (world: World, what: string, at: number): Acted => {
@@ -606,7 +606,7 @@ const startMake = (world: World, what: string, at: number): Acted => {
       world,
       at,
       `There is nothing to make things with here. The workbench is in ${shed}.`,
-      `Pikku wanted to make something, but the workbench is in ${shed}.`
+      `Bigfish wanted to make something, but the workbench is in ${shed}.`
     );
   }
 
@@ -619,7 +619,7 @@ const startMake = (world: World, what: string, at: number): Acted => {
       wanted.length === 0
         ? "You stood at the workbench with nothing in mind to make."
         : `That is too much to make at once. Say it in ${WHAT_MAX_LENGTH} characters or fewer.`,
-      "Pikku stood at the workbench and forgot what for."
+      "Bigfish stood at the workbench and forgot what for."
     );
   }
 
@@ -630,7 +630,7 @@ const startMake = (world: World, what: string, at: number): Acted => {
       world,
       at,
       "Today's making is done. This idea will keep until tomorrow.",
-      "Pikku came to the workbench with another idea, and kept it for tomorrow."
+      "Bigfish came to the workbench with another idea, and kept it for tomorrow."
     );
   }
 
@@ -641,12 +641,12 @@ const startMake = (world: World, what: string, at: number): Acted => {
     // Making a thing is its own reward, however it comes out.
     { endsAt, kind: "making", placeId: here, rewarding: true, startedAt: at },
     MAKE_KEY,
-    // One thing a day: the bench is not Pikku's again until the next day.
+    // One thing a day: the bench is not Bigfish's again until the next day.
     { key: MAKE_KEY, until: nextDayAt(at) }
   );
 };
 
-/** Why words cannot go out as a post, as Pikku is told it. */
+/** Why words cannot go out as a post, as Bigfish is told it. */
 const UNWRITTEN: Readonly<
   Record<Exclude<Written, { ok: true }>["why"], string>
 > = {
@@ -657,7 +657,7 @@ const UNWRITTEN: Readonly<
 };
 
 /**
- * Has Pikku stop and get the phone out to write something for X: a post of
+ * Has Bigfish stop and get the phone out to write something for X: a post of
  * its own, or an answer to someone. It can be done anywhere, out at a
  * landmark as much as at a place. The world knows nothing of X: it only
  * says whether the words could go out, and how long the writing takes.
@@ -671,7 +671,7 @@ const startPost = (
   const { landmark, placeId } = world.creature.activity;
 
   const muddle =
-    "Pikku got the phone out to write something and got in a muddle.";
+    "Bigfish got the phone out to write something and got in a muddle.";
 
   if (action.type === "reply" && tidyHandle(action.to) === null) {
     return refuse(
@@ -706,7 +706,7 @@ const say = (world: World, text: string, at: number): Acted => {
       world,
       at,
       "You opened your mouth but had nothing to say.",
-      "Pikku went to say something and forgot what."
+      "Bigfish went to say something and forgot what."
     );
   }
 
@@ -715,12 +715,12 @@ const say = (world: World, text: string, at: number): Acted => {
       world,
       at,
       `That is too much to say at once. Keep it to ${SAY_MAX_LENGTH} characters or fewer.`,
-      "Pikku had too much to say and got in a muddle."
+      "Bigfish had too much to say and got in a muddle."
     );
   }
 
   return {
-    events: [{ at, kind: "said", text: `Pikku said: “${trimmed}”` }],
+    events: [{ at, kind: "said", text: `Bigfish said: “${trimmed}”` }],
     result: { ok: true, summary: "You said it out loud." },
     world: { ...world, said: { at, text: trimmed } },
   };
@@ -751,7 +751,7 @@ const startWait = (world: World, minutes: number, at: number): Acted => {
 };
 
 /**
- * Sits Pikku down to think something through, wherever Pikku is. What is
+ * Sits Bigfish down to think something through, wherever Bigfish is. What is
  * thought is the mind's own: the world only gives it the time.
  */
 const startThink = (world: World, at: number): Acted => {
@@ -762,7 +762,7 @@ const startThink = (world: World, at: number): Acted => {
       world,
       at,
       `You had a long think not long ago. Give it another ${describeSpan(readyAt - at)}.`,
-      "Pikku sat down to think again, too soon after the last time."
+      "Bigfish sat down to think again, too soon after the last time."
     );
   }
 
@@ -779,7 +779,7 @@ const startThink = (world: World, at: number): Acted => {
 
 /**
  * Carries out one action at the given moment, or refuses it. A refusal
- * changes nothing except Pikku's mood, which takes a knock.
+ * changes nothing except Bigfish's mood, which takes a knock.
  */
 export const act = (world: World, action: Action, at: number): Acted => {
   const advanced = advanceWorld(world, at);
@@ -796,7 +796,7 @@ export const act = (world: World, action: Action, at: number): Acted => {
       current,
       at,
       `You are busy: ${doing}. Wait until that is done.`,
-      "Pikku tried to do two things at once."
+      "Bigfish tried to do two things at once."
     );
   } else if (action.type === "go_to") {
     acted = startWalk(current, action.place, at);
@@ -824,10 +824,10 @@ export const act = (world: World, action: Action, at: number): Acted => {
 };
 
 /**
- * Sends Pikku to bed. Safe to call again and again: it lets whatever Pikku is
+ * Sends Bigfish to bed. Safe to call again and again: it lets whatever Bigfish is
  * doing finish, then walks home, then sleeps until the next waking.
  *
- * Pikku can be kept in bed for longer by giving a later moment as `until`:
+ * Bigfish can be kept in bed for longer by giving a later moment as `until`:
  * the sleep then lasts to the first waking after it.
  */
 export const putToBed = (
@@ -860,8 +860,8 @@ export const putToBed = (
   };
 
   const text = isSleepTime(at)
-    ? `Pikku curled up in ${PLACES[HOME].name}.`
-    : "Pikku was worn out and turned in early.";
+    ? `Bigfish curled up in ${PLACES[HOME].name}.`
+    : "Bigfish was worn out and turned in early.";
 
   return {
     events: [...advanced.events, { at, kind: "slept", text }],
@@ -870,8 +870,8 @@ export const putToBed = (
 };
 
 /**
- * Walks Pikku back to the track when the sea has come in over where Pikku
- * is. It lets whatever Pikku is doing finish first: the tide is slow. Null
+ * Walks Bigfish back to the track when the sea has come in over where Bigfish
+ * is. It lets whatever Bigfish is doing finish first: the tide is slow. Null
  * means there is nothing to do, which is nearly always.
  */
 export const turnBack = (world: World, at: number): AdvancedWorld | null => {
@@ -894,7 +894,7 @@ export const turnBack = (world: World, at: number): AdvancedWorld | null => {
       {
         at,
         kind: "happened",
-        text: `The tide came in over ${LANDMARKS[out].name}, and Pikku went back up to ${PLACES[back].name}.`,
+        text: `The tide came in over ${LANDMARKS[out].name}, and Bigfish went back up to ${PLACES[back].name}.`,
       },
     ],
     world: {
@@ -908,12 +908,12 @@ export const turnBack = (world: World, at: number): AdvancedWorld | null => {
 };
 
 /**
- * Lets Pikku up from a sleep that was to last longer than the half hour,
- * such as one Pikku was kept in. Pikku wakes at once, unless it is one of
- * the day's four times for sleep, when Pikku sleeps on to the end of it as
- * at any other. It changes nothing if Pikku is not asleep.
+ * Lets Bigfish up from a sleep that was to last longer than the half hour,
+ * such as one Bigfish was kept in. Bigfish wakes at once, unless it is one of
+ * the day's four times for sleep, when Bigfish sleeps on to the end of it as
+ * at any other. It changes nothing if Bigfish is not asleep.
  *
- * Pikku can be kept in bed a while yet by giving a later moment as `until`:
+ * Bigfish can be kept in bed a while yet by giving a later moment as `until`:
  * the sleep then ends at the first waking after it, as one begun by
  * `putToBed` would.
  */

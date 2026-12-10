@@ -108,7 +108,7 @@ describe("the loop on the admin page", () => {
     expect(describeTick(pageWith({}))).toBe("Not since the last restart");
   });
 
-  it("says whether Pikku is running, and why not if not", () => {
+  it("says whether Bigfish is running, and why not if not", () => {
     const paused = pageWith({ paused: { since: NOW - 120_000 }, spent: true });
 
     expect(describeState(pageWith({}))).toBe("Running.");
@@ -131,26 +131,26 @@ describe("X on the admin page", () => {
     waiting: 0,
   };
 
-  const out: XSeen = { ...off, handle: "pikku_world" };
+  const out: XSeen = { ...off, handle: "bigfish_world" };
 
   const signedIn: XSeen = {
     ...out,
-    account: { handle: "Pikku_World", since: NOW - 2 * 3_600_000 },
+    account: { handle: "Bigfish_World", since: NOW - 2 * 3_600_000 },
     posts: 1,
     read: 12,
     replies: 3,
     waiting: 2,
   };
 
-  it("says whether Pikku has a name there, and is signed in under it", () => {
+  it("says whether Bigfish has a name there, and is signed in under it", () => {
     expect(describeX(off, NOW)).toBe(
-      "Not set up. Pikku has no name there until X_HANDLE and the app’s two keys are set."
+      "Not set up. Bigfish has no name there until X_HANDLE and the app’s two keys are set."
     );
     expect(describeX(out, NOW)).toBe(
-      "Not signed in. Pikku is to be @pikku_world there."
+      "Not signed in. Bigfish is to be @bigfish_world there."
     );
     expect(describeX(signedIn, NOW)).toBe(
-      "Signed in as @Pikku_World, 2 h ago."
+      "Signed in as @Bigfish_World, 2 h ago."
     );
   });
 
@@ -171,10 +171,10 @@ describe("X on the admin page", () => {
   });
 
   it("says how a sign-in went, to whoever X has just sent back", () => {
-    expect(returnedFromX("?x=connected")).toBe("Pikku is signed in to X.");
+    expect(returnedFromX("?x=connected")).toBe("Bigfish is signed in to X.");
     expect(returnedFromX("?x=refused")).toContain("turned down at X");
     expect(returnedFromX("?x=wrong")).toContain(
-      "not the account Pikku is to have"
+      "not the account Bigfish is to have"
     );
 
     for (const outcome of X_OUTCOMES) {

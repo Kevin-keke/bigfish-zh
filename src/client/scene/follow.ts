@@ -3,15 +3,15 @@ import { WALK_SPEED } from "../../world/map.ts";
 import type { Staged } from "./staging.ts";
 
 /**
- * Makes a walk of a jump. The staging says where Pikku should be at each
+ * Makes a walk of a jump. The staging says where Bigfish should be at each
  * moment, and nearly always that moves at a walk. It jumps when something
  * happens that it could not see coming: a sit is cut short, a thing with
  * no set end is over, or the rain starts. Whoever is watching then sees
- * Pikku walk the gap, and not skip it. None of this is the world's, and nothing is kept between
- * frames but where Pikku was drawn last.
+ * Bigfish walk the gap, and not skip it. None of this is the world's, and nothing is kept between
+ * frames but where Bigfish was drawn last.
  */
 
-/** Where Pikku was drawn, and when, in the world's milliseconds. */
+/** Where Bigfish was drawn, and when, in the world's milliseconds. */
 export interface Drawn {
   at: Point;
   when: number;
@@ -19,17 +19,17 @@ export interface Drawn {
 
 const MS_PER_SECOND = 1000;
 
-/** How much faster than a walk Pikku goes to close a gap. */
+/** How much faster than a walk Bigfish goes to close a gap. */
 const HURRY = 1.6;
 
-/** A gap wider than this, in map units, is not walked: Pikku is put there. */
+/** A gap wider than this, in map units, is not walked: Bigfish is put there. */
 const TOO_FAR = 80;
 
 /** Nor is one left longer than this, in the world's milliseconds. */
 const TOO_LONG = 20_000;
 
 /**
- * Where to draw Pikku now, given where the staging has it and where it was
+ * Where to draw Bigfish now, given where the staging has it and where it was
  * drawn last: at the staged spot if that is within a step, and otherwise a
  * step nearer to it, walking.
  */

@@ -28,7 +28,7 @@ import { isPlaceId, PLACES } from "../../src/world/map.ts";
 
 /** What a report needs to know that is not in the answer it reports. */
 export interface Layout {
-  /** The address of the Pikku that answered. */
+  /** The address of the Bigfish that answered. */
   origin: string;
   /** The time zone to give real times in. The machine's own, if not given. */
   zone?: string;
@@ -89,7 +89,7 @@ const wordsOf = (gift: AdminGift): string[] => [
   ...(gift.caption === null ? [] : [`It shows: ${gift.caption}`]),
 ];
 
-/** Where anyone can see a picture Pikku kept. */
+/** Where anyone can see a picture Bigfish kept. */
 const pictureOf = (gift: AdminGift, layout: Layout): string[] =>
   gift.shown && gift.pictured
     ? [`${layout.origin}/api/gifts/${gift.id}.jpg`]
@@ -153,7 +153,7 @@ export const reportRemoval = (
 };
 
 /**
- * What a look back will read, for a Pikku that has agreed to one: between
+ * What a look back will read, for a Bigfish that has agreed to one: between
  * which real times, how much at most, and what becomes of it.
  */
 export const reportLookBack = (
@@ -161,13 +161,13 @@ export const reportLookBack = (
   layout: Layout
 ): string =>
   [
-    `${layout.origin} will read what was written to Pikku on X between ${when(from, layout)} and ${when(until, layout)}, when it was signed in.`,
-    `It asks X the next time it looks, for the ${MENTIONS_ASKED} written last in that time at most. Each is checked and judged as anything written to Pikku is, and what is kept is told to Pikku.`,
+    `${layout.origin} will read what was written to Bigfish on X between ${when(from, layout)} and ${when(until, layout)}, when it was signed in.`,
+    `It asks X the next time it looks, for the ${MENTIONS_ASKED} written last in that time at most. Each is checked and judged as anything written to Bigfish is, and what is kept is told to Bigfish.`,
     "The status shows what has been read from X today, and what is waiting for an answer.",
   ].join("\n");
 
 /**
- * How Pikku is getting on at X, for a Pikku that is set up to have a name
+ * How Bigfish is getting on at X, for a Bigfish that is set up to have a name
  * there. One that is not has nothing to say of it.
  */
 const reportX = ({ now, x }: AdminPage): string[] => {
@@ -183,7 +183,7 @@ const reportX = ({ now, x }: AdminPage): string[] => {
   ];
 };
 
-/** How Pikku is doing, in a few lines. */
+/** How Bigfish is doing, in a few lines. */
 export const reportStatus = (page: AdminPage, layout: Layout): string => {
   const { island, loop, models, money, now } = page;
 
@@ -191,7 +191,7 @@ export const reportStatus = (page: AdminPage, layout: Layout): string => {
     loop.failures === 0 ? [] : [`Turns failed in a row: ${loop.failures}`];
 
   return [
-    `Pikku at ${layout.origin}`,
+    `Bigfish at ${layout.origin}`,
     describeState(page),
     `Island time: ${describeIsland(island)}, clock at ${island.clockScale}×`,
     `Doing: ${island.doing}`,

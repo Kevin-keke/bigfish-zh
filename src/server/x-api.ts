@@ -3,8 +3,8 @@ import { isList, isNumber, isObject, isText, readRecord } from "./json.ts";
 import { clip } from "./text.ts";
 
 /**
- * As much of X's API as Pikku uses: signing in, saying who is signed in,
- * reading what has been written to Pikku there, and posting.
+ * As much of X's API as Bigfish uses: signing in, saying who is signed in,
+ * reading what has been written to Bigfish there, and posting.
  *
  * Signing in is OAuth 2.0 with PKCE, the one way X leaves open to a new app.
  * A person signed in to X in a browser is sent to X to say that this app may
@@ -15,7 +15,7 @@ import { clip } from "./text.ts";
  * what it answers is read as JSON and taken a field at a time, since X has
  * been renaming things. These shapes were read from X's docs and its
  * description of the API. No test here calls X, so the first sign-in of a
- * running Pikku is the first time they meet the service itself.
+ * running Bigfish is the first time they meet the service itself.
  */
 
 /** Where a person is sent to say that the app may act for them. */
@@ -306,7 +306,7 @@ export const whoAmI = async (ask: Ask, access: string): Promise<XAccount> => {
   return { handle, id };
 };
 
-/** A post that names Pikku, as X hands it over. */
+/** A post that names Bigfish, as X hands it over. */
 export interface Mentioned {
   id: string;
   text: string;
@@ -318,9 +318,9 @@ export interface Mentioned {
   inReplyTo: string | null;
 }
 
-/** What is asked for when reading what has been written to Pikku. */
+/** What is asked for when reading what has been written to Bigfish. */
 export interface MentionsAsked {
-  /** Pikku's own ID on X. */
+  /** Bigfish's own ID on X. */
   userId: string;
   /** The newest post already read. Only newer ones are wanted. */
   sinceId: string | null;
@@ -332,7 +332,7 @@ export interface MentionsAsked {
   most: number;
 }
 
-/** The newest posts that name Pikku, and the newest ID among them. */
+/** The newest posts that name Bigfish, and the newest ID among them. */
 export interface Mentions {
   posts: Mentioned[];
   newestId: string | null;

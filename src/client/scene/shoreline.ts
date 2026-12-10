@@ -200,7 +200,7 @@ const laySlabs = (site: Site): void => {
   }
 };
 
-/** How far a boulder and its stones keep from where Pikku and others sit. */
+/** How far a boulder and its stones keep from where Bigfish and others sit. */
 const OFF_STANDS = 13;
 const OFF_HAUNTS = 9;
 

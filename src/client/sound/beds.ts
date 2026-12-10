@@ -432,7 +432,7 @@ const birds = (random: Random): Sound => {
 };
 
 /**
- * Pikku eating: a few chews, a breath, and a few more. Each is given as
+ * Bigfish eating: a few chews, a breath, and a few more. Each is given as
  * how many chews there are and when the first one comes, in seconds. The
  * last is over well before the sound comes round, so it starts on nothing.
  */
@@ -441,7 +441,7 @@ const BOUTS: readonly (readonly [chews: number, from: number])[] = [
   [5, 3.2],
 ];
 
-/** Pikku chews this many times a second, as its head bobs over the bowl. */
+/** Bigfish chews this many times a second, as its head bobs over the bowl. */
 const CHEWS_A_SECOND = 2.4;
 
 /** How far from its beat a chew may come, in seconds. */
@@ -505,7 +505,7 @@ const munchingFor = (length: number, random: Random): Float32Array => {
   );
 };
 
-/** Pikku is in the middle of the picture, so both ears hear the same. */
+/** Bigfish is in the middle of the picture, so both ears hear the same. */
 const munching = (random: Random): Sound => {
   const chewed = levelled(
     munchingFor(samplesIn(SECONDS.munching), random),

@@ -1,6 +1,6 @@
 /**
- * What Pikku writes on X, on the phone Pikku carries: a post of its own, or
- * an answer to someone who wrote to Pikku there. The world knows nothing of
+ * What Bigfish writes on X, on the phone Bigfish carries: a post of its own, or
+ * an answer to someone who wrote to Bigfish there. The world knows nothing of
  * X. It only says what the words may be, how long the writing takes, and
  * how much of it there may be in a day.
  */
@@ -10,16 +10,16 @@ import { MINUTE } from "./clock.ts";
 /** The most a post may weigh, as X weighs one. */
 export const POST_MAX_WEIGHT = 280;
 
-/** How many posts of its own Pikku may write in a day. */
+/** How many posts of its own Bigfish may write in a day. */
 export const POSTS_PER_DAY = 3;
 
 /**
- * How many answers Pikku may give in a day. It is far more than the posts,
+ * How many answers Bigfish may give in a day. It is far more than the posts,
  * as an answer is asked for by the one who wrote, and a post by nobody.
  */
 export const REPLIES_PER_DAY = 100;
 
-/** How long Pikku leaves between posts of its own, by the island's clock. */
+/** How long Bigfish leaves between posts of its own, by the island's clock. */
 export const POST_REST_MS = 60 * MINUTE;
 
 /**
@@ -78,7 +78,7 @@ export type Written =
 /**
  * The words of a post as they would go out: on one line, calling nobody.
  * Words that are empty, too long or carry an address are turned away whole,
- * since a post cut short or changed would be one Pikku never wrote.
+ * since a post cut short or changed would be one Bigfish never wrote.
  */
 export const tidyPost = (raw: string): Written => {
   const text = raw

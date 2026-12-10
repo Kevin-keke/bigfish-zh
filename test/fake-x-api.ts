@@ -3,8 +3,8 @@ import { isText, readRecord } from "../src/server/json.ts";
 import type { Ask } from "../src/server/x-api.ts";
 
 /**
- * A pretend X, good enough to sign Pikku in, hand over what has been written
- * to Pikku and take what Pikku posts, with nothing leaving the machine. It
+ * A pretend X, good enough to sign Bigfish in, hand over what has been written
+ * to Bigfish and take what Bigfish posts, with nothing leaving the machine. It
  * keeps a note of everything it was asked.
  *
  * It only proves our own logic. It was written from X's docs, as the code it
@@ -32,7 +32,7 @@ export interface Account {
   username: string;
 }
 
-/** A post on the pretend X that names the account Pikku is signed in as. */
+/** A post on the pretend X that names the account Bigfish is signed in as. */
 export interface Naming {
   id: string;
   from: Account;
@@ -47,7 +47,7 @@ export interface Naming {
   at?: number;
 }
 
-/** What Pikku posted to the pretend X. */
+/** What Bigfish posted to the pretend X. */
 export interface Posted {
   id: string;
   text: string;
@@ -68,7 +68,7 @@ export interface FakeX {
   ask: Ask;
   /** Everything it was asked, in order. */
   sent: Sent[];
-  /** What Pikku posted, in order. */
+  /** What Bigfish posted, in order. */
   posted: Posted[];
   /** The account whose browser says yes, which a test may change. */
   account: Account;
@@ -94,10 +94,10 @@ export interface FakeX {
 
 const API = "https://api.x.com/2";
 
-/** The account the tests sign Pikku in as, unless they say otherwise. */
-export const PIKKU: Account = { id: "2001", username: "pikku_world" };
+/** The account the tests sign Bigfish in as, unless they say otherwise. */
+export const PIKKU: Account = { id: "2001", username: "bigfish_world" };
 
-/** The first post Pikku makes is called this, and each one after it one more. */
+/** The first post Bigfish makes is called this, and each one after it one more. */
 const FIRST_POST = 9001;
 
 const TWO_HOURS = 7200;
@@ -350,7 +350,7 @@ export const createFakeX = (options: FakeXOptions): FakeX => {
     ask: async (address, init) => {
       const url = new URL(address);
       const headers = new Headers(init.headers);
-      // Everything Pikku sends X is sent as text.
+      // Everything Bigfish sends X is sent as text.
       const body = String(init.body ?? "");
       const isForm = headers.get("Content-Type")?.includes("form") ?? false;
 

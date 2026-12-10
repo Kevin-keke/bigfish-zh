@@ -109,7 +109,7 @@ const copies = () =>
   runInDurableObject(pikku(), (agent: CreatureAgent) => agent.listSubAgents());
 
 describe("the Worker", () => {
-  it("only serves the one Pikku", async () => {
+  it("only serves the one Bigfish", async () => {
     const response = await upgrade("/agents/creature-agent/someone-else");
     expect(response.status).toBe(404);
   });
@@ -356,12 +356,12 @@ describe("the pages beside the map", () => {
     expect(first.body).toMatchObject({ day: 1 });
   });
 
-  it("are given who Pikku is and what Pikku remembers", async () => {
+  it("are given who Bigfish is and what Bigfish remembers", async () => {
     const brain = await read("/api/brain");
     const memories = await read("/api/memories");
 
     expect(String(brain.body?.persona)).toContain(
-      "You are Pikku, a big fat fish."
+      "You are Bigfish, a big fat fish."
     );
     expect(brain.body).toMatchObject({ skills: [], traits: [] });
     expect(memories.body).toMatchObject({
@@ -495,7 +495,7 @@ describe("a world stored before the letterbox went up", () => {
     );
 
     expect(gifts).toStrictEqual([
-      // What Pikku had kept stays where it was found.
+      // What Bigfish had kept stays where it was found.
       { found_at: 5, id: "kept", place: "cove" },
       { found_at: null, id: "tried", place: "hollow" },
       { found_at: null, id: "waiting", place: "hollow" },
@@ -507,7 +507,7 @@ describe("a world stored before the Milk Bar became the Cafe", () => {
   /** The change to the store that renamed it. */
   const RENAMED = 16;
 
-  it("has Pikku, a thought and a memory at the Cafe", async () => {
+  it("has Bigfish, a thought and a memory at the Cafe", async () => {
     const stored = await runInDurableObject(
       env.CreatureAgent.getByName("cafe"),
       (_agent: CreatureAgent, state) => {
@@ -547,11 +547,11 @@ describe("a world stored before the Milk Bar became the Cafe", () => {
 });
 
 describe("the loop", () => {
-  it("gives Pikku a turn when a heartbeat is due", async () => {
+  it("gives Bigfish a turn when a heartbeat is due", async () => {
     const { frames, socket } = await connect();
     await frameOfType(frames, "cf_agent_state");
 
-    // The start of the next day, when Pikku is sure to be awake.
+    // The start of the next day, when Bigfish is sure to be awake.
     const morning = nextDayAt(Date.now());
 
     const state = await runInDurableObject(
@@ -598,7 +598,7 @@ describe("the loop", () => {
       async (agent: CreatureAgent, state) => {
         const { sql } = state.storage;
         const real = Date.now();
-        // The island's clock is set to a morning, when Pikku is sure to be up.
+        // The island's clock is set to a morning, when Bigfish is sure to be up.
         migrate(sql);
         saveClock(sql, {
           realAt: real,
@@ -610,7 +610,7 @@ describe("the loop", () => {
         agent.tick();
         const begun = agent.readAdmin()?.loop;
         await agent.whenIdle();
-        // Pikku has only just set off, so no turn is due yet.
+        // Bigfish has only just set off, so no turn is due yet.
         agent.tick();
 
         return {
@@ -690,7 +690,7 @@ const thoughtful: Mind = {
 };
 
 describe("the diary", () => {
-  it("keeps what Pikku thought, and where and how Pikku was", async () => {
+  it("keeps what Bigfish thought, and where and how Bigfish was", async () => {
     // A world of its own, so that the thought is the first in its diary.
     const rows = await runInDurableObject(
       env.CreatureAgent.getByName("diarist"),
@@ -855,7 +855,7 @@ const TIDE = wondered("q7", "Why does the tide go out?", {
 });
 
 describe("memory", () => {
-  it("brings to mind what Pikku remembers about where Pikku is", async () => {
+  it("brings to mind what Bigfish remembers about where Bigfish is", async () => {
     const seen: string[][] = [];
 
     const watching: Mind = {
@@ -959,7 +959,7 @@ const pondering = (seen: Observation["wondering"][]): Mind => ({
   },
 });
 
-describe("what Pikku wonders about", () => {
+describe("what Bigfish wonders about", () => {
   it("comes back to mind where it is about, once in a day", async () => {
     const seen: Observation["wondering"][] = [];
 
@@ -974,7 +974,7 @@ describe("what Pikku wonders about", () => {
           made: 2,
           questions: [STARS, SNUG],
         });
-        // Pikku wakes at the Hollow, which one of the two is about.
+        // Bigfish wakes at the Hollow, which one of the two is about.
         const morning = nextDayAt(Date.now());
         await agent.beatAt(morning);
         await agent.beatAt(morning + 2 * MINUTE);
@@ -1015,7 +1015,7 @@ describe("what Pikku wonders about", () => {
     );
 
     // The one with a view, then those carried, then the passing ones, each
-    // lot with the latest on Pikku's mind first.
+    // lot with the latest on Bigfish's mind first.
     expect(brain.wonders.map((wonder) => wonder.text)).toStrictEqual([
       SNUG.text,
       FROGS.text,
@@ -1040,7 +1040,7 @@ describe("what Pikku wonders about", () => {
   });
 });
 
-/** Longer than it takes Pikku to walk home to bed from anywhere. */
+/** Longer than it takes Bigfish to walk home to bed from anywhere. */
 const WALK_HOME_MS = 5 * 60_000;
 
 /**
@@ -1059,7 +1059,7 @@ const SLEEP_SPEND = {
 const dreamt: Slept = {
   proposal: {
     memories: [{ revises: null, text: "I went for a snack first thing." }],
-    // The first is about what Pikku thought that day. The second is not.
+    // The first is about what Bigfish thought that day. The second is not.
     musing: {
       asked: ["Is a snack better first thing?", "Where do the stars go?"],
       returned: [],
@@ -1073,7 +1073,7 @@ const dreamt: Slept = {
 };
 
 describe("a night's sleep", () => {
-  it("goes over the day once Pikku is in bed, and only once", async () => {
+  it("goes over the day once Bigfish is in bed, and only once", async () => {
     const nights: Night[] = [];
 
     const result = await runInDurableObject(
@@ -1096,9 +1096,9 @@ describe("a night's sleep", () => {
         await agent.beatAt(first);
         await agent.beatAt(first + WALK_HOME_MS);
         const napping = agent.startSleep(first + WALK_HOME_MS + 1000);
-        // Pikku wakes half an hour on, and is off out again.
+        // Bigfish wakes half an hour on, and is off out again.
         await agent.beatAt(first + SLEEP_MS);
-        // Pikku walks home at bedtime, and is asleep by the heartbeat after.
+        // Bigfish walks home at bedtime, and is asleep by the heartbeat after.
         await agent.beatAt(bedtime);
         const walking = agent.startSleep(bedtime + 1000);
         await agent.beatAt(bedtime + WALK_HOME_MS);
@@ -1139,7 +1139,7 @@ describe("a night's sleep", () => {
     expect(nights[0]?.diary).toContain('"Off for a snack." Did: go_to patch.');
   });
 
-  it("goes over the day as it ends, if Pikku never got to bed", async () => {
+  it("goes over the day as it ends, if Bigfish never got to bed", async () => {
     const nights: Night[] = [];
 
     const result = await runInDurableObject(
@@ -1155,7 +1155,7 @@ describe("a night's sleep", () => {
         const morning = nextDayAt(Date.now());
         const bedtime = morning + LAST_SLEEP_MS;
         await agent.beatAt(morning);
-        // No heartbeat puts Pikku to bed: Pikku is still out as the day ends.
+        // No heartbeat puts Bigfish to bed: Bigfish is still out as the day ends.
         const early = agent.startSleep(bedtime + 10 * MINUTE);
         const atTheLast = agent.startSleep(bedtime + SLEEP_MS - 4 * MINUTE);
         await agent.whenRested();
@@ -1172,7 +1172,7 @@ describe("a night's sleep", () => {
     expect(nights).toHaveLength(1);
   });
 
-  it("keeps a question Pikku asked, if the day's own thoughts were about it", async () => {
+  it("keeps a question Bigfish asked, if the day's own thoughts were about it", async () => {
     const brain = await runInDurableObject(
       env.CreatureAgent.getByName("sleeper"),
       (agent: CreatureAgent) => agent.readBrain()
@@ -1307,7 +1307,7 @@ describe("a night's sleep", () => {
     ]);
   });
 
-  it("is not gone over with nothing to do it with, nor while Pikku is paused", async () => {
+  it("is not gone over with nothing to do it with, nor while Bigfish is paused", async () => {
     const nights: Night[] = [];
 
     const result = await runInDurableObject(
@@ -1328,7 +1328,7 @@ describe("a night's sleep", () => {
 
           return Promise.resolve(dreamt);
         });
-        // Going over a day costs money, and a paused Pikku spends none.
+        // Going over a day costs money, and a paused Bigfish spends none.
         agent.pause();
         const paused = agent.startSleep(inBed + 2000);
         const waiting = sql.exec("SELECT day FROM sleeps").toArray();
@@ -1359,7 +1359,7 @@ describe("a night's sleep", () => {
     expect(nights).toHaveLength(1);
   });
 
-  it("goes over a day that was missed once Pikku is up again, and none before it", async () => {
+  it("goes over a day that was missed once Bigfish is up again, and none before it", async () => {
     const nights: Night[] = [];
 
     const result = await runInDurableObject(
@@ -1384,7 +1384,7 @@ describe("a night's sleep", () => {
         await agent.beatAt(morning);
         await agent.beatAt(bedtime);
         await agent.beatAt(bedtime + WALK_HOME_MS);
-        // Pikku is paused through the last sleep of the second day.
+        // Bigfish is paused through the last sleep of the second day.
         agent.pause();
         const paused = agent.startSleep(bedtime + WALK_HOME_MS + 1000);
         const after = morning + DAY_MS;
@@ -1500,7 +1500,7 @@ describe("a night's sleep", () => {
   });
 });
 
-/** A mind that sits with whatever animals live where Pikku is. */
+/** A mind that sits with whatever animals live where Bigfish is. */
 const neighbourly = (seen: Observation[]): Mind => ({
   moderate: trustWords,
   takeTurn: async (observation, act) => {
@@ -1514,11 +1514,11 @@ const neighbourly = (seen: Observation[]): Mind => ({
   },
 });
 
-/** A little longer than Pikku sits with the animals for. */
+/** A little longer than Bigfish sits with the animals for. */
 const WATCH_MS = WATCH_SECONDS * 1000 + 5000;
 
 describe("sitting with the animals", () => {
-  it("tells Pikku what they were up to, and writes down only the visit", async () => {
+  it("tells Bigfish what they were up to, and writes down only the visit", async () => {
     const seen: Observation[] = [];
 
     const result = await runInDurableObject(
@@ -1526,7 +1526,7 @@ describe("sitting with the animals", () => {
       async (agent: CreatureAgent, state) => {
         await agent.onStart();
         agent.useMind(neighbourly(seen));
-        // Pikku wakes in the Hollow, where the frogs live.
+        // Bigfish wakes in the Hollow, where the frogs live.
         const morning = nextDayAt(Date.now());
         await agent.beatAt(morning);
         await agent.beatAt(morning + WATCH_MS);
@@ -1542,12 +1542,12 @@ describe("sitting with the animals", () => {
 
     const told = seen.at(-1)?.news.find((event) => event.kind === "finished");
 
-    expect(told?.text).toBe("Pikku 在洼地和frogs待在一起。");
+    expect(told?.text).toBe("Bigfish 在洼地和frogs待在一起。");
     expect(told?.aside).toMatch(/^\S.+\.$/u);
     expect(result.kept).toStrictEqual([
-      { text: "Pikku 在洼地和frogs待在一起。" },
+      { text: "Bigfish 在洼地和frogs待在一起。" },
     ]);
-    expect(result.shown).toContain("Pikku 在洼地和frogs待在一起。");
+    expect(result.shown).toContain("Bigfish 在洼地和frogs待在一起。");
     expect(result.shown).not.toContain(told?.aside);
   });
 });
@@ -1588,14 +1588,14 @@ const found: Read = {
 /** Longer than the walk from anywhere to the Cafe. */
 const WALK_MS = 5 * 60_000;
 
-/** A little longer than Pikku sits at the old computer for. */
+/** A little longer than Bigfish sits at the old computer for. */
 const BROWSE_MS = BROWSE_SECONDS * 1000 + 5000;
 
 const READ_TEXT =
-  "Pikku read \u201CWhat lives in a tide pool\u201D on example.org: Tide pools fill when the sea goes out.";
+  "Bigfish read \u201CWhat lives in a tide pool\u201D on example.org: Tide pools fill when the sea goes out.";
 
 describe("looking something up", () => {
-  it("is done once for each time Pikku sits down, and told as news", async () => {
+  it("is done once for each time Bigfish sits down, and told as news", async () => {
     const seen: Observation[] = [];
     const topics: string[] = [];
 
@@ -1666,7 +1666,7 @@ describe("looking something up", () => {
     ]);
   });
 
-  it("reaches the mind at its next turn, with what Pikku is now curious about", async () => {
+  it("reaches the mind at its next turn, with what Bigfish is now curious about", async () => {
     const seen: Observation[] = [];
 
     const last = await runInDurableObject(
@@ -1684,7 +1684,7 @@ describe("looking something up", () => {
     expect(last?.computer?.readyInSeconds).toBeGreaterThan(0);
   });
 
-  it("tells Pikku when the old computer came up with nothing", async () => {
+  it("tells Bigfish when the old computer came up with nothing", async () => {
     const seen: Observation[] = [];
 
     const result = await runInDurableObject(
@@ -1723,7 +1723,7 @@ describe("looking something up", () => {
     expect(result.events).toStrictEqual([
       {
         link: null,
-        text: "The old computer froze before Pikku could read anything.",
+        text: "The old computer froze before Bigfish could read anything.",
       },
     ]);
     expect(seen.at(-1)?.news.map((event) => event.kind)).toContain("read");
@@ -1770,7 +1770,7 @@ describe("looking something up", () => {
       },
     ]);
     expect(result.events).toStrictEqual([
-      { text: "The old computer froze before Pikku could read anything." },
+      { text: "The old computer froze before Bigfish could read anything." },
     ]);
   });
 });
@@ -1922,12 +1922,12 @@ describe("a mind that takes its time", () => {
   });
 });
 
-// This one comes last: it leaves Pikku in bed until tomorrow, and every test
+// This one comes last: it leaves Bigfish in bed until tomorrow, and every test
 // in this file shares the one world.
 describe("the daily budget", () => {
-  it("sends Pikku to bed once the day's money is spent", async () => {
+  it("sends Bigfish to bed once the day's money is spent", async () => {
     // Money's day ends at midnight UTC, which is four or five in the
-    // afternoon on the island. Two hours before that Pikku is always up and
+    // afternoon on the island. Two hours before that Bigfish is always up and
     // the day's money still counts, whatever the time is where this is run.
     const afternoon = spendingDayStart(Date.now()) + REAL_DAY_MS - 120 * MINUTE;
     const out = createWorld(1, afternoon);
@@ -1968,7 +1968,7 @@ describe("the daily budget", () => {
     expect(result.after.turns).toBe(result.before.turns);
     expect(result.state?.creature.activity.kind).toBe("sleeping");
     expect(result.state?.events.map((event) => event.text)).toContain(
-      "Pikku was worn out and turned in early."
+      "Bigfish was worn out and turned in early."
     );
   });
 });
@@ -2043,12 +2043,12 @@ describe("a heartbeat cut short by a restart", () => {
 });
 
 describe("a Durable Object asked before its world has begun", () => {
-  it("has no page to show but who Pikku is", async () => {
+  it("has no page to show but who Bigfish is", async () => {
     const pages = await runInDurableObject(
       env.CreatureAgent.getByName("unbegun"),
       (agent: CreatureAgent, state) => {
         // The Worker starts the Durable Object before it asks it anything,
-        // so a running Pikku is never asked this early. Here the tables are
+        // so a running Bigfish is never asked this early. Here the tables are
         // laid out and nothing more, and a call that is not async does not
         // start a Durable Object that has not started.
         migrate(state.storage.sql);
@@ -2071,7 +2071,7 @@ describe("a Durable Object asked before its world has begun", () => {
       gifts: null,
       memories: null,
     });
-    expect(pages.brain.persona).toContain("You are Pikku, a big fat fish.");
+    expect(pages.brain.persona).toContain("You are Bigfish, a big fat fish.");
     expect(pages.brain).toMatchObject({ curious: [], views: [], wonders: [] });
   });
 });
@@ -2082,7 +2082,7 @@ describe("a world stored without its loop", () => {
       env.CreatureAgent.getByName("loopless"),
       async (agent: CreatureAgent, state) => {
         const { sql } = state.storage;
-        // A world and its loop are saved together, so a running Pikku has
+        // A world and its loop are saved together, so a running Bigfish has
         // both or neither. This is the half that is guarded against.
         migrate(sql);
         saveWorld(sql, createWorld(1, Date.now()));

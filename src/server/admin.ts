@@ -74,7 +74,7 @@ export const tidyHappening = (text: string): Tidied => {
     : { line, ok: true };
 };
 
-/** Something an admin made happen, as Pikku and viewers are told it. */
+/** Something an admin made happen, as Bigfish and viewers are told it. */
 export const happening = (text: string, at: number): WorldEvent => ({
   at,
   kind: "happened",

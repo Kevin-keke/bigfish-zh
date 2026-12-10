@@ -69,7 +69,7 @@ describe("the viewer, as a page of the site puts it on the screen", () => {
   it("is the island at the island's address, listening to the one world", async () => {
     const world = worldAt(MORNING);
     await openAt("/");
-    const looking = seek("output", "Looking for Pikku…");
+    const looking = seek("output", "Looking for Bigfish…");
     await found(world);
 
     expect(wordsOf(find("h1"))).toBe(SITE);
@@ -92,7 +92,7 @@ describe("the viewer, as a page of the site puts it on the screen", () => {
     await openAt("/nowhere");
 
     expect(wordsOf(find("main output"))).toBe(
-      "这里什么都没有。Pikku 正在岛上。"
+      "这里什么都没有。Bigfish 正在岛上。"
     );
     expect(document.title).toBe(`未找到 · ${SITE}`);
     expect(listening()).toHaveLength(0);

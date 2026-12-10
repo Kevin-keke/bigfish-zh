@@ -1,16 +1,16 @@
 import { subjectsOf } from "./words.ts";
 
 /**
- * What Pikku wonders about, and the rules by which a passing question turns
- * into something Pikku carries, then something Pikku has a view on, then a
- * view that has settled. While Pikku sleeps a model says which questions
- * Pikku asked that day and which it came back to. It only says: this code
+ * What Bigfish wonders about, and the rules by which a passing question turns
+ * into something Bigfish carries, then something Bigfish has a view on, then a
+ * view that has settled. While Bigfish sleeps a model says which questions
+ * Bigfish asked that day and which it came back to. It only says: this code
  * decides what becomes of them, so that nothing settles quickly and nothing
  * settles that the days did not bear out.
  *
- * Nothing here writes a question or a view. Each is Pikku's own, taken from
- * what Pikku thought. Everything is a plain function of what it is given,
- * and days are Pikku's own days.
+ * Nothing here writes a question or a view. Each is Bigfish's own, taken from
+ * what Bigfish thought. Everything is a plain function of what it is given,
+ * and days are Bigfish's own days.
  */
 
 /**
@@ -22,20 +22,20 @@ export type Stage = "passing" | "carried" | "leaning" | "settled";
 
 export interface Question {
   id: string;
-  /** The question, as Pikku asked it. */
+  /** The question, as Bigfish asked it. */
   text: string;
   stage: Stage;
   /** The day it was first asked. */
   askedOn: number;
-  /** The last day it was on Pikku's mind. It lapses from then. */
+  /** The last day it was on Bigfish's mind. It lapses from then. */
   lastOn: number;
-  /** On how many days it has been on Pikku's mind. */
+  /** On how many days it has been on Bigfish's mind. */
   days: number;
-  /** On how many of them Pikku did something about it. */
+  /** On how many of them Bigfish did something about it. */
   deeds: number;
-  /** What Pikku has come to think about it, once Pikku thinks anything. */
+  /** What Bigfish has come to think about it, once Bigfish thinks anything. */
   view: string | null;
-  /** The day Pikku came to think so. */
+  /** The day Bigfish came to think so. */
   viewOn: number | null;
   /** On how many days since then something has borne the view out. */
   borne: number;
@@ -67,13 +67,13 @@ export const QUESTIONS_PER_SLEEP = 2;
 export const PASSING_SLOTS = 8;
 export const PASSING_DAYS = 3;
 
-/** How many questions Pikku carries at once, with a view or without. */
+/** How many questions Bigfish carries at once, with a view or without. */
 export const CARRIED_SLOTS = 6;
 
-/** A carried question is let go after this many days off Pikku's mind. */
+/** A carried question is let go after this many days off Bigfish's mind. */
 export const LAPSE_DAYS = 14;
 
-/** A question takes a view once it has been on Pikku's mind this many days. */
+/** A question takes a view once it has been on Bigfish's mind this many days. */
 export const DAYS_TO_LEAN = 3;
 
 /** A view settles once it has stood this many nights and been borne out. */
@@ -89,25 +89,25 @@ export const SETTLED_SLOTS = 4;
 /** A settled view is unsettled once this much has cut against it. */
 export const AGAINST_TO_UNSETTLE = 2;
 
-/** How many questions are brought back to Pikku's mind in one day. */
+/** How many questions are brought back to Bigfish's mind in one day. */
 export const TOLD_PER_DAY = 6;
 
 export const QUESTION_MAX_LENGTH = { question: 140, view: 140 } as const;
 
-/** A question Pikku came back to, as a sleep reports it. */
+/** A question Bigfish came back to, as a sleep reports it. */
 export interface Returned {
   id: string;
-  /** Whether Pikku did something about it today. */
+  /** Whether Bigfish did something about it today. */
   did: boolean;
-  /** What Pikku now thinks about it, if the day showed that. */
+  /** What Bigfish now thinks about it, if the day showed that. */
   view: string | null;
-  /** Whether the day bore out the view Pikku had, or cut against it. */
+  /** Whether the day bore out the view Bigfish had, or cut against it. */
   bears: "out" | "against" | null;
 }
 
-/** What a sleep says of Pikku's wondering. Any of it may be turned down. */
+/** What a sleep says of Bigfish's wondering. Any of it may be turned down. */
 export interface Musing {
-  /** Questions Pikku asked today, in Pikku's words. */
+  /** Questions Bigfish asked today, in Bigfish's words. */
   asked: string[];
   returned: Returned[];
 }
@@ -157,7 +157,7 @@ const isSame = (first: string, second: string): boolean => {
   return fewer.length >= 2 && fewer.every((word) => more.includes(word));
 };
 
-/** Whether anything Pikku thought in a day was about a question at all. */
+/** Whether anything Bigfish thought in a day was about a question at all. */
 const cameUp = (text: string, grounds: ReadonlySet<string>): boolean => {
   const about = aboutOf(text);
 
@@ -174,7 +174,7 @@ const hasLapsed = (question: Question, day: number): boolean => {
   return away >= (question.stage === "passing" ? PASSING_DAYS : LAPSE_DAYS);
 };
 
-/** A question as it is after another day on Pikku's mind. */
+/** A question as it is after another day on Bigfish's mind. */
 const visited = (question: Question, did: boolean, day: number): Question =>
   question.lastOn === day
     ? question
@@ -217,7 +217,7 @@ const usable = (view: string | null): string | null => {
 };
 
 /**
- * What a day does to what Pikku thinks about a question. A first view is
+ * What a day does to what Bigfish thinks about a question. A first view is
  * taken only once the question has been lived with and acted on. After
  * that the view stands unless something cuts against it: a view that is
  * only being tried gives way at once, and a settled one takes more.
@@ -306,7 +306,7 @@ const latest = (
 /**
  * Keeps as many questions of each kind as there is room for. A question
  * with a view is kept before one without, and otherwise the ones longest
- * off Pikku's mind go first.
+ * off Bigfish's mind go first.
  */
 const fitted = (questions: readonly Question[]): Question[] => {
   const at = (stage: Stage): Question[] =>
@@ -334,7 +334,7 @@ const fitted = (questions: readonly Question[]): Question[] => {
 const swapped = (questions: readonly Question[], next: Question): Question[] =>
   questions.map((question) => (question.id === next.id ? next : question));
 
-/** Why a question a sleep said Pikku asked cannot be kept, if it cannot. */
+/** Why a question a sleep said Bigfish asked cannot be kept, if it cannot. */
 const whyNot = (
   text: string,
   index: number,
@@ -350,13 +350,13 @@ const whyNot = (
 
   return cameUp(text, grounds)
     ? null
-    : "Nothing Pikku thought today was about it.";
+    : "Nothing Bigfish thought today was about it.";
 };
 
 /**
- * Applies what a sleep said of Pikku's wondering, by the rules. `thoughts`
- * is everything Pikku thought that day: a question none of it touched on is
- * not one Pikku asked or came back to, whatever the sleep says.
+ * Applies what a sleep said of Bigfish's wondering, by the rules. `thoughts`
+ * is everything Bigfish thought that day: a question none of it touched on is
+ * not one Bigfish asked or came back to, whatever the sleep says.
  */
 export const reflect = (
   state: QuestionState,
@@ -389,8 +389,8 @@ export const reflect = (
         kept: came,
         text: kept.text,
         why: came
-          ? "It was on Pikku's mind again."
-          : "Nothing Pikku thought today was about it.",
+          ? "It was on Bigfish's mind again."
+          : "Nothing Bigfish thought today was about it.",
       });
     }
   }
@@ -426,16 +426,16 @@ export const reflect = (
         why ??
         (before === undefined
           ? "Kept as a passing question."
-          : "Pikku has wondered that before."),
+          : "Bigfish has wondered that before."),
     });
   }
 
-  // A question long off Pikku's mind is let go. That is decided once the
-  // day's own returns are counted, so one Pikku came back to on the very
+  // A question long off Bigfish's mind is let go. That is decided once the
+  // day's own returns are counted, so one Bigfish came back to on the very
   // day it was due to go stays.
   const still = questions.filter((question) => !hasLapsed(question, day));
 
-  // A question that came back on another day is one Pikku carries.
+  // A question that came back on another day is one Bigfish carries.
   const carried = still.map((question): Question =>
     question.stage === "passing" && question.days >= 2
       ? { ...question, stage: "carried" }
@@ -462,10 +462,10 @@ export interface BroughtUp {
 }
 
 /**
- * The one question, if any, that this moment brings back to Pikku's mind.
+ * The one question, if any, that this moment brings back to Bigfish's mind.
  * One that what is going on has to do with comes first. Failing that, and
- * only when things are quiet, it is the one Pikku carries that has been
- * longest off Pikku's mind. Each comes up once a day at most, and a settled
+ * only when things are quiet, it is the one Bigfish carries that has been
+ * longest off Bigfish's mind. Each comes up once a day at most, and a settled
  * view is not a question any more.
  */
 export const bringUp = (
@@ -504,7 +504,7 @@ export const bringUp = (
   };
 };
 
-/** The questions Pikku carries, the ones most lately on Pikku's mind first. */
+/** The questions Bigfish carries, the ones most lately on Bigfish's mind first. */
 export const carriedOf = (state: QuestionState): Question[] =>
   state.questions
     .filter(

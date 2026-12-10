@@ -2,8 +2,8 @@ import { MINUTE, describeSpan } from "../world/clock.ts";
 import { clip } from "./text.ts";
 
 /**
- * The watch kept over Pikku for whoever runs it. To a visitor, a Pikku that
- * has stopped looks like a Pikku having a quiet day, so the world says when
+ * The watch kept over Bigfish for whoever runs it. To a visitor, a Bigfish that
+ * has stopped looks like a Bigfish having a quiet day, so the world says when
  * something is wrong: every few minutes it is asked how it is, and when the
  * answer changes it sends word to an address its keeper has set.
  *
@@ -28,7 +28,7 @@ export interface Vitals {
   failures: number;
   /** What the latest of them said was wrong, if it said. */
   error: string | null;
-  /** Whether the day's money is spent, and Pikku in bed for it. */
+  /** Whether the day's money is spent, and Bigfish in bed for it. */
   spent: boolean;
   /** The most that may be spent in a day, in dollars, if there is a limit. */
   budget: number | null;
@@ -76,27 +76,27 @@ const WORDS: Readonly<Record<Trouble, (vitals: Vitals) => string>> = {
         ? ""
         : ` The last one said: ${clip(error, ERROR_MAX_LENGTH)}`;
 
-    return `Pikku's mind has failed ${failures} turns in a row, so Pikku is doing nothing.${said}`;
+    return `Bigfish's mind has failed ${failures} turns in a row, so Bigfish is doing nothing.${said}`;
   },
   spent: ({ budget }) => {
     const money = budget === null ? "money" : `$${budget.toFixed(2)}`;
 
-    return `Pikku has spent the day's ${money}, and stays in bed until the first waking after the spending day ends, at midnight UTC.`;
+    return `Bigfish has spent the day's ${money}, and stays in bed until the first waking after the spending day ends, at midnight UTC.`;
   },
   stalled: ({ overdueMs }) =>
-    `Pikku's heartbeat is ${describeSpan(overdueMs)} overdue. Nothing on the island is moving.`,
+    `Bigfish's heartbeat is ${describeSpan(overdueMs)} overdue. Nothing on the island is moving.`,
 };
 
-/** What is wrong, in a sentence or two for whoever looks after Pikku. */
+/** What is wrong, in a sentence or two for whoever looks after Bigfish. */
 export const describeTrouble = (trouble: Trouble, vitals: Vitals): string =>
   WORDS[trouble](vitals);
 
 /** What is sent once nothing is wrong any more. */
-export const WELL = "Pikku is well again.";
+export const WELL = "Bigfish is well again.";
 
 /** What is sent when the keeper asks to see that word gets through. */
 export const TEST_LINE =
-  "This is a test from Pikku. Word of trouble will come here.";
+  "This is a test from Bigfish. Word of trouble will come here.";
 
 /**
  * The address word is sent to, if one is set and it is one to send to: a
@@ -112,12 +112,12 @@ export const readWebhook = (value: string | undefined): URL | null => {
   return address.protocol === "https:" ? address : null;
 };
 
-/** What sends a line to whoever looks after Pikku, and says if it got there. */
+/** What sends a line to whoever looks after Bigfish, and says if it got there. */
 export type Teller = (line: string) => Promise<boolean>;
 
 /** What the cron sends when the world cannot be asked how it is at all. */
 export const describeSilence = (why: string): string =>
-  `Pikku's world did not answer when asked how it is, so nothing on the island is moving. It said: ${clip(why, ERROR_MAX_LENGTH)}`;
+  `Bigfish's world did not answer when asked how it is, so nothing on the island is moving. It said: ${clip(why, ERROR_MAX_LENGTH)}`;
 
 /** Asks the world to look itself over, and answers what went wrong if it could not be asked. */
 const failureOf = async (look: () => Promise<void>): Promise<string | null> => {

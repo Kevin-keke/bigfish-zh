@@ -18,7 +18,7 @@ const fetchStudio = async () => {
 const Studio = import.meta.env.DEV ? lazy(fetchStudio) : null;
 
 /**
- * There is one page, the island, and everything else about Pikku opens over
+ * There is one page, the island, and everything else about Bigfish opens over
  * it. Which of those is open to begin with is settled from the address. The
  * few pages for looking after the island are apart from it.
  */
@@ -38,7 +38,7 @@ export const App = () => {
   if (current === null || current === "studio") {
     return (
       <Shell title="未找到">
-        <Note>这里什么都没有。Pikku 正在岛上。</Note>
+        <Note>这里什么都没有。Bigfish 正在岛上。</Note>
       </Shell>
     );
   }

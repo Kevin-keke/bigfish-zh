@@ -172,13 +172,13 @@ describe("the animals", () => {
   });
 });
 
-describe("Pikku eating", () => {
+describe("Bigfish eating", () => {
   it("is a few chews, a breath, and a few more", () => {
     const begun = chews();
     const gaps = begun.slice(1).map((at, index) => at - (begun[index] ?? 0));
 
     expect(begun).toHaveLength(11);
-    // A chew every 0.42 seconds or so, as Pikku's head bobs.
+    // A chew every 0.42 seconds or so, as Bigfish's head bobs.
     expect(Math.min(...gaps)).toBeGreaterThan(0.3);
     expect(gaps.filter((gap) => gap < 0.55)).toHaveLength(9);
     expect(Math.max(...gaps)).toBeGreaterThan(0.9);

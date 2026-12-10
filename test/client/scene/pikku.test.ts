@@ -2,8 +2,8 @@ import { describe, expect, it } from "bun:test";
 
 import { Box3, Mesh, MeshLambertMaterial, Object3D } from "three";
 
-import { PIKKU_SIZE, createPikku } from "../../../src/client/scene/pikku.ts";
-import type { Pikku, Stance } from "../../../src/client/scene/pikku.ts";
+import { PIKKU_SIZE, createBigfish } from "../../../src/client/scene/pikku.ts";
+import type { Bigfish, Stance } from "../../../src/client/scene/pikku.ts";
 import type { ActivityKind } from "../../../src/world/activities.ts";
 
 /** How long a frame lasts, in seconds. */
@@ -34,7 +34,7 @@ interface Held {
   breath: number;
 }
 
-const heldBy = ({ group }: Pikku): Held => {
+const heldBy = ({ group }: Bigfish): Held => {
   const [frame = MISSING, ,] = group.children;
   const [body = MISSING] = frame.children;
 
@@ -58,7 +58,7 @@ const through = (
   stance: Stance,
   moments: readonly number[]
 ): Held[] => {
-  const pikku = createPikku();
+  const pikku = createBigfish();
 
   return moments.map((seconds) => {
     pikku.update({ kind, slope: 0, stance }, seconds, 0);
@@ -74,7 +74,7 @@ const holding = (
   seconds: number,
   slope = 0
 ): Held => {
-  const pikku = createPikku();
+  const pikku = createBigfish();
   pikku.update({ kind, slope, stance }, seconds, 0);
 
   return heldBy(pikku);
@@ -84,7 +84,7 @@ const least = (values: readonly number[]): number => Math.min(...values);
 const most = (values: readonly number[]): number => Math.max(...values);
 
 /** Every mesh the creature is drawn with. */
-const meshesOf = ({ group }: Pikku): Mesh[] => {
+const meshesOf = ({ group }: Bigfish): Mesh[] => {
   const meshes: Mesh[] = [];
 
   group.traverse((part) => {
@@ -98,7 +98,7 @@ const meshesOf = ({ group }: Pikku): Mesh[] => {
 
 describe("the big fish as it is built", () => {
   it("is drawn a little smaller than it is built, with its nose along x", () => {
-    const pikku = createPikku();
+    const pikku = createBigfish();
 
     expect(pikku.group.scale.toArray()).toStrictEqual([
       PIKKU_SIZE,
@@ -111,7 +111,7 @@ describe("the big fish as it is built", () => {
     const given: MeshLambertMaterial[] = [];
     const dressed = new MeshLambertMaterial({ vertexColors: true });
 
-    const pikku = createPikku((coat) => {
+    const pikku = createBigfish((coat) => {
       given.push(coat);
 
       return dressed;
@@ -129,11 +129,11 @@ describe("the big fish as it is built", () => {
 });
 
 /** The phone, which is the last thing the creature is built with. */
-const phoneOf = ({ group }: Pikku): Object3D =>
+const phoneOf = ({ group }: Bigfish): Object3D =>
   group.children.at(-1) ?? MISSING;
 
 /** Where the middle of the phone's screen is, and how big the phone is drawn. */
-const phoneAt = (pikku: Pikku) => {
+const phoneAt = (pikku: Bigfish) => {
   const phone = phoneOf(pikku);
 
   return {
@@ -153,7 +153,7 @@ const glow = (mesh: Mesh | undefined): number =>
 describe("the phone the big fish writes on", () => {
   it("is put away while the creature does anything else", () => {
     for (const kind of ["idle", "browsing", "eat", "thinking"] as const) {
-      const pikku = createPikku();
+      const pikku = createBigfish();
       pikku.update({ kind, slope: 0, stance: "standing" }, 3, 0);
 
       expect(phoneAt(pikku).visible).toBeFalsy();
@@ -161,7 +161,7 @@ describe("the phone the big fish writes on", () => {
   });
 
   it("is out on the ground ahead of the creature while it writes, where its nose comes down", () => {
-    const pikku = createPikku();
+    const pikku = createBigfish();
     pikku.update({ kind: "posting", slope: 0, stance: "standing" }, 3, 0);
     pikku.group.updateMatrixWorld(true);
     const room = new Box3().setFromObject(phoneOf(pikku), true);
@@ -180,7 +180,7 @@ describe("the phone the big fish writes on", () => {
   });
 
   it("has a screen that is lit, on a case and a stand that take the light as the creature does", () => {
-    const [handset, screen, stand] = meshesOf(createPikku()).slice(-3);
+    const [handset, screen, stand] = meshesOf(createBigfish()).slice(-3);
 
     expect(glow(screen)).toBeGreaterThan(0.3);
     expect(glow(handset)).toBe(0);
@@ -192,7 +192,7 @@ describe("the phone the big fish writes on", () => {
   });
 
   it("comes out and goes away over a moment, and not all at once", () => {
-    const pikku = createPikku();
+    const pikku = createBigfish();
     const look = { slope: 0, stance: "standing" } as const;
     pikku.update({ ...look, kind: "posting" }, 0, FRAME);
     const coming = phoneAt(pikku).size;
@@ -213,7 +213,7 @@ describe("the phone the big fish writes on", () => {
   });
 
   it("lies on the ground however steeply it climbs ahead", () => {
-    const pikku = createPikku();
+    const pikku = createBigfish();
     pikku.update({ kind: "posting", slope: 0.2, stance: "standing" }, 3, 0);
     const up = phoneAt(pikku);
     pikku.update({ kind: "posting", slope: -0.2, stance: "standing" }, 3, 0);
@@ -482,7 +482,7 @@ describe("how the big fish shuffles", () => {
   });
 
   it("gets into its stride over a few steps, and out of it again", () => {
-    const pikku = createPikku();
+    const pikku = createBigfish();
     const walking = { kind: "walking", slope: 0, stance: "walking" } as const;
     pikku.update(walking, FULL_STRIDE, FRAME);
     const setOff = heldBy(pikku).roll;
@@ -509,7 +509,7 @@ describe("how the big fish shuffles", () => {
 
 describe("how the big fish changes what it is doing", () => {
   it("settles into a new way of holding itself, and does not snap to it", () => {
-    const pikku = createPikku();
+    const pikku = createBigfish();
     const drinking = { kind: "drink", slope: 0, stance: "standing" } as const;
     pikku.update(drinking, 0, FRAME);
     const begun = heldBy(pikku).headPitch;
@@ -526,7 +526,7 @@ describe("how the big fish changes what it is doing", () => {
   });
 
   it("shuts its eyes faster than it lies down", () => {
-    const pikku = createPikku();
+    const pikku = createBigfish();
     const asleep = holding("sleeping", "curled", 0);
     pikku.update({ kind: "sleeping", slope: 0, stance: "curled" }, 0, FRAME);
     const dropping = heldBy(pikku);

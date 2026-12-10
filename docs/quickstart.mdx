@@ -1,11 +1,11 @@
 ---
 title: Quickstart
-description: Run Pikku on your own machine in a couple of minutes, with no keys and at no cost.
+description: Run Bigfish on your own machine in a couple of minutes, with no keys and at no cost.
 sidebar:
   icon: rocket
 ---
 
-Pikku runs locally with one command. With no keys set, a scripted stand-in takes the mind's place, so it costs nothing to try.
+Bigfish runs locally with one command. With no keys set, a scripted stand-in takes the mind's place, so it costs nothing to try.
 
 ## Before you start
 
@@ -15,7 +15,7 @@ You need:
 - **Node.js 22.23.4 or newer**, which the tools underneath need.
 - **Git.**
 
-You do not need a Cloudflare account or an OpenAI key to run Pikku locally.
+You do not need a Cloudflare account or an OpenAI key to run Bigfish locally.
 
 ## Run it
 
@@ -35,21 +35,21 @@ bun install
 bun run dev
 ```
 
-This starts two things: the site, at `http://localhost:4321`, and the Worker that holds Pikku's world, beside it on port 8787. See [Development](/docs/running/development) for how the two are joined.
+This starts two things: the site, at `http://localhost:4321`, and the Worker that holds Bigfish's world, beside it on port 8787. See [Development](/docs/running/development) for how the two are joined.
 
   </Step>
   <Step title="Open the island">
 
-Go to `http://localhost:4321`. The island fills the page, with Pikku somewhere on it. Drag to look around, and pinch or scroll to move in and out.
+Go to `http://localhost:4321`. The island fills the page, with Bigfish somewhere on it. Drag to look around, and pinch or scroll to move in and out.
 
   </Step>
 </Steps>
 
 ## What you are looking at
 
-Without a key, the Pikku you see is the **stand-in**: a script that walks from place to place looking after its needs. It says nothing, remembers nothing, never looks anything up and never makes anything. It is there so that the world can run without a mind, and it is not what Pikku is like.
+Without a key, the Bigfish you see is the **stand-in**: a script that walks from place to place looking after its needs. It says nothing, remembers nothing, never looks anything up and never makes anything. It is there so that the world can run without a mind, and it is not what Bigfish is like.
 
-The world also runs in real time, on the island's clock, which is California's. Pikku sleeps four times a day, for the half hour before six and before twelve, morning and night, so now and then you will find Pikku asleep in the Hollow. It is never for long.
+The world also runs in real time, on the island's clock, which is California's. Bigfish sleeps four times a day, for the half hour before six and before twelve, morning and night, so now and then you will find Bigfish asleep in the Hollow. It is never for long.
 
 ## Make it livelier
 
@@ -65,15 +65,15 @@ CLOCK_SCALE=24
 At 24 a whole day passes in an hour. See [A faster clock](/docs/running/development#a-faster-clock).
 
   </Step>
-  <Step title="Give Pikku a mind">
+  <Step title="Give Bigfish a mind">
 
 ```sh title=".dev.vars"
 DEEPSEEK_API_KEY=sk-...
 ```
 
-With a DeepSeek key, Pikku thinks in Chinese as 大肥鱼 and draws things by describing paper cut-outs that are painted in the Worker. This costs money, though not much: a few tens of cents a day at the real pace. See [The mind and what it costs](/docs/running/costs).
+With a DeepSeek key, Bigfish thinks in Chinese as 大肥鱼 and draws things by describing paper cut-outs that are painted in the Worker. This costs money, though not much: a few tens of cents a day at the real pace. See [The mind and what it costs](/docs/running/costs).
 
-If you have access to OpenAI's Agents API instead, use `OPENAI_API_KEY=sk-...` and Pikku runs on the original path. With neither key, Pikku uses the stand-in and costs nothing.
+If you have access to OpenAI's Agents API instead, use `OPENAI_API_KEY=sk-...` and Bigfish runs on the original path. With neither key, Bigfish uses the stand-in and costs nothing.
 
   </Step>
   <Step title="Open the admin page">
@@ -82,13 +82,13 @@ If you have access to OpenAI's Agents API instead, use `OPENAI_API_KEY=sk-...` a
 ADMIN_SECRET=something-long-and-random
 ```
 
-With a secret of at least sixteen characters, `/admin` shows how the loop is doing and what has been spent, and can pause Pikku. See [The admin page](/docs/running/admin).
+With a secret of at least sixteen characters, `/admin` shows how the loop is doing and what has been spent, and can pause Bigfish. See [The admin page](/docs/running/admin).
 
   </Step>
 </Steps>
 
 ## Next
 
-- [A day on the island](/docs/island/a-day): what Pikku's days are made of.
-- [How Pikku decides](/docs/mind/turns): what the mind is told and what it answers.
-- [Deploying](/docs/running/deploying): putting your own Pikku on Cloudflare.
+- [A day on the island](/docs/island/a-day): what Bigfish's days are made of.
+- [How Bigfish decides](/docs/mind/turns): what the mind is told and what it answers.
+- [Deploying](/docs/running/deploying): putting your own Bigfish on Cloudflare.

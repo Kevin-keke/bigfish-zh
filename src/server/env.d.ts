@@ -6,17 +6,17 @@ interface Env {
   /**
    * The secret key of the Turnstile widget that checks a visitor is a
    * person. Without it, and off a developer's own machine, nothing can be
-   * left for Pikku.
+   * left for Bigfish.
    */
   TURNSTILE_SECRET_KEY?: string;
   /**
-   * Where word is sent when something is wrong with Pikku: the address of
+   * Where word is sent when something is wrong with Bigfish: the address of
    * an incoming webhook, over HTTPS. Without it nobody is told.
    */
   ALERT_WEBHOOK_URL?: string;
   /**
-   * The Client ID of the app at X that Pikku posts through. Without it, and
-   * the secret below, Pikku has no name on X and is offered nothing to do
+   * The Client ID of the app at X that Bigfish posts through. Without it, and
+   * the secret below, Bigfish has no name on X and is offered nothing to do
    * there.
    */
   X_CLIENT_ID?: string;

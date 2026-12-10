@@ -42,7 +42,7 @@ import { createMirror } from "./mirror.ts";
 import { LAMP_GLASS } from "./palette.ts";
 import { createPicture } from "./picture.ts";
 import type { Moment } from "./picture.ts";
-import { createPikku } from "./pikku.ts";
+import { createBigfish } from "./pikku.ts";
 import { QUALITIES } from "./quality.ts";
 import type { Tier } from "./quality.ts";
 import { createRain } from "./rain.ts";
@@ -56,13 +56,13 @@ import { createWind } from "./wind.ts";
 
 /**
  * The island as a scene: the ground, the sea and the sky, the one sun over
- * them, and Pikku. It is built once, and then each frame it is told what the
+ * them, and Bigfish. It is built once, and then each frame it is told what the
  * world is like and draws it.
  */
 
 /** Everything a frame needs to know about the world. */
 export interface View {
-  /** The hour on Pikku's clock. */
+  /** The hour on Bigfish's clock. */
   hour: number;
   weather: Weather;
   pikku: Staged;
@@ -76,7 +76,7 @@ export interface View {
   moon: MoonFace;
   /**
    * Whether the visitor's system asks for less motion. What is alive moves
-   * all the same, since that is what there is to see, and a Pikku that
+   * all the same, since that is what there is to see, and a Bigfish that
    * slides along with its legs still looks broken. What is held is what
    * moves all over the picture only to give the place its air: nothing
    * sways in the wind, the heat does not shimmer, the stars do not twinkle
@@ -119,7 +119,7 @@ export interface Stage {
   time: () => number;
   /**
    * Draws one frame. `seconds` drives everything that moves on its own, and
-   * has to keep going: held still, it stops the walk and shuts Pikku's eyes
+   * has to keep going: held still, it stops the walk and shuts Bigfish's eyes
    * for as long as it is held. `elapsed` is how long it has been since the
    * last frame.
    */
@@ -128,12 +128,12 @@ export interface Stage {
   rig: Rig;
   /** Where a point on the map showed in the last frame drawn. */
   see: (point: Point, lift?: number) => Seen;
-  /** Where the air just over Pikku's head showed in the last frame drawn. */
+  /** Where the air just over Bigfish's head showed in the last frame drawn. */
   overhead: () => Seen;
   /** What the camera was trained on in the last frame drawn, and from how far. */
   ear: () => Ear;
   /**
-   * Keeps so many pixels down the right of the picture clear of Pikku, for
+   * Keeps so many pixels down the right of the picture clear of Bigfish, for
    * something laid over it there, by moving the whole picture over.
    */
   makeRoom: (right: number) => void;
@@ -144,7 +144,7 @@ export interface Stage {
 /** How quickly the picture moves over to make room, each second. */
 const MOVE_RATE = 7;
 
-/** Where a thought is hung: this far ahead of Pikku's middle, and this high. */
+/** Where a thought is hung: this far ahead of Bigfish's middle, and this high. */
 const HEAD_AHEAD = 0.34;
 const HEAD_CLEAR = 1.18;
 
@@ -188,13 +188,13 @@ const clock = (): number => performance.now() / MS_PER_SECOND;
 /** How far the sun stands off from what it lights, in metres. */
 const SUN_DISTANCE = 300;
 
-/** How quickly Pikku turns to face a new way. */
+/** How quickly Bigfish turns to face a new way. */
 const TURN_RATE = 5;
 
 /** How far ahead and behind the ground is felt for its slope, in metres. */
 const SLOPE_REACH = 0.4;
 
-/** How far ahead of Pikku the animals Pikku is sat watching are, in metres. */
+/** How far ahead of Bigfish the animals Bigfish is sat watching are, in metres. */
 const watchedAhead = (staged: Staged, tide: number): number => {
   const watched =
     staged.kind === "watching" && staged.stance !== "walking"
@@ -353,7 +353,7 @@ export const createStage = (
   sun.shadow.normalBias = 0.03;
   scene.add(glow, sun, sun.target);
 
-  const pikku = createPikku(clouds.shade);
+  const pikku = createBigfish(clouds.shade);
   scene.add(pikku.group);
 
   const picture = createPicture(renderer, scene, camera, quality);
@@ -451,7 +451,7 @@ export const createStage = (
     return now;
   };
 
-  const placePikku = (view: View, seconds: number, elapsed: number): void => {
+  const placeBigfish = (view: View, seconds: number, elapsed: number): void => {
     const spot = toGround(view.pikku.at);
     const y = ground.standingAt(spot.x, spot.z);
     // The scene turns the other way round the upright from the map.
@@ -621,7 +621,7 @@ export const createStage = (
     render: (view, seconds, elapsed) => {
       fit();
       moveOver(elapsed);
-      placePikku(view, seconds, elapsed);
+      placeBigfish(view, seconds, elapsed);
       frame(view, elapsed);
       const now = light(view, seconds);
 

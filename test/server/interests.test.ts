@@ -15,7 +15,7 @@ import {
   weightOn,
 } from "../../src/server/memory/interests.ts";
 
-describe("a subject Pikku is curious about", () => {
+describe("a subject Bigfish is curious about", () => {
   it("is kept as a couple of plain lower-case words", () => {
     expect(tidySubject("  Tide Pools! ")).toBe("tide pools");
     expect(tidySubject("giant river otters of Peru")).toBe("giant river");
@@ -47,7 +47,7 @@ describe("a subject Pikku is curious about", () => {
   });
 });
 
-describe("what Pikku has been curious about", () => {
+describe("what Bigfish has been curious about", () => {
   it("grows with each thing read about it", () => {
     const once = feed([], ["tides", "crabs"], 1);
     const twice = feed(once, ["tides"], 1);
@@ -114,7 +114,7 @@ const fedOn = (days: readonly number[], subject = "tides") => {
   return interests;
 };
 
-describe("a subject Pikku keeps coming back to", () => {
+describe("a subject Bigfish keeps coming back to", () => {
   it("is one that has come up on four different days", () => {
     const three = fedOn([1, 2, 3]);
     const four = fedOn([1, 2, 3, 5]);
@@ -166,7 +166,7 @@ describe("a subject Pikku keeps coming back to", () => {
 
 describe("the subjects a night takes from the day", () => {
   const diary =
-    '9:00 am: Pikku went to the Cove. "The tide pools are full of crabs today."\n4:00 pm: Pikku made Leaf Kite at the workbench.';
+    '9:00 am: Bigfish went to the Cove. "The tide pools are full of crabs today."\n4:00 pm: Bigfish made Leaf Kite at the workbench.';
 
   it("are the ones the day's own diary has the words for", () => {
     expect(

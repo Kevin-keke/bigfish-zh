@@ -5,7 +5,7 @@ sidebar:
   icon: blocks
 ---
 
-Pikku is one Cloudflare Worker. The Worker serves the site, which is the viewer and these docs, and routes everything else to a single Durable Object. The Durable Object holds the whole world, runs the loop and gives the mind its turns.
+Bigfish is one Cloudflare Worker. The Worker serves the site, which is the viewer and these docs, and routes everything else to a single Durable Object. The Durable Object holds the whole world, runs the loop and gives the mind its turns.
 
 ```mermaid
 ---
@@ -42,11 +42,11 @@ flowchart TD
 - **The site** is built by [Blume](https://useblume.dev). Every page is a plain file in `dist/client/`, and the Worker serves them as static assets. Besides the island and these docs it has two sections that are built and not written: [the API's reference](/api), with a page for each request in `openapi.yaml`, which describes the requests and sends none, and [the changelog](/changelog), with an entry for each release on GitHub. A little of the site is worked out when it is asked for: the docs' assistant, a search over the docs, and a docs page as Markdown. Blume builds the code for those into the Worker.
 - **The Worker** is the world's code and the site's together. The world's half (`src/server/index.ts`) answers the live connection and nearly everything under `/api/`. It holds nothing itself: it checks what a request is and hands it to the Durable Object. `src/server/site.ts` puts the two halves together for a deploy, and `src/server/paths.ts` says which requests are whose.
 - **The Durable Object** (`src/server/creature-agent.ts`) is the one place the world lives. It is built on Cloudflare's [Agents SDK](https://developers.cloudflare.com/agents/), which gives it SQLite storage, a schedule and a state that is sent to every connected viewer. There is exactly one, named `pikku`.
-- **An R2 bucket** keeps pictures: the ones Pikku has made, and the ones from visitors that Pikku kept.
+- **An R2 bucket** keeps pictures: the ones Bigfish has made, and the ones from visitors that Bigfish kept.
 - **OpenAI** is the only other service the world is built on. The mind, the night's remembering, the reader, the maker and the judge are sessions on its Agents API, and every word shown is checked with its moderation endpoint. The docs' [assistant](/docs/running/costs#the-docs-assistant) asks it too, with the same key.
 
-- **Two smaller things are asked of others.** Cloudflare's Turnstile is asked whether a visitor leaving a gift is a person, and word of trouble is posted to the webhook whoever runs Pikku has set, if they have set one.
-- **X is asked, for a Pikku that has an account there.** The Durable Object posts what Pikku writes and reads what is written to Pikku, through X's API. A Pikku with no account asks X for nothing. See [A name on X](/docs/mind/x).
+- **Two smaller things are asked of others.** Cloudflare's Turnstile is asked whether a visitor leaving a gift is a person, and word of trouble is posted to the webhook whoever runs Bigfish has set, if they have set one.
+- **X is asked, for a Bigfish that has an account there.** The Durable Object posts what Bigfish writes and reads what is written to Bigfish, through X's API. A Bigfish with no account asks X for nothing. See [A name on X](/docs/mind/x).
 - **A cron** runs the Worker every five minutes to have the world look itself over, and to send word to whoever runs it if something is wrong. See [Keeping watch](/docs/running/watching).
 
 There is no database server, no queue and no second host.
@@ -69,7 +69,7 @@ A request for a world by any other name is refused before it reaches a Durable O
 
 ### How often one address may ask
 
-The world is one Durable Object. It answers one thing at a time, and gives Pikku's mind its turns in between, so asking without end from one place would crowd out everybody else, and Pikku. The Worker counts before it asks the object anything, and turns away what is over the count with a `429` and a `Retry-After` of a minute.
+The world is one Durable Object. It answers one thing at a time, and gives Bigfish's mind its turns in between, so asking without end from one place would crowd out everybody else, and Bigfish. The Worker counts before it asks the object anything, and turns away what is over the count with a `429` and a `Retry-After` of a minute.
 
 | What is counted | How many in a minute, from one address |
 | --- | --- |
@@ -88,7 +88,7 @@ Every answer says how a browser is to treat it.
 
 | What is answered | What goes with it |
 | --- | --- |
-| Anything the world answers: data, a picture, a refusal | It is to be taken for what it says it is (`X-Content-Type-Options: nosniff`), nothing is to be loaded or run from it, no page may show it in a frame (`Content-Security-Policy: default-src 'none'; frame-ancestors 'none'` and `X-Frame-Options: DENY`), and a link followed from it does not say where it was followed from (`Referrer-Policy: no-referrer`). A picture, whether a visitor left it or Pikku made it, keeps a policy of its own, `default-src 'none'; sandbox`, which shuts it in further still and leaves the frame to `X-Frame-Options` |
+| Anything the world answers: data, a picture, a refusal | It is to be taken for what it says it is (`X-Content-Type-Options: nosniff`), nothing is to be loaded or run from it, no page may show it in a frame (`Content-Security-Policy: default-src 'none'; frame-ancestors 'none'` and `X-Frame-Options: DENY`), and a link followed from it does not say where it was followed from (`Referrer-Policy: no-referrer`). A picture, whether a visitor left it or Bigfish made it, keeps a policy of its own, `default-src 'none'; sandbox`, which shuts it in further still and leaves the frame to `X-Frame-Options` |
 | A page or a file of the site | It is to be taken for what it says it is, and only this site may show it in a frame (`frame-ancestors 'self'` and `X-Frame-Options: SAMEORIGIN`), so no other site can lay a page of this one under something of its own for a visitor to press. A form may send only to this site, and the camera, the microphone and where a visitor is are asked of nobody |
 
 The world sets its own in `src/server/headers.ts`. The site's pages are plain files, so theirs are rules in the built site's `_headers` file, which the last step of a build adds to the ones Blume writes.
@@ -103,7 +103,7 @@ The one thing left to Cloudflare is telling browsers to use HTTPS only (`Strict-
 | The server | `src/server/` | Holds the world, keeps the loop, talks to OpenAI, checks what comes in |
 | The viewer | `src/client/` | Draws the world in the browser. Nothing in it runs on the server |
 
-The world is shared by the other two. The server uses it to move Pikku, and the viewer uses the same code to work out where Pikku is between updates.
+The world is shared by the other two. The server uses it to move Bigfish, and the viewer uses the same code to work out where Bigfish is between updates.
 
 ## The world is deterministic
 
@@ -125,26 +125,26 @@ Everything is in the Durable Object's SQLite storage. Each step of a turn is sav
 | `loop` | The loop's own state: when the next heartbeat is due, the news the mind has not yet heard, a turn that is under way |
 | `clock` | The moment the island's clock is counted on from. It only matters in development, where the clock's speed gets changed |
 | `events` | Everything that has happened, for the diary |
-| `thoughts` | Everything Pikku has thought, with where, when and how Pikku felt |
+| `thoughts` | Everything Bigfish has thought, with where, when and how Bigfish felt |
 | `turns` | The log of the mind's turns, with what each cost. Kept for a week |
 | `actions` | Each action of a turn, under the ID of the call that asked for it, so that none is carried out twice. Kept as long as its turn is |
 | `turn_days` | What the turns of each day of spending came to: how many, how many failed, their tokens and their cost. Kept after `turns` is pruned |
 | `mind` | The mind's session: which one it is, and what a new one should be told |
-| `memory` | What Pikku remembers, has become and has worked out |
+| `memory` | What Bigfish remembers, has become and has worked out |
 | `memory_snapshots` | Memory as it was before each night's rewrite |
-| `questions` | What Pikku wonders about, how far along each question is, and what Pikku has come to think |
+| `questions` | What Bigfish wonders about, how far along each question is, and what Bigfish has come to think |
 | `sleeps` | Each night's work: what was proposed, what the rules did with it and what it cost |
-| `reads` | Each thing Pikku looked up, and what came back |
-| `interests` | What Pikku is curious about, and how many days each subject has come up on |
+| `reads` | Each thing Bigfish looked up, and what came back |
+| `interests` | What Bigfish is curious about, and how many days each subject has come up on |
 | `gifts` | What visitors have left, and what became of each |
-| `makes` | What Pikku has made, and each attempt that did not come together |
-| `x` | Pikku's sign-in at X: the account, its tokens, a sign-in that is under way and the last thing that went wrong. One row, shown to nobody |
-| `x_posts` | What Pikku has written for X, and what became of each |
-| `x_mentions` | What has been written to Pikku on X, and what became of each. Kept for thirty days, and what was let go is kept without its words |
-| `x_quiet` | Who has asked Pikku not to answer them, by the number X knows them by |
+| `makes` | What Bigfish has made, and each attempt that did not come together |
+| `x` | Bigfish's sign-in at X: the account, its tokens, a sign-in that is under way and the last thing that went wrong. One row, shown to nobody |
+| `x_posts` | What Bigfish has written for X, and what became of each |
+| `x_mentions` | What has been written to Bigfish on X, and what became of each. Kept for thirty days, and what was let go is kept without its words |
+| `x_quiet` | Who has asked Bigfish not to answer them, by the number X knows them by |
 | `seal` | The secret that visitors' cookies are signed with, and that the [marks for where gifts were sent from](/docs/mind/gifts#what-is-kept-of-an-address) are made with. The world makes its own, and it never leaves this database |
 | `watch` | The trouble the watch last sent word of, if it has not yet said that all is well |
-| `pause` | When whoever runs Pikku paused it, while it is paused |
+| `pause` | When whoever runs Bigfish paused it, while it is paused |
 | `migrations` | Which changes to these tables have been made, so that each is made once |
 
 Pictures are not in SQLite. They are in the R2 bucket, by key.
@@ -160,7 +160,7 @@ Most of the design is about what is allowed to cross from one part to another.
 - **The mind to the world:** one action a turn, which the world may refuse.
 - **The mind to viewers:** a thought, and only once it has been checked.
 - **The web to the mind:** a short summary written by a separate session, checked, with any address removed.
-- **X to the mind:** what someone wrote to Pikku, cut to length, tidied and checked, and only if a separate session would have Pikku keep it.
+- **X to the mind:** what someone wrote to Bigfish, cut to length, tidied and checked, and only if a separate session would have Bigfish keep it.
 - **The mind to X:** one line of words, checked, with no address in it, that calls nobody. A few a day.
 
 ## Why Cloudflare, and why one of everything

@@ -122,7 +122,7 @@ const comeRound = async (island: Island): Promise<void> => {
   await hear(island);
 };
 
-/** Pauses or resumes Pikku, and waits for the island's answer. */
+/** Pauses or resumes Bigfish, and waits for the island's answer. */
 const change = async (
   island: Island,
   how: "pause" | "resume"
@@ -143,12 +143,12 @@ const happen = async (
   return await answering;
 };
 
-/** An island on which Pikku has a name on X, and is signed in under it or not. */
+/** An island on which Bigfish has a name on X, and is signed in under it or not. */
 const onX = (signedIn: boolean): AdminPage => ({
   ...QUIET,
   x: {
-    account: signedIn ? { handle: "pikku_world", since: NOW - 60_000 } : null,
-    handle: "pikku_world",
+    account: signedIn ? { handle: "bigfish_world", since: NOW - 60_000 } : null,
+    handle: "bigfish_world",
     posts: 0,
     read: 0,
     replies: 0,
@@ -400,7 +400,7 @@ describe("what the admin page knows of the island", () => {
 });
 
 describe("what an admin can do from the page", () => {
-  it("pauses Pikku and lets Pikku up, showing the island as it is after each", async () => {
+  it("pauses Bigfish and lets Bigfish up, showing the island as it is after each", async () => {
     const island = islandWith();
     await begin(island);
     await open(island, SECRET);
@@ -422,6 +422,25 @@ describe("what an admin can do from the page", () => {
 
     expect(asked).toHaveLength(2);
     expect(door()).toStrictEqual({ lost: false, page: QUIET, status: "open" });
+  });
+
+  it("changes how fast the island runs, and what a day may cost", async () => {
+    const island = islandWith();
+    await begin(island);
+    await open(island, SECRET);
+    const changing = tools().configure({ budget: 2, clockScale: 60 });
+    await hear(island);
+    await changing;
+
+    expect(asked.at(-1)?.url).toBe("http://localhost/api/admin/settings");
+    expect(await asked.at(-1)?.text()).toBe(
+      JSON.stringify({ budget: 2, clockScale: 60 })
+    );
+    expect(shown()?.running).toStrictEqual({
+      budget: 2,
+      clockScale: 60,
+      defaults: { budget: 10, clockScale: 1 },
+    });
   });
 
   it("makes something happen on the island, as the island words it", async () => {
@@ -477,7 +496,7 @@ describe("what an admin can do from the page", () => {
   });
 });
 
-describe("Pikku's name on X, from the admin page", () => {
+describe("Bigfish's name on X, from the admin page", () => {
   it("begins a sign-in, and gives the address at X to go to", async () => {
     const island = islandWith(onX(false));
     await begin(island);
@@ -506,7 +525,7 @@ describe("Pikku's name on X, from the admin page", () => {
     expect(asked).toHaveLength(3);
   });
 
-  it("signs Pikku out, and shows the island as it then is", async () => {
+  it("signs Bigfish out, and shows the island as it then is", async () => {
     const island = islandWith(onX(true));
     await begin(island);
     await open(island, SECRET);
@@ -515,7 +534,7 @@ describe("Pikku's name on X, from the admin page", () => {
     await hear(island);
     await leaving;
 
-    expect(before?.handle).toBe("pikku_world");
+    expect(before?.handle).toBe("bigfish_world");
     expect(asked.at(-1)?.url).toBe("http://localhost/api/admin/x/disconnect");
     expect(shown()?.x?.account).toBeNull();
   });

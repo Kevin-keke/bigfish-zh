@@ -114,7 +114,7 @@ const priced = (cost: Cost | undefined, model: string, besides = 0): number => {
   );
 };
 
-/** A pretend Pikku who walks to the patch and says which turn it is. */
+/** A pretend Bigfish who walks to the patch and says which turn it is. */
 const toThePatch = (asked: Asked): Answer => ({
   text: JSON.stringify({
     do: { action: "go_to", place: "patch" },
@@ -162,7 +162,7 @@ describe("the mind of a world with a key", () => {
     });
   });
 
-  it("is told who Pikku has become in the instructions its session begins with", async () => {
+  it("is told who Bigfish has become in the instructions its session begins with", async () => {
     const pretend = pretendOpenAi(toThePatch);
 
     await runInDurableObject(
@@ -209,7 +209,7 @@ describe("the mind of a world with a key", () => {
     const [request] = pretend.api.created.values();
     const instructions = request?.agent?.instructions ?? "";
 
-    expect(instructions).toContain("You are Pikku, a big fat fish.");
+    expect(instructions).toContain("You are Bigfish, a big fat fish.");
     expect(instructions).toContain("You have grown fond of early starts.");
     expect(instructions).toContain("Push the Cafe door low.");
     // A settled view is told with the question it is a view on.
@@ -286,7 +286,7 @@ const keeping = (): Answer => ({
 
 const JPEG_URL = /^data:image\/jpeg;base64,/u;
 
-/** Has Pikku wake at home and look at the first thing in the letterbox. */
+/** Has Bigfish wake at home and look at the first thing in the letterbox. */
 const openPost = async (agent: CreatureAgent): Promise<boolean> => {
   const morning = nextDayAt(Date.now());
   await agent.beatAt(morning);
@@ -527,7 +527,7 @@ describe("something looked up in a world with a key", () => {
       metadata: { purpose: "pikku-reader", world: String(result.seed) },
     });
     expect(pretend.api.messages).toStrictEqual([
-      "Pikku wants to know about: why the tide goes out",
+      "Bigfish wants to know about: why the tide goes out",
     ]);
     expect(result).toMatchObject({
       reads: [
@@ -677,7 +677,7 @@ describe("something made in a world with a key", () => {
       {
         agent: { model: MODELS.maker },
         environment: { network: { access: "disabled" }, type: "openai_hosted" },
-        input: "Pikku wants to make: a kite out of leaves",
+        input: "Bigfish wants to make: a kite out of leaves",
         metadata: { purpose: "pikku-maker", world: String(result.seed) },
       },
     ]);

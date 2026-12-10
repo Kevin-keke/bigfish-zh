@@ -1,8 +1,12 @@
 import { useEffect, useId, useState } from "react";
 import type { FormEvent, ReactNode } from "react";
 
-import type { AdminPage, SpendDay, XSeen } from "../../world/admin.ts";
-import { HAPPENING_MAX_LENGTH } from "../../world/admin.ts";
+import type { AdminPage, Running, SpendDay, XSeen } from "../../world/admin.ts";
+import {
+  CLOCK_SCALE_LEAST,
+  CLOCK_SCALE_MOST,
+  HAPPENING_MAX_LENGTH,
+} from "../../world/admin.ts";
 import { formatClock } from "../../world/clock.ts";
 import { useAdmin } from "../admin/use-admin.ts";
 import type { AdminTools, Locked } from "../admin/use-admin.ts";
@@ -239,7 +243,7 @@ const Money = ({ page }: SeenProps) => {
     <Section title="Money">
       <p className={`${LINE} max-w-[65ch] text-stone-600`}>
         Money is counted by the real day, in UTC. Today ends{" "}
-        {until(now, money.dayEndsAt)}. Everything spent since Pikku was born
+        {until(now, money.dayEndsAt)}. Everything spent since Bigfish was born
         comes to {dollars(money.ever)}.
       </p>
       {money.days.length === 0 ? (
@@ -312,7 +316,7 @@ interface OnXProps {
 }
 
 /**
- * Pikku's name on X: whether Pikku is signed in, what has been written
+ * Bigfish's name on X: whether Bigfish is signed in, what has been written
  * there today, and the way in and out. Signing in leaves this page for X,
  * which sends the browser back here once its owner has said yes or no.
  */
@@ -367,6 +371,222 @@ const SAID = {
   unfit: "That is not something that can happen on the island.",
 } as const;
 
+/** Scales offered as one press, and the words for each. */
+const PACES: readonly { label: string; scale: number }[] = [
+  { label: "真实时间", scale: 1 },
+  { label: "6 倍", scale: 6 },
+  { label: "24 倍", scale: 24 },
+  { label: "60 倍", scale: 60 },
+  { label: "240 倍", scale: 240 },
+];
+
+/** What each pace does, for someone who has not read the code. */
+const paceWords = (scale: number): string =>
+  scale === 1
+    ? "岛上的一天，和现实中的一天一样长。"
+    : `岛上的一天约 ${(24 / scale).toFixed(1)} 小时过完。`;
+
+interface PaceProps {
+  running: Running;
+  configure: AdminTools["configure"];
+}
+
+/**
+ * How fast the island's clock goes. A faster clock is for watching a whole
+ * day go by in a few minutes; the cost of the mind does not go up with it,
+ * as a turn is taken at the same times of the island's day.
+ */
+const Pace = ({ running, configure }: PaceProps) => {
+  // What has been typed, until it is sent. After that the field follows what
+  // the island says it is now, which is the answer to what was asked.
+  const [draft, setDraft] = useState<string | null>(null);
+  const [saving, setSaving] = useState(false);
+  const [said, setSaid] = useState<string | null>(null);
+
+  const custom = draft ?? String(running.clockScale);
+
+  const set = async (scale: number): Promise<void> => {
+    setSaving(true);
+    await configure({ clockScale: scale });
+    setSaving(false);
+    setDraft(null);
+    setSaid(`时间流速已设为 ${scale} 倍。${paceWords(scale)}`);
+  };
+
+  const submit = async (event: FormEvent): Promise<void> => {
+    event.preventDefault();
+    const asked = Number(custom);
+
+    if (
+      !Number.isFinite(asked) ||
+      asked < CLOCK_SCALE_LEAST ||
+      asked > CLOCK_SCALE_MOST
+    ) {
+      setSaid(`请填 ${CLOCK_SCALE_LEAST} 到 ${CLOCK_SCALE_MOST} 之间的数字。`);
+
+      return;
+    }
+
+    await set(asked);
+  };
+
+  return (
+    <Section title="时间与额度">
+      <div className="flex flex-col gap-4">
+        <div className="flex flex-col gap-2">
+          <p className={`${LINE} max-w-[65ch] text-stone-600`}>
+            时间流速决定岛上的时间比现实快多少。现在是{" "}
+            <strong className="font-medium text-stone-950">
+              {running.clockScale} 倍
+            </strong>
+            ，{paceWords(running.clockScale)}
+          </p>
+          <div className="flex flex-wrap gap-2">
+            {PACES.map((pace) => (
+              <button
+                className={pace.scale === running.clockScale ? PRIMARY : SOFT}
+                disabled={saving}
+                key={pace.scale}
+                onClick={() => {
+                  void set(pace.scale);
+                }}
+                type="button"
+              >
+                {pace.label}
+              </button>
+            ))}
+            {running.clockScale === running.defaults.clockScale ? null : (
+              <button
+                className={SOFT}
+                disabled={saving}
+                onClick={() => {
+                  void set(running.defaults.clockScale);
+                }}
+                type="button"
+              >
+                回到默认（{running.defaults.clockScale} 倍）
+              </button>
+            )}
+          </div>
+        </div>
+        <form className="flex max-w-md flex-col gap-3" onSubmit={submit}>
+          <label className={LABEL} htmlFor="clock-scale">
+            自定义流速（{CLOCK_SCALE_LEAST}–{CLOCK_SCALE_MOST} 倍）
+          </label>
+          <div className="flex gap-2">
+            <input
+              className={FIELD}
+              id="clock-scale"
+              inputMode="decimal"
+              max={CLOCK_SCALE_MOST}
+              min={CLOCK_SCALE_LEAST}
+              name="clockScale"
+              onChange={(event) => {
+                setDraft(event.target.value);
+              }}
+              step="0.1"
+              type="number"
+              value={custom}
+            />
+            <button className={PRIMARY} disabled={saving} type="submit">
+              {saving ? "保存中…" : "保存"}
+            </button>
+          </div>
+        </form>
+        <output
+          className={`${LINE} block max-w-[65ch] text-stone-950 empty:hidden`}
+        >
+          {said}
+        </output>
+      </div>
+    </Section>
+  );
+};
+
+interface BudgetProps {
+  running: Running;
+  money: AdminPage["money"];
+  configure: AdminTools["configure"];
+}
+
+/** The most a day may cost, and what has been spent of it today. */
+const DailyBudget = ({ running, money, configure }: BudgetProps) => {
+  // As with the pace: what has been typed, until the island answers.
+  const [draft, setDraft] = useState<string | null>(null);
+  const [saving, setSaving] = useState(false);
+  const [said, setSaid] = useState<string | null>(null);
+
+  const asked =
+    draft ?? (running.budget === null ? "" : String(running.budget));
+
+  const submit = async (event: FormEvent): Promise<void> => {
+    event.preventDefault();
+    const limit = Number(asked);
+
+    if (asked !== "" && (!Number.isFinite(limit) || limit <= 0)) {
+      setSaid("请填一个大于 0 的金额，或留空表示不额外设限。");
+
+      return;
+    }
+
+    setSaving(true);
+    await configure({ budget: asked === "" ? null : limit });
+    setSaving(false);
+    setDraft(null);
+    setSaid(
+      asked === ""
+        ? "已取消额外限额，回到配置里的值。"
+        : `每日上限已设为 $${limit}。`
+    );
+  };
+
+  return (
+    <div className="flex flex-col gap-3 border-t border-stone-950/5 pt-4">
+      <p className={`${LINE} max-w-[65ch] text-stone-600`}>
+        今天已花{" "}
+        <strong className="font-medium text-stone-950">
+          {dollars(money.spentToday)}
+        </strong>
+        ，上限 {running.budget === null ? "未设置" : `$${running.budget}`}。
+        达到上限后大肥鱼会提前睡觉，直到第二天（UTC）开始。
+      </p>
+      <form className="flex max-w-md flex-col gap-3" onSubmit={submit}>
+        <label className={LABEL} htmlFor="budget">
+          每日上限（美元，留空为配置值
+          {running.defaults.budget === null
+            ? "，当前无上限"
+            : `：$${running.defaults.budget}`}
+          ）
+        </label>
+        <div className="flex gap-2">
+          <input
+            className={FIELD}
+            id="budget"
+            inputMode="decimal"
+            min="0"
+            name="budget"
+            onChange={(event) => {
+              setDraft(event.target.value);
+            }}
+            placeholder="例如 2"
+            step="0.1"
+            type="number"
+            value={asked}
+          />
+          <button className={PRIMARY} disabled={saving} type="submit">
+            {saving ? "保存中…" : "保存"}
+          </button>
+        </div>
+      </form>
+      <output
+        className={`${LINE} block max-w-[65ch] text-stone-950 empty:hidden`}
+      >
+        {said}
+      </output>
+    </div>
+  );
+};
+
 interface HappenProps {
   onHappen: AdminTools["happen"];
 }
@@ -411,7 +631,7 @@ const Happen = ({ onHappen }: HappenProps) => {
             value={text}
           />
           <p className={`${LINE} text-stone-500`}>
-            It is written in the diary for everyone to read, and Pikku is told
+            It is written in the diary for everyone to read, and Bigfish is told
             of it at the next turn.
           </p>
         </div>
@@ -469,7 +689,7 @@ const Open = ({ page, admin, lost }: OpenProps) => {
             onClick={toggle}
             type="button"
           >
-            {paused ? "Resume Pikku" : "Pause Pikku"}
+            {paused ? "Resume Bigfish" : "Pause Bigfish"}
           </button>
           <button className={SOFT} onClick={lock} type="button">
             Lock
@@ -486,6 +706,12 @@ const Open = ({ page, admin, lost }: OpenProps) => {
       </div>
       <Loop page={page} />
       <Money page={page} />
+      <Pace configure={admin.configure} running={page.running} />
+      <DailyBudget
+        configure={admin.configure}
+        money={page.money}
+        running={page.running}
+      />
       <Sessions page={page} />
       {page.x === undefined ? null : (
         <OnX
@@ -514,7 +740,7 @@ const useUnlisted = (): void => {
   }, []);
 };
 
-/** How Pikku is running, for whoever holds the admin secret. */
+/** How Bigfish is running, for whoever holds the admin secret. */
 export const Admin = () => {
   const admin = useAdmin();
   const { door, open } = admin;
@@ -525,7 +751,7 @@ export const Admin = () => {
   return (
     <>
       <PageHeading title="管理">
-        Pikku 的运行状况和花费，以及暂停 Pikku、让小岛上发生点什么的方法。
+        Bigfish 的运行状况和花费，以及暂停 Bigfish、让小岛上发生点什么的方法。
       </PageHeading>
       {returned === null ? null : (
         <output className={`${LINE} block max-w-[65ch] text-stone-950`}>

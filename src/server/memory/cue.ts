@@ -1,6 +1,6 @@
 import { LANDMARKS } from "../../world/landmarks.ts";
 import { PLACES } from "../../world/map.ts";
-import { tellPikku } from "../../world/world.ts";
+import { tellBigfish } from "../../world/world.ts";
 import type { Observation, Remembered } from "../mind/observation.ts";
 import type { MemoryState } from "./memory.ts";
 import { firmest, recall } from "./memory.ts";
@@ -14,7 +14,7 @@ const RECALLED_AT_ONCE = 2;
 const KNOWN_AT_ONCE = 6;
 
 /**
- * What is going on, in words a memory might share: where Pikku is, what can
+ * What is going on, in words a memory might share: where Bigfish is, what can
  * be done there, the weather, the tide where it can be seen, and the latest
  * news. Out at a landmark it is the landmark, where there is nothing to be
  * done.
@@ -26,7 +26,7 @@ export const cueOf = (observation: Observation): string =>
       : [LANDMARKS[observation.landmark].name]),
     observation.weather,
     ...(observation.tide === null ? [] : [`${observation.tide} tide`]),
-    ...observation.news.map(tellPikku),
+    ...observation.news.map(tellBigfish),
   ].join(". ");
 
 /** A need at or above this is not pressing. */
@@ -34,8 +34,8 @@ const QUIET_ABOVE = 0.5;
 
 /**
  * Whether nothing is pressing: no need is low, and nothing has happened
- * since Pikku last looked but what Pikku did. A quiet moment is when a
- * question Pikku carries has room to come back.
+ * since Bigfish last looked but what Bigfish did. A quiet moment is when a
+ * question Bigfish carries has room to come back.
  */
 export const isQuiet = (observation: Observation): boolean =>
   Math.min(...Object.values(observation.needs)) >= QUIET_ABOVE &&
@@ -43,10 +43,10 @@ export const isQuiet = (observation: Observation): boolean =>
     (event) => event.kind === "finished" || event.kind === "arrived"
   );
 
-/** How many of the questions Pikku carries a new session is told. */
+/** How many of the questions Bigfish carries a new session is told. */
 const WONDERS_AT_ONCE = 3;
 
-/** What Pikku wonders about that a moment brings back, and what is then told. */
+/** What Bigfish wonders about that a moment brings back, and what is then told. */
 export interface Wondering {
   state: QuestionState;
   remembered: Pick<Observation, "wondering" | "wonders">;

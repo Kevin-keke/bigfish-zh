@@ -6,7 +6,7 @@ import { REFUSAL_HIT, SUCCESS_LIFT } from "../../src/world/creature.ts";
 import { RESTING_MOOD, energyOf, moodOf } from "../../src/world/feelings.ts";
 import type { Needs } from "../../src/world/needs.ts";
 
-/** A morning, as Pikku wakes. */
+/** A morning, as Bigfish wakes. */
 const START = dayStartAt(100 * DAY_MS);
 
 const content: Needs = {

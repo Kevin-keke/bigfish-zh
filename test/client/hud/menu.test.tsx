@@ -24,9 +24,9 @@ describe("the buttons in the top corner", () => {
     opened.length = 0;
   });
 
-  it("has a way to each page of the almanac, then to the docs, to supporting Pikku and to its code", async () => {
+  it("has a way to each page of the almanac, then to the docs, to supporting Bigfish and to its code", async () => {
     const within = await draw(<Menu onOpen={onOpen} open={null} waiting={0} />);
-    const menu = named(within, "更多关于 Pikku");
+    const menu = named(within, "更多关于 Bigfish");
 
     expect([...menu.querySelectorAll("a")].map(way)).toStrictEqual([
       "日记 at /diary",
@@ -35,8 +35,8 @@ describe("the buttons in the top corner", () => {
       "礼物 at /gifts",
       "心智 at /brain",
       "文档，在新标签页打开 at /docs",
-      `支持 Pikku，在新标签页打开 at ${SUPPORT.href}`,
-      `Pikku 的 GitHub，在新标签页打开 at ${CODE.href}`,
+      `支持 Bigfish，在新标签页打开 at ${SUPPORT.href}`,
+      `Bigfish 的 GitHub，在新标签页打开 at ${CODE.href}`,
     ]);
   });
 
@@ -89,8 +89,8 @@ describe("the buttons in the top corner", () => {
       "礼物",
       "心智",
       "文档",
-      "支持 Pikku",
-      "Pikku 的 GitHub",
+      "支持 Bigfish",
+      "Bigfish 的 GitHub",
     ]);
   });
 
@@ -127,13 +127,13 @@ describe("the buttons in the top corner", () => {
     expect(named(waiting, "日记").textContent).toBe("");
   });
 
-  it("opens the docs, the way to support Pikku and its code in a tab of their own", async () => {
+  it("opens the docs, the way to support Bigfish and its code in a tab of their own", async () => {
     const within = await draw(<Menu onOpen={onOpen} open={null} waiting={0} />);
 
     const apart = [
       named(within, "文档，在新标签页打开"),
-      named(within, "支持 Pikku，在新标签页打开"),
-      named(within, "Pikku 的 GitHub，在新标签页打开"),
+      named(within, "支持 Bigfish，在新标签页打开"),
+      named(within, "Bigfish 的 GitHub，在新标签页打开"),
     ];
 
     expect(apart.map((link) => link.getAttribute("target"))).toStrictEqual([

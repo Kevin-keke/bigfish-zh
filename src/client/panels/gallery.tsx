@@ -61,7 +61,7 @@ const Made = ({ page }: MadeProps) =>
         <Corners />
       </div>
       <output className={`${LINE} text-ink/85 block text-center font-semibold`}>
-        Pikku 还没有做出任何东西。
+        Bigfish 还没有做出任何东西。
       </output>
     </div>
   ) : (
@@ -77,14 +77,14 @@ const Made = ({ page }: MadeProps) =>
     </div>
   );
 
-/** Everything Pikku has made at the workbench, newest first. */
+/** Everything Bigfish has made at the workbench, newest first. */
 export const Gallery = () => {
   const loaded = usePage<GalleryPage>("/api/gallery", REFRESH_MS);
 
   return (
     <>
       <Intro stamp={null}>
-        有时 Pikku 会在棚屋的工作台上，用随手可得的材料做点东西。Pikku
+        有时 Bigfish 会在棚屋的工作台上，用随手可得的材料做点东西。Bigfish
         决定做什么，再由一个模型根据它的话画出图来。
       </Intro>
       {loaded.status === "loading" ? <Note>正在查看&hellip;</Note> : null}

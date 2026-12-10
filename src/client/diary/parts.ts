@@ -1,7 +1,7 @@
 import type { DiaryEntry } from "../../world/pages.ts";
 
 /**
- * The two parts of a day in the diary. What was on Pikku's mind is kept
+ * The two parts of a day in the diary. What was on Bigfish's mind is kept
  * apart from the comings and goings, which there are a great many more of.
  */
 export const PARTS = ["thoughts", "events"] as const;
@@ -14,8 +14,8 @@ export const PART_LABELS: Readonly<Record<Part, string>> = {
 };
 
 /**
- * What is Pikku's own: what Pikku thought and said, what came of an idea
- * at the old computer or the workbench, and what Pikku wrote on X.
+ * What is Bigfish's own: what Bigfish thought and said, what came of an idea
+ * at the old computer or the workbench, and what Bigfish wrote on X.
  */
 const OF_THE_MIND: ReadonlySet<DiaryEntry["kind"]> = new Set([
   "thought",
@@ -27,7 +27,7 @@ const OF_THE_MIND: ReadonlySet<DiaryEntry["kind"]> = new Set([
 
 /**
  * The lines of a day that belong to one part of it. Everything that
- * happened is an event, so what Pikku said, read, made and posted is in
+ * happened is an event, so what Bigfish said, read, made and posted is in
  * both.
  */
 export const partOf = (

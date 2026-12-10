@@ -39,10 +39,10 @@ const readClock = (data: string): ClockMessage | null => {
 };
 
 /**
- * Watches Pikku's world. The connection is read-only: the server sends its
+ * Watches Bigfish's world. The connection is read-only: the server sends its
  * state and its clock, and nothing sent from here can change either.
  */
-export const usePikku = (): Live => {
+export const useBigfish = (): Live => {
   const [connected, setConnected] = useState(false);
   const [synced, setSynced] = useState(false);
   const sync = useRef<ClockSync | null>(null);

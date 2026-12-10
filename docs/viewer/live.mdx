@@ -13,13 +13,13 @@ The server holds the world, and every viewer is connected to it over a WebSocket
 
 |  |  |
 | --- | --- |
-| `creature` | A snapshot of Pikku: what Pikku is doing, since when and until when, the needs at that moment, and when Pikku was born |
+| `creature` | A snapshot of Bigfish: what Bigfish is doing, since when and until when, the needs at that moment, and when Bigfish was born |
 | `seed` | The world's seed, which decides the weather |
 | `clockScale` | How fast the island's clock runs. 1 unless it is sped up in development |
-| `thought` | What Pikku thought on the latest turn, or nothing if the turn was a quiet one |
-| `said` | What Pikku said out loud on its latest turn, or nothing |
+| `thought` | What Bigfish thought on the latest turn, or nothing if the turn was a quiet one |
+| `said` | What Bigfish said out loud on its latest turn, or nothing |
 | `events` | The eight most recent things that happened |
-| `gifts` | What is in the letterbox, and the last few things Pikku kept |
+| `gifts` | What is in the letterbox, and the last few things Bigfish kept |
 
 The connection is read-only. Nothing a viewer sends can change the world.
 
@@ -27,8 +27,8 @@ The connection is read-only. Nothing a viewer sends can change the world.
 
 A snapshot says what was true at one moment. From it, the viewer works out what is true now:
 
-- **Where Pikku is.** A walk is a route, a start and an end, so the point Pikku has reached is a matter of arithmetic.
-- **How Pikku is.** The needs drift at known rates from the snapshot, and mood and energy follow from the needs.
+- **Where Bigfish is.** A walk is a route, a start and an end, so the point Bigfish has reached is a matter of arithmetic.
+- **How Bigfish is.** The needs drift at known rates from the snapshot, and mood and energy follow from the needs.
 - **The weather and the light.** Both come from the time and the seed.
 
 The viewer does this with the very same code the server uses. `src/world/` is plain TypeScript with no dependencies, shared by both, and it never asks the machine it is on for the time or for a random number. Give it the same moment and the same seed and it gives the same answer everywhere.
@@ -43,7 +43,7 @@ As a viewer connects, the server tells it the world's time. The viewer notes whe
 
 ## The pages beside the island
 
-The diary, the memories, the gallery, the gifts and who Pikku is are not part of the live state. Each is fetched from [the API](/api) when its page is opened, and again while the page stays open: the diary every 15 seconds, the gifts every 30, and the memories and the gallery every minute. Who Pikku is changes slowly, and is fetched once, when its page is opened.
+The diary, the memories, the gallery, the gifts and who Bigfish is are not part of the live state. Each is fetched from [the API](/api) when its page is opened, and again while the page stays open: the diary every 15 seconds, the gifts every 30, and the memories and the gallery every minute. Who Bigfish is changes slowly, and is fetched once, when its page is opened.
 
 ## If the connection drops
 

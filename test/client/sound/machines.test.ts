@@ -129,7 +129,7 @@ describe("what the machines play", () => {
   });
 });
 
-describe("Pikku writing on the phone", () => {
+describe("Bigfish writing on the phone", () => {
   it("comes round after a whole number of prods of the nose", () => {
     expect(PHONE_SECONDS).toBe(18);
     expect(SECONDS.phone).toBe(PHONE_SECONDS);

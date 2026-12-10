@@ -162,7 +162,7 @@ describe("the rock pools", () => {
     }
   });
 
-  it("stand out of the sea by the time Pikku can walk down to them", () => {
+  it("stand out of the sea by the time Bigfish can walk down to them", () => {
     const [biggest] = ROCKS;
     const showing = ROCKS.filter((rock) => rock.top > UNCOVERED_AT);
 
@@ -171,7 +171,7 @@ describe("the rock pools", () => {
     expect(ROCKS.every((rock) => rock.top > -TIDE_REACH)).toBeTruthy();
   });
 
-  it("lie a step or two from where Pikku stands, and not under Pikku", () => {
+  it("lie a step or two from where Bigfish stands, and not under Bigfish", () => {
     const stand = LANDMARK_STANDS.pools.at;
 
     expect(apart(ROCKS[0]?.at ?? stand, ROCK_POOLS_AT)).toBeLessThan(0.001);
@@ -184,7 +184,7 @@ describe("the rock pools", () => {
     }
   });
 
-  it("keep clear of where Pikku paddles and watches the fish at any tide", () => {
+  it("keep clear of where Bigfish paddles and watches the fish at any tide", () => {
     for (const tide of [-1, -0.6, 0, 1]) {
       const haunt = hauntAt("cove", tide);
 

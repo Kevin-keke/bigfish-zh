@@ -21,7 +21,7 @@ import { usePanel } from "../hud/use-panel.ts";
 import { shownOf, useThought } from "../hud/use-thought.ts";
 import { Welcome, useWelcome } from "../hud/welcome.tsx";
 import { useNow } from "../live/use-now.ts";
-import { usePikku } from "../live/use-pikku.ts";
+import { useBigfish } from "../live/use-pikku.ts";
 import { Brain } from "../panels/brain.tsx";
 import { Diary } from "../panels/diary.tsx";
 import { Gallery } from "../panels/gallery.tsx";
@@ -49,7 +49,7 @@ const REFRESH_MS = 250;
 const NOTICE = `paper-slip px-4 py-2 text-center text-base/6 font-semibold text-pretty sm:text-sm/6 ${PAPER}`;
 
 const TITLES: Readonly<Record<PanelId, string>> = {
-  brain: "Pikku 是谁",
+  brain: "Bigfish 是谁",
   diary: "日记",
   gallery: "画廊",
   gifts: "礼物",
@@ -87,9 +87,9 @@ interface WorldProps {
 }
 
 /**
- * The island filling the screen, with how Pikku is laid over it. With that
- * put away, two things stay. One is what Pikku is thinking and saying, which
- * is Pikku's and not the page's. The other is the word that touch with the island has
+ * The island filling the screen, with how Bigfish is laid over it. With that
+ * put away, two things stay. One is what Bigfish is thinking and saying, which
+ * is Bigfish's and not the page's. The other is the word that touch with the island has
  * been lost, since from then on the picture may not be what is so.
  */
 const World = ({
@@ -112,7 +112,7 @@ const World = ({
     useThought(state.thought, state.creature.activity.startedAt, stillDoingIt)
   );
 
-  // What Pikku said goes with the thought of the turn it was said on.
+  // What Bigfish said goes with the thought of the turn it was said on.
   const said = shownOf(
     useThought(state.said?.text ?? null, state.said?.at ?? 0, stillDoingIt)
   );
@@ -189,11 +189,11 @@ interface IslandProps {
 }
 
 /**
- * The island, with Pikku on it, as it is right now. It is the whole page:
+ * The island, with Bigfish on it, as it is right now. It is the whole page:
  * everything else there is to see opens over it.
  */
 export const Island = ({ opened }: IslandProps) => {
-  const { connected, getNow, state } = usePikku();
+  const { connected, getNow, state } = useBigfish();
   const [panel, show] = usePanel(opened);
 
   // Opening a panel and shutting one each make their own little pop.
@@ -216,17 +216,17 @@ export const Island = ({ opened }: IslandProps) => {
 
   // The note for a first visit lies where the switch goes, so the switch
   // waits for it to be put away. A narrow screen has no note: there it
-  // covered Pikku, whom the visitor had come to see.
+  // covered Bigfish, whom the visitor had come to see.
   const noted = unmet && beside && panel === null && !bare;
   const Contents = panel === null ? null : CONTENTS[panel];
   useTitle(panel === null ? null : TITLES[panel]);
 
   return (
     <div className="text-ink isolate">
-      <h1 className="sr-only">Pikku&rsquo;s World</h1>
+      <h1 className="sr-only">Bigfish&rsquo;s World</h1>
       {state === null ? (
         <div className="fixed inset-0 grid place-items-center bg-sky-200 p-6">
-          <output className={NOTICE}>Looking for Pikku&hellip;</output>
+          <output className={NOTICE}>Looking for Bigfish&hellip;</output>
         </div>
       ) : (
         <World

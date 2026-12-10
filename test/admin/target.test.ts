@@ -25,7 +25,7 @@ const originOf = (fields: Partial<Asked>): string => {
   return found.ok ? found.target.origin : found.why;
 };
 
-describe("the Pikku the admin commands ask", () => {
+describe("the Bigfish the admin commands ask", () => {
   it("is the one on this machine unless another is named", () => {
     expect(findTarget(asked({}))).toStrictEqual({
       ok: true,
@@ -44,12 +44,14 @@ describe("the Pikku the admin commands ask", () => {
   });
 
   it("is the deployed one when that is asked for, from its own file", () => {
-    const live = { ADMIN_SECRET: SECRET, PIKKU_URL: "https://pikku.example" };
+    const live = { ADMIN_SECRET: SECRET, PIKKU_URL: "https://bigfish.example" };
 
     expect(fileFor(true)).toBe(".env.live");
-    expect(originOf({ live: true, vars: live })).toBe("https://pikku.example");
+    expect(originOf({ live: true, vars: live })).toBe(
+      "https://bigfish.example"
+    );
     expect(whyNot({ live: true })).toBe(
-      "Say where the deployed Pikku is: set PIKKU_URL in .env.live, or pass --to."
+      "Say where the deployed Bigfish is: set PIKKU_URL in .env.live, or pass --to."
     );
   });
 
@@ -76,13 +78,13 @@ describe("the Pikku the admin commands ask", () => {
 
   it("is only this machine's unless the deployed one is asked for", () => {
     const elsewhere =
-      "https://pikku.example is not on this machine. Add --live to ask it, with its ADMIN_SECRET in .env.live.";
+      "https://bigfish.example is not on this machine. Add --live to ask it, with its ADMIN_SECRET in .env.live.";
 
     expect([
-      whyNot({ to: "https://pikku.example" }),
-      whyNot({ env: { PIKKU_URL: "https://pikku.example" } }),
+      whyNot({ to: "https://bigfish.example" }),
+      whyNot({ env: { PIKKU_URL: "https://bigfish.example" } }),
       whyNot({
-        vars: { ADMIN_SECRET: SECRET, PIKKU_URL: "https://pikku.example" },
+        vars: { ADMIN_SECRET: SECRET, PIKKU_URL: "https://bigfish.example" },
       }),
     ]).toStrictEqual([elsewhere, elsewhere, elsewhere]);
     expect(whyNot({ live: true, to: "http://localhost:8787" })).toBe("found");
@@ -91,14 +93,14 @@ describe("the Pikku the admin commands ask", () => {
   it("has to be given whole, with how it is reached in front", () => {
     expect([
       whyNot({ to: "localhost:8787" }),
-      whyNot({ live: true, to: "pikku.example" }),
+      whyNot({ live: true, to: "bigfish.example" }),
       whyNot({ to: "not an address" }),
       whyNot({ to: "https://" }),
     ]).toStrictEqual([
-      "localhost:8787 is not an address. Give it whole, as in https://your-pikku.example.",
-      "pikku.example is not an address. Give it whole, as in https://your-pikku.example.",
-      "not an address is not an address. Give it whole, as in https://your-pikku.example.",
-      "https:// is not an address. Give it whole, as in https://your-pikku.example.",
+      "localhost:8787 is not an address. Give it whole, as in https://your-bigfish.example.",
+      "bigfish.example is not an address. Give it whole, as in https://your-bigfish.example.",
+      "not an address is not an address. Give it whole, as in https://your-bigfish.example.",
+      "https:// is not an address. Give it whole, as in https://your-bigfish.example.",
     ]);
   });
 });
@@ -109,13 +111,13 @@ describe("the admin secret", () => {
       whyNot({ to: "http://127.0.0.1:8787" }),
       whyNot({ to: "http://[::1]:8787" }),
       whyNot({ to: "http://pikku.localhost:8787" }),
-      whyNot({ live: true, to: "https://pikku.example" }),
+      whyNot({ live: true, to: "https://bigfish.example" }),
     ]).toStrictEqual(["found", "found", "found", "found"]);
     expect([
-      whyNot({ live: true, to: "http://pikku.example" }),
+      whyNot({ live: true, to: "http://bigfish.example" }),
       whyNot({ to: "ftp://localhost" }),
     ]).toStrictEqual([
-      "http://pikku.example is not asked: the admin secret only goes over https, or to this machine.",
+      "http://bigfish.example is not asked: the admin secret only goes over https, or to this machine.",
       "ftp://localhost is not asked: the admin secret only goes over https, or to this machine.",
     ]);
   });
@@ -145,7 +147,7 @@ describe("the admin secret", () => {
     expect([
       whyNot({ vars: {} }),
       whyNot({ vars: { ADMIN_SECRET: "  " } }),
-      whyNot({ live: true, to: "https://pikku.example", vars: {} }),
+      whyNot({ live: true, to: "https://bigfish.example", vars: {} }),
     ]).toStrictEqual([
       "There is no admin secret to ask with. Set ADMIN_SECRET in .dev.vars.",
       "There is no admin secret to ask with. Set ADMIN_SECRET in .dev.vars.",

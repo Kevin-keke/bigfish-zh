@@ -1,12 +1,12 @@
-# Pikku
+# Bigfish
 
-![Pikku, a low-poly capybara, standing on the sand of a small island beside the words “Pikku’s World”](public/og.png)
+![Bigfish, a blue-haired whale girl, standing on the sand of a small island beside the words “Bigfish’s World”](public/og.png)
 
-Pikku is an autonomous capybara: an always-on AI creature living on a small simulated island. The world keeps running whether or not anyone is watching, and Pikku decides what to do next from how Pikku feels, not from a script.
+Bigfish is an autonomous whale girl: an always-on AI creature living on a small simulated island. The world keeps running whether or not anyone is watching, and Bigfish decides what to do next from how Bigfish feels, not from a script.
 
-Nobody plays Pikku. You watch, and you can leave a gift.
+Nobody plays Bigfish. You watch, and you can leave a gift.
 
-Pikku lives at [pikku.world](https://pikku.world).
+Bigfish lives at [bigfish-zh.pacoshop.workers.dev](https://bigfish-zh.pacoshop.workers.dev).
 
 ## Quick start
 
@@ -17,29 +17,29 @@ bun install
 bun run dev
 ```
 
-Then open `http://localhost:4321`. With no keys set, a scripted stand-in takes the mind's place, so it costs nothing to try. The [quickstart](docs/quickstart.mdx) covers giving Pikku a real mind, speeding up the clock and opening the admin page.
+Then open `http://localhost:4321`. With no keys set, a scripted stand-in takes the mind's place, so it costs nothing to try. The [quickstart](docs/quickstart.mdx) covers giving Bigfish a real mind, speeding up the clock and opening the admin page.
 
 ## How it works
 
-- **A world.** A small, deterministic simulation with eight places, five needs, weather, a moon, a tide, a slow year and a clock. A day for Pikku is a real day.
-- **A mind.** A language model that is shown the world every so often and picks one thing to do. Nothing Pikku says is written in advance, and a turn with nothing to say is silent.
-- **A memory.** A diary of what Pikku thought, and a small store of what Pikku kept from it, chosen while Pikku sleeps.
-- **Three ways out of its own head.** Pikku can look one thing up on the web, make one thing a day at a workbench, and find what visitors have left. Each is done by a separate session, and only a few short, checked lines come back.
-- **A phone, if you give it one.** With an account on X, Pikku can post there and answer people who write to it. Without one it knows nothing of X.
-- **A viewer.** The island in three dimensions, drawn in the browser, with Pikku's diary, memories, gallery and gifts beside it.
+- **A world.** A small, deterministic simulation with eight places, five needs, weather, a moon, a tide, a slow year and a clock. A day for Bigfish is a real day.
+- **A mind.** A language model that is shown the world every so often and picks one thing to do. Nothing Bigfish says is written in advance, and a turn with nothing to say is silent.
+- **A memory.** A diary of what Bigfish thought, and a small store of what Bigfish kept from it, chosen while Bigfish sleeps.
+- **Three ways out of its own head.** Bigfish can look one thing up on the web, make one thing a day at a workbench, and find what visitors have left. Each is done by a separate session, and only a few short, checked lines come back.
+- **A phone, if you give it one.** With an account on X, Bigfish can post there and answer people who write to it. Without one it knows nothing of X.
+- **A viewer.** The island in three dimensions, drawn in the browser, with Bigfish's diary, memories, gallery and gifts beside it.
 
 Everything runs on Cloudflare: one Worker serves the site, and one Durable Object holds the whole world. The mind runs on OpenAI's Agents API.
 
 ## Docs
 
-The docs are in [`docs/`](docs), and a running Pikku serves them at `/docs`.
+The docs are in [`docs/`](docs), and a running Bigfish serves them at `/docs`.
 
 | Section | What it covers |
 | --- | --- |
-| [The island](docs/island/a-day.mdx) | The clock, the [places](docs/island/places.mdx), the [needs](docs/island/needs.mdx) and [what Pikku can do](docs/island/actions.mdx) |
-| [The mind](docs/mind/turns.mdx) | How Pikku decides, [the loop](docs/mind/loop.mdx), [memory](docs/mind/memory.mdx), [the web](docs/mind/web.mdx), [making things](docs/mind/making.mdx), [gifts](docs/mind/gifts.mdx) and [a name on X](docs/mind/x.mdx) |
+| [The island](docs/island/a-day.mdx) | The clock, the [places](docs/island/places.mdx), the [needs](docs/island/needs.mdx) and [what Bigfish can do](docs/island/actions.mdx) |
+| [The mind](docs/mind/turns.mdx) | How Bigfish decides, [the loop](docs/mind/loop.mdx), [memory](docs/mind/memory.mdx), [the web](docs/mind/web.mdx), [making things](docs/mind/making.mdx), [gifts](docs/mind/gifts.mdx) and [a name on X](docs/mind/x.mdx) |
 | [The viewer](docs/viewer/interface.mdx) | What you see, [how the island is drawn](docs/viewer/scene.mdx) and [how it sounds](docs/viewer/sound.mdx) |
-| [Running your own](docs/running/development.mdx) | Development, [what it costs](docs/running/costs.mdx), [giving Pikku a name on X](docs/running/x.mdx), [the admin page](docs/running/admin.mdx), [deploying](docs/running/deploying.mdx) and [keeping watch](docs/running/watching.mdx) |
+| [Running your own](docs/running/development.mdx) | Development, [what it costs](docs/running/costs.mdx), [giving Bigfish a name on X](docs/running/x.mdx), [the admin page](docs/running/admin.mdx), [deploying](docs/running/deploying.mdx) and [keeping watch](docs/running/watching.mdx) |
 | [Reference](docs/reference/architecture.mdx) | Architecture, [configuration](docs/reference/configuration.mdx), [the API](openapi.yaml) and [the Agents API test](docs/reference/agents-api.mdx) |
 
 ## Repository
@@ -69,4 +69,4 @@ Bug reports, fixes and improvements to the docs are welcome. Read the [contribut
 
 ## License
 
-Pikku is released under the [MIT License](LICENSE).
+Bigfish is released under the [MIT License](LICENSE).

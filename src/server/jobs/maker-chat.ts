@@ -15,7 +15,7 @@ import { parseMade, tidyWhat } from "./maker.ts";
  * DeepSeek has no hosted computer in which to run Python and save a picture.
  * Instead, it describes a paper cut-out as a few flat pieces, and this module
  * draws those pieces into a PNG itself. The rest of the making flow -- the
- * words, the checks, the bucket and what Pikku is told -- stays the same.
+ * words, the checks, the bucket and what Bigfish is told -- stays the same.
  */
 
 /** The canvas every made picture is drawn on. */

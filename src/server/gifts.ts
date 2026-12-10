@@ -11,14 +11,14 @@ import type { KeptGift, OwnGift } from "../world/pages.ts";
 import type { WorldEvent } from "../world/world.ts";
 
 /**
- * How what visitors leave is told: to Pikku and anyone watching once Pikku
- * has come across it, and on the page that shows what Pikku has kept.
+ * How what visitors leave is told: to Bigfish and anyone watching once Bigfish
+ * has come across it, and on the page that shows what Bigfish has kept.
  */
 
 // The rows below are type aliases, not interfaces, so that they fit the row
 // type SQLite expects.
 
-/** A gift Pikku has come across, with what the judge needs to see. */
+/** A gift Bigfish has come across, with what the judge needs to see. */
 // oxlint-disable-next-line typescript/consistent-type-definitions
 export type Found = {
   id: string;
@@ -41,7 +41,7 @@ export type Opened = {
   caption: string | null;
 };
 
-/** A gift Pikku has already been told of, by the name that was on it. */
+/** A gift Bigfish has already been told of, by the name that was on it. */
 // oxlint-disable-next-line typescript/consistent-type-definitions
 export type Earlier = {
   name: string;
@@ -50,7 +50,7 @@ export type Earlier = {
   told_at: number;
 };
 
-/** Something Pikku kept, as it is shown to anyone. */
+/** Something Bigfish kept, as it is shown to anyone. */
 // oxlint-disable-next-line typescript/consistent-type-definitions
 export type KeptRow = {
   id: string;
@@ -113,35 +113,35 @@ const told = (opened: Opened): string => {
   switch (outcome) {
     case "kept": {
       return kind === "note"
-        ? `Pikku found a note from ${name} in the letterbox and kept it. It says: “${tidyNote(opened.note ?? "") ?? ""}”`
-        : `Pikku found a picture from ${name} in the letterbox and kept it. It shows: ${opened.caption ?? ""}`;
+        ? `Bigfish found a note from ${name} in the letterbox and kept it. It says: “${tidyNote(opened.note ?? "") ?? ""}”`
+        : `Bigfish found a picture from ${name} in the letterbox and kept it. It shows: ${opened.caption ?? ""}`;
     }
 
     case "gone": {
-      return `Pikku found a ${kind} from ${name} in the letterbox, had a look and let the wind take it.`;
+      return `Bigfish found a ${kind} from ${name} in the letterbox, had a look and let the wind take it.`;
     }
 
     case "food": {
-      return `Pikku found food from ${name} in the letterbox. The island's rule is notes and pictures only, never food, so it went back on the ferry.`;
+      return `Bigfish found food from ${name} in the letterbox. The island's rule is notes and pictures only, never food, so it went back on the ferry.`;
     }
 
     case "unfit": {
-      return "Something was left in the letterbox for Pikku that was not fit to keep. It went back on the ferry.";
+      return "Something was left in the letterbox for Bigfish that was not fit to keep. It went back on the ferry.";
     }
 
     default: {
-      return "Something was left in the letterbox for Pikku, but the wind took it before Pikku could look.";
+      return "Something was left in the letterbox for Bigfish, but the wind took it before Bigfish could look.";
     }
   }
 };
 
-/** What became of the things Pikku is told the name on. */
+/** What became of the things Bigfish is told the name on. */
 const NAMED: ReadonlySet<GiftFate> = new Set(["kept", "gone", "food"]);
 
 /**
- * Who a gift is from, as far as Pikku can tell: the name on it, whatever its
+ * Who a gift is from, as far as Bigfish can tell: the name on it, whatever its
  * capitals. Null for one with no name on it, which could be from anybody.
- * There are no accounts, so two visitors who go by one name are one to Pikku.
+ * There are no accounts, so two visitors who go by one name are one to Bigfish.
  */
 const giverOf = (name: string): string | null => {
   const giver = name.normalize("NFKC").toLowerCase();
@@ -155,7 +155,7 @@ export interface Before {
   last: Earlier;
 }
 
-/** Adds a gift Pikku has been told of to what its name has left. */
+/** Adds a gift Bigfish has been told of to what its name has left. */
 const noted = (known: Map<string, Before>, gift: Earlier): void => {
   const giver = giverOf(gift.name);
 
@@ -173,10 +173,12 @@ const whatOf = ({ kind, outcome }: Earlier): string => {
     return "food, which went back on the ferry";
   }
 
-  return outcome === "kept" ? `a ${kind} Pikku kept` : `a ${kind} Pikku let go`;
+  return outcome === "kept"
+    ? `a ${kind} Bigfish kept`
+    : `a ${kind} Bigfish let go`;
 };
 
-/** How long ago something was, in days as Pikku counts them. */
+/** How long ago something was, in days as Bigfish counts them. */
 const whenOf = (then: number, at: number): string => {
   const days = dayIndex(at) - dayIndex(then);
 
@@ -188,22 +190,22 @@ const whenOf = (then: number, at: number): string => {
 };
 
 /**
- * What Pikku alone is told when the name on a gift is one Pikku has seen on
- * a gift before. It is what happened and no more: what Pikku makes of it is
- * Pikku's own.
+ * What Bigfish alone is told when the name on a gift is one Bigfish has seen on
+ * a gift before. It is what happened and no more: what Bigfish makes of it is
+ * Bigfish's own.
  */
 const again = (name: string, { count, last }: Before, at: number): string => {
   const then = `${whatOf(last)}, ${whenOf(last.told_at, at)}`;
 
   return count === 1
-    ? `${name} has left Pikku one thing before this: ${then}.`
-    : `${name} has left Pikku ${count} things before this. The last was ${then}.`;
+    ? `${name} has left Bigfish one thing before this: ${then}.`
+    : `${name} has left Bigfish ${count} things before this. The last was ${then}.`;
 };
 
 /**
- * What Pikku is told, and viewers are shown, once a gift has been looked at.
- * Only something Pikku kept is told in its own words, or in the judge's.
- * What its name has left before is told to Pikku and to nobody else.
+ * What Bigfish is told, and viewers are shown, once a gift has been looked at.
+ * Only something Bigfish kept is told in its own words, or in the judge's.
+ * What its name has left before is told to Bigfish and to nobody else.
  */
 export const newsOfGift = (
   opened: Opened,
@@ -221,7 +223,7 @@ export const newsOfGift = (
 
 /**
  * The news of every gift that has been looked at and not yet told, in the
- * order given. `earlier` is everything Pikku has been told of before, oldest
+ * order given. `earlier` is everything Bigfish has been told of before, oldest
  * first. Two things from one name in the same lot count one after the other.
  */
 export const newsOfGifts = (
@@ -304,7 +306,7 @@ export const withoutNews = (
       )
   );
 
-/** What became of it is kept back until Pikku and the viewers have been told. */
+/** What became of it is kept back until Bigfish and the viewers have been told. */
 export const ownView = (row: OwnRow): OwnGift => ({
   fate: row.told_at === null ? null : row.outcome,
   id: row.id,

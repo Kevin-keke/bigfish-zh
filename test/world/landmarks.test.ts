@@ -177,7 +177,7 @@ describe("walking to and from a landmark", () => {
   });
 });
 
-describe("naming where Pikku was", () => {
+describe("naming where Bigfish was", () => {
   it("names a place or a landmark by its id, and leaves anything else", () => {
     expect(nameOf("patch")).toBe(PLACES.patch.name);
     expect(nameOf("orchard")).toBe("老果园");

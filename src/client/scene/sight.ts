@@ -7,23 +7,23 @@ import { OUTLOOK, STANDS } from "./layout.ts";
 import type { Stand } from "./layout.ts";
 
 /**
- * What the camera must be able to see. Wherever Pikku stops, the camera
- * stands off to one side and looks across at Pikku and a little ahead;
+ * What the camera must be able to see. Wherever Bigfish stops, the camera
+ * stands off to one side and looks across at Bigfish and a little ahead;
  * nothing tall may stand in the middle of that picture. Whatever plants
  * the island or sets things out on it asks here first.
  */
 
-/** Everywhere Pikku stops: at each place, and at the spot for each thing. */
+/** Everywhere Bigfish stops: at each place, and at the spot for each thing. */
 export const STOPS: readonly Stand[] = [
   ...PLACE_IDS.map((id) => ({ at: PLACES[id], facing: OUTLOOK[id] })),
   ...STANDS,
 ];
 
-/** The way Pikku faces at a stop, as an angle on the map. */
+/** The way Bigfish faces at a stop, as an angle on the map. */
 const headingAt = (stop: Stand): number =>
   Math.atan2(stop.facing.y - stop.at.y, stop.facing.x - stop.at.x);
 
-/** What the camera looks at, left alone, at a stop: a little ahead of Pikku. */
+/** What the camera looks at, left alone, at a stop: a little ahead of Bigfish. */
 export const focusFor = (stop: Stand): Point => {
   const heading = headingAt(stop);
   const lead = leadFrom(USUAL) / METRES_PER_UNIT;
@@ -34,7 +34,7 @@ export const focusFor = (stop: Stand): Point => {
   };
 };
 
-/** Where the camera stands, left alone, to look at Pikku at a stop. */
+/** Where the camera stands, left alone, to look at Bigfish at a stop. */
 export const cameraFor = (stop: Stand): Point => {
   const side = sideAt(stop.at, headingAt(stop), false);
   const focus = focusFor(stop);
@@ -81,7 +81,7 @@ const WAYS: readonly (readonly [Point, Point])[] = LANDMARK_IDS.flatMap(
 
 /**
  * How far a point is from the nearest way out to a landmark, in map units.
- * No track is worn there, but Pikku walks it, so what grows keeps off it.
+ * No track is worn there, but Bigfish walks it, so what grows keeps off it.
  */
 export const offWays = (point: Point): number => {
   let least = Number.POSITIVE_INFINITY;
@@ -128,8 +128,8 @@ const SIGHTS: readonly Sight[] = STOPS.map((stop) => {
 
 /**
  * How far clear a point is of the middle of every picture the camera takes
- * of Pikku at a stop, in map units. Nothing or less means it would stand
- * between the camera and Pikku; a tree wants a few units to spare for its
+ * of Bigfish at a stop, in map units. Nothing or less means it would stand
+ * between the camera and Bigfish; a tree wants a few units to spare for its
  * trunk and its crown.
  */
 export const offSight = (point: Point): number => {

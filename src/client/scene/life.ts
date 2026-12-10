@@ -85,7 +85,7 @@ const paperBoat = (): Form => {
   return form;
 };
 
-/** How many of the things Pikku kept at one place are drawn, in rows of three. */
+/** How many of the things Bigfish kept at one place are drawn, in rows of three. */
 const DRAWN_PER_PLACE = 6;
 const IN_A_ROW = 3;
 
@@ -147,7 +147,7 @@ const letterboxOn = (ground: Ground): Stood => {
 
 /**
  * The gifts as one form: the letterbox with what is waiting in it, and what
- * Pikku kept lying near the place it was found at.
+ * Bigfish kept lying near the place it was found at.
  */
 const giftsForm = (ground: Ground, gifts: readonly GiftOnMap[]): Form => {
   const form = createForm();

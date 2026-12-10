@@ -11,7 +11,7 @@
  *
  * - The Durable Object's class. Without it a deploy is refused.
  * - What answers the cron. Without it a deploy goes through and the cron
- *   finds nothing to run, so the watch kept over Pikku is never kept and no
+ *   finds nothing to run, so the watch kept over Bigfish is never kept and no
  *   word of trouble is ever sent.
  *
  * So an entry is written here to go in front of Blume's

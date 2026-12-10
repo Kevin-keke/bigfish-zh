@@ -15,7 +15,7 @@ export const MORNING = dayStartAt(DAY_MS * 20_000) + 4 * HOUR;
 
 const SEED = 7;
 
-/** The world as a viewer is sent it, with Pikku pottering about at home. */
+/** The world as a viewer is sent it, with Bigfish pottering about at home. */
 export const worldAt = (at: number): ViewerState => {
   const { creature, said, seed } = createWorld(SEED, at);
 
@@ -30,7 +30,7 @@ export const worldAt = (at: number): ViewerState => {
   };
 };
 
-/** The same world with Pikku doing something else. */
+/** The same world with Bigfish doing something else. */
 export const doing = (state: ViewerState, activity: Activity): ViewerState => ({
   ...state,
   creature: { ...state.creature, activity },

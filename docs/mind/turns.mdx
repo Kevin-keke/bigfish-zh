@@ -1,11 +1,11 @@
 ---
-title: How Pikku decides
+title: How Bigfish decides
 description: What the mind is told at the start of a session and at each turn, what it answers with, and what stands in for it when there is no key.
 sidebar:
   icon: brain
 ---
 
-Pikku's mind is a language model that is shown the world and picks one thing to do. It runs as one long session on OpenAI's Agents API. The world is not inside it: the mind is told how things are, answers, and is told how that went.
+Bigfish's mind is a language model that is shown the world and picks one thing to do. It runs as one long session on OpenAI's Agents API. The world is not inside it: the mind is told how things are, answers, and is told how that went.
 
 ## A session
 
@@ -15,23 +15,23 @@ A new session is started:
 
 - **each morning at six**, when a day begins;
 - **when one has grown too big to be cheap**, which is when each of the last three turns read more than 20,000 tokens. It goes by the smallest of three because the API now and then counts a turn's input twice over;
-- **when what the session was made with has changed**: the instructions, which grow with [who Pikku has become](/docs/mind/memory), the model or its settings;
+- **when what the session was made with has changed**: the instructions, which grow with [who Bigfish has become](/docs/mind/memory), the model or its settings;
 - **after anything goes wrong with one**, such as a turn that fails or is cut short by a restart.
 
-A new session is told the last three things Pikku thought, and reminded of the six lasting memories Pikku holds most firmly, of [the landmarks](/docs/island/places#off-the-tracks) Pikku has come across, of what Pikku [keeps coming back to](/docs/mind/memory#what-pikku-is-curious-about) and of the three [questions](/docs/mind/memory#what-pikku-wonders-about) most lately on Pikku's mind, so that a new session is not a new Pikku.
+A new session is told the last three things Bigfish thought, and reminded of the six lasting memories Bigfish holds most firmly, of [the landmarks](/docs/island/places#off-the-tracks) Bigfish has come across, of what Bigfish [keeps coming back to](/docs/mind/memory#what-pikku-is-curious-about) and of the three [questions](/docs/mind/memory#what-pikku-wonders-about) most lately on Bigfish's mind, so that a new session is not a new Bigfish.
 
-One that is started in the middle of a day is also told what the day has held so far, each thing with the time it happened: what Pikku read, made, posted and was given, anything that happened to Pikku, and the last of each thing only Pikku saw, such as what a look round a place showed or what was come across off the track. It is told up to thirty of them, the latest. Each morning begins with none, and what is worth keeping of the day before is in [what Pikku remembers](/docs/mind/memory).
+One that is started in the middle of a day is also told what the day has held so far, each thing with the time it happened: what Bigfish read, made, posted and was given, anything that happened to Bigfish, and the last of each thing only Bigfish saw, such as what a look round a place showed or what was come across off the track. It is told up to thirty of them, the latest. Each morning begins with none, and what is worth keeping of the day before is in [what Bigfish remembers](/docs/mind/memory).
 
 ## What a session begins with
 
 Every session is given the same instructions, in this order:
 
-1. **The persona.** A few paragraphs on who Pikku is: optimistic, curious, a maker now and then, very fond of a snack, easy-going but not unbothered, and on its own for now. It also says how Pikku talks: short, plain and warm, with a bit of cheek. It is `PERSONA` in `src/server/mind/brief.ts`, and [the API](/api) returns it with who Pikku is.
-2. **What Pikku has become.** Up to two lines Pikku has added to the persona over time. See [Memory](/docs/mind/memory#the-persona-is-never-rewritten).
-3. **What Pikku has come to think.** Up to four views that have settled, each with the question it began as. See [What Pikku wonders about](/docs/mind/memory#what-pikku-wonders-about).
+1. **The persona.** A few paragraphs on who Bigfish is: optimistic, curious, a maker now and then, very fond of a snack, easy-going but not unbothered, and on its own for now. It also says how Bigfish talks: short, plain and warm, with a bit of cheek. It is `PERSONA` in `src/server/mind/brief.ts`, and [the API](/api) returns it with who Bigfish is.
+2. **What Bigfish has become.** Up to two lines Bigfish has added to the persona over time. See [Memory](/docs/mind/memory#the-persona-is-never-rewritten).
+3. **What Bigfish has come to think.** Up to four views that have settled, each with the question it began as. See [What Bigfish wonders about](/docs/mind/memory#what-pikku-wonders-about).
 4. **The places.** Each of [the eight places](/docs/island/places), what it is for, how long that takes and whether there is cover there from the weather.
-5. **The rules of a turn.** What an answer looks like, and [the ten things Pikku can do](/docs/island/actions). A Pikku that is signed in to [X](/docs/mind/x) is told of two more, and of the phone they are done on.
-6. **What Pikku has worked out.** Up to six short practical notes, also from memory.
+5. **The rules of a turn.** What an answer looks like, and [the ten things Bigfish can do](/docs/island/actions). A Bigfish that is signed in to [X](/docs/mind/x) is told of two more, and of the phone they are done on.
+6. **What Bigfish has worked out.** Up to six short practical notes, also from memory.
 
 The persona always comes first and whole. Nothing is ever put in its place.
 
@@ -48,22 +48,22 @@ Walks from here: hollow 3 minutes, patch 2 minutes, lookout 2 minutes, soak 67 s
 A wander off the track from here (wander): ready now.
 The birds here (watch, for social): ready now.
 The old computer (browse): ready now. Lately you have been curious about: tides, driftwood.
-Since you last looked: Pikku reached the Cafe.
+Since you last looked: Bigfish reached the Cafe.
 ```
 
-One piece of news goes on that last line. When there are several, each has a line of its own under it, so that where one ends and the next begins never rests on how a piece is punctuated: some of what is told was written by a visitor, or by the model that looked at their picture or read a page for Pikku.
+One piece of news goes on that last line. When there are several, each has a line of its own under it, so that where one ends and the next begins never rests on how a piece is punctuated: some of what is told was written by a visitor, or by the model that looked at their picture or read a page for Bigfish.
 
-Where the sea can be seen, which is at the Cove and the Jetty and out at the three landmarks beside them, the second line also says [how the tide is](/docs/island/moon-and-tide#what-pikku-is-told), such as `You are at cove, idle. The tide is coming in.` Once Pikku has come across [the rock pools](/docs/island/moon-and-tide#what-the-tide-uncovers), the line goes on at the Cove to say how long the sea is leaving them dry for, or that it is over them.
+Where the sea can be seen, which is at the Cove and the Jetty and out at the three landmarks beside them, the second line also says [how the tide is](/docs/island/moon-and-tide#what-pikku-is-told), such as `You are at cove, idle. The tide is coming in.` Once Bigfish has come across [the rock pools](/docs/island/moon-and-tide#what-the-tide-uncovers), the line goes on at the Cove to say how long the sea is leaving them dry for, or that it is over them.
 
-Some lines are only there when they apply: the animals where any live, [what Pikku made today](/docs/mind/making#after-the-thing-is-made) once today's thing is made, the old computer at the Cafe, the workbench in the Shed, [the phone](#the-phone) for a Pikku that has one, the news when there is any, a line of up to two memories that what is going on [brings to mind](/docs/mind/memory#recall-is-plain-word-matching), and a line with one [question of Pikku's own](/docs/mind/memory#what-pikku-wonders-about) that the moment brings back.
+Some lines are only there when they apply: the animals where any live, [what Bigfish made today](/docs/mind/making#after-the-thing-is-made) once today's thing is made, the old computer at the Cafe, the workbench in the Shed, [the phone](#the-phone) for a Bigfish that has one, the news when there is any, a line of up to two memories that what is going on [brings to mind](/docs/mind/memory#recall-is-plain-word-matching), and a line with one [question of Bigfish's own](/docs/mind/memory#what-pikku-wonders-about) that the moment brings back.
 
-The line about a wander names [a landmark](/docs/island/places#off-the-tracks) only once Pikku has found the one near by, and then says how far it is. At the Cove, where there are two, it names the one the wander would lead to as the tide stands. A wander that would lead out to a landmark, found or not, is told as ready, since it is a walk and waits on no rest. Only one that would be a turn about the place is told with [how long is left](/docs/island/actions#nothing-straight-away-again). Out at a landmark the turn says so, and has no line about using the place or about a wander.
+The line about a wander names [a landmark](/docs/island/places#off-the-tracks) only once Bigfish has found the one near by, and then says how far it is. At the Cove, where there are two, it names the one the wander would lead to as the tide stands. A wander that would lead out to a landmark, found or not, is told as ready, since it is a walk and waits on no rest. Only one that would be a turn about the place is told with [how long is left](/docs/island/actions#nothing-straight-away-again). Out at a landmark the turn says so, and has no line about using the place or about a wander.
 
-How the last thing Pikku asked for went, whether it was done or refused and why, is told at the start of the next turn.
+How the last thing Bigfish asked for went, whether it was done or refused and why, is told at the start of the next turn.
 
 ### The phone
 
-A Pikku that is signed in to [X](/docs/mind/x) is told each turn where it stands there, in one line:
+A Bigfish that is signed in to [X](/docs/mind/x) is told each turn where it stands there, in one line:
 
 ```txt
 Your phone (post): ready now, and you can write 2 more today. Not yet answered there (reply): @sam, @mo, and you can give 96 more today.
@@ -71,11 +71,11 @@ Your phone (post): ready now, and you can write 2 more today. Not yet answered t
 
 The second half is only there while someone is waiting for an answer, and it gives their names alone. What each of them wrote was told once, as news, when it came. A new session has not heard that, so its first message also carries what each of them wrote, a line apiece.
 
-A Pikku that is not signed in is told none of this. Its instructions, its turns and the schema its answers have to fit are what they would be if there were no such thing as X.
+A Bigfish that is not signed in is told none of this. Its instructions, its turns and the schema its answers have to fit are what they would be if there were no such thing as X.
 
 ## What a turn answers
 
-The model answers once, with one JSON object: the one thing Pikku will do next, and a thought.
+The model answers once, with one JSON object: the one thing Bigfish will do next, and a thought.
 
 ```json
 {
@@ -86,7 +86,7 @@ The model answers once, with one JSON object: the one thing Pikku will do next, 
 
 The answer has to fit a schema, so it cannot name an action that does not exist, leave out a detail its action needs or carry one it does not.
 
-The thought is whatever is on Pikku's mind, under twenty words. A turn that sits Pikku down to `think` is the exception: its thought can run to sixty words or so. It is always there in the answer and is left empty for a turn with nothing in it to say. An empty thought is a silent turn: nothing goes in the diary and no bubble shows over Pikku's head.
+The thought is whatever is on Bigfish's mind, under twenty words. A turn that sits Bigfish down to `think` is the exception: its thought can run to sixty words or so. It is always there in the answer and is left empty for a turn with nothing in it to say. An empty thought is a silent turn: nothing goes in the diary and no bubble shows over Bigfish's head.
 
 The answer is the action. The model does not call a tool to act, which was measured to be slower, dearer and worse for the thoughts. See [The Agents API test](/docs/reference/agents-api#what-it-found).
 
@@ -94,18 +94,18 @@ The answer is the action. The model does not call a tool to act, which was measu
 
 <Steps>
   <Step title="The answer is read">
-    If it does not fit, the turn has failed. Pikku does nothing, and the next
+    If it does not fit, the turn has failed. Bigfish does nothing, and the next
     turn starts a new session. A turn that ends with no answer at all fails the
     same way. What is kept of it says what the turn produced in the answer's
     place: how many items of each type, and the last thing the model said while
     it worked.
   </Step>
   <Step title="The words are checked">
-    The thought, and anything Pikku is to say, look up, make or post, is checked
-    with OpenAI's moderation endpoint. A thought that does not pass is kept to
-    Pikku: nobody is shown it, and the turn carries on. Words to say, look up,
-    make or post that do not pass are not acted on, and the mind is told that
-    the words would not come out.
+    The thought, and anything Bigfish is to say, look up, make or post, is
+    checked with OpenAI's moderation endpoint. A thought that does not pass is
+    kept to Bigfish: nobody is shown it, and the turn carries on. Words to say,
+    look up, make or post that do not pass are not acted on, and the mind is
+    told that the words would not come out.
   </Step>
   <Step title="The world is asked">
     The action is handed to the world, which carries it out or [refuses
@@ -121,7 +121,7 @@ The answer is the action. The model does not call a tool to act, which was measu
 
 Without an OpenAI key, or with `MIND_MODEL=none`, a scripted stand-in takes the mind's place. It walks from place to place looking after whichever need is lowest, leaves the track for a wander now and then, comes in to the nearest cover when it rains and there is nothing pressing, and costs nothing.
 
-The stand-in says nothing at all. It also remembers nothing, never looks anything up, never makes anything, and gifts cannot be left for it. It is there so that the world, the viewer and the tests can run without a model. It is not what Pikku is like.
+The stand-in says nothing at all. It also remembers nothing, never looks anything up, never makes anything, and gifts cannot be left for it. It is there so that the world, the viewer and the tests can run without a model. It is not what Bigfish is like.
 
 ## Where it is written
 

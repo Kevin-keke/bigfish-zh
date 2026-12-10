@@ -36,7 +36,7 @@ const held: MemoryState = {
   ],
 };
 
-/** Pikku at home on the first morning, having just heard some news. */
+/** Bigfish at home on the first morning, having just heard some news. */
 const atHome = (news: string[] = []) =>
   observe(
     createWorld(1, START),
@@ -96,18 +96,18 @@ describe("what is going on, as a memory might share it", () => {
     expect(atHome().tide).toBeNull();
   });
 
-  it("has in it what only Pikku was there to see", () => {
+  it("has in it what only Bigfish was there to see", () => {
     const observation = observe(createWorld(1, START), START, 1, [
       {
         aside: "One croaked and the rest answered.",
         at: START,
         kind: "finished",
-        text: "Pikku sat with the frogs.",
+        text: "Bigfish sat with the frogs.",
       },
     ]);
 
     expect(cueOf(observation)).toContain(
-      "Pikku sat with the frogs. One croaked and the rest answered."
+      "Bigfish sat with the frogs. One croaked and the rest answered."
     );
   });
 });
@@ -137,7 +137,7 @@ describe("what an observation brings to mind", () => {
     ]);
   });
 
-  it("is nothing when Pikku remembers nothing", () => {
+  it("is nothing when Bigfish remembers nothing", () => {
     const empty = emptyMemory();
     const { remembered, state } = remember(empty, atHome());
 
@@ -166,7 +166,7 @@ const carrying: QuestionState = {
 };
 
 describe("a quiet moment", () => {
-  it("is one with no need low and nothing new but what Pikku did", () => {
+  it("is one with no need low and nothing new but what Bigfish did", () => {
     const calm = atHome();
     const hungry = { ...calm, needs: { ...calm.needs, belly: 0.3 } };
 
@@ -176,12 +176,12 @@ describe("a quiet moment", () => {
     };
 
     expect(isQuiet(calm)).toBeTruthy();
-    expect(isQuiet(atHome(["Pikku reached the Hollow."]))).toBeTruthy();
+    expect(isQuiet(atHome(["Bigfish reached the Hollow."]))).toBeTruthy();
     expect(isQuiet(hungry)).toBeFalsy();
     expect(isQuiet(startled)).toBeFalsy();
   });
 
-  it("is when a question Pikku carries comes back, once", () => {
+  it("is when a question Bigfish carries comes back, once", () => {
     const first = wonder(carrying, atHome());
     const second = wonder(first.state, atHome());
 
@@ -196,7 +196,7 @@ describe("a quiet moment", () => {
     expect(second.state).toBe(first.state);
   });
 
-  it("brings nothing back when Pikku is carrying nothing", () => {
+  it("brings nothing back when Bigfish is carrying nothing", () => {
     const none = wonder(emptyQuestions(), atHome());
 
     expect(none.remembered).toStrictEqual({ wondering: null, wonders: [] });

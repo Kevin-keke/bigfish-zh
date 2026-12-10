@@ -14,9 +14,9 @@ import type { Spend } from "../mind/mind.ts";
 import { spendColumns } from "./store.ts";
 
 /**
- * What visitors have left for Pikku, and what became of each thing. A gift
- * waits where it landed until Pikku comes across it, is judged once, and is
- * then told to Pikku and to anyone watching.
+ * What visitors have left for Bigfish, and what became of each thing. A gift
+ * waits where it landed until Bigfish comes across it, is judged once, and is
+ * then told to Bigfish and to anyone watching.
  */
 
 /** A gift as it arrives, already checked. */
@@ -103,7 +103,7 @@ export const triedBy = (
 /**
  * A try that was turned away at the door. It was judged without ever being
  * found, as nothing else is but a gift an admin took off the island before
- * Pikku got to it, and that one was left.
+ * Bigfish got to it, and that one was left.
  */
 const TURNED_AWAY =
   "status = 'judged' AND found_at IS NULL AND removed_at IS NULL";
@@ -157,14 +157,14 @@ export const giftCount = (sql: SqlStorage): number =>
   count(sql, "SELECT COUNT(*) AS total FROM gifts");
 
 /**
- * How many gifts Pikku has not looked at yet, whether they are still in the
- * letterbox or Pikku has taken them out of it.
+ * How many gifts Bigfish has not looked at yet, whether they are still in the
+ * letterbox or Bigfish has taken them out of it.
  */
 export const unseenCount = (sql: SqlStorage): number =>
   count(sql, "SELECT COUNT(*) AS total FROM gifts WHERE status != 'judged'");
 
 /**
- * A gift is in the letterbox until Pikku takes it out, and when that was is
+ * A gift is in the letterbox until Bigfish takes it out, and when that was is
  * kept as when it was found. So one that is waiting and was never found is
  * still in there.
  */
@@ -175,7 +175,7 @@ export const inLetterbox = (sql: SqlStorage): number =>
   count(sql, `SELECT COUNT(*) AS total FROM gifts WHERE ${IN_LETTERBOX}`);
 
 /**
- * Takes everything out of the letterbox, for Pikku to look at one at a time,
+ * Takes everything out of the letterbox, for Bigfish to look at one at a time,
  * and says how many things there were.
  */
 export const emptyLetterbox = (sql: SqlStorage, at: number): number =>
@@ -183,7 +183,7 @@ export const emptyLetterbox = (sql: SqlStorage, at: number): number =>
     .rowsWritten;
 
 /**
- * The gift Pikku has had out of the letterbox longest and not yet looked
+ * The gift Bigfish has had out of the letterbox longest and not yet looked
  * at, if there is one. One that could not be looked at a moment ago is left
  * alone for a while first.
  */
@@ -307,7 +307,7 @@ export const turnAway = (sql: SqlStorage, id: string, at: number): void => {
 type PictureRow = { id: string; picture: string };
 
 /**
- * The pictures still kept of gifts that will never be shown: those Pikku let
+ * The pictures still kept of gifts that will never be shown: those Bigfish let
  * go of, those that were lost, and those that were turned away or taken off
  * the island. Each is deleted as soon as that is so, and its gift forgets it
  * then. One that is still here could not be deleted at the time.
@@ -330,7 +330,7 @@ export const untoldGifts = (sql: SqlStorage): Opened[] =>
     .toArray();
 
 /**
- * Every gift Pikku has been told of with a name on it, oldest first. One an
+ * Every gift Bigfish has been told of with a name on it, oldest first. One an
  * admin took off the island has no name left, so it is not among them.
  */
 export const toldBefore = (sql: SqlStorage): Earlier[] =>
@@ -344,7 +344,7 @@ export const toldBefore = (sql: SqlStorage): Earlier[] =>
     .toArray();
 
 /**
- * Notes that Pikku and viewers have been told of a gift, and keeps what they
+ * Notes that Bigfish and viewers have been told of a gift, and keeps what they
  * were told. The line is kept with the gift's ID, so that it can be found
  * again by the gift.
  */
@@ -430,7 +430,7 @@ type MapRow = { id: string; place: PlaceId; kind: GiftKind };
 
 /**
  * The gifts to draw on the map: every one still in the letterbox, and the
- * last few Pikku kept, where they were found.
+ * last few Bigfish kept, where they were found.
  */
 export const giftsOnMap = (sql: SqlStorage, kept: number): GiftOnMap[] => [
   ...sql
@@ -451,7 +451,7 @@ export const giftsOnMap = (sql: SqlStorage, kept: number): GiftOnMap[] => [
     .map((row) => ({ ...row, state: "kept" as const })),
 ];
 
-/** What Pikku has kept, newest first. Only what has been told is shown. */
+/** What Bigfish has kept, newest first. Only what has been told is shown. */
 export const keptGifts = (sql: SqlStorage, limit: number): KeptRow[] =>
   sql
     .exec<KeptRow>(
@@ -463,7 +463,7 @@ export const keptGifts = (sql: SqlStorage, limit: number): KeptRow[] =>
     .toArray();
 
 /**
- * Where the picture Pikku kept is, by its key in the bucket. Null unless the
+ * Where the picture Bigfish kept is, by its key in the bucket. Null unless the
  * gift is a picture that was kept and has been told, so that nothing can be
  * seen before it has been looked at.
  */

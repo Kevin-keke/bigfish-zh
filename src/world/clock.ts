@@ -1,7 +1,7 @@
 /**
- * Pikku's clock. World time is a count of milliseconds, and it is real time:
- * a day for Pikku is a day for everyone else. A day starts at six in the
- * morning by the island's own clock, which is California's. Pikku does not
+ * Bigfish's clock. World time is a count of milliseconds, and it is real time:
+ * a day for Bigfish is a day for everyone else. A day starts at six in the
+ * morning by the island's own clock, which is California's. Bigfish does not
  * sleep the night through: it sleeps four times a day, half an hour each
  * time, so that it is up at most hours for anyone looking in, wherever they
  * are.
@@ -16,27 +16,27 @@ const MINUTES_PER_HOUR = 60;
 const SECONDS_PER_MINUTE = 60;
 
 /**
- * A day by the clock. Pikku's own days are this long too, but for the two a
+ * A day by the clock. Bigfish's own days are this long too, but for the two a
  * year on which the clocks change, which are an hour shorter and longer.
  */
 export const DAY_MS = HOURS_PER_DAY * HOUR;
 
-/** The hour on the island's clock when a day starts, with Pikku waking. */
+/** The hour on the island's clock when a day starts, with Bigfish waking. */
 export const WAKE_HOUR = 6;
 
-/** How many times a day Pikku sleeps. */
+/** How many times a day Bigfish sleeps. */
 export const SLEEPS_A_DAY = 4;
 
 /** How long each sleep is. */
 export const SLEEP_MS = 30 * MINUTE;
 
 /**
- * From one waking to the next: Pikku wakes at six and at twelve, morning
+ * From one waking to the next: Bigfish wakes at six and at twelve, morning
  * and night.
  */
 export const WAKE_EVERY_MS = DAY_MS / SLEEPS_A_DAY;
 
-/** How long Pikku is up between a waking and the next sleep. */
+/** How long Bigfish is up between a waking and the next sleep. */
 export const AWAKE_MS = WAKE_EVERY_MS - SLEEP_MS;
 
 /** How long after midnight on the island's clock a day starts. */
@@ -126,7 +126,7 @@ export type DayPhase =
   | "dusk"
   | "night";
 
-/** Each phase with the hour on Pikku's clock when it begins, in order. */
+/** Each phase with the hour on Bigfish's clock when it begins, in order. */
 const PHASE_STARTS: readonly (readonly [number, DayPhase])[] = [
   [5, "dawn"],
   [7, "morning"],
@@ -149,7 +149,7 @@ export const dayIndex = (at: number): number =>
 
 /**
  * When a day began, by its index: six in the morning on the island's clock,
- * which is when Pikku wakes from the last sleep of the day before.
+ * which is when Bigfish wakes from the last sleep of the day before.
  */
 export const dayStartOf = (day: number): number => {
   const onTheClock = day * DAY_MS + WAKE_MS;
@@ -166,7 +166,7 @@ export const dayStartAt = (at: number): number => dayStartOf(dayIndex(at));
 export const nextDayAt = (at: number): number => dayStartOf(dayIndex(at) + 1);
 
 /**
- * When Pikku next wakes after `at`: six hours, twelve and eighteen into the
+ * When Bigfish next wakes after `at`: six hours, twelve and eighteen into the
  * day, and when the next day begins. The clocks change between the last two,
  * so the last stretch of a day is an hour short or long twice a year, and
  * the others never are.
@@ -179,7 +179,7 @@ export const nextWakeAt = (at: number): number => {
 };
 
 /**
- * When Pikku should next be asleep by: half an hour before the next waking.
+ * When Bigfish should next be asleep by: half an hour before the next waking.
  * During a sleep it is when that sleep began.
  */
 export const bedtimeAt = (at: number): number => nextWakeAt(at) - SLEEP_MS;
@@ -193,7 +193,7 @@ export const isSleepTime = (at: number): boolean => at >= bedtimeAt(at);
 export const isLastSleep = (at: number): boolean =>
   at >= nextDayAt(at) - SLEEP_MS;
 
-/** The hour on Pikku's 24-hour clock, as a fraction: 13.5 is half past one. */
+/** The hour on Bigfish's 24-hour clock, as a fraction: 13.5 is half past one. */
 export const hourOfDay = (at: number): number => sinceMidnight(at) / HOUR;
 
 export const dayPhase = (at: number): DayPhase => {
@@ -209,7 +209,7 @@ export const dayPhase = (at: number): DayPhase => {
   return phase;
 };
 
-/** Pikku's clock as text, such as "6:05 am". */
+/** Bigfish's clock as text, such as "6:05 am". */
 export const formatClock = (at: number): string => {
   // Counted in whole minutes, so a time is never a minute out from rounding.
   const totalMinutes = Math.floor(sinceMidnight(at) / MINUTE);

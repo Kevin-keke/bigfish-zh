@@ -8,7 +8,7 @@ import { roundedLoop } from "./shapes.ts";
  * places and the tracks; everything here is how the island looks.
  */
 
-/** How many metres one unit of the map is. Pikku ambles at 0.8 m a second. */
+/** How many metres one unit of the map is. Bigfish ambles at 0.8 m a second. */
 export const METRES_PER_UNIT = 0.2;
 
 /** A spot on the ground, in metres: x runs east and z runs south. */
@@ -72,7 +72,7 @@ export const POOL: Oval = { radiusX: 33, radiusY: 18, x: 512, y: 424 };
 /** The bed of leaves at the Leafy Patch. */
 export const PATCH: Oval = { radiusX: 36, radiusY: 18, x: 372, y: 188 };
 
-/** The clear ground in the Hollow that Pikku's bed lies on. */
+/** The clear ground in the Hollow that Bigfish's bed lies on. */
 export const BED: Oval = { radiusX: 21, radiusY: 10, x: 198, y: 297 };
 
 /**

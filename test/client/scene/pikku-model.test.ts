@@ -8,7 +8,7 @@ mock.module("../../../src/client/scene/asset/da-fei-yu.glb?url", () => ({
   default: "/big-fish/da-fei-yu.glb",
 }));
 
-const { createPikku } = await import("../../../src/client/scene/pikku.ts");
+const { createBigfish } = await import("../../../src/client/scene/pikku.ts");
 
 /** Named parts matching the joints the real model uses. */
 const PARTS = [
@@ -74,7 +74,7 @@ const makeModel = (): ArrayBuffer => {
 const rigOf = async (
   dress?: (material: MeshLambertMaterial) => MeshLambertMaterial
 ) => {
-  const pikku = createPikku(dress);
+  const pikku = createBigfish(dress);
   const [frameGroup] = pikku.group.children;
 
   if (!(frameGroup instanceof Group)) {

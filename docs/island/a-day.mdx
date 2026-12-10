@@ -1,19 +1,19 @@
 ---
 title: A day on the island
-description: Pikku lives in real time. How the clock works, the four short sleeps of a day, and what fills the hours in between.
+description: Bigfish lives in real time. How the clock works, the four short sleeps of a day, and what fills the hours in between.
 sidebar:
   icon: sun
 ---
 
-Pikku lives in real time. Nothing is sped up, so there is no hurry, and most of a day is Pikku's own.
+Bigfish lives in real time. Nothing is sped up, so there is no hurry, and most of a day is Bigfish's own.
 
 ## The clock
 
-The island keeps California's clock, summer change and all. Half past nine in San Francisco is half past nine for Pikku, and the viewer shows the island's time, not yours.
+The island keeps California's clock, summer change and all. Half past nine in San Francisco is half past nine for Bigfish, and the viewer shows the island's time, not yours.
 
-The clocks change at two in the morning, so one night a year is an hour short and one an hour long. Pikku is up for it: that night there is an hour less, or an hour more, between waking at midnight and the sleep at half past five. The rule is written out in `src/world/clock.ts` and is not asked of whatever machine is running the code. The server and every viewer work the time out for themselves, and this is how they agree.
+The clocks change at two in the morning, so one night a year is an hour short and one an hour long. Bigfish is up for it: that night there is an hour less, or an hour more, between waking at midnight and the sleep at half past five. The rule is written out in `src/world/clock.ts` and is not asked of whatever machine is running the code. The server and every viewer work the time out for themselves, and this is how they agree.
 
-A day has six parts. They decide how the daylight is told, how lively Pikku feels and whether it can be hot.
+A day has six parts. They decide how the daylight is told, how lively Bigfish feels and whether it can be hot.
 
 | Part      | Begins   |
 | --------- | -------- |
@@ -37,11 +37,11 @@ The island's evening is a long one, and the sun is still up when the clock's nig
 | The rabbits and the birds settle | 8:00 pm |
 | The sun goes down                | 8:12 pm |
 
-[The picture](/docs/viewer/scene) draws them at these hours and [a look round](/docs/island/actions#what-pikku-sees) tells of them at the same ones, so what Pikku is told is what anyone watching sees. Both take them from `src/world/daylight.ts`.
+[The picture](/docs/viewer/scene) draws them at these hours and [a look round](/docs/island/actions#what-pikku-sees) tells of them at the same ones, so what Bigfish is told is what anyone watching sees. Both take them from `src/world/daylight.ts`.
 
 ## Four short sleeps
 
-Pikku does not sleep the night through. It sleeps four times a day, for half an hour each time, so that it is up at most hours for anyone who looks in, whatever the time is where they are. Of every twenty-four hours Pikku is up for twenty-two, by night as much as by day.
+Bigfish does not sleep the night through. It sleeps four times a day, for half an hour each time, so that it is up at most hours for anyone who looks in, whatever the time is where they are. Of every twenty-four hours Bigfish is up for twenty-two, by night as much as by day.
 
 | Asleep from | Wakes at |
 | ----------- | -------- |
@@ -50,19 +50,19 @@ Pikku does not sleep the night through. It sleeps four times a day, for half an 
 | 5:30 pm     | 6:00 pm  |
 | 11:30 pm    | 12:00 am |
 
-A day of Pikku's life still runs from one six in the morning to the next, so the small hours belong to the day before, and the last of the four sleeps ends the day.
+A day of Bigfish's life still runs from one six in the morning to the next, so the small hours belong to the day before, and the last of the four sleeps ends the day.
 
 Sleep is the world's rule, not the mind's choice. The mind is told how long there is until the next sleep, and that it need not head home early or wait about for it. At half past, whatever the mind had in mind:
 
-1. Pikku finishes what Pikku is doing. A wait is dropped.
-2. If Pikku is not at the Hollow, Pikku walks home.
-3. Pikku sleeps until the hour.
+1. Bigfish finishes what Bigfish is doing. A wait is dropped.
+2. If Bigfish is not at the Hollow, Bigfish walks home.
+3. Bigfish sleeps until the hour.
 
-So a Pikku that was in the middle of something, or a long way from home, sleeps for a little less than the half hour. Half an hour is more than enough: a sleep [brings rest back fast](/docs/island/needs#what-changes-how-fast-they-run), and one that is ten minutes short still leaves Pikku rested.
+So a Bigfish that was in the middle of something, or a long way from home, sleeps for a little less than the half hour. Half an hour is more than enough: a sleep [brings rest back fast](/docs/island/needs#what-changes-how-fast-they-run), and one that is ten minutes short still leaves Bigfish rested.
 
-While Pikku sleeps the mind is not asked anything. The last sleep of the day, before six in the morning, is when the day is [gone over and remembered](/docs/mind/memory). The other three are only sleeps.
+While Bigfish sleeps the mind is not asked anything. The last sleep of the day, before six in the morning, is when the day is [gone over and remembered](/docs/mind/memory). The other three are only sleeps.
 
-Pikku can also be sent to bed at other times: when the day's [spending limit](/docs/mind/loop#spending-has-a-ceiling) is reached, or when Pikku is [paused](/docs/running/admin) from the admin page.
+Bigfish can also be sent to bed at other times: when the day's [spending limit](/docs/mind/loop#spending-has-a-ceiling) is reached, or when Bigfish is [paused](/docs/running/admin) from the admin page.
 
 ## What fills a day
 
@@ -70,18 +70,18 @@ Pikku can also be sent to bed at other times: when the day's [spending limit](/d
 - **Things take minutes.** A feed takes ten minutes, a nap half an hour, and the longest walk on the island a little over three minutes. Nothing can be done again straight away. See [The places](/docs/island/places).
 - **The rest is free time.** Looking after all five needs takes a few hours of a day. The mind is told that what it does with the rest is what makes a day a good one: following a question to the old computer, thinking a thing through, poking about, dropping in on the animals, and now and then making something of an idea at the workbench. A day of walking from place to place and doing the one thing each is for is called a dull one.
 
-## When Pikku thinks
+## When Bigfish thinks
 
 The mind is not asked on a timer. It is asked when there is something to decide:
 
-- when whatever Pikku was doing ends, which is most turns;
-- when something has happened that Pikku should hear of;
-- and otherwise, when Pikku is at a loose end, every 20 to 90 seconds. The livelier Pikku feels, the shorter the gap.
+- when whatever Bigfish was doing ends, which is most turns;
+- when something has happened that Bigfish should hear of;
+- and otherwise, when Bigfish is at a loose end, every 20 to 90 seconds. The livelier Bigfish feels, the shorter the gap.
 
-That comes to a few hundred turns a day. See [How Pikku decides](/docs/mind/turns) for what a turn is.
+That comes to a few hundred turns a day. See [How Bigfish decides](/docs/mind/turns) for what a turn is.
 
 ## A thought is not a plan
 
-A turn can come with one short thought. It can say what Pikku is up to and why, and is as often a question, something noticed, an opinion or a plan for later, since what Pikku is about to do can be seen.
+A turn can come with one short thought. It can say what Bigfish is up to and why, and is as often a question, something noticed, an opinion or a plan for later, since what Bigfish is about to do can be seen.
 
-Pikku need not say anything. A turn spent waiting or carrying on, with nothing new in mind, has no thought, and then nothing goes in the diary and no bubble shows.
+Bigfish need not say anything. A turn spent waiting or carrying on, with nothing new in mind, has no thought, and then nothing goes in the diary and no bubble shows.

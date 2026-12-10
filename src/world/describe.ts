@@ -8,16 +8,39 @@ import { PLACES } from "./map.ts";
 import { sightOf } from "./sights.ts";
 import { lookAbout, lookAround } from "./surroundings.ts";
 import type { Weather } from "./weather.ts";
+import { yearAt } from "./year.ts";
 
-/** Plain-English descriptions of what Pikku is doing, for people watching. */
+/** Plain-English descriptions of what Bigfish is doing, for people watching. */
 
-/** Says it of a place, and of the animals that live there if it is of them. */
-type Telling<T> = (place: string, animals: string) => T;
+/**
+ * Says it of a place, of the animals that live there if it is of them, and of
+ * the time of year the island is in.
+ */
+type Telling<T> = (place: string, animals: string, at: number) => T;
+
+/**
+ * What a meal is made of at a time of year: whatever the island is heaviest
+ * with just then, so that the same kitchen turns out berry pie in summer and
+ * gourd soup in autumn and orange toast in the cold.
+ */
+const fareAt = (at: number): string => {
+  const year = yearAt(at);
+
+  if (year.berries === "ripe") {
+    return "莓果派";
+  }
+
+  if (year.gourds === "ripe") {
+    return "南瓜浓汤";
+  }
+
+  return year.oranges === "ripe" ? "橙子吐司" : "热汤面";
+};
 
 const DOING: Readonly<Record<ActivityKind, Telling<string>>> = {
   browsing: (place) => `在${place}的旧电脑上查资料`,
-  drink: (place) => `在${place}喝水`,
-  eat: (place) => `在${place}吃东西`,
+  drink: (place) => `在${place}捧水喝`,
+  eat: (place, _animals, at) => `在${place}做${fareAt(at)}`,
   gaze: (place) => `在${place}眺望风景`,
   greet: (place) => `在${place}看渡轮进港`,
   idle: (place) => `在${place}闲逛`,
@@ -37,25 +60,26 @@ const DOING: Readonly<Record<ActivityKind, Telling<string>>> = {
 };
 
 const DID: Readonly<Record<ActivityKind, Telling<string | null>>> = {
-  browsing: (place) => `Pikku 从${place}的旧电脑前起身。`,
-  drink: (place) => `Pikku 在${place}喝了个够。`,
-  eat: (place) => `Pikku 在${place}饱餐了一顿。`,
-  gaze: (place) => `Pikku 在${place}眺望了风景。`,
-  greet: (place) => `Pikku 在${place}看了渡轮进港。`,
+  browsing: (place) => `Bigfish 从${place}的旧电脑前起身。`,
+  drink: (place) => `Bigfish 在${place}喝了个够。`,
+  eat: (place, _animals, at) =>
+    `Bigfish 在${place}吃了${fareAt(at)}，吃得暖乎乎的。`,
+  gaze: (place) => `Bigfish 在${place}眺望了风景。`,
+  greet: (place) => `Bigfish 在${place}看了渡轮进港。`,
   idle: () => null,
-  inspecting: (place) => `Pikku 在${place}仔细打量了周围。`,
-  listen: (place) => `Pikku 在${place}听了收音机。`,
-  making: (place) => `Pikku 在${place}的工作台上放下了工具。`,
-  nap: (place) => `Pikku 在${place}打了个盹。`,
-  paddle: (place) => `Pikku 在${place}的浅水里拍过水。`,
-  posting: (place) => `Pikku 在${place}收起了手机。`,
-  sleeping: () => "Pikku 醒了过来。",
-  tinker: (place) => `Pikku 在${place}摆弄了一番。`,
-  thinking: (place) => `Pikku 在${place}坐着思考了很久。`,
+  inspecting: (place) => `Bigfish 在${place}仔细打量了周围。`,
+  listen: (place) => `Bigfish 在${place}听了收音机。`,
+  making: (place) => `Bigfish 在${place}的工作台上放下了工具。`,
+  nap: (place) => `Bigfish 在${place}打了个盹。`,
+  paddle: (place) => `Bigfish 在${place}的浅水里拍过水。`,
+  posting: (place) => `Bigfish 在${place}收起了手机。`,
+  sleeping: () => "Bigfish 醒了过来。",
+  tinker: (place) => `Bigfish 在${place}摆弄了一番。`,
+  thinking: (place) => `Bigfish 在${place}坐着思考了很久。`,
   waiting: () => null,
-  walking: (place) => `Pikku 到达了${place}。`,
-  wandering: (place) => `Pikku 在${place}四处溜达了一圈。`,
-  watching: (place, animals) => `Pikku 在${place}和${animals}待在一起。`,
+  walking: (place) => `Bigfish 到达了${place}。`,
+  wandering: (place) => `Bigfish 在${place}四处溜达了一圈。`,
+  watching: (place, animals) => `Bigfish 在${place}和${animals}待在一起。`,
 };
 
 /** The place an activity is about: where it happens, or where a walk ends. */
@@ -76,17 +100,21 @@ const animalsNear = (activity: Activity): string =>
   animalsAt(activity.placeId) ?? "animals";
 
 /**
- * What Pikku is doing right now, such as "Walking to the Lookout". A walk
+ * What Bigfish is doing right now, such as "Walking to the Lookout". A walk
  * that is about to come across somewhere new does not say where it ends.
  */
 export const describeDoing = (activity: Activity): string =>
   activity.finding
     ? `从${PLACES[activity.placeId].name}偏离小路溜达`
-    : DOING[activity.kind](placeName(activity), animalsNear(activity));
+    : DOING[activity.kind](
+        placeName(activity),
+        animalsNear(activity),
+        activity.startedAt
+      );
 
 /**
  * A sleep that is to last longer than this has no morning anyone can name:
- * Pikku is being kept in bed until someone lets Pikku up. A sleep is
+ * Bigfish is being kept in bed until someone lets Bigfish up. A sleep is
  * half an hour, and the longest rest for want of money is far shorter than
  * this too: it ends at the first waking after the next day of spending
  * begins.
@@ -94,9 +122,9 @@ export const describeDoing = (activity: Activity): string =>
 const LONGEST_SLEEP_MS = 2 * DAY_MS;
 
 /**
- * How long until a sleeping Pikku wakes, for people watching, such as "Wakes
+ * How long until a sleeping Bigfish wakes, for people watching, such as "Wakes
  * in 3 hours". The wait is the watcher's own, which is shorter than the
- * island's where the island's clock runs fast. Null if Pikku is not asleep,
+ * island's where the island's clock runs fast. Null if Bigfish is not asleep,
  * or is being kept in bed with no morning set.
  */
 export const describeWaking = (
@@ -117,16 +145,20 @@ export const describeWaking = (
   return `再过 ${describeSpan(left / clockScale)} 醒来`;
 };
 
-/** What Pikku just finished, or null if it isn't worth a mention. */
+/** What Bigfish just finished, or null if it isn't worth a mention. */
 export const describeDone = (activity: Activity): string | null =>
   activity.finding
-    ? `Pikku 从${PLACES[activity.placeId].name}偏离小路，途中遇到了${placeName(activity)}。`
-    : DID[activity.kind](placeName(activity), animalsNear(activity));
+    ? `Bigfish 从${PLACES[activity.placeId].name}偏离小路，途中遇到了${placeName(activity)}。`
+    : DID[activity.kind](
+        placeName(activity),
+        animalsNear(activity),
+        activity.startedAt
+      );
 
 /**
- * What only Pikku saw of a thing just finished: what the animals were up to
- * while Pikku sat with them, what there was to see on having a look round
- * or a wander, or what it was that Pikku came across. It is for Pikku to
+ * What only Bigfish saw of a thing just finished: what the animals were up to
+ * while Bigfish sat with them, what there was to see on having a look round
+ * or a wander, or what it was that Bigfish came across. It is for Bigfish to
  * think about and is no part of what is written down, where a few lines
  * would be read over and over.
  */

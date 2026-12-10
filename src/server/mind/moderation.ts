@@ -1,5 +1,5 @@
 /**
- * Everything Pikku says or thinks is shown to anyone who visits, so words
+ * Everything Bigfish says or thinks is shown to anyone who visits, so words
  * that come from a model are checked before they are shown.
  */
 

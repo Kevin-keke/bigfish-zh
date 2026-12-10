@@ -1,6 +1,6 @@
 /**
- * What Pikku makes at the workbench in the Shed. Whatever it is, it is shown
- * as one picture of the thing, with what Pikku called it and a line saying
+ * What Bigfish makes at the workbench in the Shed. Whatever it is, it is shown
+ * as one picture of the thing, with what Bigfish called it and a line saying
  * what the picture shows.
  */
 
@@ -19,5 +19,5 @@ export const TITLE_MAX_LENGTH = 60;
 /** The most the line saying what a made picture shows may run to. */
 export const SHOWS_MAX_LENGTH = 160;
 
-/** How many of the last things Pikku made the mind is reminded of. */
+/** How many of the last things Bigfish made the mind is reminded of. */
 export const MADE_RECALLED = 3;

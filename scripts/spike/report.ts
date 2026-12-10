@@ -23,7 +23,7 @@ export interface RehearsalSummary {
   effort: string;
   turns: number;
   failed: number;
-  /** Actions the world would not let Pikku do. */
+  /** Actions the world would not let Bigfish do. */
   refused: number;
   sessions: number;
   /** Milliseconds from sending a turn until it ended. */
@@ -398,7 +398,11 @@ export const renderReport = (results: Results): string => {
   );
 
   if (results.rehearsals.length > 0) {
-    sections.push("", "How Pikku sounded", ...results.rehearsals.map(voiceOf));
+    sections.push(
+      "",
+      "How Bigfish sounded",
+      ...results.rehearsals.map(voiceOf)
+    );
   }
 
   return sections.join("\n");

@@ -50,10 +50,10 @@ const isViewers = (request: Request, url: URL): boolean =>
   url.pathname === VIEWERS &&
   !INNER_HEADERS.some((name) => request.headers.has(name));
 
-/** A day of Pikku's life, as an address names it: a whole number from 1. */
+/** A day of Bigfish's life, as an address names it: a whole number from 1. */
 const A_DAY = /^[1-9]\d{0,8}$/u;
 
-const findPikku = async (env: Env) =>
+const findBigfish = async (env: Env) =>
   await getAgentByName(env.CreatureAgent, CREATURE_NAME, {
     locationHint: "enam",
   });
@@ -67,7 +67,7 @@ const answer = async (
   url: URL,
   env: Env
 ): Promise<Response> => {
-  const pikku = await findPikku(env);
+  const pikku = await findBigfish(env);
 
   const door: GiftDoor = {
     keys: keysFor(
@@ -157,7 +157,7 @@ const respond = async (request: Request, env: Env): Promise<Response> => {
   const url = new URL(request.url);
   const counter = isChange(request, url) ? env.CHANGING : env.ASKING;
 
-  // Before anything is asked of the world, which has Pikku's turns to give.
+  // Before anything is asked of the world, which has Bigfish's turns to give.
   if (await isTooMany(request, counter)) {
     return tooMany();
   }
@@ -170,7 +170,7 @@ const respond = async (request: Request, env: Env): Promise<Response> => {
       request,
       url.pathname,
       secret,
-      async () => await findPikku(env)
+      async () => await findBigfish(env)
     );
   }
 
@@ -185,10 +185,10 @@ const respond = async (request: Request, env: Env): Promise<Response> => {
   }
 
   const response = await routeAgentRequest(request, env, {
-    // Pikku's mind runs in the United States, so the world should too. This
+    // Bigfish's mind runs in the United States, so the world should too. This
     // is a hint, and only counts the first time the object is created.
     locationHint: "enam",
-    // There is exactly one Pikku. The address has already said so, and
+    // There is exactly one Bigfish. The address has already said so, and
     // this says it again of the name the SDK itself read from it: a
     // request for any other would start a second world that never stops.
     onBeforeConnect: (_request, route) =>
@@ -212,7 +212,7 @@ export default {
   scheduled: async (_controller, env) => {
     await lookIn(
       async () => {
-        const pikku = await findPikku(env);
+        const pikku = await findBigfish(env);
         await pikku.watch();
       },
       tellerFor(env.ALERT_WEBHOOK_URL, fetch)

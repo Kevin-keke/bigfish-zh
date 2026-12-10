@@ -31,7 +31,7 @@ describe("the name that shows by an icon", () => {
   it("lines up with the end of the thing it names when told which", async () => {
     const within = await draw(
       <Tip edge="page-end" side="below">
-        Support Pikku
+        Support Bigfish
       </Tip>
     );
 

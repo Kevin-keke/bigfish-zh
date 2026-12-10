@@ -84,7 +84,7 @@ const rockFor = ({ off: [along, down], pool, size }: Lie): Rock => {
   return { at, pool, proud: top - sand, radius, top };
 };
 
-/** The rocks, with the biggest of them, which Pikku looks at, first. */
+/** The rocks, with the biggest of them, which Bigfish looks at, first. */
 export const ROCKS: readonly Rock[] = LIES.map((lie) => rockFor(lie));
 
 /** Keeps the rolls for the pools apart from every other roll of the dice. */

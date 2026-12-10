@@ -9,7 +9,7 @@ import { found, named, strokesOf, wordsOf } from "./on-the-page.ts";
 
 withPage();
 
-/** A Pikku that is well fed and rested, a little bored and rather lonely. */
+/** A Bigfish that is well fed and rested, a little bored and rather lonely. */
 const NEEDS: Needs = {
   belly: 0.72,
   comfort: 0.55,
@@ -43,7 +43,7 @@ const marksOf = ({ dataset }: SVGElement) => ({
   middling: dataset.middling !== undefined,
 });
 
-/** The face in the mood's ring when Pikku's mood is this. */
+/** The face in the mood's ring when Bigfish's mood is this. */
 const faceAt = async (mood: number): Promise<string> => {
   const within = await draw(<Gauges energy={0} mood={mood} needs={NEEDS} />);
   const ring = found(named(within, "心情").parentElement);
@@ -53,7 +53,7 @@ const faceAt = async (mood: number): Promise<string> => {
 };
 
 describe("the rings along the bottom", () => {
-  it("has one for each of Pikku's five needs, saying how full it is", async () => {
+  it("has one for each of Bigfish's five needs, saying how full it is", async () => {
     const within = await draw(<Gauges energy={0} mood={0} needs={NEEDS} />);
 
     expect(rings(within, "需求")).toStrictEqual([
@@ -116,7 +116,7 @@ describe("the rings along the bottom", () => {
     expect(marksOf(pressing)).toStrictEqual({ low: true, middling: false });
   });
 
-  it("wears a face to match Pikku's mood", async () => {
+  it("wears a face to match Bigfish's mood", async () => {
     const delighted = await faceAt(0.8);
     const content = await faceAt(0.2);
     const flat = await faceAt(0);

@@ -5,7 +5,7 @@ import type { SessionCreateParams } from "openai/resources/beta/agents/sessions/
 import type { Action, ActionResult } from "../../world/actions.ts";
 import { formatClock } from "../../world/clock.ts";
 import type { WorldEvent, WorldEventKind } from "../../world/world.ts";
-import { tellPikku } from "../../world/world.ts";
+import { tellBigfish } from "../../world/world.ts";
 import type { Schema } from "../json.ts";
 import type { Abilities, Growth } from "./brief.ts";
 import {
@@ -32,9 +32,9 @@ import type { ToolReply, ToolResult, TurnOutcome } from "./turn.ts";
 import { followTurn, usageOf } from "./turn.ts";
 
 /**
- * Pikku's mind as a long session on OpenAI's Agents API. Each heartbeat is one
+ * Bigfish's mind as a long session on OpenAI's Agents API. Each heartbeat is one
  * turn of the session: a message saying how things are, and an answer with
- * the one thing Pikku does next and the thought behind it.
+ * the one thing Bigfish does next and the thought behind it.
  *
  * A session remembers its own turns, so the model sees its recent life
  * without being told it again. A new session is started each morning, when
@@ -65,12 +65,12 @@ interface Decided {
  * What the mind has to remember between turns, and across a restart of the
  * server it runs on.
  */
-/** Something that happened earlier in the day, as Pikku was told it. */
+/** Something that happened earlier in the day, as Bigfish was told it. */
 export interface Earlier {
   at: number;
   text: string;
   /**
-   * What it is the newest telling of, for something only Pikku saw: a second
+   * What it is the newest telling of, for something only Bigfish saw: a second
    * look round a place takes the place of the first. Null for a thing that
    * is kept for itself.
    */
@@ -80,7 +80,7 @@ export interface Earlier {
 export interface SessionState {
   /** The session in use, if there is one. */
   sessionId: string | null;
-  /** The day of Pikku's the session was started on. */
+  /** The day of Bigfish's the session was started on. */
   day: number | null;
   /** A short name for the settings the session was started with. */
   settings: string | null;
@@ -92,7 +92,7 @@ export interface SessionState {
   stale: boolean;
   /** How much input the session's last few turns read, newest last. */
   inputs: number[];
-  /** Pikku's last few thoughts, to hand on to a new session. */
+  /** Bigfish's last few thoughts, to hand on to a new session. */
   thoughts: string[];
   /** What the day has held so far, to hand on to a new session. */
   today: Earlier[];
@@ -140,13 +140,13 @@ export interface SessionMindOptions {
   world: string;
   memory: MindMemory;
   /**
-   * What Pikku has become and worked out so far, which goes into the
+   * What Bigfish has become and worked out so far, which goes into the
    * instructions. It is asked for every turn, and a change starts a new
    * session.
    */
   growth?: () => Growth;
   /**
-   * What this Pikku can do that not every Pikku can, which goes into the
+   * What this Bigfish can do that not every Bigfish can, which goes into the
    * instructions and the answer it may give. It is asked for every turn
    * too, and a change starts a new session.
    */
@@ -325,7 +325,7 @@ const HEX = 16;
 /**
  * A short name for some settings, which is a different one whenever they
  * change. A session keeps the instructions it was started with, so a change
- * to Pikku's persona only takes hold in a new one.
+ * to Bigfish's persona only takes hold in a new one.
  */
 export const nameSettings = (settings: SessionCreateParams.Agent): string => {
   let hash = HASH_START;
@@ -359,9 +359,9 @@ const KEPT_WHOLE: ReadonlySet<WorldEventKind> = new Set([
 const EARLIER_KEPT = 30;
 
 /**
- * What the day has held so far, with the news of one more turn. What Pikku
+ * What the day has held so far, with the news of one more turn. What Bigfish
  * read, made, was given and had happen is kept, and so is the last of each
- * thing only Pikku saw: what a look round a place showed, what was come
+ * thing only Bigfish saw: what a look round a place showed, what was come
  * across off the track, what the animals were up to.
  */
 export const earlierWith = (
@@ -384,7 +384,11 @@ export const earlierWith = (
 
     if (!whole && event.aside !== undefined) {
       kept = kept.filter((one) => one.latestOf !== event.text);
-      kept.push({ at: event.at, latestOf: event.text, text: tellPikku(event) });
+      kept.push({
+        at: event.at,
+        latestOf: event.text,
+        text: tellBigfish(event),
+      });
     }
   }
 
@@ -686,8 +690,8 @@ export const createSessionMind = (options: SessionMindOptions): Mind => {
       return { thought: decided.thought };
     }
 
-    // What Pikku can do is asked each turn, since it can change in a day:
-    // a Pikku signed in to X is offered what is done there, and a session
+    // What Bigfish can do is asked each turn, since it can change in a day:
+    // a Bigfish signed in to X is offered what is done there, and a session
     // begun before that is replaced, as one is whenever its settings change.
     const abilities = options.abilities?.() ?? NO_ABILITIES;
 

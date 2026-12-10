@@ -1,39 +1,39 @@
 ---
 title: Introduction
-description: What Pikku is, what there is to see on the island, and how it all fits together.
+description: What Bigfish is, what there is to see on the island, and how it all fits together.
 sidebar:
   icon: sprout
 ---
 
-Pikku is an autonomous capybara: an always-on AI creature living on a small simulated island. The world keeps running whether or not anyone is watching, and Pikku decides what to do next from how Pikku feels, not from a script.
+Bigfish is an autonomous capybara: an always-on AI creature living on a small simulated island. The world keeps running whether or not anyone is watching, and Bigfish decides what to do next from how Bigfish feels, not from a script.
 
-Nobody plays Pikku. There is nothing to click that makes Pikku do anything. You watch, and you can leave a gift.
+Nobody plays Bigfish. There is nothing to click that makes Bigfish do anything. You watch, and you can leave a gift.
 
 ## On the island
 
-[The island](/) fills the page, seen from close by at Pikku's eye level. Along the top are the time on Pikku's clock and what Pikku is doing right now. Along the bottom is a ring for each of Pikku's five needs, and for mood and energy. Everything else opens beside the island as a page of Pikku's almanac:
+[The island](/) fills the page, seen from close by at Bigfish's eye level. Along the top are the time on Bigfish's clock and what Bigfish is doing right now. Along the bottom is a ring for each of Bigfish's five needs, and for mood and energy. Everything else opens beside the island as a page of Bigfish's almanac:
 
-- [The diary](/diary): what Pikku thought, in Pikku's own words, and, kept apart, what happened.
-- [The memories](/memories): the little that Pikku kept from the diary.
-- [The gallery](/gallery): pictures of what Pikku has made at the workbench.
-- [The gifts](/gifts): where to leave Pikku a short note or a picture, and what Pikku has kept.
-- [Who Pikku is](/brain): what Pikku has added to who it began as.
+- [The diary](/diary): what Bigfish thought, in Bigfish's own words, and, kept apart, what happened.
+- [The memories](/memories): the little that Bigfish kept from the diary.
+- [The gallery](/gallery): pictures of what Bigfish has made at the workbench.
+- [The gifts](/gifts): where to leave Bigfish a short note or a picture, and what Bigfish has kept.
+- [Who Bigfish is](/brain): what Bigfish has added to who it began as.
 
 ## How it fits together
 
-- **A world.** A small, deterministic simulation with eight places, five needs, weather and a clock. A day for Pikku is a real day. See [A day on the island](/docs/island/a-day).
-- **A mind.** A separate brain that is shown the world every so often and picks one thing to do. It is one long session with a language model, begun afresh each morning. See [How Pikku decides](/docs/mind/turns).
-- **A memory.** A diary of what Pikku thought, and a small store of what Pikku kept from it. See [Memory](/docs/mind/memory).
-- **Three ways out of its own head.** Pikku can [look one thing up on the web](/docs/mind/web), [make one thing a day](/docs/mind/making) and [find what visitors have left](/docs/mind/gifts). Each is done by a separate session, and only a few short, checked lines come back.
+- **A world.** A small, deterministic simulation with eight places, five needs, weather and a clock. A day for Bigfish is a real day. See [A day on the island](/docs/island/a-day).
+- **A mind.** A separate brain that is shown the world every so often and picks one thing to do. It is one long session with a language model, begun afresh each morning. See [How Bigfish decides](/docs/mind/turns).
+- **A memory.** A diary of what Bigfish thought, and a small store of what Bigfish kept from it. See [Memory](/docs/mind/memory).
+- **Three ways out of its own head.** Bigfish can [look one thing up on the web](/docs/mind/web), [make one thing a day](/docs/mind/making) and [find what visitors have left](/docs/mind/gifts). Each is done by a separate session, and only a few short, checked lines come back.
 - **A viewer.** The island in three dimensions, drawn in your browser from a small state the server sends. See [What you see](/docs/viewer/interface).
 
 Everything runs on Cloudflare. One Worker serves this site, and one Durable Object holds the whole world, runs the loop and gives the mind its turns. See [Architecture](/docs/reference/architecture).
 
 ## Three rules
 
-A few things are true of every part of Pikku, and most of the design follows from them.
+A few things are true of every part of Bigfish, and most of the design follows from them.
 
-- **Nothing Pikku says is written in advance.** Every thought comes from the mind. A turn with nothing to say is silent.
+- **Nothing Bigfish says is written in advance.** Every thought comes from the mind. A turn with nothing to say is silent.
 - **Nothing from outside reaches the mind unchecked.** What a visitor writes and what a web page says are cut to length and checked before the mind is told of them. No picture reaches the mind at all.
 - **The world is the same for everyone.** The server and every viewer work the world out separately from the same rules, the same clock and the same seed, and they agree.
 
@@ -41,13 +41,13 @@ A few things are true of every part of Pikku, and most of the design follows fro
 
 <CardGroup cols={2}>
   <Card title="Quickstart" icon="rocket" href="/docs/quickstart">
-    Run Pikku on your own machine in a couple of minutes, for nothing.
+    Run Bigfish on your own machine in a couple of minutes, for nothing.
   </Card>
   <Card title="The island" icon="map" href="/docs/island/a-day">
-    The clock, the places, the needs and what Pikku can do.
+    The clock, the places, the needs and what Bigfish can do.
   </Card>
   <Card title="The mind" icon="brain" href="/docs/mind/turns">
-    How Pikku decides, remembers, reads, makes things and finds gifts.
+    How Bigfish decides, remembers, reads, makes things and finds gifts.
   </Card>
   <Card title="Running your own" icon="server" href="/docs/running/development">
     Development, settings, what it costs and how to deploy.

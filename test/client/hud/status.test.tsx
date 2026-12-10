@@ -23,7 +23,7 @@ const ASLEEP: Activity = {
   startedAt: NOW - 10 * MINUTE,
 };
 
-/** A Pikku kept in bed until someone lets it up, with no morning set. */
+/** A Bigfish kept in bed until someone lets it up, with no morning set. */
 const KEPT_IN_BED: Activity = { ...ASLEEP, endsAt: null };
 
 const WALKING: Activity = {
@@ -110,7 +110,7 @@ describe("the clock", () => {
   });
 });
 
-describe("what Pikku is doing", () => {
+describe("what Bigfish is doing", () => {
   it("is said in plain words", async () => {
     const within = await draw(<Doing activity={WALKING} />);
 
@@ -118,12 +118,12 @@ describe("what Pikku is doing", () => {
   });
 });
 
-describe("the slip under it while Pikku is asleep", () => {
+describe("the slip under it while Bigfish is asleep", () => {
   afterEach(() => {
     diary.opened = 0;
   });
 
-  it("is not there while Pikku is up", async () => {
+  it("is not there while Bigfish is up", async () => {
     const within = await draw(
       <Asleep activity={WALKING} clockScale={1} now={NOW} onDiary={onDiary} />
     );
@@ -131,7 +131,7 @@ describe("the slip under it while Pikku is asleep", () => {
     expect(within.textContent).toBe("");
   });
 
-  it("says how long until Pikku wakes, and links to the day's diary", async () => {
+  it("says how long until Bigfish wakes, and links to the day's diary", async () => {
     const within = await draw(
       <Asleep activity={ASLEEP} clockScale={1} now={NOW} onDiary={onDiary} />
     );
@@ -177,7 +177,7 @@ describe("the slip under it while Pikku is asleep", () => {
     expect(pressed.defaultPrevented).toBeFalsy();
   });
 
-  it("has the link alone for a Pikku with no waking to name", async () => {
+  it("has the link alone for a Bigfish with no waking to name", async () => {
     const within = await draw(
       <Asleep
         activity={KEPT_IN_BED}

@@ -18,7 +18,7 @@ import type { Observation } from "./observation.ts";
  * tested, before the real mind is connected.
  *
  * It never says a word. Anything it said would be a line somebody wrote for
- * it, said over and over, and Pikku's thoughts are meant to be Pikku's own.
+ * it, said over and over, and Bigfish's thoughts are meant to be Bigfish's own.
  */
 
 /** A need below this is worth doing something about. */
@@ -42,7 +42,7 @@ const NEARNESS_SECONDS = 60;
 
 /**
  * Somewhere else that is for the given need. Closer places are more likely,
- * so Pikku mostly takes the short walk but still turns up everywhere.
+ * so Bigfish mostly takes the short walk but still turns up everywhere.
  */
 const placeFor = (
   need: NeedId,
@@ -130,7 +130,7 @@ const OFF_TRACK_CHANCE = 0.08;
 
 /**
  * A nap is only taken for the pleasure of it with less rest than this.
- * Pikku sleeps four times a day as it is, and wakes from each one rested.
+ * Bigfish sleeps four times a day as it is, and wakes from each one rested.
  */
 const NAP_BELOW = 0.8;
 
@@ -140,7 +140,7 @@ const wouldEnjoy = ({ landmark, needs, use }: Observation): boolean =>
   use.readyInSeconds === 0 &&
   (use.kind !== "nap" || needs.rest < NAP_BELOW);
 
-/** Whether there is cover from the weather where Pikku is. */
+/** Whether there is cover from the weather where Bigfish is. */
 const isCovered = (observation: Observation): boolean =>
   observation.landmark === null && PLACES[observation.place].sheltered;
 

@@ -400,17 +400,17 @@ const SETTLE_RATE = 7;
 /** Eyes shut and open faster than that. */
 const BLINK_RATE = 30;
 
-export interface PikkuLook {
+export interface BigfishLook {
   stance: Stance;
   kind: ActivityKind;
   /** How steeply the ground climbs ahead of the creature: rise over run. */
   slope: number;
 }
 
-export interface Pikku {
+export interface Bigfish {
   /** Move and turn this to put the creature somewhere. */
   group: Group;
-  update: (look: PikkuLook, seconds: number, elapsed: number) => void;
+  update: (look: BigfishLook, seconds: number, elapsed: number) => void;
 }
 
 /**
@@ -513,10 +513,10 @@ const findNamed = (root: Object3D, name: string): Object3D | null => {
   return null;
 };
 
-export const createPikku = (
+export const createBigfish = (
   dress: (material: MeshLambertMaterial) => MeshLambertMaterial = (material) =>
     material
-): Pikku => {
+): Bigfish => {
   const group = new Group();
   group.scale.setScalar(PIKKU_SIZE);
 
@@ -558,7 +558,11 @@ export const createPikku = (
   let gait = 0;
   let out = 0;
 
-  const update = (look: PikkuLook, seconds: number, elapsed: number): void => {
+  const update = (
+    look: BigfishLook,
+    seconds: number,
+    elapsed: number
+  ): void => {
     const target = poseFor(look.stance, look.kind, seconds);
     const settle = elapsed <= 0 ? 1 : approach(SETTLE_RATE, elapsed);
 

@@ -12,7 +12,7 @@ import {
  *
  * The model was produced by `trimesh` and contains only `POSITION` and
  * `COLOR_0` vertex data: no textures, no skins, no animation. Reading it
- * synchronously keeps `createPikku` a plain function, so nothing upstream
+ * synchronously keeps `createBigfish` a plain function, so nothing upstream
  * has to learn to await a loader.
  */
 

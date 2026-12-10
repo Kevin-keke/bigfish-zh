@@ -11,7 +11,7 @@ import { TAU, clamp, mix } from "./maths.ts";
  * round and round its own stretch of the shallows, and nothing about them
  * is kept from one moment to the next: where every fish is, and which way
  * it is headed, is worked out from the time alone. The schools off the Cove
- * are the ones Pikku sits with; the rest are there to be seen.
+ * are the ones Bigfish sits with; the rest are there to be seen.
  */
 
 export const FISH_KINDS = ["silver", "amber", "blue", "gold"] as const;
@@ -160,7 +160,7 @@ const BERTHS: readonly Berth[] = [
   { kind: "amber", near: { x: 868, y: 223 }, out: 27 },
 ];
 
-/** The kinds that swim off the Cove, where Pikku can sit with them. */
+/** The kinds that swim off the Cove, where Bigfish can sit with them. */
 const AT_THE_COVE: readonly FishKind[] = ["silver", "amber"];
 
 /** How much of the Cove's haunt its schools swim along, and out across. */
@@ -228,7 +228,7 @@ const offTheCove = (): School[] => {
   return haunt ? keepingTo(haunt) : [];
 };
 
-/** The schools Pikku sits with at the Cove, which are in its haunt. */
+/** The schools Bigfish sits with at the Cove, which are in its haunt. */
 export const COVE_SCHOOLS: readonly School[] = offTheCove();
 
 /** Every school in the sea. */

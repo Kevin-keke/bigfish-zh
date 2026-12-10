@@ -25,12 +25,12 @@ describe("the daily budget", () => {
     expect(readBudget(undefined)).toBeNull();
   });
 
-  it("leaves Pikku be while there is money left", () => {
+  it("leaves Bigfish be while there is money left", () => {
     expect(restUntil(5, 4.99, NOON, UNSCALED)).toBeNull();
     expect(restUntil(null, 100, NOON, UNSCALED)).toBeNull();
   });
 
-  it("rests Pikku until the next day once it is spent", () => {
+  it("rests Bigfish until the next day once it is spent", () => {
     expect(restUntil(5, 5, NOON, UNSCALED)).toBe(MIDNIGHT + 24 * HOUR);
   });
 

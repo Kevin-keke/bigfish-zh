@@ -251,7 +251,7 @@ describe("starting to make something", () => {
       type: "openai_hosted",
     });
     expect(created?.input).toBe(
-      "Pikku wants to make: a wind chime from old tins"
+      "Bigfish wants to make: a wind chime from old tins"
     );
     expect(created?.spend_control).toStrictEqual({ limit: 25 });
     expect(created?.metadata).toStrictEqual({

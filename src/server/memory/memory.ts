@@ -2,12 +2,12 @@ import type { Musing, QuestionVerdict } from "./questions.ts";
 import { pairsOf, subjectsOf } from "./words.ts";
 
 /**
- * What Pikku remembers, and the rules that decide what is kept. A model
- * proposes memories while Pikku sleeps, but it is this code that says which
+ * What Bigfish remembers, and the rules that decide what is kept. A model
+ * proposes memories while Bigfish sleeps, but it is this code that says which
  * get in, so that memory stays small, keeps changing and cannot fill up with
  * one subject.
  *
- * Everything here is a plain function of what it is given. Days are Pikku's
+ * Everything here is a plain function of what it is given. Days are Bigfish's
  * own days.
  */
 
@@ -28,7 +28,7 @@ export interface Memory {
   recalls: number;
 }
 
-/** A line Pikku has added: something learnt, or a way Pikku has changed. */
+/** A line Bigfish has added: something learnt, or a way Bigfish has changed. */
 export interface Note {
   id: string;
   text: string;
@@ -37,9 +37,9 @@ export interface Note {
 
 export interface MemoryState {
   memories: Memory[];
-  /** What Pikku has worked out about how things are done. */
+  /** What Bigfish has worked out about how things are done. */
   skills: Note[];
-  /** How Pikku has changed, on top of the persona Pikku began with. */
+  /** How Bigfish has changed, on top of the persona Bigfish began with. */
   traits: Note[];
   /** How many memories and notes have ever been made, for naming new ones. */
   made: number;
@@ -58,7 +58,7 @@ export const emptyMemory = (): MemoryState => ({
 /** How many memories of each kind there is room for. */
 export const SLOTS: Record<Tier, number> = { long: 32, short: 16 };
 
-/** How many of Pikku's days it takes a memory to fade to half. */
+/** How many of Bigfish's days it takes a memory to fade to half. */
 const HALF_LIFE_DAYS: Record<Tier, number> = { long: 240, short: 12 };
 
 /** How firmly a new memory is held. */
@@ -84,7 +84,7 @@ export const SKILLS_PER_SLEEP = 1;
 /** How many things learnt there is room for. The oldest goes first. */
 export const SKILL_SLOTS = 6;
 
-/** Pikku may grow by this many traits beyond the persona, and no more. */
+/** Bigfish may grow by this many traits beyond the persona, and no more. */
 export const TRAIT_SLOTS = 2;
 
 /** At least this many days must pass between one new trait and the next. */
@@ -189,7 +189,7 @@ export const recall = (
   };
 };
 
-/** The lasting memories Pikku holds most firmly, firmest first. */
+/** The lasting memories Bigfish holds most firmly, firmest first. */
 export const firmest = (
   state: MemoryState,
   day: number,
@@ -213,11 +213,11 @@ export interface Proposed {
 export interface Proposal {
   memories: Proposed[];
   skills: Proposed[];
-  /** One way Pikku has changed, if any. */
+  /** One way Bigfish has changed, if any. */
   trait: string | null;
-  /** What Pikku wondered about. The rules for it are in `questions.ts`. */
+  /** What Bigfish wondered about. The rules for it are in `questions.ts`. */
   musing?: Musing;
-  /** What took Pikku's interest. The rules for it are in `interests.ts`. */
+  /** What took Bigfish's interest. The rules for it are in `interests.ts`. */
   subjects?: string[];
 }
 
@@ -237,9 +237,9 @@ export interface Report {
   forgotten: Memory[];
   /** The IDs of recent memories that became lasting ones. */
   lasting: string[];
-  /** What became of what the sleep said Pikku wondered about. */
+  /** What became of what the sleep said Bigfish wondered about. */
   wondered?: QuestionVerdict[];
-  /** The subjects the day was found to hold, which Pikku's interests grew by. */
+  /** The subjects the day was found to hold, which Bigfish's interests grew by. */
   subjects?: string[];
 }
 
@@ -382,7 +382,7 @@ const keepMemory = (night: Night, proposed: Proposed): Verdict => {
       (memory) => memory.id !== revised?.id && sameText(memory.text, text)
     )
   ) {
-    return verdict(false, "Pikku remembers that already.");
+    return verdict(false, "Bigfish remembers that already.");
   }
 
   const strength = Math.max(
@@ -390,12 +390,12 @@ const keepMemory = (night: Night, proposed: Proposed): Verdict => {
     revised === null ? 0 : strengthOn(revised, night.day)
   );
 
-  // A subject Pikku already has plenty of memories about only gets another
+  // A subject Bigfish already has plenty of memories about only gets another
   // by pushing a fainter one out.
   const crowded = crowdedOut(night, text, revised?.id ?? null);
 
   if (crowded.some((memory) => strengthOn(memory, night.day) >= strength)) {
-    return verdict(false, "Pikku has enough memories about that already.");
+    return verdict(false, "Bigfish has enough memories about that already.");
   }
 
   if (revised !== null) {
@@ -542,12 +542,12 @@ export const consolidate = (
       );
     }
 
-    let why = "Pikku changed a little.";
+    let why = "Bigfish changed a little.";
 
     if (!fits) {
       why = "It was too long.";
     } else if (!due) {
-      why = "Pikku changed not long ago, and does not change that fast.";
+      why = "Bigfish changed not long ago, and does not change that fast.";
     }
 
     verdicts.push({ kept: fits && due, kind: "trait", text: trait, why });

@@ -14,29 +14,29 @@ export const PAGES = [
 ] as const;
 
 /**
- * How Pikku works is written up in pages of their own, apart from the island.
+ * How Bigfish works is written up in pages of their own, apart from the island.
  * They are not part of the viewer: the menu's last button but one opens them
  * in a tab of their own.
  */
 export const DOCS = { href: "/docs", label: "文档" } as const;
 
 /**
- * Where to help pay for Pikku's keep. It is somewhere else altogether, and
+ * Where to help pay for Bigfish's keep. It is somewhere else altogether, and
  * the button after the docs opens it in a tab of its own.
  */
 export const SUPPORT = {
   href: "https://github.com/sponsors/haydenbleasel",
-  label: "支持 Pikku",
+  label: "支持 Bigfish",
 } as const;
 
 /**
- * Where Pikku's code is kept, for anyone who would read it or run a Pikku
+ * Where Bigfish's code is kept, for anyone who would read it or run a Bigfish
  * of their own. It is somewhere else altogether too, and the last button of
  * the menu opens it in a tab of its own.
  */
 export const CODE = {
   href: "https://github.com/haydenbleasel/pikku",
-  label: "Pikku 的 GitHub",
+  label: "Bigfish 的 GitHub",
 } as const;
 
 /** Pages that have an address and no place in the menu. */

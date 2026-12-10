@@ -6,8 +6,8 @@ import { BASE_DRAIN, NEED_IDS } from "./needs.ts";
 import type { Weather } from "./weather.ts";
 
 /**
- * What Pikku can be doing at any moment, and what each activity does to
- * Pikku's needs while it lasts.
+ * What Bigfish can be doing at any moment, and what each activity does to
+ * Bigfish's needs while it lasts.
  */
 
 /** The one thing each place is for. */
@@ -48,21 +48,21 @@ export interface Activity {
   /** For walking: every place passed through, first to last. */
   route?: PlaceId[];
   /**
-   * The landmark Pikku is out at, off the track from the place. For
+   * The landmark Bigfish is out at, off the track from the place. For
    * walking, the landmark the walk ends at.
    */
   landmark?: LandmarkId;
   /** For walking: the landmark the walk sets out from. */
   leaving?: LandmarkId;
-  /** For a walk out to a landmark: whether Pikku has not been there before. */
+  /** For a walk out to a landmark: whether Bigfish has not been there before. */
   finding?: boolean;
-  /** Whether finishing it will lift Pikku's mood. */
+  /** Whether finishing it will lift Bigfish's mood. */
   rewarding?: boolean;
 }
 
 /**
  * An activity as it is when done out at a landmark, or as it was given when
- * Pikku is at none.
+ * Bigfish is at none.
  */
 export const outAt = (
   activity: Activity,
@@ -83,7 +83,7 @@ interface Use {
   serves: NeedId;
   /** How much each need gains over the whole activity. */
   gains: Partial<Needs>;
-  /** How long before Pikku can do it again. */
+  /** How long before Bigfish can do it again. */
   cooldownSeconds: number;
 }
 
@@ -158,9 +158,9 @@ export const BROWSE_COOLDOWN_SECONDS = 60 * MINUTES;
 const BROWSE_GAIN = 0.4;
 
 /**
- * Where Pikku has a name on X, Pikku carries a phone that does one thing:
- * a post there, or an answer to someone who wrote to Pikku. It can be got
- * out anywhere. Writing on it is short, and Pikku stops to do it, and
+ * Where Bigfish has a name on X, Bigfish carries a phone that does one thing:
+ * a post there, or an answer to someone who wrote to Bigfish. It can be got
+ * out anywhere. Writing on it is short, and Bigfish stops to do it, and
  * writing to people is a little company.
  */
 export const POST_SECONDS = 2 * MINUTES;
@@ -168,7 +168,7 @@ const POST_GAIN = 0.15;
 
 /**
  * The Shed has a second thing to do as well: making one thing, start to
- * finish, at the workbench. It takes a good while, and Pikku makes one thing
+ * finish, at the workbench. It takes a good while, and Bigfish makes one thing
  * a day at most: the bench is put away until the next morning.
  */
 export const MAKE_PLACE: PlaceId = "shed";
@@ -224,7 +224,7 @@ export const isUse = (kind: ActivityKind): kind is UseKind =>
   USE_NAMES.has(kind);
 
 /**
- * Whether there is something over Pikku to keep the weather off. There is
+ * Whether there is something over Bigfish to keep the weather off. There is
  * none on a walk, and none out at a landmark.
  */
 export const isUnderCover = (activity: Activity): boolean =>
@@ -242,7 +242,7 @@ const MS_PER_SECOND = 1000;
  * is half an hour, four times a day, so it has to do a lot in a little: one
  * brings back half of all the rest there is, which is nearly twice what the
  * five and a half hours before it took, and a quarter of all the comfort.
- * A Pikku that gets to bed ten minutes late still wakes rested.
+ * A Bigfish that gets to bed ten minutes late still wakes rested.
  */
 const SLEEPING_RATES: Readonly<Needs> = {
   belly: -BASE_DRAIN.belly * 0.2,
@@ -334,7 +334,7 @@ const activityRates = (activity: Activity): Needs => {
 };
 
 /**
- * How fast each need is changing, per second, given what Pikku is doing and
+ * How fast each need is changing, per second, given what Bigfish is doing and
  * the weather. Positive numbers are a need being met.
  */
 export const needRates = (activity: Activity, weather: Weather): Needs => {

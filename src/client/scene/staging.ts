@@ -7,16 +7,16 @@ import { LANDMARK_STANDS, OUTLOOK, shelterFor, standFor } from "./layout.ts";
 import type { Stance } from "./pikku.ts";
 
 /**
- * Where to put Pikku, and which way round. The world only knows which place
- * Pikku is at; the scene adds a little staging on top, so Pikku walks over
+ * Where to put Bigfish, and which way round. The world only knows which place
+ * Bigfish is at; the scene adds a little staging on top, so Bigfish walks over
  * to the water to drink, curls up on the bed to sleep and comes in under
  * cover when it rains. None of this changes the world.
  */
 
 export interface Staged {
-  /** Where Pikku is, on the world's flat map. */
+  /** Where Bigfish is, on the world's flat map. */
   at: Point;
-  /** The way Pikku faces, as an angle on the map: 0 is east, and it turns south. */
+  /** The way Bigfish faces, as an angle on the map: 0 is east, and it turns south. */
   heading: number;
   stance: Stance;
   kind: ActivityKind;
@@ -27,12 +27,12 @@ const MS_PER_SECOND = 1000;
 /** A walk over to a spot takes no more than this share of the activity. */
 const LONGEST_SHARE = 1 / 3;
 
-/** How far along a walk to look to tell which way Pikku is heading. */
+/** How far along a walk to look to tell which way Bigfish is heading. */
 const LOOK_AHEAD = 2;
 
 const RESTFUL: ReadonlySet<ActivityKind> = new Set(["nap", "sleeping"]);
 
-/** How Pikku holds itself once it has got to where a thing is done. */
+/** How Bigfish holds itself once it has got to where a thing is done. */
 const stanceAt = (kind: ActivityKind, sheltering: boolean): Stance => {
   if (RESTFUL.has(kind)) {
     return "curled";
@@ -75,15 +75,15 @@ const walkingAlong = (creature: Creature, at: number): Staged | null => {
   };
 };
 
-/** How long Pikku takes to walk between two points, in world milliseconds. */
+/** How long Bigfish takes to walk between two points, in world milliseconds. */
 const walkTime = (from: Point, to: Point): number =>
   (Math.hypot(to.x - from.x, to.y - from.y) / WALK_SPEED) * MS_PER_SECOND;
 
 /**
- * Where Pikku is and which way round, at a moment. When it rains Pikku
+ * Where Bigfish is and which way round, at a moment. When it rains Bigfish
  * comes in under cover, where the place has any, and sits down there for
  * what can be done sat down. `tide` is how high the sea stands, from -1 to
- * 1, which is how far up the sand Pikku has to go to paddle in it.
+ * 1, which is how far up the sand Bigfish has to go to paddle in it.
  */
 export const stage = (
   creature: Creature,

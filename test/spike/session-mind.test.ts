@@ -16,16 +16,16 @@ const PRICE = { cached: 0.05, input: 1, output: 5 };
 
 const START = 200 * DAY_MS;
 
-/** What Pikku is shown at the Hollow, with nothing new to hear of. */
+/** What Bigfish is shown at the Hollow, with nothing new to hear of. */
 const OBSERVATION = observe(createWorld(7, START), START, 1, []);
 
-/** A pretend Pikku who always sets off for the Leafy Patch. */
+/** A pretend Bigfish who always sets off for the Leafy Patch. */
 const walker = (): Answer => ({
   call: { args: { place: "patch" }, name: "go_to" },
   text: JSON.stringify({ thought: "Off to the patch." }),
 });
 
-/** A world that lets Pikku do whatever is asked. */
+/** A world that lets Bigfish do whatever is asked. */
 const letting: Act = () => ({
   ok: true,
   summary: "正往绿荫地走去.",

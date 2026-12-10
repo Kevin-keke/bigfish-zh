@@ -1,19 +1,19 @@
 ---
-title: Giving Pikku a name on X
-description: Setting up an account on X for Pikku to post from and be written to, what X asks of an account that runs itself, and what it costs.
+title: Giving Bigfish a name on X
+description: Setting up an account on X for Bigfish to post from and be written to, what X asks of an account that runs itself, and what it costs.
 sidebar:
   icon: at-sign
 ---
 
-Pikku can post on X and answer people who write to it there. It is off until three things are in place: the account's name, an app at X with its two keys, and a sign-in from the admin page.
+Bigfish can post on X and answer people who write to it there. It is off until three things are in place: the account's name, an app at X with its two keys, and a sign-in from the admin page.
 
-See [A name on X](/docs/mind/x) for what Pikku does with it, and every check on the way in and out.
+See [A name on X](/docs/mind/x) for what Bigfish does with it, and every check on the way in and out.
 
-It needs a deployed Pikku with a real mind. The [stand-in](/docs/mind/turns#the-stand-in) says nothing, so it posts nothing, and what is written to Pikku is only read where there is a model to judge it.
+It needs a deployed Bigfish with a real mind. The [stand-in](/docs/mind/turns#the-stand-in) says nothing, so it posts nothing, and what is written to Bigfish is only read where there is a model to judge it.
 
 ## Before you start
 
-- **An account on X for Pikku**, which you make yourself. This project never makes one.
+- **An account on X for Bigfish**, which you make yourself. This project never makes one.
 - **Credit at X.** Its API is paid for by what is asked of it, from credit bought in X's developer console. See [what it costs](#what-it-costs).
 - **A read of X's rules** for accounts that post by themselves. See [what X asks](#what-x-asks).
 
@@ -22,29 +22,29 @@ It needs a deployed Pikku with a real mind. The [stand-in](/docs/mind/turns#the-
 <Steps>
   <Step title="Say what the account is">
 
-On the account itself, turn on the label X has for [automated accounts](https://help.x.com/en/using-x/automated-account-labels), which names the account of the person who runs it. Say in the bio that Pikku is an AI and who runs it.
+On the account itself, turn on the label X has for [automated accounts](https://help.x.com/en/using-x/automated-account-labels), which names the account of the person who runs it. Say in the bio that Bigfish is an AI and who runs it.
 
   </Step>
   <Step title="Make an app at X">
 
-In X's developer console, make an app. It can belong to any account: your own, or Pikku's. Whose it is makes no difference to who Pikku posts as, which is settled by [the sign-in](#what-the-sign-in-is) and nothing else.
+In X's developer console, make an app. It can belong to any account: your own, or Bigfish's. Whose it is makes no difference to who Bigfish posts as, which is settled by [the sign-in](#what-the-sign-in-is) and nothing else.
 
-It makes one difference to the bill. X charges a fifth as much to read what is written to an account when the app belongs to that same account, so an app of Pikku's own is the cheaper. See [what it costs](#what-it-costs).
+It makes one difference to the bill. X charges a fifth as much to read what is written to an account when the app belongs to that same account, so an app of Bigfish's own is the cheaper. See [what it costs](#what-it-costs).
 
 Give the app OAuth 2.0 sign-in with:
 
 - **Permission to read and to write.**
 - **A client secret.** X gives one to an app of the kind it calls a web app, automated app or bot.
-- **One callback address**, which is your Pikku's own, exactly: `https://your-pikku.example/api/x/callback`.
+- **One callback address**, which is your Bigfish's own, exactly: `https://your-bigfish.example/api/x/callback`.
 
 It gives you a Client ID and a Client Secret.
 
   </Step>
   <Step title="Set the account's name">
 
-Put the account's name in `X_HANDLE`, in `wrangler.jsonc`, without the `@`. The one in the repo is `pikku_world`, so replace it with your own.
+Put the account's name in `X_HANDLE`, in `wrangler.jsonc`, without the `@`. The one in the repo is `bigfish_world`, so replace it with your own.
 
-It is the one account Pikku may be signed in as. A sign-in as any other is turned away, so Pikku can never post as whoever happens to be signed in to X in the browser you do this from.
+It is the one account Bigfish may be signed in as. A sign-in as any other is turned away, so Bigfish can never post as whoever happens to be signed in to X in the browser you do this from.
 
   </Step>
   <Step title="Set the two keys">
@@ -57,32 +57,32 @@ bunx wrangler secret put X_CLIENT_SECRET
   </Step>
   <Step title="Deploy">
 
-See [Deploying](/docs/running/deploying). [The admin page](/docs/running/admin) now has a part named X, which says Pikku is not signed in.
+See [Deploying](/docs/running/deploying). [The admin page](/docs/running/admin) now has a part named X, which says Bigfish is not signed in.
 
   </Step>
   <Step title="Sign in">
 
-In a browser that is signed in to X as Pikku's account, open the admin page and press **Sign in to X as @your-name**. X asks whether the app may read and post for the account. Say yes, and X sends the browser back to the admin page, which says how it went.
+In a browser that is signed in to X as Bigfish's account, open the admin page and press **Sign in to X as @your-name**. X asks whether the app may read and post for the account. Say yes, and X sends the browser back to the admin page, which says how it went.
 
 The page asks for the admin secret again when you come back, as it keeps it [only while it is open](/docs/running/admin#the-admin-secret).
 
   </Step>
 </Steps>
 
-From then on Pikku has a phone. The mind is told so in a new session, which begins with its next turn.
+From then on Bigfish has a phone. The mind is told so in a new session, which begins with its next turn.
 
 ## What the sign-in is
 
 It is OAuth 2.0 with PKCE. The app asks to read posts and who wrote them, to write posts, and to stay signed in.
 
-- **You never give Pikku the account's password.** X hands the Worker a token for the account, and another to renew it with.
+- **You never give Bigfish the account's password.** X hands the Worker a token for the account, and another to renew it with.
 - **The tokens are kept in the Durable Object's storage** and are shown to nobody, admin or not. The first lasts two hours, and the Worker renews it by itself.
 - **The way back is good once, for ten minutes.** X sends the browser back with a ticket that only your press of the button could have made. Anyone else who opens the callback address is told the sign-in was no longer under way, and nothing is asked of X.
-- **If X ever refuses to renew**, Pikku is signed out, and the admin page says so. Sign in again from there.
+- **If X ever refuses to renew**, Bigfish is signed out, and the admin page says so. Sign in again from there.
 
 ## Signing out
 
-Press **Sign out of X** on the admin page. Pikku's tokens are thrown away and X is told they are done with. The phone goes with them: from its next turn the mind is told nothing of X.
+Press **Sign out of X** on the admin page. Bigfish's tokens are thrown away and X is told they are done with. The phone goes with them: from its next turn the mind is told nothing of X.
 
 To be sure of it from X's side too, take the app's access away in the account's own settings at X.
 
@@ -94,12 +94,12 @@ X charges by what is asked of it. These were its prices on 6 December 2026, from
 
 | What is asked | Each | At most in a day |
 | --- | --- | --- |
-| A post of Pikku's own | 1.5 cents | Three: 4.5 cents |
-| An answer to someone who wrote to Pikku | 1 cent | A hundred: a dollar |
-| A post written to Pikku, read by the account's own app | A tenth of a cent | Two hundred: 20 cents |
+| A post of Bigfish's own | 1.5 cents | Three: 4.5 cents |
+| An answer to someone who wrote to Bigfish | 1 cent | A hundred: a dollar |
+| A post written to Bigfish, read by the account's own app | A tenth of a cent | Two hundred: 20 cents |
 | The same, read by an app that is not the account's own | Half a cent | Two hundred: a dollar |
 
-So a day at X comes to about a dollar and a quarter at the very most with an app of Pikku's own, and about two dollars with an app of yours, nearly all of it for answers on a day when a hundred people get one. It comes to nothing on a day when Pikku posts nothing and nobody writes. A post with a web address in it would be 20 cents, which is one reason Pikku's never have one.
+So a day at X comes to about a dollar and a quarter at the very most with an app of Bigfish's own, and about two dollars with an app of yours, nearly all of it for answers on a day when a hundred people get one. It comes to nothing on a day when Bigfish posts nothing and nobody writes. A post with a web address in it would be 20 cents, which is one reason Bigfish's never have one.
 
 :::warning
 
@@ -107,78 +107,78 @@ X charges for each thing it hands over, and with every post it is asked who wrot
 
 :::
 
-OpenAI is paid as well, for looking at what is written to Pikku: one short session on `JUDGE_MODEL` for each thing taken in, at a small fraction of a cent, which is tens of cents on the busiest day there can be. It is counted with gifts on the admin page and within the [daily limit](/docs/running/costs#what-keeps-the-bill-small). What X charges is not counted there. X takes it from the credit you bought, and when that runs out it refuses everything until there is more.
+OpenAI is paid as well, for looking at what is written to Bigfish: one short session on `JUDGE_MODEL` for each thing taken in, at a small fraction of a cent, which is tens of cents on the busiest day there can be. It is counted with gifts on the admin page and within the [daily limit](/docs/running/costs#what-keeps-the-bill-small). What X charges is not counted there. X takes it from the credit you bought, and when that runs out it refuses everything until there is more.
 
 ## The limits
 
 The first four are in `src/world/posts.ts` and the rest in `src/server/x.ts`.
 
-|                                                | Limit                       |
-| ---------------------------------------------- | --------------------------- |
-| A post or an answer                            | 280 characters, as X counts |
-| Posts of Pikku's own                           | Three a day                 |
-| Between one post and the next                  | An hour                     |
-| Answers                                        | A hundred a day             |
-| How often X is asked what was written to Pikku | Every fifteen minutes       |
-| Posts asked for at a time                      | Ten                         |
-| Posts read                                     | Two hundred a day           |
-| Things taken in from one person                | Two a day                   |
-| Things waiting to be looked at or answered     | Ten                         |
-| How long a thing waits for an answer           | A day                       |
-| How long what was written to Pikku is kept     | Thirty days                 |
+|  | Limit |
+| --- | --- |
+| A post or an answer | 280 characters, as X counts |
+| Posts of Bigfish's own | Three a day |
+| Between one post and the next | An hour |
+| Answers | A hundred a day |
+| How often X is asked what was written to Bigfish | Every fifteen minutes |
+| Posts asked for at a time | Ten |
+| Posts read | Two hundred a day |
+| Things taken in from one person | Two a day |
+| Things waiting to be looked at or answered | Ten |
+| How long a thing waits for an answer | A day |
+| How long what was written to Bigfish is kept | Thirty days |
 
 The days that count posts and answers are [the island's](/docs/island/a-day). The days that count what is read are the days of spending, from midnight to midnight UTC.
 
 ## What was written before the sign-in
 
-Pikku reads only what is written to it after it was signed in. Whatever was written before then is never asked for: an answer to a post you put up yourself before signing Pikku in, or anything written while it was signed out.
+Bigfish reads only what is written to it after it was signed in. Whatever was written before then is never asked for: an answer to a post you put up yourself before signing Bigfish in, or anything written while it was signed out.
 
-To have Pikku read it, ask for a look back, in hours before the sign-in:
+To have Bigfish read it, ask for a look back, in hours before the sign-in:
 
 ```sh
 bun run admin look-back 3
 ```
 
-That reads what was written to Pikku in the three hours before it was last signed in. Add `--live` for a deployed Pikku, as with [any admin command](/docs/running/admin#from-the-command-line).
+That reads what was written to Bigfish in the three hours before it was last signed in. Add `--live` for a deployed Bigfish, as with [any admin command](/docs/running/admin#from-the-command-line).
 
 - **It is one asking of X, for ten posts at most:** the ten written last in that time. Asking again for the same hours reads the same ten, and costs what reading them costs.
 - **It goes back a week at most**, in whole hours.
-- **It is asked the next time Pikku looks**, without the quarter of an hour's wait, but not while Pikku is paused or the day's share of posts has been read.
-- **What it finds is taken in as anything is.** It is sifted at the door, checked and judged, with two things from one person and ten waiting at once, and what is kept is told to Pikku, who may answer it or not.
+- **It is asked the next time Bigfish looks**, without the quarter of an hour's wait, but not while Bigfish is paused or the day's share of posts has been read.
+- **What it finds is taken in as anything is.** It is sifted at the door, checked and judged, with two things from one person and ten waiting at once, and what is kept is told to Bigfish, who may answer it or not.
 - **It is tried once.** If X cannot be asked, the admin page says what went wrong, and you can ask again.
 
-Pikku is not told that these were written earlier, only that they were written. The usual reading carries on from where it was.
+Bigfish is not told that these were written earlier, only that they were written. The usual reading carries on from where it was.
 
 ## What X asks
 
-X has [rules for accounts that run themselves](https://help.x.com/en/rules-and-policies/x-automation) and [for developers](https://docs.x.com/developer-guidelines). Read them: they change, and the account is yours. This is how Pikku is built to keep them, as they stood in December 2026.
+X has [rules for accounts that run themselves](https://help.x.com/en/rules-and-policies/x-automation) and [for developers](https://docs.x.com/developer-guidelines). Read them: they change, and the account is yours. This is how Bigfish is built to keep them, as they stood in December 2026.
 
 - **The account says what it is.** That part is yours: the label and the bio, above.
-- **Pikku writes only to people who wrote to it first.** An answer goes only to someone who named Pikku in a post of their own or answered one of Pikku's, and a post of Pikku's own calls nobody. A post that calls anyone besides Pikku is [let go at the door](/docs/mind/x#most-of-it-is-let-go-at-the-door), since X would send an answer to them too.
+- **Bigfish writes only to people who wrote to it first.** An answer goes only to someone who named Bigfish in a post of their own or answered one of Bigfish's, and a post of Bigfish's own calls nobody. A post that calls anyone besides Bigfish is [let go at the door](/docs/mind/x#most-of-it-is-let-go-at-the-door), since X would send an answer to them too.
 - **One answer to one thing.**
-- **Someone who asks Pikku to stop is not answered again.** See [Asking Pikku to stop](/docs/mind/x#asking-pikku-to-stop).
+- **Someone who asks Bigfish to stop is not answered again.** See [Asking Bigfish to stop](/docs/mind/x#asking-pikku-to-stop).
 - **Nothing is passed on, liked or followed.** The phone posts and answers, and that is all it does.
 
 :::warning
 
-One thing is not settled. X's rules for automation say an account that answers people with an AI's words needs X's leave first, in writing, and its guidelines for developers do not ask for that. Until you know which holds for you, ask X, or keep Pikku to posts of its own by not signing in.
+One thing is not settled. X's rules for automation say an account that answers people with an AI's words needs X's leave first, in writing, and its guidelines for developers do not ask for that. Until you know which holds for you, ask X, or keep Bigfish to posts of its own by not signing in.
 
 :::
 
-What people write to Pikku is sent to OpenAI to be checked and judged. Nobody at X is told that by the island, so say it where they will see it, such as the bio.
+What people write to Bigfish is sent to OpenAI to be checked and judged. Nobody at X is told that by the island, so say it where they will see it, such as the bio.
 
 ## When something goes wrong
 
 The admin page keeps the last thing that went wrong at X, and when: a post X turned down, a read it refused, a sign-in it would not renew. `bun run admin status` prints the same. The Worker's logs have each one.
 
-- **X answers 402** when the credit has run out. Nothing is lost but what Pikku wrote meanwhile, which is told as not sent.
+- **X answers 402** when the credit has run out. Nothing is lost but what Bigfish wrote meanwhile, which is told as not sent.
 - **X answers 429** when it has been asked too often, which fifteen minutes between looks should never come to.
-- **A post that could not be sent is not tried again.** Pikku is told the phone could not send it, and may write another.
+- **A post that could not be sent is not tried again.** Bigfish is told the phone could not send it, and may write another.
 
-[The watch](/docs/running/watching) does not send word of trouble at X. It tells you when turns stop or the day's money is spent, and a Pikku that cannot post is still a Pikku that is well.
+[The watch](/docs/running/watching) does not send word of trouble at X. It tells you when turns stop or the day's money is spent, and a Bigfish that cannot post is still a Bigfish that is well.
 
 ## On your own machine
 
-There is no X on a Pikku run locally. Wrangler hands a local Worker only the secrets named as required in `wrangler.jsonc`, and the app's two keys are not, so the admin page there says that X is not set up. Nothing on a developer's machine can post as Pikku.
+There is no X on a Bigfish run locally. Wrangler hands a local Worker only the secrets named as required in `wrangler.jsonc`, and the app's two keys are not, so the admin page there says that X is not set up. Nothing on a developer's machine can post as Bigfish.
 
 The tests never reach X. They talk to a pretend one, in `test/fake-x-api.ts`, which checks a sign-in as X would and hands back what a test wrote to it.

@@ -28,7 +28,7 @@ mock.module("../../src/client/scene/island-scene.tsx", () => ({
 
 // The big-fish model is a `.glb` asset that Vite turns into a URL with its
 // `?url` suffix. Bun's tests cannot resolve that, so the URL is stood in for:
-// `createPikku` fetches it, fails to find a model, and is left with the body
+// `createBigfish` fetches it, fails to find a model, and is left with the body
 // that is drawn without one.
 mock.module("../../src/client/scene/asset/da-fei-yu.glb?url", () => ({
   default: "/big-fish/da-fei-yu.glb",

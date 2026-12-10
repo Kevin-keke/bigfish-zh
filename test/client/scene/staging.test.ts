@@ -67,7 +67,7 @@ const isIn = (building: Building, point: Point): boolean => {
   );
 };
 
-describe("staging Pikku in the scene", () => {
+describe("staging Bigfish in the scene", () => {
   it("walks along the track, facing the way it goes", () => {
     const walking = creatureDoing({
       endsAt: 60_000,
@@ -293,7 +293,7 @@ describe("staging Pikku in the scene", () => {
     });
   });
 
-  it("leaves the rest of what Pikku does where it is done, rain or no rain", () => {
+  it("leaves the rest of what Bigfish does where it is done, rain or no rain", () => {
     const moved = (
       [
         ["drink", "soak"],
@@ -352,7 +352,7 @@ describe("staging Pikku in the scene", () => {
   });
 });
 
-describe("staging Pikku off the track", () => {
+describe("staging Bigfish off the track", () => {
   it("walks out to a landmark over open ground, and ends up at it", () => {
     const endsAt = walkDuration({ landmark: "orchard", route: ["patch"] });
 
@@ -445,7 +445,7 @@ describe("staging Pikku off the track", () => {
     }
   });
 
-  it("stands at the rock pools on sand the sea has left, whenever Pikku can be there", () => {
+  it("stands at the rock pools on sand the sea has left, whenever Bigfish can be there", () => {
     const { at, facing } = LANDMARK_STANDS.pools;
     const sea = (LANDMARKS.pools.uncoveredBelow ?? 0) * TIDE_REACH;
 
@@ -494,7 +494,7 @@ const doingAtCove = (kind: "paddle" | "watching"): Creature =>
     startedAt: 0,
   });
 
-describe("staging Pikku at the water's edge", () => {
+describe("staging Bigfish at the water's edge", () => {
   it("paddles as deep in the water wherever the tide has it", () => {
     const depths = TIDES.map((tide) => {
       const { at } = stage(doingAtCove("paddle"), 15 * MINUTES, false, tide);
@@ -545,7 +545,7 @@ describe("staging Pikku at the water's edge", () => {
   });
 });
 
-describe("the spots Pikku steps over to", () => {
+describe("the spots Bigfish steps over to", () => {
   it("are on dry ground, except the two that are out over the water", () => {
     const wet = Object.entries(SPOTS)
       .filter(([, spot]) => heightAt(spot.at) < 0.3)
@@ -554,7 +554,7 @@ describe("the spots Pikku steps over to", () => {
     expect(wet).toStrictEqual(["greet", "paddle"]);
   });
 
-  it("put Pikku on the jetty to meet the ferry, and in the shallows to paddle", () => {
+  it("put Bigfish on the jetty to meet the ferry, and in the shallows to paddle", () => {
     const greet = SPOTS.greet?.at ?? PLACES.jetty;
     const paddle = SPOTS.paddle?.at ?? PLACES.cove;
 
@@ -571,7 +571,7 @@ describe("the spots Pikku steps over to", () => {
     expect(inside).toStrictEqual([]);
   });
 
-  it("put Pikku just inside the open front of the Shed to make things", () => {
+  it("put Bigfish just inside the open front of the Shed to make things", () => {
     const making = SPOTS.making?.at ?? PLACES.shed;
 
     expect(isIn(SHED, making)).toBeTruthy();

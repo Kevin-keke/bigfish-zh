@@ -32,10 +32,10 @@ const between = (one: Point, other: Point): number =>
 const ASHORE = ANIMAL_PLACES.filter((place) => animalsAt(place) !== "fish");
 const AFLOAT = ANIMAL_PLACES.filter((place) => animalsAt(place) === "fish");
 
-/** How far Pikku will walk from a place to sit with its animals. */
+/** How far Bigfish will walk from a place to sit with its animals. */
 const A_SHORT_WALK = 45;
 
-/** The fish are further: Pikku goes down to the water's edge for them. */
+/** The fish are further: Bigfish goes down to the water's edge for them. */
 const DOWN_TO_THE_WATER = 55;
 
 /** Points round the edge of a haunt, and its middle. */
@@ -140,7 +140,7 @@ describe("where the animals live", () => {
     expect(nearest).toBeGreaterThan(4);
   });
 
-  it("is a short walk from the place, with Pikku sat just outside it", () => {
+  it("is a short walk from the place, with Bigfish sat just outside it", () => {
     const awkward = ANIMAL_PLACES.filter((place) => {
       const haunt = HAUNTS[place];
 

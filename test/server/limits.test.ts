@@ -26,7 +26,7 @@ const counting = (allowed: number) => {
 };
 
 const from = (address: string | null): Request =>
-  new Request("https://pikku.example/api/diary", {
+  new Request("https://bigfish.example/api/diary", {
     headers: address === null ? {} : { "CF-Connecting-IP": address },
   });
 

@@ -24,7 +24,7 @@ import { NEED_IDS } from "../../src/world/needs.ts";
 import type { WorldEvent } from "../../src/world/world.ts";
 import { advanceWorld, createWorld } from "../../src/world/world.ts";
 
-/** A morning, as Pikku wakes. */
+/** A morning, as Bigfish wakes. */
 const START = dayStartAt(300 * DAY_MS);
 const DAYS = 4;
 const TICK = 10 * SECOND;

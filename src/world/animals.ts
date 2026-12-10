@@ -5,7 +5,7 @@ import { PLACE_IDS } from "./map.ts";
 /**
  * The other animals on the island. They have no minds of their own and the
  * world never moves them: each lot keeps to its own corner, beside one of
- * the places, and Pikku can go and sit with them for the company. What they
+ * the places, and Bigfish can go and sit with them for the company. What they
  * are seen getting up to is in `sights.ts`.
  */
 

@@ -265,7 +265,7 @@ const LEAVES = 54;
 const OFF_HEARTH = 5.5;
 const OFF_CROPS = 2.4;
 
-/** How far they keep from Pikku's bowl, so that none grows through it. */
+/** How far they keep from Bigfish's bowl, so that none grows through it. */
 const OFF_BOWL = 3;
 
 const CROPS: readonly Point[] = [...CABBAGE_ROW, ...GOURDS];
@@ -457,7 +457,7 @@ const lightFire = (site: Site): void => {
 };
 
 /**
- * Pikku's bowl, from its foot up to the rim, over it and down inside:
+ * Bigfish's bowl, from its foot up to the rim, over it and down inside:
  * [height, reach] in metres. It is enamel, as a camp's bowls are: cream,
  * with a painted rim.
  */
@@ -518,7 +518,7 @@ const berryAt = (into: Form, at: Vec, seed: number): void => {
 };
 
 /**
- * The bowl Pikku eats from, heaped with berries, set down where Pikku's
+ * The bowl Bigfish eats from, heaped with berries, set down where Bigfish's
  * nose comes to. A sprig of leaves lies on the heap and two berries have
  * rolled off it.
  */
@@ -550,7 +550,7 @@ const setBowl = (site: Site): void => {
     berryAt(piece.solid, heapedAt(berry), berry);
   }
 
-  // The two that rolled off, on the ground on the side away from Pikku.
+  // The two that rolled off, on the ground on the side away from Bigfish.
   berryAt(piece.solid, [0.31, BERRY_SIZE * 0.8, 0.12], 31);
   berryAt(piece.solid, [0.27, BERRY_SIZE * 0.8, -0.2], 33);
 
@@ -573,11 +573,11 @@ const setBowl = (site: Site): void => {
     triangle(piece.solid, stalk, far, out, shade(colour, 0.86));
   }
 
-  // With nowhere to eat from, it is as if Pikku ate from where the bowl is,
+  // With nowhere to eat from, it is as if Bigfish ate from where the bowl is,
   // and the bowl is not turned at all.
   const eatenFrom = SPOTS.eat?.at ?? BOWL_AT;
 
-  // Turned so that what rolled off lies beyond the bowl from Pikku. A turn
+  // Turned so that what rolled off lies beyond the bowl from Bigfish. A turn
   // about the upright takes east round towards the north.
   const turn = Math.atan2(eatenFrom.y - BOWL_AT.y, BOWL_AT.x - eatenFrom.x);
 

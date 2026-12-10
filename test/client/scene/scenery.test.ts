@@ -69,8 +69,8 @@ describe("what grows on the island", () => {
     expect(inTheWay).toStrictEqual([]);
   });
 
-  it("leaves the camera a clear sight of Pikku wherever Pikku stops", () => {
-    // The orange trees are what Pikku looks at from the edge of the orchard,
+  it("leaves the camera a clear sight of Bigfish wherever Bigfish stops", () => {
+    // The orange trees are what Bigfish looks at from the edge of the orchard,
     // so they are in that picture. They are checked by themselves below.
     const blocked = TREES.filter(
       (tree) => tree.kind !== "orange" && offSight(tree) < CLEAR_OF_SIGHT
@@ -79,7 +79,7 @@ describe("what grows on the island", () => {
     expect(blocked).toStrictEqual([]);
   });
 
-  it("has no orange tree between the camera and Pikku at the orchard", () => {
+  it("has no orange tree between the camera and Bigfish at the orchard", () => {
     const stand = LANDMARK_STANDS.orchard;
     const camera = cameraFor(stand);
 
@@ -111,7 +111,7 @@ describe("what grows on the island", () => {
 });
 
 describe("where the camera looks", () => {
-  it("looks a little ahead of Pikku, from off to one side", () => {
+  it("looks a little ahead of Bigfish, from off to one side", () => {
     const [stop] = STOPS;
     const focus = stop && focusFor(stop);
     const camera = stop && cameraFor(stop);
@@ -126,7 +126,7 @@ describe("where the camera looks", () => {
     expect(back).toBeGreaterThan(30);
   });
 
-  it("counts what stands between it and Pikku as in the way", () => {
+  it("counts what stands between it and Bigfish as in the way", () => {
     const [stop] = STOPS;
     const camera = stop && cameraFor(stop);
     const focus = stop && focusFor(stop);
@@ -140,7 +140,7 @@ describe("where the camera looks", () => {
 });
 
 describe("what is built on the island", () => {
-  it("leaves the camera outside, wherever Pikku stops", () => {
+  it("leaves the camera outside, wherever Bigfish stops", () => {
     const indoors = STOPS.map((stop) => cameraFor(stop)).filter(
       (camera) => isInside(SHED, camera) || isInside(CAFE, camera)
     );

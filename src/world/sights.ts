@@ -11,16 +11,16 @@ import { tideAt } from "./tide.ts";
 import { weatherAt } from "./weather.ts";
 
 /**
- * What the other animals are seen getting up to while Pikku sits with them.
+ * What the other animals are seen getting up to while Bigfish sits with them.
  * The world never moves them and keeps nothing about them, so what there is
  * to see is worked out from who they are, where they live, the time and the
  * world's seed, like the weather.
  *
- * It is news about the animals, written plainly, for Pikku to think about or
- * not. Pikku sits with them many times a day, so there has to be a good deal
+ * It is news about the animals, written plainly, for Bigfish to think about or
+ * not. Bigfish sits with them many times a day, so there has to be a good deal
  * of it, and it has to belong to the moment: what a lot of frogs does in the
  * rain after dark is not what it does on a hot afternoon. A few things told
- * over and over would be all Pikku ever knew of them.
+ * over and over would be all Bigfish ever knew of them.
  */
 
 /**
@@ -525,7 +525,7 @@ const whenSeen = (
 };
 
 /**
- * What the animals at a place were up to while Pikku watched, or null where
+ * What the animals at a place were up to while Bigfish watched, or null where
  * nobody lives. It goes by when the watching began, so the same visit is
  * always told the same way. A lot is never seen doing the same thing at two
  * watches running that are told as the same time, nor again until it has

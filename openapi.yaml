@@ -11,15 +11,15 @@ openapi: 3.1.0
 # together.
 
 info:
-  title: Pikku API
+  title: Bigfish API
   version: "1"
   summary: The requests the viewer makes, which you can make too.
   description: |
     The Worker answers a small API, which the viewer uses and which you can use too. Nearly all of it only reads.
 
     - Everything is JSON, but for pictures.
-    - Only `GET` is answered, but for leaving a gift and the requests for looking after Pikku. Anything else gets a 404.
-    - Times are in milliseconds since 1970, on the island's clock unless it says real time. A `day` is the day of Pikku's life, counting from 1.
+    - Only `GET` is answered, but for leaving a gift and the requests for looking after Bigfish. Anything else gets a 404.
+    - Times are in milliseconds since 1970, on the island's clock unless it says real time. A `day` is the day of Bigfish's life, counting from 1.
     - The pages are cached for five seconds.
     - Each answer tells a browser to take it for what it says it is, to load nothing from it and to show it in no frame.
 
@@ -41,7 +41,7 @@ info:
     # The live connection
 
     ```txt
-    wss://your-pikku.example/agents/creature-agent/pikku
+    wss://your-bigfish.example/agents/creature-agent/pikku
     ```
 
     A WebSocket, in the form the [Agents SDK](https://developers.cloudflare.com/agents/) gives its clients. The viewer connects with `useAgent`, from `agents/react`. On connecting it is sent the state of the world, and a message of the form `{ "type": "pikku:clock", "now": … }` to set its clock by. After that it is sent the whole state again whenever something changes.
@@ -63,10 +63,10 @@ tags:
   - name: Reading
     description: What the pages beside the island are filled from. Each of these only reads.
   - name: Giving
-    description: What visitors have left that Pikku kept, a visitor's own gifts, and the one request a visitor can make that changes anything.
+    description: What visitors have left that Bigfish kept, a visitor's own gifts, and the one request a visitor can make that changes anything.
   - name: Looking after
     description: |
-      The requests of whoever runs Pikku, which [the admin page](/docs/running/admin) and `bun run admin` make. They are answered only when an admin secret is set, and each has to carry it:
+      The requests of whoever runs Bigfish, which [the admin page](/docs/running/admin) and `bun run admin` make. They are answered only when an admin secret is set, and each has to carry it:
 
       ```txt
       Authorization: Bearer <the admin secret>
@@ -82,11 +82,11 @@ paths:
       operationId: readDiary
       tags: [Reading]
       summary: A day of the diary
-      description: "One day of the diary: Pikku's thoughts and what happened, oldest first."
+      description: "One day of the diary: Bigfish's thoughts and what happened, oldest first."
       parameters:
         - name: day
           in: query
-          description: The day of Pikku's life to read, as a whole number from 1. Today, if left out. A day that has not come yet, or anything that is not a day, is a `404`.
+          description: The day of Bigfish's life to read, as a whole number from 1. Today, if left out. A day that has not come yet, or anything that is not a day, is a `404`.
           schema:
             type: integer
             minimum: 1
@@ -103,7 +103,7 @@ paths:
                 entries:
                   - at: 1796480040000
                     kind: arrived
-                    text: Pikku reached the Lookout.
+                    text: Bigfish reached the Lookout.
                     place: null
                     mood: null
                     link: null
@@ -115,8 +115,8 @@ paths:
     get:
       operationId: readMemories
       tags: [Reading]
-      summary: What Pikku remembers
-      description: What Pikku remembers, firmest first.
+      summary: What Bigfish remembers
+      description: What Bigfish remembers, firmest first.
       responses:
         "200":
           description: The memories, and how many there is room for.
@@ -135,11 +135,11 @@ paths:
     get:
       operationId: readBrain
       tags: [Reading]
-      summary: Who Pikku is
-      description: The persona Pikku began with, and what has been added to it since.
+      summary: Who Bigfish is
+      description: The persona Bigfish began with, and what has been added to it since.
       responses:
         "200":
-          description: Who Pikku is.
+          description: Who Bigfish is.
           content:
             application/json:
               schema:
@@ -149,11 +149,11 @@ paths:
     get:
       operationId: readGallery
       tags: [Reading]
-      summary: What Pikku has made
-      description: What Pikku has made, newest first.
+      summary: What Bigfish has made
+      description: What Bigfish has made, newest first.
       responses:
         "200":
-          description: The things Pikku has made.
+          description: The things Bigfish has made.
           content:
             application/json:
               schema:
@@ -164,7 +164,7 @@ paths:
       operationId: madePicture
       tags: [Reading]
       summary: The picture of a made thing
-      description: The picture of one thing Pikku made, as a PNG. Cached for an hour.
+      description: The picture of one thing Bigfish made, as a PNG. Cached for an hour.
       parameters:
         - name: id
           in: path
@@ -188,11 +188,11 @@ paths:
     get:
       operationId: readGifts
       tags: [Giving]
-      summary: What Pikku has kept
-      description: What Pikku has kept, and what a browser needs to leave something.
+      summary: What Bigfish has kept
+      description: What Bigfish has kept, and what a browser needs to leave something.
       responses:
         "200":
-          description: The gifts Pikku kept.
+          description: The gifts Bigfish kept.
           content:
             application/json:
               schema:
@@ -313,8 +313,8 @@ paths:
     get:
       operationId: giftPicture
       tags: [Giving]
-      summary: A picture Pikku kept
-      description: A picture Pikku kept, as a JPEG. Cached for an hour. A picture Pikku did not keep has no address.
+      summary: A picture Bigfish kept
+      description: A picture Bigfish kept, as a JPEG. Cached for an hour. A picture Bigfish did not keep has no address.
       parameters:
         - name: id
           in: path
@@ -360,7 +360,7 @@ paths:
     get:
       operationId: readAdmin
       tags: [Looking after]
-      summary: How Pikku is doing
+      summary: How Bigfish is doing
       description: How the loop is doing, what has been spent, which sessions and models are in use, and what [the watch](/docs/running/watching) makes of things.
       security:
         - adminSecret: []
@@ -376,8 +376,8 @@ paths:
     post:
       operationId: pause
       tags: [Looking after]
-      summary: Put Pikku to bed
-      description: Puts Pikku to bed until resumed.
+      summary: Put Bigfish to bed
+      description: Puts Bigfish to bed until resumed.
       security:
         - adminSecret: []
       responses:
@@ -392,8 +392,8 @@ paths:
     post:
       operationId: resume
       tags: [Looking after]
-      summary: Let Pikku up
-      description: Lets Pikku up after a pause.
+      summary: Let Bigfish up
+      description: Lets Bigfish up after a pause.
       security:
         - adminSecret: []
       responses:
@@ -409,7 +409,7 @@ paths:
       operationId: placeEvent
       tags: [Looking after]
       summary: Make something happen
-      description: Makes something happen on the island, for Pikku to come across.
+      description: Makes something happen on the island, for Bigfish to come across.
       security:
         - adminSecret: []
       requestBody:
@@ -470,7 +470,7 @@ paths:
 
         | State | What it means |
         | --- | --- |
-        | `waiting` | It is in the letterbox, or Pikku has taken it out and not looked at it yet |
+        | `waiting` | It is in the letterbox, or Bigfish has taken it out and not looked at it yet |
         | `judging` | It is being looked at |
         | `kept`, `gone`, `food`, `unfit`, `lost` | What became of it once it was looked at. See [Gifts](/docs/mind/gifts) |
         | `refused` | The check turned it away before it reached the island |
@@ -628,9 +628,9 @@ paths:
     post:
       operationId: beginSignIn
       tags: [Looking after]
-      summary: Begin signing Pikku in to X
+      summary: Begin signing Bigfish in to X
       description: |
-        Begins signing Pikku in to [X](/docs/running/x), and answers with the address at X to open in a browser that is signed in there as Pikku's account. It takes no body.
+        Begins signing Bigfish in to [X](/docs/running/x), and answers with the address at X to open in a browser that is signed in there as Bigfish's account. It takes no body.
 
         The address carries a ticket made for this sign-in alone, which is good once and for ten minutes. Nothing is asked of X by this request.
       security:
@@ -674,8 +674,8 @@ paths:
     post:
       operationId: signOut
       tags: [Looking after]
-      summary: Sign Pikku out of X
-      description: Throws away the tokens Pikku holds for X, and tells X they are done with. Whatever X says to that, they are gone from the island. It takes no body, and does no harm to a Pikku that is not signed in.
+      summary: Sign Bigfish out of X
+      description: Throws away the tokens Bigfish holds for X, and tells X they are done with. Whatever X says to that, they are gone from the island. It takes no body, and does no harm to a Bigfish that is not signed in.
       security:
         - adminSecret: []
       responses:
@@ -690,11 +690,11 @@ paths:
     post:
       operationId: lookBack
       tags: [Looking after]
-      summary: Read what was written to Pikku on X before it was signed in
+      summary: Read what was written to Bigfish on X before it was signed in
       description: |
-        Has Pikku read what was written to it on [X](/docs/running/x#what-was-written-before-the-sign-in) in so many hours before it was last signed in, which it never reads otherwise.
+        Has Bigfish read what was written to it on [X](/docs/running/x#what-was-written-before-the-sign-in) in so many hours before it was last signed in, which it never reads otherwise.
 
-        Nothing is asked of X by this request. Pikku asks the next time it looks, once, for the ten posts written last in that time at most, and takes them in as it does anything written to it. The usual reading carries on from where it was.
+        Nothing is asked of X by this request. Bigfish asks the next time it looks, once, for the ten posts written last in that time at most, and takes them in as it does anything written to it. The usual reading carries on from where it was.
       security:
         - adminSecret: []
       requestBody:
@@ -713,7 +713,7 @@ paths:
                   examples: [3]
       responses:
         "200":
-          description: The real times Pikku will read between.
+          description: The real times Bigfish will read between.
           content:
             application/json:
               schema:
@@ -728,13 +728,13 @@ paths:
                     description: The real time the look back begins at, in milliseconds.
                   until:
                     type: integer
-                    description: The real time Pikku was signed in, where the look back ends, in milliseconds.
+                    description: The real time Bigfish was signed in, where the look back ends, in milliseconds.
         "401":
           $ref: "#/components/responses/WrongSecret"
         "404":
           $ref: "#/components/responses/NoSecret"
         "409":
-          description: Pikku is not signed in to X, so there is nothing to read back over.
+          description: Bigfish is not signed in to X, so there is nothing to read back over.
           content:
             application/json:
               schema:
@@ -770,7 +770,7 @@ paths:
       description: |
         Where X sends a browser back to once the person there has said yes or no to [a sign-in](/docs/running/x#what-the-sign-in-is). It is for a browser and not for a script.
 
-        It carries no admin secret, as a browser coming from X has none to show. The ticket stands in for it: nothing is done for one that [beginning a sign-in](/api/looking-after/begin-sign-in) did not just make, and each is good once. With a good ticket, the code is exchanged at X for tokens, and they are kept only if they are for the one account Pikku is to have.
+        It carries no admin secret, as a browser coming from X has none to show. The ticket stands in for it: nothing is done for one that [beginning a sign-in](/api/looking-after/begin-sign-in) did not just make, and each is good once. With a good ticket, the code is exchanged at X for tokens, and they are kept only if they are for the one account Bigfish is to have.
 
         Whatever comes of it, the answer sends the browser on to the admin page, which says how it went. It is counted with the requests that change something.
       security: []
@@ -792,10 +792,10 @@ paths:
           description: |
             The browser is sent to `/admin?x=…`, with one word for how it went:
 
-            - `connected`: Pikku is signed in.
+            - `connected`: Bigfish is signed in.
             - `refused`: the person said no at X.
             - `expired`: no sign-in with this ticket was under way. It took more than ten minutes, was finished already or was never begun, or X is not set up.
-            - `wrong`: the browser was signed in to X as an account other than Pikku's. Nothing was kept.
+            - `wrong`: the browser was signed in to X as an account other than Bigfish's. Nothing was kept.
             - `failed`: X would not exchange the code, or could not be reached.
           headers:
             Location:
@@ -824,7 +824,7 @@ components:
             type: string
             const: Not found
     Admin:
-      description: How Pikku is doing now.
+      description: How Bigfish is doing now.
       content:
         application/json:
           schema:
@@ -857,7 +857,7 @@ components:
     GiftFate:
       type: string
       enum: [kept, gone, food, unfit, lost]
-      description: What became of a gift once Pikku had looked at it. `gone` is one Pikku let go.
+      description: What became of a gift once Bigfish had looked at it. `gone` is one Bigfish let go.
 
     Errand:
       type: object
@@ -866,10 +866,10 @@ components:
         kind:
           type: string
           enum: [browse, make]
-          description: "`browse` for something Pikku sat down to look up, `make` for something Pikku set to work on."
+          description: "`browse` for something Bigfish sat down to look up, `make` for something Bigfish set to work on."
         words:
           type: string
-          description: What it was, in Pikku's own words.
+          description: What it was, in Bigfish's own words.
 
     DiaryEntry:
       type: object
@@ -892,22 +892,22 @@ components:
             - said
             - slept
             - woke
-          description: "`thought` for something Pikku thought. Otherwise what kind of thing happened."
+          description: "`thought` for something Bigfish thought. Otherwise what kind of thing happened."
         text:
           type: string
         place:
           type: [string, "null"]
-          description: Where Pikku was when Pikku thought it. Null for something that happened.
+          description: Where Bigfish was when Bigfish thought it. Null for something that happened.
         mood:
           type: [number, "null"]
           minimum: -1
           maximum: 1
-          description: How Pikku felt then, from -1 to 1. Null for something that happened.
+          description: How Bigfish felt then, from -1 to 1. Null for something that happened.
         link:
           type: [string, "null"]
-          description: The page it is about. For something Pikku read on the web that is the page read, and for something Pikku made it is the gallery.
+          description: The page it is about. For something Bigfish read on the web that is the page read, and for something Bigfish made it is the gallery.
         errand:
-          description: What a thought had Pikku start on. Null for a thought that led to neither, for one the world did not let Pikku start, and for something that happened.
+          description: What a thought had Bigfish start on. Null for a thought that led to neither, for one the world did not let Bigfish start, and for something that happened.
           oneOf:
             - $ref: "#/components/schemas/Errand"
             - type: "null"
@@ -918,7 +918,7 @@ components:
       properties:
         day:
           type: integer
-          description: The day of Pikku's life these lines are from.
+          description: The day of Bigfish's life these lines are from.
         today:
           type: integer
           description: The day it is now.
@@ -981,7 +981,7 @@ components:
           type: string
         madeOn:
           type: integer
-          description: The day Pikku added it.
+          description: The day Bigfish added it.
 
     CuriousView:
       type: object
@@ -992,7 +992,7 @@ components:
           description: A word or two.
         lasting:
           type: boolean
-          description: Whether it is one Pikku keeps coming back to.
+          description: Whether it is one Bigfish keeps coming back to.
 
     WonderView:
       type: object
@@ -1000,17 +1000,17 @@ components:
       properties:
         text:
           type: string
-          description: The question, as Pikku asked it.
+          description: The question, as Bigfish asked it.
         stage:
           type: string
           enum: [passing, carried, leaning]
           description: Asked once, come back to on another day, or come to with a view that is being tried against the days.
         view:
           type: [string, "null"]
-          description: What Pikku thinks about it so far, once Pikku thinks anything.
+          description: What Bigfish thinks about it so far, once Bigfish thinks anything.
         askedOn:
           type: integer
-          description: The day Pikku first asked it.
+          description: The day Bigfish first asked it.
 
     SettledView:
       type: object
@@ -1023,7 +1023,7 @@ components:
           description: The question it began as.
         heldSince:
           type: integer
-          description: The day Pikku came to think so.
+          description: The day Bigfish came to think so.
 
     BrainPage:
       type: object
@@ -1031,31 +1031,31 @@ components:
       properties:
         persona:
           type: string
-          description: The persona Pikku began with, which never changes.
+          description: The persona Bigfish began with, which never changes.
         curious:
           type: array
           maxItems: 8
-          description: What Pikku is curious about, the keenest today first, eight at most.
+          description: What Bigfish is curious about, the keenest today first, eight at most.
           items:
             $ref: "#/components/schemas/CuriousView"
         traits:
           type: array
-          description: How Pikku has changed since.
+          description: How Bigfish has changed since.
           items:
             $ref: "#/components/schemas/NoteView"
         skills:
           type: array
-          description: What Pikku has worked out.
+          description: What Bigfish has worked out.
           items:
             $ref: "#/components/schemas/NoteView"
         wonders:
           type: array
-          description: What Pikku wonders about, the ones furthest along first.
+          description: What Bigfish wonders about, the ones furthest along first.
           items:
             $ref: "#/components/schemas/WonderView"
         views:
           type: array
-          description: What Pikku has come to think.
+          description: What Bigfish has come to think.
           items:
             $ref: "#/components/schemas/SettledView"
 
@@ -1067,13 +1067,13 @@ components:
           type: integer
         title:
           type: string
-          description: What Pikku called it.
+          description: What Bigfish called it.
         shows:
           type: string
           description: One line saying what its picture shows.
         what:
           type: string
-          description: What Pikku set out to make, in Pikku's own words.
+          description: What Bigfish set out to make, in Bigfish's own words.
         width:
           type: integer
           description: How wide its picture is, in pixels.
@@ -1085,7 +1085,7 @@ components:
           description: When it was finished, on the island's clock.
         day:
           type: integer
-          description: The day of Pikku's life it was finished on.
+          description: The day of Bigfish's life it was finished on.
 
     GalleryPage:
       type: object
@@ -1093,12 +1093,12 @@ components:
       properties:
         things:
           type: array
-          description: The latest 60 things Pikku made, newest first.
+          description: The latest 60 things Bigfish made, newest first.
           items:
             $ref: "#/components/schemas/MadeThing"
         total:
           type: integer
-          description: How many things Pikku has made in all, which may be more than `things` holds.
+          description: How many things Bigfish has made in all, which may be more than `things` holds.
 
     KeptGift:
       type: object
@@ -1120,10 +1120,10 @@ components:
           description: What a picture shows, in a line. Null for a note.
         place:
           $ref: "#/components/schemas/PlaceId"
-          description: Where Pikku found it.
+          description: Where Bigfish found it.
         day:
           type: integer
-          description: The day of Pikku's life it was found on.
+          description: The day of Bigfish's life it was found on.
         at:
           type: integer
           description: When it was found, on the island's clock.
@@ -1140,10 +1140,10 @@ components:
           description: The public key for the check that a visitor is a person, when gifts are open.
         waiting:
           type: integer
-          description: How many gifts are in the letterbox, for Pikku to take out.
+          description: How many gifts are in the letterbox, for Bigfish to take out.
         kept:
           type: array
-          description: The latest 48 things Pikku kept, newest first.
+          description: The latest 48 things Bigfish kept, newest first.
           items:
             $ref: "#/components/schemas/KeptGift"
 
@@ -1165,7 +1165,7 @@ components:
           type: integer
           description: When it was left, in real time.
         fate:
-          description: Null until Pikku has looked at the gift.
+          description: Null until Bigfish has looked at the gift.
           oneOf:
             - $ref: "#/components/schemas/GiftFate"
             - type: "null"
@@ -1217,7 +1217,7 @@ components:
           description: The mind's turns.
         sleep:
           type: number
-          description: Going over each day while Pikku sleeps.
+          description: Going over each day while Bigfish sleeps.
         reading:
           type: number
           description: Looking things up on the web.
@@ -1267,17 +1267,17 @@ components:
               description: The island's time.
             day:
               type: integer
-              description: The day of Pikku's life.
+              description: The day of Bigfish's life.
             clockScale:
               type: number
               description: How many of the island's milliseconds pass for each real one.
             doing:
               type: string
-              description: What Pikku is doing, in a few words.
+              description: What Bigfish is doing, in a few words.
         paused:
           type: [object, "null"]
           required: [since]
-          description: Since when Pikku has been paused, in real time, if Pikku is.
+          description: Since when Bigfish has been paused, in real time, if Bigfish is.
           properties:
             since:
               type: integer
@@ -1348,7 +1348,7 @@ components:
               type: number
             spent:
               type: boolean
-              description: Whether Pikku is in bed because the day's money is spent.
+              description: Whether Bigfish is in bed because the day's money is spent.
             dayEndsAt:
               type: integer
               description: The real time the spending day ends.
@@ -1359,7 +1359,7 @@ components:
                 $ref: "#/components/schemas/SpendDay"
             ever:
               type: number
-              description: Everything spent since Pikku was born.
+              description: Everything spent since Bigfish was born.
         sessions:
           type: object
           required: [mind, making]
@@ -1367,7 +1367,7 @@ components:
             mind:
               type: [object, "null"]
               required: [id, day, stale]
-              description: The session the mind is in, and the day of Pikku's it was opened on.
+              description: The session the mind is in, and the day of Bigfish's it was opened on.
               properties:
                 id:
                   type: string
@@ -1401,7 +1401,7 @@ components:
         watch:
           type: object
           required: [tells, trouble]
-          description: The watch kept over Pikku, which sends word when something is wrong. A Pikku from before there was a watch says nothing of one.
+          description: The watch kept over Bigfish, which sends word when something is wrong. A Bigfish from before there was a watch says nothing of one.
           properties:
             tells:
               type: boolean
@@ -1412,38 +1412,38 @@ components:
         x:
           type: object
           required: [handle, account, posts, replies, waiting, read, trouble]
-          description: Pikku's name on [X](/docs/running/x). A Pikku from before it could have one says nothing of it. The tokens are never part of it.
+          description: Bigfish's name on [X](/docs/running/x). A Bigfish from before it could have one says nothing of it. The tokens are never part of it.
           properties:
             handle:
               type: [string, "null"]
-              description: The one account Pikku may be signed in as, as it is set. Null if X is not set up, which is when the name or one of the app's two keys is missing.
+              description: The one account Bigfish may be signed in as, as it is set. Null if X is not set up, which is when the name or one of the app's two keys is missing.
             account:
               type: [object, "null"]
               required: [handle, since]
-              description: Who Pikku is signed in as, if Pikku is.
+              description: Who Bigfish is signed in as, if Bigfish is.
               properties:
                 handle:
                   type: string
                   description: The account's name, as X gives it.
                 since:
                   type: integer
-                  description: The real time Pikku was signed in.
+                  description: The real time Bigfish was signed in.
             posts:
               type: integer
-              description: How many posts of its own Pikku has written today, of three.
+              description: How many posts of its own Bigfish has written today, of three.
             replies:
               type: integer
-              description: How many answers Pikku has given today, of a hundred.
+              description: How many answers Bigfish has given today, of a hundred.
             waiting:
               type: integer
-              description: How many things written to Pikku are waiting for an answer.
+              description: How many things written to Bigfish are waiting for an answer.
             read:
               type: integer
               description: How many posts X has handed over today, which is what it charges for. Two hundred are read in a day at most.
             trouble:
               type: [object, "null"]
               required: [why, at]
-              description: What went wrong the last time asking X for something went wrong, or null if nothing has since Pikku was last signed in or out.
+              description: What went wrong the last time asking X for something went wrong, or null if nothing has since Bigfish was last signed in or out.
               properties:
                 why:
                   type: string
@@ -1502,7 +1502,7 @@ components:
           description: Where it has got to.
         shown:
           type: boolean
-          description: Whether it is on the page of what Pikku has kept, for anyone to see.
+          description: Whether it is on the page of what Bigfish has kept, for anyone to see.
         pictured:
           type: boolean
           description: Whether a picture of it is still kept.

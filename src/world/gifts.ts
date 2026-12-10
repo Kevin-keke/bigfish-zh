@@ -2,8 +2,8 @@ import type { Activity } from "./activities.ts";
 import type { PlaceId } from "./map.ts";
 
 /**
- * What a visitor can leave on the island for Pikku: a short note or a
- * picture. A gift goes into the letterbox and waits there until Pikku looks
+ * What a visitor can leave on the island for Bigfish: a short note or a
+ * picture. A gift goes into the letterbox and waits there until Bigfish looks
  * in. The house rule is notes and pictures only, never food.
  */
 
@@ -53,17 +53,17 @@ export const GIFTS_WAITING = 12;
 
 /**
  * The place the letterbox stands at, which is where everything a visitor
- * leaves goes. It is where Pikku sleeps, so Pikku is never away from it for
+ * leaves goes. It is where Bigfish sleeps, so Bigfish is never away from it for
  * long.
  */
 export const LETTERBOX_PLACE: PlaceId = "hollow";
 
-/** How many gifts Pikku kept are still shown where they were found. */
+/** How many gifts Bigfish kept are still shown where they were found. */
 export const GIFTS_SHOWN = 6;
 
 /**
- * What became of a gift: Pikku kept it, Pikku let it go, it was food, it was
- * not fit to be left, or it was lost before Pikku could look at it.
+ * What became of a gift: Bigfish kept it, Bigfish let it go, it was food, it was
+ * not fit to be left, or it was lost before Bigfish could look at it.
  */
 export type GiftFate = "kept" | "gone" | "food" | "unfit" | "lost";
 
@@ -101,7 +101,7 @@ const UNSEEN =
  * marks, whichever way they lean and however wide they are, and what is
  * drawn like one, which is the double primes, the ditto mark, the mark
  * Hebrew writes an acronym with and the printers' ornaments. A visitor's
- * words are told to Pikku inside such marks, so none may come in them: each
+ * words are told to Bigfish inside such marks, so none may come in them: each
  * becomes a mark that ends nothing.
  */
 const CLOSING =
@@ -117,7 +117,7 @@ const SINGLES = /['‘’‚‛＇`´\u02B9\u02BC\u02C8\u2032\u2035]{2,}/gu;
 
 /**
  * What ends a sentence, in any writing, and what else breaks one off. A
- * name is told to Pikku in the middle of a sentence, outside any marks, so
+ * name is told to Bigfish in the middle of a sentence, outside any marks, so
  * it has none of these: with one, a name could end the sentence it is told
  * in and begin another of its own.
  */
@@ -158,16 +158,16 @@ export const tidyNote = (raw: string): string | null => {
   return note === "" || [...note].length > NOTE_MAX_LENGTH ? null : note;
 };
 
-/** What Pikku does lying down with its eyes shut. */
+/** What Bigfish does lying down with its eyes shut. */
 const ASLEEP: ReadonlySet<string> = new Set(["nap", "sleeping"]);
 
-/** Whether Pikku is awake, and so could look at something it has in hand. */
+/** Whether Bigfish is awake, and so could look at something it has in hand. */
 export const isAwake = (activity: Activity): boolean =>
   !ASLEEP.has(activity.kind);
 
 /**
- * Whether Pikku could take what is in the letterbox out of it at this
- * moment: Pikku is at the place it stands at, awake, and neither passing
+ * Whether Bigfish could take what is in the letterbox out of it at this
+ * moment: Bigfish is at the place it stands at, awake, and neither passing
  * through nor off the track at a landmark.
  */
 export const atLetterbox = (activity: Activity): boolean =>

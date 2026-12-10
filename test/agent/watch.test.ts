@@ -20,7 +20,7 @@ const SECRET = "a-secret-only-the-tests-know";
 
 /** What is sent when the day's money is spent, at whatever limit is configured. */
 const SPENT = (): string =>
-  `Pikku has spent the day's $${Number(env.DAILY_BUDGET_DOLLARS).toFixed(2)}, and stays in bed until the first waking after the spending day ends, at midnight UTC.`;
+  `Bigfish has spent the day's $${Number(env.DAILY_BUDGET_DOLLARS).toFixed(2)}, and stays in bed until the first waking after the spending day ends, at midnight UTC.`;
 
 /** A mind that cannot take a turn. */
 const broken: Mind = {
@@ -63,7 +63,7 @@ const asAdmin = (path: string, init: RequestInit = {}): Promise<Response> =>
     })
   );
 
-describe("the watch kept over Pikku", () => {
+describe("the watch kept over Bigfish", () => {
   it("sends word once when turns keep failing, and once when they come right", async () => {
     const { lines, teller } = listener();
 
@@ -106,7 +106,7 @@ describe("the watch kept over Pikku", () => {
     );
 
     const told =
-      "Pikku's mind has failed 5 turns in a row, so Pikku is doing nothing. The last one said: It broke.";
+      "Bigfish's mind has failed 5 turns in a row, so Bigfish is doing nothing. The last one said: It broke.";
 
     expect(result.early).toStrictEqual([]);
     expect(result.failing).toStrictEqual([told]);
@@ -166,7 +166,7 @@ describe("the watch kept over Pikku", () => {
         await agent.watch(real);
         await agent.watch(real);
         const told = [...lines];
-        // A paused Pikku is as its keeper left it, and is not watched.
+        // A paused Bigfish is as its keeper left it, and is not watched.
         agent.pause();
         await agent.watch(real + HOUR);
 
@@ -175,7 +175,7 @@ describe("the watch kept over Pikku", () => {
     );
 
     const told =
-      "Pikku's heartbeat is 12 分钟 overdue. Nothing on the island is moving.";
+      "Bigfish's heartbeat is 12 分钟 overdue. Nothing on the island is moving.";
 
     expect(result.told).toStrictEqual([told, told]);
     expect(lines).toStrictEqual([told, told]);

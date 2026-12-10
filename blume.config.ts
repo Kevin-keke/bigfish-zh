@@ -59,7 +59,7 @@ const startWorld = (): void => {
       // The world's settings for this machine come from `.dev.vars` and
       // nowhere else. Where there is no such file, Wrangler would look in
       // `.env` and in the shell this was started from, and a key for OpenAI
-      // found there would give Pikku a real mind, and a bill, that nobody
+      // found there would give Bigfish a real mind, and a bill, that nobody
       // asked for.
       env: { ...process.env, CLOUDFLARE_LOAD_DEV_VARS_FROM_DOT_ENV: "false" },
       stdio: ["ignore", "inherit", "inherit"],
@@ -91,7 +91,7 @@ export default defineConfig({
     // should start.
     llmsTxt: {
       details: [
-        "Pikku is an autonomous capybara: an always-on AI creature living on a small simulated island. These docs explain how the island, the mind and the viewer work, and how to run a Pikku of your own on Cloudflare with OpenAI's Agents API.",
+        "Bigfish is an autonomous capybara: an always-on AI creature living on a small simulated island. These docs explain how the island, the mind and the viewer work, and how to run a Bigfish of your own on Cloudflare with OpenAI's Agents API.",
         "",
         `To run one locally, clone ${REPO}, then \`bun install\` and \`bun run dev\`. With no keys set a scripted stand-in takes the mind's place, so it costs nothing to try. Start with the quickstart, and use the reference pages for the settings and the API.`,
       ].join("\n"),
@@ -103,14 +103,14 @@ export default defineConfig({
   ai: {
     assistant: {
       enabled: true,
-      // The assistant answers for the docs. Only the mind speaks for Pikku.
+      // The assistant answers for the docs. Only the mind speaks for Bigfish.
       instructions:
-        "You are the assistant for the Pikku docs. You are not Pikku. Never speak as Pikku, and never make up anything Pikku says, thinks or feels: everything Pikku says comes from Pikku's own mind on the island.",
+        "You are the assistant for the Bigfish docs. You are not Bigfish. Never speak as Bigfish, and never make up anything Bigfish says, thinks or feels: everything Bigfish says comes from Bigfish's own mind on the island.",
       provider: openai({ model: "gpt-6-luna" }),
       suggestions: [
-        { icon: "brain", label: "How does Pikku decide what to do next?" },
-        { icon: "rocket", label: "How do I run a Pikku of my own?" },
-        { icon: "coins", label: "What does a day of Pikku cost?" },
+        { icon: "brain", label: "How does Bigfish decide what to do next?" },
+        { icon: "rocket", label: "How do I run a Bigfish of my own?" },
+        { icon: "coins", label: "What does a day of Bigfish cost?" },
       ],
       support: `${REPO}/issues`,
     },
@@ -119,7 +119,7 @@ export default defineConfig({
   // What heads the changelog's page, and describes it where it is shared.
   changelog: {
     description:
-      "Every release of Pikku, newest first: what changed on the island and in the code that runs it, from the release notes on GitHub.",
+      "Every release of Bigfish, newest first: what changed on the island and in the code that runs it, from the release notes on GitHub.",
   },
 
   content: {
@@ -150,12 +150,12 @@ export default defineConfig({
   deployment: cloudflare({ site: "https://bigfish-zh.pacoshop.workers.dev" }),
 
   description:
-    "Pikku is a capybara living on a small island and deciding what to do next. Come and watch.",
+    "Bigfish is a capybara living on a small island and deciding what to do next. Come and watch.",
 
   // The foot of each docs page. The repository's link comes from `github`,
   // below.
   footer: {
-    copyright: `© ${new Date().getFullYear()} Pikku. MIT licensed.`,
+    copyright: `© ${new Date().getFullYear()} Bigfish. MIT licensed.`,
     links: [
       { href: "/", label: "The island" },
       { href: "https://github.com/sponsors/haydenbleasel", label: "Sponsor" },
@@ -199,7 +199,7 @@ export default defineConfig({
   // "Last updated" on each docs page, from the file's last commit.
   lastModified: "git",
 
-  logo: { image: "/favicon.svg", text: "Pikku" },
+  logo: { image: "/icon-180.png", text: "Bigfish" },
 
   // Syntax highlighting: Shiki's Vitesse pair.
   markdown: {
@@ -237,7 +237,7 @@ export default defineConfig({
   //
   // The pages only describe. Left to itself Blume puts a "Try it" panel on
   // each, which sends the request from the page to the address in the spec,
-  // and that is the live Pikku. It is off, so nothing is sent from the
+  // and that is the live Bigfish. It is off, so nothing is sent from the
   // reference and nobody is asked to type the admin secret into it.
   reference: [
     openapi({ playground: false, route: "/api", spec: "./openapi.yaml" }),
@@ -253,7 +253,7 @@ export default defineConfig({
       { href: "/docs/island/a-day", label: "A day on the island" },
       { href: "/docs/island/places", label: "The places" },
       { href: "/docs/island/needs", label: "Needs, mood and energy" },
-      { href: "/docs/island/actions", label: "What Pikku can do" },
+      { href: "/docs/island/actions", label: "What Bigfish can do" },
     ],
   },
 
@@ -271,8 +271,8 @@ export default defineConfig({
     },
     // JSON-LD: who is behind the site.
     organization: {
-      logo: "/favicon.svg",
-      name: "Pikku",
+      logo: "/icon-180.png",
+      name: "Bigfish",
       sameAs: [REPO, "https://x.com/haydenbleasel"],
     },
     // twitter:site and twitter:creator on every docs page.
@@ -286,5 +286,5 @@ export default defineConfig({
     background: { light: "#fff8e6" },
   },
 
-  title: "Pikku",
+  title: "Bigfish",
 });

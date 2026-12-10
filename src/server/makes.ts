@@ -6,14 +6,14 @@ import type { MadeThing } from "../world/pages.ts";
 import type { WorldEvent } from "../world/world.ts";
 
 /**
- * How what Pikku makes is told: to Pikku and anyone watching once a thing is
- * finished, and on the page that shows everything Pikku has made.
+ * How what Bigfish makes is told: to Bigfish and anyone watching once a thing is
+ * finished, and on the page that shows everything Bigfish has made.
  */
 
 // The rows below are type aliases, not interfaces, so that they fit the row
 // type SQLite expects.
 
-/** Something Pikku has set out to make, and how far along it is. */
+/** Something Bigfish has set out to make, and how far along it is. */
 // oxlint-disable-next-line typescript/consistent-type-definitions
 export type Making = {
   id: number;
@@ -26,7 +26,7 @@ export type Making = {
   begun_real_at: number | null;
 };
 
-/** Something Pikku set out to make, now that it is over. */
+/** Something Bigfish set out to make, now that it is over. */
 // oxlint-disable-next-line typescript/consistent-type-definitions
 export type Finished = {
   id: number;
@@ -36,7 +36,7 @@ export type Finished = {
   shows: string | null;
 };
 
-/** Something Pikku made, as it is shown to anyone. */
+/** Something Bigfish made, as it is shown to anyone. */
 // oxlint-disable-next-line typescript/consistent-type-definitions
 export type MadeRow = {
   id: number;
@@ -48,14 +48,14 @@ export type MadeRow = {
   told_at: number;
 };
 
-/** The page that shows what Pikku has made. */
+/** The page that shows what Bigfish has made. */
 export const GALLERY_PATH = "/gallery";
 
 /** Where in the bucket the picture of a made thing is kept. */
 export const madeKey = (id: number): string => `made/${id}.png`;
 
 /**
- * What Pikku is told, and viewers are shown, once a thing is finished or has
+ * What Bigfish is told, and viewers are shown, once a thing is finished or has
  * come to nothing. What it shows is the maker's line, already checked.
  */
 export const newsOfMake = (finished: Finished, at: number): WorldEvent => {
@@ -65,7 +65,7 @@ export const newsOfMake = (finished: Finished, at: number): WorldEvent => {
     return {
       at,
       kind: "made",
-      text: `Pikku tried to make ${finished.what} at the workbench in ${shed}, but it would not come together.`,
+      text: `Bigfish tried to make ${finished.what} at the workbench in ${shed}, but it would not come together.`,
     };
   }
 
@@ -73,7 +73,7 @@ export const newsOfMake = (finished: Finished, at: number): WorldEvent => {
     at,
     kind: "made",
     link: GALLERY_PATH,
-    text: `Pikku made “${finished.title}” at the workbench in ${shed}. ${finished.shows ?? ""}`.trim(),
+    text: `Bigfish made “${finished.title}” at the workbench in ${shed}. ${finished.shows ?? ""}`.trim(),
   };
 };
 

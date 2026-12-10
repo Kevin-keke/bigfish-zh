@@ -30,7 +30,7 @@ export interface Settled {
 }
 
 export interface Turn {
-  /** Why Pikku did what Pikku did, in a few of Pikku's own words. */
+  /** Why Bigfish did what Bigfish did, in a few of Bigfish's own words. */
   thought: string | null;
   /**
    * What the turn cost, if that is known by the time it ends. A mind that
@@ -63,7 +63,7 @@ export class TurnError extends Error {
 }
 
 /**
- * Pikku's brain. Once per heartbeat it is shown an observation, may act once,
+ * Bigfish's brain. Once per heartbeat it is shown an observation, may act once,
  * and says what it was thinking. The world knows nothing about how a mind
  * decides, so one mind can be swapped for another.
  */

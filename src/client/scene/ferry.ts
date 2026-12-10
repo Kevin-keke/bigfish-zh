@@ -16,7 +16,7 @@ import {
 } from "./palette.ts";
 
 /**
- * The ferry, which comes in when Pikku goes to meet it. It is only ever
+ * The ferry, which comes in when Bigfish goes to meet it. It is only ever
  * there for a visit: it arrives, ties up beside the jetty and leaves again.
  */
 

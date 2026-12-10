@@ -10,11 +10,11 @@ import { createFakeApi } from "../fake-agents-api.ts";
 
 const PRICE = { cached: 0.05, input: 1, output: 5 };
 
-/** Where the message says Pikku is. */
+/** Where the message says Bigfish is. */
 const placeIn = (text: string): string =>
   /You are at (?<place>[a-z-]+),/u.exec(text)?.groups?.place ?? "";
 
-/** A pretend Pikku who eats, then goes home, then eats again. */
+/** A pretend Bigfish who eats, then goes home, then eats again. */
 const wanderer = (asked: Asked): Call => {
   const here = placeIn(asked.text);
 
@@ -82,7 +82,7 @@ describe("a rehearsal of the tool kind", () => {
     const { samples, stopped } = await rehearsal;
 
     expect(stopped).toBeNull();
-    // Back at the patch so soon, the leaves have not grown back, so Pikku
+    // Back at the patch so soon, the leaves have not grown back, so Bigfish
     // turns round again rather than eat.
     expect(samples.map((sample) => sample.action)).toStrictEqual([
       "go_to patch",
@@ -107,7 +107,7 @@ describe("a rehearsal of the tool kind", () => {
       output: "正往绿荫地走去.",
       success: true,
     });
-    expect(api.messages[1]).toContain("Pikku 到达了绿荫地。");
+    expect(api.messages[1]).toContain("Bigfish 到达了绿荫地。");
   });
 
   it("reports a refused action as a failed call, and carries on", async () => {
@@ -212,11 +212,11 @@ describe("a rehearsal of the tool kind", () => {
   });
 });
 
-/** How many quarters of an hour Pikku is up for between one sleep and the next. */
+/** How many quarters of an hour Bigfish is up for between one sleep and the next. */
 const SITS_TO_A_SLEEP = AWAKE_MS / (WAIT_MAX_MINUTES * MINUTE);
 
 /**
- * A rehearsal of a pretend Pikku who only ever sits, a quarter of an hour
+ * A rehearsal of a pretend Bigfish who only ever sits, a quarter of an hour
  * at a time, with sessions that are never too full to go on with.
  */
 const sat = (turns: number) => {
@@ -261,7 +261,7 @@ describe("a rehearsal's sessions", () => {
     expect(api.deleted).toStrictEqual(["sess_1", "sess_2", "sess_3"]);
   });
 
-  it("tells a new session what Pikku was thinking", async () => {
+  it("tells a new session what Bigfish was thinking", async () => {
     const { api, rehearsal } = run("tool", 4, {
       baseTokens: 16_000,
       tokensPerTurn: 3000,
@@ -275,7 +275,7 @@ describe("a rehearsal's sessions", () => {
     );
   });
 
-  it("begins as Pikku wakes, with the first sleep of the day hours off", async () => {
+  it("begins as Bigfish wakes, with the first sleep of the day hours off", async () => {
     const { api, rehearsal } = run("tool", 1);
     await rehearsal;
 
@@ -284,12 +284,12 @@ describe("a rehearsal's sessions", () => {
   });
 
   it("goes on in the same one through the shorter sleeps of a day", async () => {
-    // Twenty-two quarters of an hour take Pikku to the first sleep.
+    // Twenty-two quarters of an hour take Bigfish to the first sleep.
     const { api, rehearsal } = sat(SITS_TO_A_SLEEP + 4);
     const { samples, sessions } = await rehearsal;
 
     expect(api.messages[SITS_TO_A_SLEEP]).toContain("Day 1, 12:00 pm");
-    expect(api.messages[SITS_TO_A_SLEEP]).toContain("Pikku 醒了过来。");
+    expect(api.messages[SITS_TO_A_SLEEP]).toContain("Bigfish 醒了过来。");
     expect(sessions).toHaveLength(1);
     expect(samples.every((sample) => sample.session === 1)).toBeTruthy();
   });

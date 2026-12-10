@@ -30,9 +30,9 @@ import {
 } from "./session-mind.ts";
 
 /**
- * Pikku's mind on a Chat Completions API such as DeepSeek. It keeps the
+ * Bigfish's mind on a Chat Completions API such as DeepSeek. It keeps the
  * conversation in the world's own storage rather than on a remote session,
- * and asks for one JSON answer per heartbeat. Everything about how Pikku is
+ * and asks for one JSON answer per heartbeat. Everything about how Bigfish is
  * described, and how an answer becomes an action, is shared with the original
  * mind so the two behave the same way.
  */

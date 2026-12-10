@@ -1,6 +1,6 @@
 /**
- * Where to put something that hangs over Pikku's head, such as a thought, so
- * that it stays on the page however near the edge Pikku is.
+ * Where to put something that hangs over Bigfish's head, such as a thought, so
+ * that it stays on the page however near the edge Bigfish is.
  */
 
 /** How close to the sides of the picture it may come, in pixels. */
@@ -13,12 +13,12 @@ export interface Hung {
   /** Where its bottom middle goes, in pixels from the picture's top left. */
   left: number;
   top: number;
-  /** How far its tail is moved along it to keep pointing at Pikku. */
+  /** How far its tail is moved along it to keep pointing at Bigfish. */
   tail: number;
 }
 
 interface Hanging {
-  /** Where the spot over Pikku's head is, in pixels. */
+  /** Where the spot over Bigfish's head is, in pixels. */
   x: number;
   y: number;
   /** How big the thing hung there is, and how wide the picture. */

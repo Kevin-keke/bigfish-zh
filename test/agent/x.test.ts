@@ -28,7 +28,7 @@ const asAdmin = (path: string, init: RequestInit = {}): Promise<Response> =>
     })
   );
 
-/** Has the tokens Pikku holds run out in a moment, as two hours would. */
+/** Has the tokens Bigfish holds run out in a moment, as two hours would. */
 const runDown = (sql: SqlStorage, refresh?: string): void => {
   const kept = loadX(sql);
 
@@ -48,7 +48,7 @@ const runDown = (sql: SqlStorage, refresh?: string): void => {
 const renewals = (x: ReturnType<typeof pretendX>) =>
   x.sent.filter((sent) => sent.form.grant_type === "refresh_token");
 
-describe("signing Pikku in to X", () => {
+describe("signing Bigfish in to X", () => {
   it("is begun by an admin and finished when X sends the browser back, at the Worker's own addresses", async () => {
     const x = pretendX();
 
@@ -84,8 +84,8 @@ describe("signing Pikku in to X", () => {
       "/admin?x=connected",
     ]);
     expect(page.x).toMatchObject({
-      account: { handle: "pikku_world" },
-      handle: "pikku_world",
+      account: { handle: "bigfish_world" },
+      handle: "bigfish_world",
       trouble: null,
     });
     // What X handed over is shown to nobody, admin or not.
@@ -106,7 +106,7 @@ describe("signing Pikku in to X", () => {
     const out = await asAdmin("/api/admin/x/disconnect", { method: "POST" });
     const page = await out.json<AdminPage>();
 
-    expect(page.x).toMatchObject({ account: null, handle: "pikku_world" });
+    expect(page.x).toMatchObject({ account: null, handle: "bigfish_world" });
     expect(x.sent.at(-1)).toMatchObject({
       address: "https://api.x.com/2/oauth2/revoke",
       form: { token: expect.stringMatching(/^refresh-/u) },
@@ -137,7 +137,7 @@ describe("signing Pikku in to X", () => {
     // With no token for renewing, the one that was shown is handed back.
     expect(x.sent.at(-1)?.form).toStrictEqual({ token: "access-1" });
     expect(said).toStrictEqual([
-      "X was not told that Pikku has signed out: X could not be reached (TypeError).",
+      "X was not told that Bigfish has signed out: X could not be reached (TypeError).",
     ]);
   });
 
@@ -204,7 +204,7 @@ describe("signing Pikku in to X", () => {
     expect(x.sent).toStrictEqual([]);
   });
 
-  it("is turned away if the browser was signed in to X as anyone but Pikku", async () => {
+  it("is turned away if the browser was signed in to X as anyone but Bigfish", async () => {
     const x = pretendX({ account: { id: "77", username: "someone_else" } });
 
     const result = await runInDurableObject(
@@ -227,8 +227,8 @@ describe("signing Pikku in to X", () => {
     });
   });
 
-  it("takes Pikku's name whatever its capitals", async () => {
-    const x = pretendX({ account: { id: "2001", username: "Pikku_World" } });
+  it("takes Bigfish's name whatever its capitals", async () => {
+    const x = pretendX({ account: { id: "2001", username: "Bigfish_World" } });
 
     const result = await runInDurableObject(
       env.CreatureAgent.getByName("capitals"),
@@ -241,7 +241,7 @@ describe("signing Pikku in to X", () => {
     );
 
     expect(result).toMatchObject({
-      account: { handle: "Pikku_World" },
+      account: { handle: "Bigfish_World" },
       outcome: "connected",
     });
   });
@@ -346,7 +346,7 @@ describe("staying signed in to X", () => {
     expect(said).toStrictEqual([
       `The sign-in to X could not be renewed: ${why}`,
     ]);
-    // Signed out, Pikku's phone reaches nothing.
+    // Signed out, Bigfish's phone reaches nothing.
     expect(played.results).toStrictEqual([
       { ok: false, reason: "Your phone cannot reach X just now." },
     ]);
@@ -403,7 +403,7 @@ describe("staying signed in to X", () => {
     warned.mockRestore();
 
     expect(result.during).toMatchObject({
-      account: { handle: "pikku_world" },
+      account: { handle: "bigfish_world" },
       trouble: { why: "X could not be reached (TypeError)." },
     });
     expect(renewals(x)).toHaveLength(2);
@@ -411,7 +411,7 @@ describe("staying signed in to X", () => {
   });
 });
 
-describe("a post of Pikku's own", () => {
+describe("a post of Bigfish's own", () => {
   it("is written on the phone, sent once and told as news with where to read it", async () => {
     const x = pretendX();
 
@@ -464,7 +464,7 @@ describe("a post of Pikku's own", () => {
       {
         kind: "posted",
         link: "https://x.com/i/status/9001",
-        text: `Pikku posted on X: “${text}”`,
+        text: `Bigfish posted on X: “${text}”`,
       },
     ]);
     expect(played.seen[1]?.news.map((event) => event.kind)).toContain("posted");
@@ -548,17 +548,17 @@ describe("a post of Pikku's own", () => {
       {
         kind: "posted",
         link: null,
-        text: "The phone could not send what Pikku wrote for X.",
+        text: "The phone could not send what Bigfish wrote for X.",
       },
     ]);
     expect(result.page?.x).toMatchObject({
-      account: { handle: "pikku_world" },
+      account: { handle: "bigfish_world" },
       trouble: { at: expect.any(Number), why },
     });
     expect(said).toStrictEqual([`A post could not be sent to X: ${why}`]);
   });
 
-  it("does not go out while Pikku is paused", async () => {
+  it("does not go out while Bigfish is paused", async () => {
     const x = pretendX();
     const played = playing([{ text: "The tide is out.", type: "post" }]);
 
@@ -577,14 +577,14 @@ describe("a post of Pikku's own", () => {
 
     expect(sent).toMatchObject([
       {
-        error: "Pikku is not signed in to X, or is being kept in bed.",
+        error: "Bigfish is not signed in to X, or is being kept in bed.",
         status: "failed",
       },
     ]);
     expect(x.posted).toStrictEqual([]);
   });
 
-  it("does not go out if Pikku is signed out before it is sent", async () => {
+  it("does not go out if Bigfish is signed out before it is sent", async () => {
     const x = pretendX();
     const played = playing([{ text: "The tide is out.", type: "post" }]);
 
@@ -603,7 +603,7 @@ describe("a post of Pikku's own", () => {
 
     expect(sent).toMatchObject([
       {
-        error: "Pikku is not signed in to X, or is being kept in bed.",
+        error: "Bigfish is not signed in to X, or is being kept in bed.",
         status: "failed",
       },
     ]);
@@ -639,7 +639,7 @@ describe("a post of Pikku's own", () => {
       },
     ]);
     expect(result.news).toMatchObject([
-      { text: "The phone could not send what Pikku wrote for X." },
+      { text: "The phone could not send what Bigfish wrote for X." },
     ]);
     expect(x.posted).toStrictEqual([]);
   });

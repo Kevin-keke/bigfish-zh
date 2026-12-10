@@ -6,7 +6,7 @@ export const NOW = 1_700_000_000_000;
 
 const MINUTE = 60_000;
 
-/** A page as a Pikku that is up and running answers it. */
+/** A page as a Bigfish that is up and running answers it. */
 export const A_PAGE: AdminPage = {
   island: {
     at: dayStartAt(NOW) + 485 * MINUTE,
@@ -49,11 +49,16 @@ export const A_PAGE: AdminPage = {
   },
   now: NOW,
   paused: null,
+  running: {
+    budget: 10,
+    clockScale: 1,
+    defaults: { budget: 10, clockScale: 1 },
+  },
   sessions: { making: null, mind: null },
   watch: { tells: true, trouble: null },
 };
 
-/** A note Pikku kept, which anyone can see. */
+/** A note Bigfish kept, which anyone can see. */
 export const A_NOTE: AdminGift = {
   caption: null,
   from: "Sam",
@@ -67,7 +72,7 @@ export const A_NOTE: AdminGift = {
   state: "kept",
 };
 
-/** A picture Pikku kept. */
+/** A picture Bigfish kept. */
 export const A_PICTURE: AdminGift = {
   caption: "A capybara asleep in the sun.",
   from: "Kim",

@@ -42,7 +42,7 @@ const RIM = 0.245;
 interface BerryCorner {
   /** How far from the bowl's middle it is, in metres. */
   out: number;
-  /** How much of that is away from where Pikku eats. */
+  /** How much of that is away from where Bigfish eats. */
   beyond: number;
 }
 
@@ -85,7 +85,7 @@ describe("the fire at the Leafy Patch", () => {
     expect(lushAt(HEARTH_AT)).toBeLessThan(0.05);
   });
 
-  it("is ahead of Pikku at the spot Pikku eats from, a few steps off", () => {
+  it("is ahead of Bigfish at the spot Bigfish eats from, a few steps off", () => {
     const stop = SPOTS.eat;
     const ahead = stop && apart(stop.at, stop.facing);
     const beyond = stop && apart(HEARTH_AT, stop.facing);
@@ -96,18 +96,18 @@ describe("the fire at the Leafy Patch", () => {
     expect(beyond).toBeLessThan(ahead ?? 0);
   });
 
-  it("is behind Pikku from where the camera stands, and not in front", () => {
+  it("is behind Bigfish from where the camera stands, and not in front", () => {
     const stop = SPOTS.eat;
     const camera = stop && cameraFor(stop);
-    const toPikku = stop && camera && apart(camera, stop.at);
+    const toBigfish = stop && camera && apart(camera, stop.at);
     const toFire = camera && apart(camera, HEARTH_AT);
 
-    expect(toFire).toBeGreaterThan(toPikku ?? Number.POSITIVE_INFINITY);
+    expect(toFire).toBeGreaterThan(toBigfish ?? Number.POSITIVE_INFINITY);
   });
 });
 
-describe("Pikku's bowl at the Leafy Patch", () => {
-  it("is where Pikku's nose comes down at the spot Pikku eats from", () => {
+describe("Bigfish's bowl at the Leafy Patch", () => {
+  it("is where Bigfish's nose comes down at the spot Bigfish eats from", () => {
     const stop = SPOTS.eat;
     const reach = stop && apart(stop.at, BOWL_AT);
 
@@ -116,11 +116,11 @@ describe("Pikku's bowl at the Leafy Patch", () => {
 
     expect((reach ?? 0) * METRES_PER_UNIT).toBeGreaterThan(0.6);
     expect((reach ?? 0) * METRES_PER_UNIT).toBeLessThan(0.9);
-    // Straight ahead: every step to it is a step towards what Pikku faces.
+    // Straight ahead: every step to it is a step towards what Bigfish faces.
     expect(nearer).toBeCloseTo(reach ?? 0, 6);
   });
 
-  it("is beyond Pikku on the way in from the track, and clear of the fire", () => {
+  it("is beyond Bigfish on the way in from the track, and clear of the fire", () => {
     const stop = SPOTS.eat;
     const walked = stop && nearestOnTracks(stop.at).distance;
 
@@ -129,7 +129,7 @@ describe("Pikku's bowl at the Leafy Patch", () => {
     expect(reachIn(PATCH, BOWL_AT)).toBeLessThan(1);
   });
 
-  it("is heaped with berries, and two have rolled off it on the side away from Pikku", () => {
+  it("is heaped with berries, and two have rolled off it on the side away from Bigfish", () => {
     const berries = berriesAboutTheBowl();
     const heaped = berries.filter(({ out }) => out <= RIM);
     const rolledOff = berries.filter(({ out }) => out > RIM);

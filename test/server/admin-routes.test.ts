@@ -2,17 +2,28 @@ import { describe, expect, it } from "bun:test";
 
 import type { AdminWorld } from "../../src/server/admin-routes.ts";
 import { answerAdmin, isAdminPath } from "../../src/server/admin-routes.ts";
-import type { AdminGift, AdminPage, TestTold } from "../../src/world/admin.ts";
+import type {
+  AdminGift,
+  AdminPage,
+  Configured,
+  TestTold,
+} from "../../src/world/admin.ts";
 
 const SECRET = "a-long-enough-secret";
-const ORIGIN = "http://pikku.test";
+const ORIGIN = "http://bigfish.test";
 
 /** A page with only what these tests look at in it. */
 const pageWith = (paused: boolean): AdminPage =>
   // SAFETY: the routes hand a page on as it is, and read nothing in it.
   ({ paused: paused ? { since: 1 } : null }) as AdminPage;
 
-/** A note Pikku kept, as an admin is shown it. */
+/** What comes of changing how the island runs: the page as it then is. */
+const CONFIGURED: Configured = { ok: true, page: pageWith(false) };
+
+/** What comes of asking for a daily limit that is no limit at all. */
+const REFUSED: Configured = { ok: false, why: "budget" };
+
+/** A note Bigfish kept, as an admin is shown it. */
 const A_GIFT: AdminGift = {
   caption: null,
   from: "Sam",
@@ -38,10 +49,15 @@ const NOT_REMOVED: ReadonlyMap<string, "removed" | "refused"> = new Map([
  * A pretend world that keeps a note of what it was asked. What comes of
  * sending a test line is as given: taken, unless told otherwise.
  */
-const pretend = (told: TestTold = TAKEN) => {
+const pretend = (told: TestTold = TAKEN, setting: Configured = CONFIGURED) => {
   const asked: string[] = [];
 
   const world: AdminWorld = {
+    configure: (asked_for) => {
+      asked.push(`settings: ${JSON.stringify(asked_for)}`);
+
+      return Promise.resolve(setting);
+    },
     listGifts: (limit) => {
       asked.push(`gifts: ${limit}`);
 
@@ -211,6 +227,48 @@ describe("what the admin page can ask for", () => {
     });
     await expect(resumed.json()).resolves.toStrictEqual({ paused: null });
     expect(asked).toStrictEqual(["pause", "resume"]);
+  });
+
+  it("is for how fast the clock runs, and what a day may cost", async () => {
+    const { asked, find } = pretend();
+    const path = "/api/admin/settings";
+
+    const changing = (body: string): Promise<Response> =>
+      answerAdmin(ask(path, { body, method: "POST" }), path, SECRET, find);
+
+    const both = await changing('{"clockScale":60,"budget":2}');
+    const one = await changing('{"clockScale":null}');
+    const nothing = await changing("not json");
+
+    expect([both.status, one.status, nothing.status]).toStrictEqual([
+      200, 200, 200,
+    ]);
+    expect(both.headers.get("Cache-Control")).toBe("no-store");
+    await expect(both.json()).resolves.toStrictEqual({ paused: null });
+    expect(asked).toStrictEqual([
+      'settings: {"budget":2,"clockScale":60}',
+      'settings: {"clockScale":null}',
+      "settings: {}",
+    ]);
+  });
+
+  it("says which of the two was no good, and changes neither", async () => {
+    const { asked, find } = pretend(TAKEN, REFUSED);
+    const path = "/api/admin/settings";
+
+    const refused = await answerAdmin(
+      ask(path, { body: '{"clockScale":60,"budget":-1}', method: "POST" }),
+      path,
+      SECRET,
+      find
+    );
+
+    expect(refused.status).toBe(422);
+    await expect(refused.json()).resolves.toStrictEqual({
+      ok: false,
+      why: "budget",
+    });
+    expect(asked).toStrictEqual(['settings: {"budget":-1,"clockScale":60}']);
   });
 
   it("is for something to happen, in words", async () => {
@@ -417,7 +475,7 @@ describe("what the admin page can ask for", () => {
     });
   });
 
-  it("is for Pikku to read back over what was written before it was signed in", async () => {
+  it("is for Bigfish to read back over what was written before it was signed in", async () => {
     const { asked, find } = pretend();
     const path = "/api/admin/x/look-back";
     const hours = (body: string) => ask(path, { body, method: "POST" });
@@ -445,7 +503,7 @@ describe("what the admin page can ask for", () => {
     ]);
   });
 
-  it("says so when there is nothing to read back over, since Pikku is not signed in", async () => {
+  it("says so when there is nothing to read back over, since Bigfish is not signed in", async () => {
     const { find } = pretend({ ok: false, why: "off" });
     const path = "/api/admin/x/look-back";
 
@@ -463,7 +521,7 @@ describe("what the admin page can ask for", () => {
     });
   });
 
-  it("is for Pikku to be signed out of X, and shows the page as it then is", async () => {
+  it("is for Bigfish to be signed out of X, and shows the page as it then is", async () => {
     const { asked, find } = pretend();
     const path = "/api/admin/x/disconnect";
 

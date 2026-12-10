@@ -30,7 +30,7 @@ withPage();
 /** Where the page has been drawn, once it has been. */
 let on: HTMLElement | undefined;
 
-/** Draws the page again with what Pikku is thinking now. */
+/** Draws the page again with what Bigfish is thinking now. */
 const show = async (had: Had): Promise<void> => {
   on = await draw(createElement(Watcher, had), on);
 };
@@ -41,7 +41,7 @@ describe("a thought on the page", () => {
     seen.length = 0;
   });
 
-  it("is up for as long as Pikku goes on doing what it came with", async () => {
+  it("is up for as long as Bigfish goes on doing what it came with", async () => {
     await show({ doing: true, since: 10, thought: "Off for a snack." });
     await settle(FADED);
 
@@ -52,7 +52,7 @@ describe("a thought on the page", () => {
     });
   });
 
-  it("stays a moment to fade once Pikku is doing something else, then goes", async () => {
+  it("stays a moment to fade once Bigfish is doing something else, then goes", async () => {
     await show({ doing: true, since: 10, thought: "Off for a snack." });
     await show({ doing: false, since: 10, thought: "Off for a snack." });
     const fading = seen.at(-1);
@@ -75,7 +75,7 @@ describe("a thought on the page", () => {
     });
   });
 
-  it("is nothing when Pikku has nothing in mind", async () => {
+  it("is nothing when Bigfish has nothing in mind", async () => {
     await show({ doing: false, since: 10, thought: null });
     await settle(FADED);
 

@@ -41,7 +41,7 @@ const open = async (search = ""): Promise<Handed> => {
   return scene();
 };
 
-/** What Pikku is doing in the studio opened at an address. */
+/** What Bigfish is doing in the studio opened at an address. */
 const doingAt = async (search: string) => {
   const { state } = await open(search);
 
@@ -89,7 +89,7 @@ const amount = (label: string): HTMLInputElement => {
 const offeredBy = (label: string): string[] =>
   [...control(label).querySelectorAll("option")].map(wordsOf);
 
-/** The words in each bubble held up over Pikku. */
+/** The words in each bubble held up over Bigfish. */
 const bubblesOver = async ({ overhead }: Handed): Promise<string[]> => {
   const over = await draw(overhead);
 
@@ -115,7 +115,7 @@ afterEach(() => {
 });
 
 describe("the studio, asked for nothing", () => {
-  it("shows Pikku pottering about on the jetty at ten on a clear morning", async () => {
+  it("shows Bigfish pottering about on the jetty at ten on a clear morning", async () => {
     const { activePlace, state } = await open();
     const { activity, at } = state.creature;
 
@@ -140,7 +140,7 @@ describe("the studio, asked for nothing", () => {
     expect(tier).toBe("full");
   });
 
-  it("has nothing left for Pikku, and nothing on Pikku's mind", async () => {
+  it("has nothing left for Bigfish, and nothing on Bigfish's mind", async () => {
     const { state } = await open();
 
     expect(state.gifts).toStrictEqual([]);
@@ -149,7 +149,7 @@ describe("the studio, asked for nothing", () => {
     expect(state.events).toStrictEqual([]);
   });
 
-  it("begins a minute into what Pikku is doing", async () => {
+  it("begins a minute into what Bigfish is doing", async () => {
     const { getNow, state } = await open("?speed=0");
 
     expect(getNow()).toBe(state.creature.at + MINUTE);
@@ -170,7 +170,7 @@ describe("the studio, asked for nothing", () => {
 
     expect(wordsOf(find("h1"))).toBe("Studio");
     expect(wordsOf(find("h1 + p"))).toBe(
-      "The island with Pikku doing one thing, for looking at while building it. This page is not part of the site."
+      "The island with Bigfish doing one thing, for looking at while building it. This page is not part of the site."
     );
     expect(find('button[aria-label="声音"]').getAttribute("aria-pressed")).toBe(
       "false"
@@ -179,7 +179,7 @@ describe("the studio, asked for nothing", () => {
 });
 
 describe("what the studio's address asks for", () => {
-  it("is what Pikku is doing, where and at what hour", async () => {
+  it("is what Bigfish is doing, where and at what hour", async () => {
     const { activePlace, state } = await open(
       "?doing=sleeping&place=hollow&hour=22"
     );
@@ -236,7 +236,7 @@ describe("what the studio's address asks for", () => {
     const route = findRoute("hollow", "cove");
     const { activity, at } = state.creature;
 
-    // The place picked out by name is the one Pikku is heading for.
+    // The place picked out by name is the one Bigfish is heading for.
     expect(activePlace).toBe("cove");
     expect(activity).toStrictEqual({
       endsAt: at + walkDuration({ route }),
@@ -350,7 +350,7 @@ describe("what the studio's address asks for", () => {
     }
   );
 
-  it("is something for Pikku to be thinking and to have said, each in its bubble", async () => {
+  it("is something for Bigfish to be thinking and to have said, each in its bubble", async () => {
     const asked = await open("?thought=A+test+thought.&said=A+test+word.");
 
     expect(asked.state.thought).toBe("A test thought.");
@@ -381,7 +381,7 @@ describe("what the studio's address asks for", () => {
     expect(tier).toBe("plain");
   });
 
-  it("is how far into what Pikku is doing to begin", async () => {
+  it("is how far into what Bigfish is doing to begin", async () => {
     const { getNow, state } = await open("?since=90&speed=0");
 
     expect(getNow()).toBe(state.creature.at + 90 * SECOND);
@@ -397,7 +397,7 @@ describe("what the studio's address asks for", () => {
     expect(state.clockScale).toBe(24);
   });
 
-  it("is a few things left: two in the letterbox, and two kept where Pikku is", async () => {
+  it("is a few things left: two in the letterbox, and two kept where Bigfish is", async () => {
     const { state } = await open("?gifts=on&place=cove");
     const gifts = state.gifts ?? [];
 

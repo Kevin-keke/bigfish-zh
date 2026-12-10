@@ -31,7 +31,7 @@ const address = site ? new URL(pathname, site).href : undefined;
 const card = site && !hidden ? new URL("/og.png", site).href : undefined;
 
 const cardAlt =
-  "Pikku, a low-poly capybara, standing on the sand of a small island beside the words “Pikku’s World”.";
+  "Bigfish，一位蓝发的鲸鱼少女，站在小岛的沙滩边，身边写着 Bigfish’s World。";
 ---
 
 <!doctype html>
@@ -46,7 +46,8 @@ const cardAlt =
     {description && <meta content={description} name="description" />}
     {hidden && <meta content="noindex" name="robots" />}
     {address && !hidden && <link href={address} rel="canonical" />}
-    <link href="/favicon.svg" rel="icon" type="image/svg+xml" />
+    <link href="/favicon-32.png" rel="icon" sizes="32x32" type="image/png" />
+    <link href="/icon-180.png" rel="apple-touch-icon" sizes="180x180" />
     <meta content="website" property="og:type" />
     <meta content={SITE} property="og:site_name" />
     <meta content={pageTitle} property="og:title" />

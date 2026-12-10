@@ -5,9 +5,9 @@ import type { GiftRefusal, KeptGift, OwnGift } from "../../world/pages.ts";
 
 /** What a visitor is told when something cannot be left, and why. */
 export const REFUSALS: Readonly<Record<GiftRefusal, string>> = {
-  closed: "Pikku 现在不收礼物。",
+  closed: "Bigfish 现在不收礼物。",
   empty: `纸条需要写点内容，且不能超过 ${NOTE_MAX_LENGTH} 个字符。`,
-  full: "邮箱满了，要等 Pikku 取走之后才行。稍后再试。",
+  full: "邮箱满了，要等 Bigfish 取走之后才行。稍后再试。",
   limit: "现在不能再从这里留东西了。过一天再试。",
   person: "确认你是真人的验证没通过。请再试。",
   picture: "那张图片用不了。换一张试试。",
@@ -33,14 +33,14 @@ export const NOTHING_OWN = {
 export const describeArrival = ({ kind, place }: OwnGift): string => {
   const where = place === null ? "小岛" : PLACES[place].name;
 
-  return `${nameOfKind(kind)}已经放进${where}的邮箱。Pikku 下次回家醒来时会看。`;
+  return `${nameOfKind(kind)}已经放进${where}的邮箱。Bigfish 下次回家醒来时会看。`;
 };
 
 const FATES: Readonly<Record<GiftFate, string>> = {
   food: "它被送回了渡轮。只收纸条和图片，不收吃的。",
-  gone: "Pikku 看了一眼，就把它放走了。",
-  kept: "Pikku 把它留了下来。",
-  lost: "风在 Pikku 来得及看之前就把它吹走了。",
+  gone: "Bigfish 看了一眼，就把它放走了。",
+  kept: "Bigfish 把它留了下来。",
+  lost: "风在 Bigfish 来得及看之前就把它吹走了。",
   unfit: "它不能留在岛上。",
 };
 
@@ -53,10 +53,10 @@ export const describeOwn = (gift: OwnGift): string => {
     return FATES[gift.fate ?? "unfit"];
   }
 
-  return `它被放进了${PLACES[gift.place].name}的邮箱。Pikku 还没有看过它。`;
+  return `它被放进了${PLACES[gift.place].name}的邮箱。Bigfish 还没有看过它。`;
 };
 
-/** Who left something Pikku kept, and where Pikku found it. */
+/** Who left something Bigfish kept, and where Bigfish found it. */
 export const describeKept = (gift: KeptGift): string =>
   `来自 ${gift.from}，在${PLACES[gift.place].name}被找到`;
 
@@ -76,6 +76,6 @@ export const describeWaiting = (waiting: number): string => {
   }
 
   return waiting === 1
-    ? "邮箱里有一件礼物，正等着 Pikku 来看。"
-    : `邮箱里有 ${waiting} 件礼物，正等着 Pikku 来看。`;
+    ? "邮箱里有一件礼物，正等着 Bigfish 来看。"
+    : `邮箱里有 ${waiting} 件礼物，正等着 Bigfish 来看。`;
 };

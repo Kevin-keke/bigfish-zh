@@ -89,7 +89,7 @@ describe("the words of a post", () => {
 
 describe("a name on X", () => {
   it("is letters, digits and underscores, with or without its sign", () => {
-    expect(tidyHandle("pikku_world")).toBe("pikku_world");
+    expect(tidyHandle("bigfish_world")).toBe("bigfish_world");
     expect(tidyHandle(" @Sam_2 ")).toBe("Sam_2");
     expect(tidyHandle("＠sam")).toBe("sam");
   });
@@ -103,12 +103,12 @@ describe("a name on X", () => {
   });
 
   it("is the same name whatever its capitals", () => {
-    expect(sameHandle("Pikku_World", "pikku_world")).toBeTruthy();
-    expect(sameHandle("pikku_world", "pikku_wor1d")).toBeFalsy();
+    expect(sameHandle("Bigfish_World", "bigfish_world")).toBeTruthy();
+    expect(sameHandle("bigfish_world", "pikku_wor1d")).toBeFalsy();
   });
 });
 
-describe("how much Pikku may write in a day", () => {
+describe("how much Bigfish may write in a day", () => {
   it("is a few posts with an hour between them, and a great many more answers", () => {
     expect(POSTS_PER_DAY).toBe(3);
     expect(REPLIES_PER_DAY).toBe(100);

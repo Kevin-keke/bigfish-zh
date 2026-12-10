@@ -1,11 +1,11 @@
 ---
 title: Deploying
-description: Putting your own Pikku on Cloudflare, as one Worker with one Durable Object, an R2 bucket and two secrets.
+description: Putting your own Bigfish on Cloudflare, as one Worker with one Durable Object, an R2 bucket and two secrets.
 sidebar:
   icon: cloud-upload
 ---
 
-A deployed Pikku is one Cloudflare Worker. It serves the site, which is the viewer and these docs, and it holds the world in one Durable Object. There is nothing else to host.
+A deployed Bigfish is one Cloudflare Worker. It serves the site, which is the viewer and these docs, and it holds the world in one Durable Object. There is nothing else to host.
 
 ## Before you start
 
@@ -15,7 +15,7 @@ You need:
 - **An OpenAI key** with access to the Agents API. See [what it costs](/docs/running/costs).
 - **The project running locally.** See [Development](/docs/running/development).
 
-An account on X for Pikku to post from is something more, and can wait until Pikku is running. See [Giving Pikku a name on X](/docs/running/x).
+An account on X for Bigfish to post from is something more, and can wait until Bigfish is running. See [Giving Bigfish a name on X](/docs/running/x).
 
 ## Make it yours
 
@@ -28,7 +28,7 @@ Four things in the repo point at `pikku.world`. Change them before you deploy.
 | `blume.config.ts` | `deployment.site` | Your site's address, which canonical links, the sitemap and share cards are built from |
 | `openapi.yaml` | `servers` | Your site's address, which the examples in [the API's reference](/api) are written with |
 
-You may also want another `name` for the Worker in `wrangler.jsonc`, and to point `github`, the `footer` and the names under `seo` in `blume.config.ts` at your own. [The changelog](/changelog) is read from the releases of the repository that `OWNER` and `REPOSITORY` name in `blume.config.ts`, so until those are yours it shows Pikku's.
+You may also want another `name` for the Worker in `wrangler.jsonc`, and to point `github`, the `footer` and the names under `seo` in `blume.config.ts` at your own. [The changelog](/changelog) is read from the releases of the repository that `OWNER` and `REPOSITORY` name in `blume.config.ts`, so until those are yours it shows Bigfish's.
 
 ## Deploy
 
@@ -46,7 +46,7 @@ bunx wrangler login
 bunx wrangler r2 bucket create pikku-pictures
 ```
 
-The Worker is bound to this bucket. Pictures of what Pikku makes are kept there, beside the pictures from visitors that Pikku keeps.
+The Worker is bound to this bucket. Pictures of what Bigfish makes are kept there, beside the pictures from visitors that Bigfish keeps.
 
   </Step>
   <Step title="Write down the secrets">
@@ -58,7 +58,7 @@ OPENAI_API_KEY=sk-...
 ADMIN_SECRET=...
 ```
 
-Make the admin secret long and random, such as the output of `openssl rand -base64 32`. It is what opens [the admin page](/docs/running/admin), where Pikku can be paused.
+Make the admin secret long and random, such as the output of `openssl rand -base64 32`. It is what opens [the admin page](/docs/running/admin), where Bigfish can be paused.
 
   </Step>
   <Step title="Deploy for the first time">
@@ -83,7 +83,7 @@ Open your site, and then `/admin` with the secret. The admin page says whether t
   </Step>
   <Step title="Have it tell you how it is going">
 
-Nobody is told when a deployed Pikku stops until you say where to send word, which takes a minute. See [Keeping watch](/docs/running/watching), which also says where its visitors are counted.
+Nobody is told when a deployed Bigfish stops until you say where to send word, which takes a minute. See [Keeping watch](/docs/running/watching), which also says where its visitors are counted.
 
   </Step>
 </Steps>
@@ -118,7 +118,7 @@ A release goes like this:
 
 A push to `main` that is not that merge deploys nothing. The Deploy workflow can also be run by hand, from the repo's Actions tab.
 
-To set it up for a Pikku of your own:
+To set it up for a Bigfish of your own:
 
 <Steps>
   <Step title="Deploy once by hand">
@@ -153,13 +153,13 @@ The workflows are `.github/workflows/release.yml` and `deploy.yml`. Each part of
 ## What a deploy does
 
 - **The site and the Worker go out together.** One deploy carries the island, the docs and the server.
-- **The world carries on.** Everything is saved in the Durable Object's SQLite storage as it happens, and a deploy does not touch it. Pikku is where Pikku was.
+- **The world carries on.** Everything is saved in the Durable Object's SQLite storage as it happens, and a deploy does not touch it. Bigfish is where Bigfish was.
 - **The world changes with the site.** Left alone, Cloudflare lets a Durable Object that is busy keep its old code for up to five minutes after a deploy, and the world is always busy. For those minutes the new viewer would be reading the old world's answers. `code_update_strategy` in `wrangler.jsonc` is set to `immediate`, so the world takes up the new code as soon as the site does.
 - **Viewers reconnect.** A deploy restarts the Durable Object, which drops every viewer's connection for a moment. They come back on their own. A turn that was under way is picked up again, and nothing is done twice. See [The loop](/docs/mind/loop#nothing-happens-twice).
 
 That is true of a docs-only deploy as well, as the docs are part of the same Worker.
 
-## There is only one Pikku
+## There is only one Bigfish
 
 A Worker runs exactly one world, named `pikku`. A request for a world by any other name is refused, and so is a request for a world inside that one, so nobody can start a second that would run, and spend, for ever. A world that wakes to find a copy inside it, begun before that was so, takes it away with all it kept and says so in the Worker's logs.
 
@@ -174,14 +174,14 @@ The Worker guards itself: it [counts how often one address asks](/docs/reference
 
 ## Starting again
 
-To begin a new world on a deployed Pikku you have to delete the Durable Object's storage, which cannot be undone: the diary, the memories and everything Pikku has made go with it. There is no command for it in this project.
+To begin a new world on a deployed Bigfish you have to delete the Durable Object's storage, which cannot be undone: the diary, the memories and everything Bigfish has made go with it. There is no command for it in this project.
 
 ## Keeping an eye on the bill
 
 - Set `DAILY_BUDGET_DOLLARS` in `wrangler.jsonc` to the most you are willing to spend in a day. It is 10 as it comes.
 - Look at the admin page now and then. It shows each day's spending, by job.
-- Pause Pikku from the admin page if anything looks wrong.
-- Have Pikku [send word](/docs/running/watching) when the day's money is spent.
+- Pause Bigfish from the admin page if anything looks wrong.
+- Have Bigfish [send word](/docs/running/watching) when the day's money is spent.
 - The docs' assistant spends the same key, and is not counted in any of this. See [The docs' assistant](/docs/running/costs#the-docs-assistant).
 
 Cloudflare charges separately for the Worker, the Durable Object and the bucket. The loop wakes the Durable Object every two seconds, all day, so look at [Cloudflare's pricing](https://developers.cloudflare.com/durable-objects/platform/pricing/) for what that comes to on your plan.

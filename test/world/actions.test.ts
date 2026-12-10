@@ -53,7 +53,7 @@ import { advanceWorld, createWorld } from "../../src/world/world.ts";
 
 const SEED = 11;
 
-/** A morning, as Pikku wakes. */
+/** A morning, as Bigfish wakes. */
 const START = dayStartAt(100 * DAY_MS);
 
 const worldAt = (placeId: PlaceId, at = START): World => {
@@ -68,7 +68,7 @@ const worldAt = (placeId: PlaceId, at = START): World => {
   };
 };
 
-/** A world in which Pikku is out at a landmark that has been found. */
+/** A world in which Bigfish is out at a landmark that has been found. */
 const worldOutAt = (landmark: LandmarkId, at = START): World => {
   const world = worldAt(LANDMARKS[landmark].near, at);
 
@@ -89,7 +89,7 @@ const complete = (world: World, at: number) => {
   return { at: endsAt, world: advanceWorld(world, endsAt).world };
 };
 
-/** Does one thing time after time, each as soon as Pikku may do it again. */
+/** Does one thing time after time, each as soon as Bigfish may do it again. */
 const keepDoing = (
   from: World,
   action: Action,
@@ -137,11 +137,11 @@ describe("going somewhere", () => {
 
     const { events } = advanceWorld(world, START + 5 * MINUTE);
     expect(events).toMatchObject([
-      { kind: "arrived", text: "Pikku 到达了绿荫地。" },
+      { kind: "arrived", text: "Bigfish 到达了绿荫地。" },
     ]);
   });
 
-  it("refuses a place Pikku is already at, and that stings", () => {
+  it("refuses a place Bigfish is already at, and that stings", () => {
     const before = worldAt("soak");
 
     const { result, world, events } = act(
@@ -169,7 +169,7 @@ describe("going somewhere", () => {
     expect(result.ok).toBeFalsy();
   });
 
-  it("stops Pikku going back and forth to the same place", () => {
+  it("stops Bigfish going back and forth to the same place", () => {
     let world = worldAt("soak");
     let at = START;
     const outcomes: boolean[] = [];
@@ -199,7 +199,7 @@ describe("going somewhere", () => {
     });
     expect(again.events.at(-1)).toMatchObject({
       kind: "refused",
-      text: "Pikku nearly went back to 绿荫地 again, then stopped.",
+      text: "Bigfish nearly went back to 绿荫地 again, then stopped.",
     });
     expect(again.world.creature.activity).toMatchObject({
       kind: "idle",
@@ -207,7 +207,7 @@ describe("going somewhere", () => {
     });
   });
 
-  it("refuses anything new while Pikku is busy, except talking", () => {
+  it("refuses anything new while Bigfish is busy, except talking", () => {
     const { world } = act(
       worldAt("hollow"),
       { place: "patch", type: "go_to" },
@@ -252,7 +252,7 @@ describe("using a place", () => {
     expect(complete(started.world, START).world.creature.moodBump).toBe(0);
   });
 
-  it("makes Pikku wait before doing the same thing again", () => {
+  it("makes Bigfish wait before doing the same thing again", () => {
     const first = complete(
       act(worldAt("patch"), { type: "use_place" }, START).world,
       START
@@ -278,7 +278,7 @@ describe("using a place", () => {
     expect(later.result.ok).toBeTruthy();
   });
 
-  it("stops Pikku doing the same thing over and over", () => {
+  it("stops Bigfish doing the same thing over and over", () => {
     let world = worldAt("patch");
     let at = START;
     const outcomes: boolean[] = [];
@@ -334,13 +334,13 @@ describe("sitting with the animals", () => {
     );
   });
 
-  it("is told afterwards, with what they were up to for Pikku alone", () => {
+  it("is told afterwards, with what they were up to for Bigfish alone", () => {
     const { world } = act(worldAt("patch"), { type: "watch" }, START);
     const { events } = advanceWorld(world, START + WATCH_SECONDS * SECOND);
 
     expect(events).toHaveLength(1);
     expect(events[0]?.kind).toBe("finished");
-    expect(events[0]?.text).toBe("Pikku 在绿荫地和rabbits待在一起。");
+    expect(events[0]?.text).toBe("Bigfish 在绿荫地和rabbits待在一起。");
     expect(events[0]?.aside).toMatch(/^\S.+\.$/u);
   });
 
@@ -354,7 +354,7 @@ describe("sitting with the animals", () => {
     expect(events.at(-1)?.kind).toBe("refused");
   });
 
-  it("leaves them shy for a while, but only the ones Pikku sat with", () => {
+  it("leaves them shy for a while, but only the ones Bigfish sat with", () => {
     const done = complete(
       act(worldAt("lookout"), { type: "watch" }, START).world,
       START
@@ -377,7 +377,7 @@ describe("sitting with the animals", () => {
     ).toBeTruthy();
   });
 
-  it("stops Pikku sitting with the same animals over and over", () => {
+  it("stops Bigfish sitting with the same animals over and over", () => {
     const { at, outcomes, world } = keepDoing(
       worldAt("soak"),
       { type: "watch" },
@@ -395,13 +395,13 @@ describe("sitting with the animals", () => {
     });
     expect(again.events.at(-1)).toMatchObject({
       kind: "refused",
-      text: "Pikku has sat with the frogs a lot lately and left them to it.",
+      text: "Bigfish has sat with the frogs a lot lately and left them to it.",
     });
   });
 });
 
 describe("sitting down to think", () => {
-  it("takes a while, wherever Pikku is, and feeds curiosity a little", () => {
+  it("takes a while, wherever Bigfish is, and feeds curiosity a little", () => {
     const before = worldAt("jetty");
     const set = act(before, { type: "think" }, START);
     const { activity } = set.world.creature;
@@ -413,7 +413,7 @@ describe("sitting down to think", () => {
     });
     expect((activity.endsAt ?? 0) - START).toBe(THINK_SECONDS * SECOND);
     expect(done.events.map((event) => event.text)).toStrictEqual([
-      "Pikku 在码头坐着思考了很久。",
+      "Bigfish 在码头坐着思考了很久。",
     ]);
     expect(done.world.creature.needs.curiosity).toBeGreaterThan(
       advanceWorld(before, activity.endsAt ?? START).world.creature.needs
@@ -442,7 +442,7 @@ describe("sitting down to think", () => {
     expect(later.result.ok).toBeTruthy();
   });
 
-  it("can be done out at a landmark, and leaves Pikku there", () => {
+  it("can be done out at a landmark, and leaves Bigfish there", () => {
     const set = act(worldOutAt("bench"), { type: "think" }, START);
     const done = complete(set.world, START);
 
@@ -471,7 +471,7 @@ describe("looking, talking and waiting", () => {
     ).toBeTruthy();
   });
 
-  it("remembers what Pikku said", () => {
+  it("remembers what Bigfish said", () => {
     const { world, events } = act(
       worldAt("jetty"),
       { text: "  G'day!  ", type: "say" },
@@ -480,7 +480,7 @@ describe("looking, talking and waiting", () => {
 
     expect(world.said).toStrictEqual({ at: START, text: "G'day!" });
     expect(events).toMatchObject([
-      { kind: "said", text: "Pikku said: “G'day!”" },
+      { kind: "said", text: "Bigfish said: “G'day!”" },
     ]);
   });
 
@@ -529,7 +529,7 @@ describe("wandering off the track", () => {
       summary: "从绿荫地偏离小路溜达.",
     });
     expect(activity).toMatchObject({ finding: true, kind: "walking" });
-    expect(arrived?.text).toBe("Pikku 从绿荫地偏离小路，途中遇到了老果园。");
+    expect(arrived?.text).toBe("Bigfish 从绿荫地偏离小路，途中遇到了老果园。");
     expect(arrived?.aside).toBe(LANDMARKS.orchard.blurb);
     expect(done.world.creature.activity).toMatchObject({
       kind: "idle",
@@ -574,7 +574,7 @@ describe("wandering off the track", () => {
     expect(tomorrow.world.found).toStrictEqual(["orchard", "hives"]);
   });
 
-  it("goes back out to one Pikku knows, as often as Pikku likes", () => {
+  it("goes back out to one Bigfish knows, as often as Bigfish likes", () => {
     const known = { ...worldAt("lookout"), found: ["cairn" as const] };
     const set = act(known, { type: "wander" }, START);
     const { activity } = set.world.creature;
@@ -587,7 +587,7 @@ describe("wandering off the track", () => {
     expect(activity.finding).toBeUndefined();
     expect(set.world.cooldowns).toStrictEqual(known.cooldowns);
     expect(done.events.map((event) => event.text)).toStrictEqual([
-      "Pikku 到达了石堆。",
+      "Bigfish 到达了石堆。",
     ]);
     expect(done.events[0]?.aside).toBeUndefined();
   });
@@ -600,7 +600,7 @@ describe("wandering off the track", () => {
 
     expect(activity.kind).toBe("wandering");
     expect((activity.endsAt ?? 0) - START).toBe(WANDER_SECONDS * SECOND);
-    expect(told?.text).toBe("Pikku 在棚屋四处溜达了一圈。");
+    expect(told?.text).toBe("Bigfish 在棚屋四处溜达了一圈。");
     expect(told?.aside).toMatch(/^The wander took in /u);
     expect(done.world.creature.activity.landmark).toBeUndefined();
   });
@@ -626,7 +626,7 @@ describe("wandering off the track", () => {
     expect(later.result.ok).toBeTruthy();
   });
 
-  it("stops Pikku wandering off from the same place over and over", () => {
+  it("stops Bigfish wandering off from the same place over and over", () => {
     const { at, outcomes, world } = keepDoing(
       worldAt("shed"),
       { type: "wander" },
@@ -644,12 +644,12 @@ describe("wandering off the track", () => {
     });
     expect(again.events.at(-1)).toMatchObject({
       kind: "refused",
-      text: "Pikku has wandered off from 棚屋 a lot lately and stayed put.",
+      text: "Bigfish has wandered off from 棚屋 a lot lately and stayed put.",
     });
   });
 });
 
-/** Every five minutes of four days, while Pikku is up. */
+/** Every five minutes of four days, while Bigfish is up. */
 const WAKING = Array.from(
   { length: (4 * DAY_MS) / (5 * MINUTE) },
   (_, step) => START + step * 5 * MINUTE
@@ -668,7 +668,7 @@ const poolsWhen = (wanted: (dryMs: number) => boolean): number => {
 
 const HOUR_DRY = 60 * MINUTE;
 
-/** Pikku at the Cove, knowing of both the things off the track from it. */
+/** Bigfish at the Cove, knowing of both the things off the track from it. */
 const knowingCove = (at: number): World => ({
   ...worldAt("cove", at),
   found: ["boat", "pools"],
@@ -685,7 +685,7 @@ describe("wandering down to the rock pools", () => {
 
     expect(activity).toMatchObject({ finding: true, landmark: "pools" });
     expect(done.events[0]?.text).toBe(
-      "Pikku 从海湾偏离小路，途中遇到了岩石池。"
+      "Bigfish 从海湾偏离小路，途中遇到了岩石池。"
     );
     expect(done.events[0]?.aside).toBe(LANDMARKS.pools.blurb);
     expect(done.world.found).toStrictEqual(["pools"]);
@@ -718,7 +718,7 @@ describe("wandering down to the rock pools", () => {
   it("does not set off for them with the sea about to come back", () => {
     const closing = poolsWhen((dry) => dry > 0 && dry < 15 * MINUTE);
 
-    // Pikku knows the pools and has come across something already today.
+    // Bigfish knows the pools and has come across something already today.
     const world: World = {
       ...worldAt("cove", closing),
       found: ["pools"],
@@ -737,7 +737,7 @@ describe("the sea coming back over the rock pools", () => {
   const low = poolsWhen((dry) => dry > HOUR_DRY);
   const high = poolsWhen((dry) => dry === 0);
 
-  it("walks Pikku back up to the Cove, and says so", () => {
+  it("walks Bigfish back up to the Cove, and says so", () => {
     const turned = turnBack(worldOutAt("pools", high), high);
     const walk = turned?.world.creature.activity;
 
@@ -750,7 +750,7 @@ describe("the sea coming back over the rock pools", () => {
       {
         at: high,
         kind: "happened",
-        text: "The tide came in over 岩石池, and Pikku went back up to 海湾.",
+        text: "The tide came in over 岩石池, and Bigfish went back up to 海湾.",
       },
     ]);
     expect(walk).toMatchObject({
@@ -768,13 +768,13 @@ describe("the sea coming back over the rock pools", () => {
     expect(back.world.creature.activity.landmark).toBeUndefined();
   });
 
-  it("leaves Pikku be while the pools are dry, and anywhere else", () => {
+  it("leaves Bigfish be while the pools are dry, and anywhere else", () => {
     expect(turnBack(worldOutAt("pools", low), low)).toBeNull();
     expect(turnBack(worldOutAt("boat", high), high)).toBeNull();
     expect(turnBack(worldAt("cove", high), high)).toBeNull();
   });
 
-  it("lets Pikku finish what it is doing first", () => {
+  it("lets Bigfish finish what it is doing first", () => {
     const out = worldOutAt("pools", high);
 
     const busy: World = {
@@ -802,7 +802,7 @@ describe("the sea coming back over the rock pools", () => {
 });
 
 describe("out at a landmark", () => {
-  it("lets Pikku look around, and tells what stands there", () => {
+  it("lets Bigfish look around, and tells what stands there", () => {
     const set = act(worldOutAt("hives"), { type: "inspect" }, START);
     const { activity } = set.world.creature;
     const done = advanceWorld(set.world, activity.endsAt ?? START);
@@ -812,7 +812,7 @@ describe("out at a landmark", () => {
       ok: true,
       summary: "在蜂箱仔细打量着周围.",
     });
-    expect(told?.text).toBe("Pikku 在蜂箱仔细打量了周围。");
+    expect(told?.text).toBe("Bigfish 在蜂箱仔细打量了周围。");
     expect(told?.aside).toMatch(/^There (?:is|are) /u);
     expect(told?.aside).not.toMatch(/frogs|rabbits|birds|fish/iu);
     expect(done.world.creature.activity.landmark).toBe("hives");
@@ -834,7 +834,7 @@ describe("out at a landmark", () => {
     ).toBeTruthy();
   });
 
-  it("lets Pikku sit a while and talk, and stay where Pikku is", () => {
+  it("lets Bigfish sit a while and talk, and stay where Bigfish is", () => {
     const waited = act(
       worldOutAt("bench"),
       { minutes: 5, type: "wait" },
@@ -944,7 +944,7 @@ describe("out at a landmark", () => {
     expect(done.world.creature.activity.landmark).toBeUndefined();
   });
 
-  it("is where Pikku walks home from at bedtime, even from beside the bed", () => {
+  it("is where Bigfish walks home from at bedtime, even from beside the bed", () => {
     const bedtime = START + AWAKE_MS;
     const put = putToBed(worldOutAt("wall", bedtime), bedtime);
     const { activity } = put.world.creature;
@@ -963,7 +963,7 @@ describe("out at a landmark", () => {
 describe("looking something up", () => {
   const browse = { topic: "why the tide goes out", type: "browse" } as const;
 
-  it("sits Pikku at the old computer for a while, which feeds curiosity", () => {
+  it("sits Bigfish at the old computer for a while, which feeds curiosity", () => {
     const hungry = worldAt("cafe");
     hungry.creature.needs.curiosity = 0.2;
     const { result, world } = act(hungry, browse, START);
@@ -1039,7 +1039,7 @@ describe("writing something for X", () => {
   const refused = (text: string) =>
     act(worldAt("cafe"), { ...post, text }, START);
 
-  it("has Pikku stop with the phone for a little while, which is a little company", () => {
+  it("has Bigfish stop with the phone for a little while, which is a little company", () => {
     const lonely = worldAt("shed");
     lonely.creature.needs.social = 0.2;
     const { events, result, world } = act(lonely, post, START);
@@ -1059,7 +1059,7 @@ describe("writing something for X", () => {
     expect(after.world.creature.needs.social).toBeCloseTo(0.35, 2);
   });
 
-  it("can be done anywhere, and out at a landmark, where it leaves Pikku", () => {
+  it("can be done anywhere, and out at a landmark, where it leaves Bigfish", () => {
     for (const place of PLACE_IDS) {
       expect(act(worldAt(place), reply, START).result.ok).toBeTruthy();
     }
@@ -1091,7 +1091,7 @@ describe("writing something for X", () => {
       reason: "You got your phone out with nothing to write.",
     });
     expect(muddled.events.map((event) => event.text)).toStrictEqual([
-      "Pikku got the phone out to write something and got in a muddle.",
+      "Bigfish got the phone out to write something and got in a muddle.",
     ]);
     expect(muddled.world.creature.activity.kind).toBe("idle");
     expect(refused("x".repeat(281)).result).toStrictEqual({
@@ -1125,7 +1125,7 @@ describe("writing something for X", () => {
 describe("bedtime", () => {
   const bedtime = START + AWAKE_MS;
 
-  it("walks Pikku home, then sleeps until the next waking", () => {
+  it("walks Bigfish home, then sleeps until the next waking", () => {
     const walkingHome = putToBed(worldAt("soak", bedtime), bedtime).world;
     expect(walkingHome.creature.activity).toMatchObject({
       kind: "walking",
@@ -1146,7 +1146,7 @@ describe("bedtime", () => {
     ]);
   });
 
-  it("changes nothing when Pikku is already asleep or still busy", () => {
+  it("changes nothing when Bigfish is already asleep or still busy", () => {
     const asleep = putToBed(worldAt(HOME, bedtime), bedtime).world;
     expect(
       putToBed(asleep, bedtime + MINUTE).world.creature.activity
@@ -1163,14 +1163,16 @@ describe("bedtime", () => {
     ).toBe("eat");
   });
 
-  it("wakes Pikku half an hour on", () => {
+  it("wakes Bigfish half an hour on", () => {
     const asleep = putToBed(worldAt(HOME, bedtime), bedtime).world;
     const { world, events } = advanceWorld(asleep, bedtime + SLEEP_MS);
     expect(world.creature.activity.kind).toBe("idle");
-    expect(events).toMatchObject([{ kind: "woke", text: "Pikku 醒了过来。" }]);
+    expect(events).toMatchObject([
+      { kind: "woke", text: "Bigfish 醒了过来。" },
+    ]);
   });
 
-  it("keeps Pikku in bed for as long as asked, to the first waking after", () => {
+  it("keeps Bigfish in bed for as long as asked, to the first waking after", () => {
     const until = START + 2 * DAY_MS + HOUR;
     const asleep = putToBed(worldAt(HOME, bedtime), bedtime, until).world;
 
@@ -1179,7 +1181,7 @@ describe("bedtime", () => {
     );
   });
 
-  it("lets Pikku up at once from a long sleep, if it is no time for sleep", () => {
+  it("lets Bigfish up at once from a long sleep, if it is no time for sleep", () => {
     const midday = START + AWAKE_MS / 2;
     const kept = putToBed(worldAt(HOME, START), START, START + 9 * DAY_MS);
     const { world, events } = rouse(kept.world, midday);
@@ -1192,11 +1194,11 @@ describe("bedtime", () => {
       placeId: HOME,
     });
     expect(events).toStrictEqual([
-      { at: midday, kind: "woke", text: "Pikku 醒了过来。" },
+      { at: midday, kind: "woke", text: "Bigfish 醒了过来。" },
     ]);
   });
 
-  it("lets Pikku up later, at the first waking after a moment that is given", () => {
+  it("lets Bigfish up later, at the first waking after a moment that is given", () => {
     const midday = START + AWAKE_MS / 2;
     const kept = putToBed(worldAt(HOME, START), START, START + 9 * DAY_MS);
     const { world, events } = rouse(kept.world, midday, START + DAY_MS + HOUR);
@@ -1220,7 +1222,7 @@ describe("bedtime", () => {
     expect(events).toStrictEqual([]);
   });
 
-  it("leaves an ordinary sleep, and a Pikku who is up, alone", () => {
+  it("leaves an ordinary sleep, and a Bigfish who is up, alone", () => {
     const asleep = putToBed(worldAt(HOME, bedtime), bedtime).world;
     const up = worldAt("cove", START);
 
@@ -1232,12 +1234,12 @@ describe("bedtime", () => {
     );
   });
 
-  it("says so when Pikku turns in before bedtime", () => {
+  it("says so when Bigfish turns in before bedtime", () => {
     const midday = START + AWAKE_MS / 2;
     const { events } = putToBed(worldAt(HOME, midday), midday, midday + 1);
 
     expect(events).toMatchObject([
-      { kind: "slept", text: "Pikku was worn out and turned in early." },
+      { kind: "slept", text: "Bigfish was worn out and turned in early." },
     ]);
   });
 });
@@ -1245,7 +1247,7 @@ describe("bedtime", () => {
 describe("making something", () => {
   const make = { type: "make", what: "a kite out of leaves" } as const;
 
-  it("sets Pikku to work at the workbench for a good while", () => {
+  it("sets Bigfish to work at the workbench for a good while", () => {
     const bored = worldAt("shed");
     bored.creature.needs.curiosity = 0.2;
     const { result, world } = act(bored, make, START);
@@ -1262,7 +1264,7 @@ describe("making something", () => {
     });
     expect(after.world.creature.needs.curiosity).toBeCloseTo(0.7);
     expect(after.events.map((event) => event.text)).toContain(
-      "Pikku 在棚屋的工作台上放下了工具。"
+      "Bigfish 在棚屋的工作台上放下了工具。"
     );
   });
 
@@ -1305,7 +1307,7 @@ describe("making something", () => {
       reason: "Today's making is done. This idea will keep until tomorrow.",
     });
     expect(sameDay.events.map((event) => event.text)).toStrictEqual([
-      "Pikku came to the workbench with another idea, and kept it for tomorrow.",
+      "Bigfish came to the workbench with another idea, and kept it for tomorrow.",
     ]);
     expect(nextDay.result.ok).toBeTruthy();
   });

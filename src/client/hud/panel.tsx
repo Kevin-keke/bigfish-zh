@@ -16,7 +16,7 @@ interface PanelProps {
 const BRUSH = "M2 5Q31 .5 75 3.3Q86 5.1 78 6.1Q39 4.5 6 8Q1 8 2 5Z";
 
 /**
- * A panel that opens over the island, as a page of Pikku's almanac: down
+ * A panel that opens over the island, as a page of Bigfish's almanac: down
  * the right-hand side on a wide screen, and over most of a narrow one. The
  * island carries on behind it and can still be moved about.
  */

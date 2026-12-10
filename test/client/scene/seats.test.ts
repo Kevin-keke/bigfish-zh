@@ -27,7 +27,7 @@ import {
   fromBuilding,
 } from "../../../src/client/scene/layout.ts";
 import { lushAt } from "../../../src/client/scene/meadow.ts";
-import { createPikku } from "../../../src/client/scene/pikku.ts";
+import { createBigfish } from "../../../src/client/scene/pikku.ts";
 import { TREES } from "../../../src/client/scene/planting.ts";
 import { isUnderRoof } from "../../../src/client/scene/rain.ts";
 import { BENCH_BACK } from "../../../src/client/scene/shelter.ts";
@@ -37,12 +37,12 @@ import type { Point } from "../../../src/world/map.ts";
 
 const apart = (a: Point, b: Point): number => Math.hypot(a.x - b.x, a.y - b.y);
 
-/** How far Pikku reaches behind and ahead of where it sits, in metres. */
+/** How far Bigfish reaches behind and ahead of where it sits, in metres. */
 const satDown = () => {
-  const pikku = createPikku();
+  const pikku = createBigfish();
   const frame = 1 / 60;
 
-  // Long enough for Pikku to have settled down onto its rump.
+  // Long enough for Bigfish to have settled down onto its rump.
   for (let step = 0; step < 600; step += 1) {
     pikku.update(
       { kind: "waiting", slope: 0, stance: "sat" },
@@ -57,7 +57,7 @@ const satDown = () => {
   return { ahead: room.max.x, behind: -room.min.x };
 };
 
-describe("where Pikku sits down at each place", () => {
+describe("where Bigfish sits down at each place", () => {
   it("is on dry ground, or out on the jetty, and off every track", () => {
     const wet = PLACE_IDS.filter(
       (id) => inlandOf(SEATS[id].at) < 2 && !isOnJetty(SEATS[id].at)
@@ -148,7 +148,7 @@ describe("the shelter at the Lookout", () => {
     )
   );
 
-  it("has a floor that no ground comes up through, which Pikku stands on", () => {
+  it("has a floor that no ground comes up through, which Bigfish stands on", () => {
     const seat = toGround(SEATS.lookout.at);
     const floor = ground.standingAt(seat.x, seat.z);
 
@@ -169,7 +169,7 @@ describe("the shelter at the Lookout", () => {
     expect(floor).toBeGreaterThan(5);
   });
 
-  it("lets Pikku step up onto its floor, and not jump", () => {
+  it("lets Bigfish step up onto its floor, and not jump", () => {
     const outside = toGround(fromBuilding(SHELTER, 0, SHELTER.width / 2 + 6));
     const edge = toGround(fromBuilding(SHELTER, 0, SHELTER.width / 2 + 1));
 
@@ -194,11 +194,11 @@ describe("the shelter at the Lookout", () => {
     expect(lushAt(SHELTER.at)).toBe(0);
   });
 
-  it("seats Pikku in front of its bench and not in it, all under the roof", () => {
+  it("seats Bigfish in front of its bench and not in it, all under the roof", () => {
     const { ahead, behind } = satDown();
     const seat = SEATS.lookout.at;
 
-    // How far in front of the shelter's middle Pikku sits, in metres.
+    // How far in front of the shelter's middle Bigfish sits, in metres.
     const forward =
       ((seat.x - SHELTER.at.x) * SHELTER.front.x +
         (seat.y - SHELTER.at.y) * SHELTER.front.y) *

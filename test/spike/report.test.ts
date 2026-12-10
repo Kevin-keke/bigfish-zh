@@ -394,7 +394,7 @@ describe("the report", () => {
     );
   });
 
-  it("quotes some of what Pikku thought and said", () => {
+  it("quotes some of what Bigfish thought and said", () => {
     const spoken = [
       sample(1),
       sample(2, { action: 'say "Morning, frogs."', thought: null }),
@@ -405,7 +405,7 @@ describe("the report", () => {
 
     expect(report).toEndWith(
       [
-        "How Pikku sounded",
+        "How Bigfish sounded",
         "gpt-6.1-terra, tool:",
         "  thought: Thought 1.",
         "  thought: Thought 3.",

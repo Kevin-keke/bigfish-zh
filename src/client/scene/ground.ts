@@ -239,7 +239,7 @@ export const heightAt = (point: Point): number => {
 /** How finely the ground under the shelter's floor is looked over. */
 const FLOOR_SAMPLES = 3;
 
-/** How far out from the shelter's floor Pikku begins to step up onto it. */
+/** How far out from the shelter's floor Bigfish begins to step up onto it. */
 const FLOOR_STEP = 2.5;
 
 /** How wide each square of the ground is before it is jostled, in metres. */
@@ -270,7 +270,7 @@ export interface Ground {
   triangles: readonly Triangle[];
   /** How high the ground is at a spot, in metres, on the mesh itself. */
   heightAt: (x: number, z: number) => number;
-  /** How high Pikku stands at a spot: on the ground, the jetty or the bed. */
+  /** How high Bigfish stands at a spot: on the ground, the jetty or the bed. */
   standingAt: (x: number, z: number) => number;
 }
 

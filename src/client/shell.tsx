@@ -2,7 +2,7 @@ import { useEffect } from "react";
 import type { ReactNode } from "react";
 
 /** The name of the site, as the browser's tab gives it. */
-export const SITE = "Pikku’s World";
+export const SITE = "Bigfish’s World";
 
 /** Names the browser's tab: the page, if there is one, before the site. */
 export const useTitle = (title: string | null): void => {

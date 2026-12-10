@@ -384,7 +384,7 @@ describe("the form a visitor leaves a note with", () => {
     const name = wordsField(within, "你的名字");
 
     expect(within.textContent).toContain(
-      "纸条和图片会先发送给 OpenAI 检查，然后 Pikku 才能看到。"
+      "纸条和图片会先发送给 OpenAI 检查，然后 Bigfish 才能看到。"
     );
     expect(within.textContent).toContain("本站只保留一个 cookie");
     expect(within.textContent).toContain("留空就是「一位访客」。");
@@ -451,7 +451,7 @@ describe("the form a visitor leaves a note with", () => {
     await leaveIt(within);
 
     expect(told(within)).toBe(
-      "一张纸条已经放进洼地的邮箱。Pikku 下次回家醒来时会看。"
+      "一张纸条已经放进洼地的邮箱。Bigfish 下次回家醒来时会看。"
     );
     expect(wordsField(within, "你的纸条").value).toBe("");
     expect(left).toBe(1);
@@ -615,7 +615,7 @@ describe("the form a visitor leaves a picture with", () => {
     await leaveIt(within);
 
     expect(told(within)).toBe(
-      "一张图片已经放进洼地的邮箱。Pikku 下次回家醒来时会看。"
+      "一张图片已经放进洼地的邮箱。Bigfish 下次回家醒来时会看。"
     );
     expect(preview(within)).toBeNull();
     expect(letGo.mock.calls).toStrictEqual([[shown ?? ""]]);

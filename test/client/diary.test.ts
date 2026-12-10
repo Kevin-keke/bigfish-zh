@@ -39,7 +39,7 @@ describe("the two parts of a day in the diary", () => {
     expect(PARTS).toStrictEqual(["thoughts", "events"]);
   });
 
-  it("keeps what was on Pikku's mind apart from the comings and goings", () => {
+  it("keeps what was on Bigfish's mind apart from the comings and goings", () => {
     expect(kindsIn("thoughts")).toStrictEqual([
       "thought",
       "said",
@@ -64,7 +64,7 @@ describe("the two parts of a day in the diary", () => {
 });
 
 describe("which day a page of the diary is", () => {
-  it("is said from today backwards, and never as a number of Pikku's days", () => {
+  it("is said from today backwards, and never as a number of Bigfish's days", () => {
     expect(describeDay(0)).toBe("今天");
     expect(describeDay(1)).toBe("昨天");
     expect(describeDay(2)).toBe("2 天前");

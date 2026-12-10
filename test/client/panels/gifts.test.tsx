@@ -39,7 +39,7 @@ const SHELF = "/api/gifts?left=0";
 /** Where it asks for the visitor's own gifts, when it is first opened. */
 const MINE = "/api/gifts/mine?left=0";
 
-/** Gifts are open, the letterbox is empty and Pikku has kept nothing. */
+/** Gifts are open, the letterbox is empty and Bigfish has kept nothing. */
 const OPEN: GiftsPage = {
   kept: [],
   open: true,
@@ -47,7 +47,7 @@ const OPEN: GiftsPage = {
   waiting: 0,
 };
 
-/** A note and a picture that Pikku kept, the newer first. */
+/** A note and a picture that Bigfish kept, the newer first. */
 const KEPT: GiftsPage = {
   ...OPEN,
   kept: [
@@ -89,7 +89,7 @@ const WAITING: OwnGift = ownView({
   told_at: null,
 });
 
-/** A picture of the visitor's own that Pikku has kept, and said so. */
+/** A picture of the visitor's own that Bigfish has kept, and said so. */
 const TOLD: OwnGift = ownView({
   id: "own-picture",
   kind: "picture",
@@ -227,13 +227,13 @@ describe("the gifts' page", () => {
     expect(asked.map(addressOf)).toStrictEqual([SHELF, MINE]);
   });
 
-  it("has a part to leave something at, the visitor's own gifts and what Pikku has kept", async () => {
+  it("has a part to leave something at, the visitor's own gifts and what Bigfish has kept", async () => {
     const within = await open(OPEN);
 
     expect(said(within, "h3")).toStrictEqual([
       "留下点什么",
       "你的礼物",
-      "Pikku 留了些什么",
+      "Bigfish 留了些什么",
     ]);
     expect(within.querySelectorAll("hr")).toHaveLength(1);
   });
@@ -253,7 +253,7 @@ describe("the gifts' page", () => {
   });
 });
 
-describe("where something is left for Pikku", () => {
+describe("where something is left for Bigfish", () => {
   it("has the form for a visitor who may leave something today", async () => {
     const within = await open(OPEN);
 
@@ -262,7 +262,7 @@ describe("where something is left for Pikku", () => {
     expect(button(within, "留在岛上").type).toBe("submit");
   });
 
-  it("says Pikku is not taking gifts when they are closed, and has no form", async () => {
+  it("says Bigfish is not taking gifts when they are closed, and has no form", async () => {
     const within = await open({ ...OPEN, open: false, siteKey: null });
 
     expect(door(within)).toStrictEqual([REFUSALS.closed]);
@@ -316,7 +316,7 @@ describe("a visitor's own gifts", () => {
     ]);
   });
 
-  it("are not counted towards the day while Pikku is not taking gifts", async () => {
+  it("are not counted towards the day while Bigfish is not taking gifts", async () => {
     const within = await open({ ...OPEN, open: false, siteKey: null });
 
     expect(said(part(within, "你的礼物"), "p")).toStrictEqual([
@@ -338,8 +338,8 @@ describe("a visitor's own gifts", () => {
     const within = await open(OPEN, { gifts: [WAITING, TOLD], left: 0 });
 
     expect(said(part(within, "你的礼物"), "li")).toStrictEqual([
-      "一张纸条. 它被放进了洼地的邮箱。Pikku 还没有看过它。",
-      "一张图片. Pikku 把它留了下来。",
+      "一张纸条. 它被放进了洼地的邮箱。Bigfish 还没有看过它。",
+      "一张图片. Bigfish 把它留了下来。",
     ]);
     expect(part(within, "你的礼物").textContent).toContain("今天没有了");
     expect(part(within, "你的礼物").textContent).not.toContain(
@@ -348,30 +348,30 @@ describe("a visitor's own gifts", () => {
   });
 });
 
-describe("what Pikku has kept of the gifts", () => {
+describe("what Bigfish has kept of the gifts", () => {
   it("is nothing yet, under a line on the empty letterbox", async () => {
     const within = await open(OPEN);
 
-    expect(said(part(within, "Pikku 留了些什么"), "p")).toStrictEqual([
+    expect(said(part(within, "Bigfish 留了些什么"), "p")).toStrictEqual([
       "邮箱现在是空的。",
-      "Pikku 还没有留下任何东西。",
+      "Bigfish 还没有留下任何东西。",
     ]);
   });
 
   it("comes under a line on how many gifts are waiting", async () => {
     const within = await open(KEPT);
 
-    expect(said(part(within, "Pikku 留了些什么"), "p")[0]).toBe(
-      "邮箱里有 2 件礼物，正等着 Pikku 来看。"
+    expect(said(part(within, "Bigfish 留了些什么"), "p")[0]).toBe(
+      "邮箱里有 2 件礼物，正等着 Bigfish 来看。"
     );
-    expect(part(within, "Pikku 留了些什么").textContent).not.toContain(
-      "Pikku 还没有留下任何东西。"
+    expect(part(within, "Bigfish 留了些什么").textContent).not.toContain(
+      "Bigfish 还没有留下任何东西。"
     );
   });
 
   it("shows a note in quotation marks, with who left it and where it was found", async () => {
     const within = await open(KEPT);
-    const [, note] = part(within, "Pikku 留了些什么").querySelectorAll("li");
+    const [, note] = part(within, "Bigfish 留了些什么").querySelectorAll("li");
 
     expect(said(note ?? within, "blockquote, p")).toStrictEqual([
       "“A test note that was kept.”",
@@ -383,7 +383,7 @@ describe("what Pikku has kept of the gifts", () => {
   it("shows a picture with the line that says what is in it", async () => {
     const within = await open(KEPT);
 
-    const [picture] = part(within, "Pikku 留了些什么").querySelectorAll("li");
+    const [picture] = part(within, "Bigfish 留了些什么").querySelectorAll("li");
 
     const shown = picture?.querySelector("img");
 
@@ -396,7 +396,7 @@ describe("what Pikku has kept of the gifts", () => {
   });
 });
 
-describe("leaving a note for Pikku", () => {
+describe("leaving a note for Bigfish", () => {
   it("sends it to the server with the proof that the visitor is a person", async () => {
     await leaveNote();
     const posted = asked.filter((request) => request.method === "POST");
@@ -427,7 +427,7 @@ describe("leaving a note for Pikku", () => {
 
     expect(hasForm(within)).toBeFalsy();
     expect(said(part(within, "留下点什么"), "output")).toStrictEqual([
-      "一张纸条已经放进洼地的邮箱。Pikku 下次回家醒来时会看。",
+      "一张纸条已经放进洼地的邮箱。Bigfish 下次回家醒来时会看。",
     ]);
     expect(door(within)).toStrictEqual([REFUSALS.limit]);
   });
@@ -462,9 +462,9 @@ describe("leaving a note for Pikku", () => {
       "/api/gifts?left=1",
     ]);
     expect(said(within, "form output")).toStrictEqual([
-      "一张纸条已经放进洼地的邮箱。Pikku 下次回家醒来时会看。",
+      "一张纸条已经放进洼地的邮箱。Bigfish 下次回家醒来时会看。",
     ]);
-    expect(said(part(within, "Pikku 留了些什么"), "p")[0]).toBe(
+    expect(said(part(within, "Bigfish 留了些什么"), "p")[0]).toBe(
       "邮箱现在是空的。"
     );
   });
@@ -473,11 +473,11 @@ describe("leaving a note for Pikku", () => {
     const within = await leaveNote();
 
     expect(said(part(within, "你的礼物"), "li")).toStrictEqual([
-      "一张纸条. 它被放进了洼地的邮箱。Pikku 还没有看过它。",
+      "一张纸条. 它被放进了洼地的邮箱。Bigfish 还没有看过它。",
     ]);
     expect(part(within, "你的礼物").textContent).toContain("今天没有了");
-    expect(said(part(within, "Pikku 留了些什么"), "p")[0]).toBe(
-      "邮箱里有一件礼物，正等着 Pikku 来看。"
+    expect(said(part(within, "Bigfish 留了些什么"), "p")[0]).toBe(
+      "邮箱里有一件礼物，正等着 Bigfish 来看。"
     );
   });
 });

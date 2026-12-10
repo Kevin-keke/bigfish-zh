@@ -1,6 +1,6 @@
 ---
 title: Taking gifts
-description: What has to be in place before visitors can leave Pikku a note or a picture, locally and on a deployed Pikku.
+description: What has to be in place before visitors can leave Bigfish a note or a picture, locally and on a deployed Bigfish.
 sidebar:
   icon: gift
 ---
@@ -18,9 +18,9 @@ Nothing else is needed:
 - **Pictures** go to a pretend R2 bucket on disk, under `.wrangler/state`.
 - **The check for a person** uses the testing keys Cloudflare publishes for Turnstile, which always pass. They are used on your own machine only: on `localhost`, `127.0.0.1` and `[::1]`, and on any name ending in `.localhost` or `.test`.
 
-Without a key, the Gifts page says that Pikku is not taking any.
+Without a key, the Gifts page says that Bigfish is not taking any.
 
-## On a deployed Pikku
+## On a deployed Bigfish
 
 <Steps>
   <Step title="Make the bucket">
@@ -29,7 +29,7 @@ Without a key, the Gifts page says that Pikku is not taking any.
 bunx wrangler r2 bucket create pikku-pictures
 ```
 
-A deployed Pikku needs this bucket whether or not it takes gifts, so you will have made it already when [deploying](/docs/running/deploying). The Worker is bound to it, and the pictures of what Pikku makes are kept there too.
+A deployed Bigfish needs this bucket whether or not it takes gifts, so you will have made it already when [deploying](/docs/running/deploying). The Worker is bound to it, and the pictures of what Bigfish makes are kept there too.
 
   </Step>
   <Step title="Make a Turnstile widget">
@@ -51,7 +51,7 @@ bunx wrangler secret put TURNSTILE_SECRET_KEY
   </Step>
 </Steps>
 
-Until both keys are set, the Gifts page says that Pikku is not taking any. The testing keys are refused anywhere but on a developer's own machine.
+Until both keys are set, the Gifts page says that Bigfish is not taking any. The testing keys are refused anywhere but on a developer's own machine.
 
 ## What a visitor is told
 
@@ -61,13 +61,13 @@ The form says that notes and pictures are sent to OpenAI to be checked and judge
 
 These are in `src/world/gifts.ts`, where the browser and the server both read them.
 
-|                               | Limit                                        |
-| ----------------------------- | -------------------------------------------- |
-| A note                        | 140 characters                               |
-| A visitor's name              | 24 characters                                |
-| A picture                     | A JPEG of up to 1 MB and 2,048 pixels a side |
-| Gifts from one visitor        | One a day                                    |
-| Tries by one visitor          | Three a day                                  |
-| Gifts from one address        | Three a day, whoever leaves them             |
-| Tries from one address        | Nine a day                                   |
-| Gifts Pikku has not looked at | Twelve                                       |
+|  | Limit |
+| --- | --- |
+| A note | 140 characters |
+| A visitor's name | 24 characters |
+| A picture | A JPEG of up to 1 MB and 2,048 pixels a side |
+| Gifts from one visitor | One a day |
+| Tries by one visitor | Three a day |
+| Gifts from one address | Three a day, whoever leaves them |
+| Tries from one address | Nine a day |
+| Gifts Bigfish has not looked at | Twelve |

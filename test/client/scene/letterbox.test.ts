@@ -77,7 +77,7 @@ describe("the letterbox", () => {
 });
 
 describe("where the letterbox stands", () => {
-  it("is at the Hollow, a few steps from where Pikku stands there", () => {
+  it("is at the Hollow, a few steps from where Bigfish stands there", () => {
     const steps =
       apart(LETTERBOX_AT.at, PLACES[LETTERBOX_PLACE]) * METRES_PER_UNIT;
 
@@ -85,7 +85,7 @@ describe("where the letterbox stands", () => {
     expect(steps).toBeLessThan(5);
   });
 
-  it("is clear of the bed, of what Pikku kept and of where Pikku steps", () => {
+  it("is clear of the bed, of what Bigfish kept and of where Bigfish steps", () => {
     const fromBed = Math.hypot(
       (LETTERBOX_AT.at.x - BED.x) / BED.radiusX,
       (LETTERBOX_AT.at.y - BED.y) / BED.radiusY

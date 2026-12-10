@@ -24,7 +24,7 @@ import { NEED_IDS } from "../../src/world/needs.ts";
 
 const SEED = 7;
 
-/** A morning, as Pikku wakes. */
+/** A morning, as Bigfish wakes. */
 const START = dayStartAt(100 * DAY_MS);
 
 const idleAt = (overrides: Partial<Creature> = {}): Creature => ({
@@ -139,7 +139,7 @@ describe("creature", () => {
     });
   });
 
-  it("stands out at a landmark, off the track, while Pikku is there", () => {
+  it("stands out at a landmark, off the track, while Bigfish is there", () => {
     const out = idleAt({
       activity: {
         endsAt: null,
@@ -258,13 +258,13 @@ describe("creature", () => {
     expect(wokenLate.needs.rest).toBe(1);
   });
 
-  it("counts the days of Pikku's life from one", () => {
+  it("counts the days of Bigfish's life from one", () => {
     const creature = idleAt();
     expect(dayNumber(creature, START)).toBe(1);
     expect(dayNumber(creature, START + DAY_MS)).toBe(2);
   });
 
-  it("knows when each day of Pikku's life began", () => {
+  it("knows when each day of Bigfish's life began", () => {
     // Born in the afternoon, part of the way through a day.
     const creature = idleAt({ bornAt: START + 9 * HOUR });
 

@@ -4,7 +4,7 @@ import { Source } from "../../src/client/source.tsx";
 import { draw, withPage } from "./page.ts";
 import { find, wordsOf } from "./pages/find.ts";
 
-/** A page on the web, for Pikku to have read. */
+/** A page on the web, for Bigfish to have read. */
 const READ = "https://www.example.com/capybaras?page=2";
 
 withPage();
@@ -33,7 +33,7 @@ describe("the link beside something that happened", () => {
     expect(not.querySelector("a")).toBeNull();
   });
 
-  it("goes to the gallery for something Pikku made, and stays on this site", async () => {
+  it("goes to the gallery for something Bigfish made, and stays on this site", async () => {
     await draw(<Source link="/gallery" />);
     const link = find("a");
 
@@ -43,7 +43,7 @@ describe("the link beside something that happened", () => {
     expect(link.getAttribute("rel")).toBeNull();
   });
 
-  it("goes to a page Pikku read, and names the site it is on", async () => {
+  it("goes to a page Bigfish read, and names the site it is on", async () => {
     await draw(<Source link={READ} />);
     const link = find("a");
 
@@ -51,7 +51,7 @@ describe("the link beside something that happened", () => {
     expect(link.getAttribute("href")).toBe(READ);
   });
 
-  it("opens a page Pikku read apart from this site, and passes nothing on", async () => {
+  it("opens a page Bigfish read apart from this site, and passes nothing on", async () => {
     await draw(<Source link={READ} />);
     const link = find("a");
 

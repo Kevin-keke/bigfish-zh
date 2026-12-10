@@ -31,7 +31,7 @@ const EAVES = 2.2;
 const RIDGE = 3.15;
 const POST = 0.2;
 
-/** How low the bench is: Pikku is not tall. And where it stands. */
+/** How low the bench is: Bigfish is not tall. And where it stands. */
 const BENCH_HEIGHT = 0.5;
 const BENCH_X = 1.3;
 const BENCH_Z = -0.4;

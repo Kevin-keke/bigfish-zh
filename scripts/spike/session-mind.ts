@@ -32,7 +32,7 @@ import {
 import type { Budget } from "./budget.ts";
 
 /**
- * Pikku's mind as one long session on the Agents API, taking either kind of
+ * Bigfish's mind as one long session on the Agents API, taking either kind of
  * turn, with a stopwatch on every one. It is the thing being tested, and was
  * the first draft of the mind in `src/server/mind/`.
  */
@@ -78,7 +78,7 @@ export interface TurnSample {
   /** How many items of each type the turn produced. */
   items: Record<string, number>;
   action: string | null;
-  /** Whether the world let Pikku do it. */
+  /** Whether the world let Bigfish do it. */
   accepted: boolean | null;
   thought: string | null;
 }
@@ -97,7 +97,7 @@ export interface SessionRecord {
 export interface SessionMind extends Mind {
   readonly samples: TurnSample[];
   readonly sessions: SessionRecord[];
-  /** Makes the next turn begin a new session, as a new day does for Pikku. */
+  /** Makes the next turn begin a new session, as a new day does for Bigfish. */
   startAfresh: () => void;
   /** Closes the last session. Call once when the run is over. */
   close: () => Promise<void>;
@@ -150,7 +150,7 @@ interface Acted {
 /** What came of a turn, whichever kind it was. */
 interface Taken {
   outcome: TurnOutcome;
-  /** What Pikku did, if anything. */
+  /** What Bigfish did, if anything. */
   acted: Acted | null;
   thought: string;
   /** Why the answer could not be used, if it could not. */

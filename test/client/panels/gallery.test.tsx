@@ -14,7 +14,7 @@ const BORN = 1_800_000_000_000;
 
 const { creature } = createWorld(7, BORN);
 
-/** Something Pikku made on a day, as the server shows it. */
+/** Something Bigfish made on a day, as the server shows it. */
 const made = (id: number, width: number, height: number): MadeThing =>
   madeView(
     {
@@ -63,7 +63,7 @@ describe("the gallery's page", () => {
     expect(pictures(within, "src")).toStrictEqual([]);
   });
 
-  it("asks the server for everything Pikku has made", async () => {
+  it("asks the server for everything Bigfish has made", async () => {
     await open(TWO);
 
     expect(asked.map(addressOf)).toStrictEqual(["/api/gallery"]);
@@ -89,17 +89,17 @@ describe("the gallery's page", () => {
     ]);
   });
 
-  it("says Pikku has made nothing yet, beside a stamp of the workbench", async () => {
+  it("says Bigfish has made nothing yet, beside a stamp of the workbench", async () => {
     const within = await open({ things: [], total: 0 });
 
     expect(said(within, "output")).toStrictEqual([
-      "Pikku 还没有做出任何东西。",
+      "Bigfish 还没有做出任何东西。",
     ]);
     expect(pictures(within, "src")).toStrictEqual([workbench]);
     expect(said(within, "li")).toStrictEqual([]);
   });
 
-  it("counts what Pikku has made", async () => {
+  it("counts what Bigfish has made", async () => {
     const two = await open(TWO);
     const one = await open({ things: [made(1, 600, 900)], total: 1 });
 
@@ -115,14 +115,14 @@ describe("the gallery's page", () => {
     expect(said(within, "h3")).toHaveLength(2);
   });
 
-  it("gives each thing its name, what it shows and what Pikku set out to make", async () => {
+  it("gives each thing its name, what it shows and what Bigfish set out to make", async () => {
     const within = await open(TWO);
     const [newest] = within.querySelectorAll("li");
 
     expect(said(within, "h3")).toStrictEqual(["Test Thing 2", "Test Thing 1"]);
     expect(said(newest ?? within, "p")).toStrictEqual([
       "A test picture, number 2.",
-      "Pikku 想做「test thing 2」。",
+      "Bigfish 想做「test thing 2」。",
     ]);
   });
 
@@ -144,7 +144,7 @@ describe("the gallery's page", () => {
     expect(pictures(within, "loading")).toStrictEqual(["lazy", "lazy"]);
   });
 
-  it("asks again every minute, and shows what Pikku has made since", async () => {
+  it("asks again every minute, and shows what Bigfish has made since", async () => {
     const pages = new Map([
       ["/api/gallery", { things: [made(1, 600, 900)], total: 1 }],
     ]);

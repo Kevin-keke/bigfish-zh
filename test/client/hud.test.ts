@@ -47,10 +47,10 @@ describe("telling one thought from the next", () => {
   });
 });
 
-describe("a thought over Pikku's head", () => {
+describe("a thought over Bigfish's head", () => {
   const key = keyOf("No rush.", 1000);
 
-  it("is up for as long as Pikku goes on doing what it came with", () => {
+  it("is up for as long as Bigfish goes on doing what it came with", () => {
     expect(thinkingOf("No rush.", 1000, true, null)).toStrictEqual({
       key,
       open: true,
@@ -73,7 +73,7 @@ describe("a thought over Pikku's head", () => {
     expect(thinkingOf("No rush.", 1000, true, earlier).open).toBeTruthy();
   });
 
-  it("shows nothing when Pikku has nothing in mind", () => {
+  it("shows nothing when Bigfish has nothing in mind", () => {
     expect(thinkingOf(null, 1000, true, null)).toStrictEqual({
       key: null,
       open: false,
@@ -82,7 +82,7 @@ describe("a thought over Pikku's head", () => {
   });
 });
 
-describe("the bubbles over Pikku's head", () => {
+describe("the bubbles over Bigfish's head", () => {
   it("has one for a thought that is up, or still fading", () => {
     expect(shownOf(thinkingOf("No rush.", 1000, true, null))).toStrictEqual({
       id: keyOf("No rush.", 1000),
@@ -101,7 +101,7 @@ describe("the bubbles over Pikku's head", () => {
     expect(shownOf(thinkingOf(null, 1000, true, null))).toBeNull();
   });
 
-  it("tells what Pikku says twice apart by when it was said", () => {
+  it("tells what Bigfish says twice apart by when it was said", () => {
     const first = shownOf(thinkingOf("G'day!", 1000, true, null));
     const second = shownOf(thinkingOf("G'day!", 2000, true, null));
 

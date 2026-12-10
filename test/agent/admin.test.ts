@@ -63,7 +63,7 @@ const asAdmin = (path: string, init: RequestInit = {}): Promise<Response> =>
     })
   );
 
-describe("a paused Pikku", () => {
+describe("a paused Bigfish", () => {
   it("goes to bed, takes no turns and starts nothing that costs", async () => {
     const seen: Observation[] = [];
     const begun: string[] = [];
@@ -138,7 +138,7 @@ describe("a paused Pikku", () => {
     expect(result.woken).toMatchObject({ kind: "idle", placeId: "hollow" });
     expect(seen).toHaveLength(1);
     expect(seen[0]?.news.map((event) => event.text)).toContain(
-      "Pikku 醒了过来。"
+      "Bigfish 醒了过来。"
     );
   });
 
@@ -213,7 +213,7 @@ describe("a paused Pikku", () => {
 });
 
 describe("something an admin makes happen", () => {
-  it("is shown to viewers and told to Pikku at the next turn", async () => {
+  it("is shown to viewers and told to Bigfish at the next turn", async () => {
     const seen: Observation[] = [];
 
     const result = await runInDurableObject(
@@ -385,7 +385,7 @@ describe("the admin page", () => {
     expect(page.money.dayEndsAt).toBeGreaterThan(page.now);
   });
 
-  it("can pause Pikku, resume Pikku and make something happen", async () => {
+  it("can pause Bigfish, resume Bigfish and make something happen", async () => {
     const paused = await asAdmin("/api/admin/pause", { method: "POST" });
     const resumed = await asAdmin("/api/admin/resume", { method: "POST" });
 
@@ -403,6 +403,57 @@ describe("the admin page", () => {
       ok: true,
       text: "The ferry sounded its horn twice.",
     });
+  });
+
+  it("can be made to run faster, and to spend less in a day", async () => {
+    const changed = await asAdmin("/api/admin/settings", {
+      body: JSON.stringify({ budget: 2, clockScale: 24 }),
+      method: "POST",
+    });
+
+    const page = await changed.json<AdminPage>();
+
+    expect(changed.status).toBe(200);
+    expect(changed.headers.get("Cache-Control")).toBe("no-store");
+    expect(page.running).toStrictEqual({
+      budget: 2,
+      clockScale: 24,
+      defaults: {
+        budget: Number(env.DAILY_BUDGET_DOLLARS),
+        clockScale: 1,
+      },
+    });
+    expect(page.island.clockScale).toBe(24);
+  });
+
+  it("turns a setting that is no good away whole, and puts either back to the configuration", async () => {
+    const refused = await asAdmin("/api/admin/settings", {
+      body: JSON.stringify({ budget: -1 }),
+      method: "POST",
+    });
+
+    expect(refused.status).toBe(422);
+    await expect(refused.json()).resolves.toStrictEqual({
+      ok: false,
+      why: "budget",
+    });
+
+    const back = await asAdmin("/api/admin/settings", {
+      body: JSON.stringify({ budget: null, clockScale: null }),
+      method: "POST",
+    });
+
+    const restored = await back.json<AdminPage>();
+
+    expect(restored.running).toStrictEqual({
+      budget: Number(env.DAILY_BUDGET_DOLLARS),
+      clockScale: 1,
+      defaults: {
+        budget: Number(env.DAILY_BUDGET_DOLLARS),
+        clockScale: 1,
+      },
+    });
+    expect(restored.island.clockScale).toBe(1);
   });
 
   it("is closed to anyone without the secret", async () => {

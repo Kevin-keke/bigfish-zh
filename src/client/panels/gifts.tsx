@@ -95,15 +95,15 @@ interface ShelfProps {
   page: GiftsPage;
 }
 
-/** What Pikku has kept, for anyone to see. */
+/** What Bigfish has kept, for anyone to see. */
 const Shelf = ({ page }: ShelfProps) => (
   <section aria-labelledby="kept" className="flex flex-col gap-3">
     <div className="flex flex-col gap-1.5">
-      <Heading id="kept">Pikku 留了些什么</Heading>
+      <Heading id="kept">Bigfish 留了些什么</Heading>
       <p className={`${LINE} text-ink/85`}>{describeWaiting(page.waiting)}</p>
     </div>
     {page.kept.length === 0 ? (
-      <p className={`${LINE} text-ink/85`}>Pikku 还没有留下任何东西。</p>
+      <p className={`${LINE} text-ink/85`}>Bigfish 还没有留下任何东西。</p>
     ) : (
       <ul className="grid gap-y-8 pt-2">
         {page.kept.map((gift) => (
@@ -198,7 +198,7 @@ const Door = ({ page, left, onLeft }: DoorProps) => {
   );
 };
 
-/** Where a visitor leaves something for Pikku, and sees what Pikku kept. */
+/** Where a visitor leaves something for Bigfish, and sees what Bigfish kept. */
 export const Gifts = () => {
   const [left, setLeft] = useState<readonly OwnGift[]>([]);
 
@@ -215,8 +215,9 @@ export const Gifts = () => {
   return (
     <>
       <Intro stamp={envelope}>
-        给 Pikku 留一张小纸条或一张图，一天一件。它会放进洼地的邮箱里，一直等到
-        Pikku 下次回家醒来。Pikku
+        给 Bigfish
+        留一张小纸条或一张图，一天一件。它会放进洼地的邮箱里，一直等到 Bigfish
+        下次回家醒来。Bigfish
         留下自己喜欢的，放走其余的。只收纸条和图片，不收吃的。
       </Intro>
       {loaded.status === "loading" ? <Note>正在查看&hellip;</Note> : null}

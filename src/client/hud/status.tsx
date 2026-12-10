@@ -68,7 +68,7 @@ interface TimeProps {
 }
 
 /**
- * The time on Pikku's clock, with the sky as the picture in its head: the
+ * The time on Bigfish's clock, with the sky as the picture in its head: the
  * weather, or the moon on a clear night. A sky with something shining in it
  * gets three rays beside it.
  */
@@ -121,7 +121,7 @@ interface DoingProps {
   activity: Activity;
 }
 
-/** What Pikku is doing right now, such as "Walking to the Shed". */
+/** What Bigfish is doing right now, such as "Walking to the Shed". */
 export const Doing = ({ activity }: DoingProps) => (
   <p
     className={`paper-slip px-5 py-2 text-center text-xl/7 font-bold text-balance max-sm:text-lg/7 ${PAPER}`}
@@ -141,9 +141,9 @@ interface AsleepProps {
 }
 
 /**
- * What goes under what Pikku is doing while Pikku is asleep, when there is
- * nothing to watch: how long until Pikku wakes, and the way to what Pikku
- * did with the day. It is nothing at all while Pikku is up.
+ * What goes under what Bigfish is doing while Bigfish is asleep, when there is
+ * nothing to watch: how long until Bigfish wakes, and the way to what Bigfish
+ * did with the day. It is nothing at all while Bigfish is up.
  */
 export const Asleep = ({ activity, now, clockScale, onDiary }: AsleepProps) => {
   const waking = describeWaking(activity, now, clockScale);

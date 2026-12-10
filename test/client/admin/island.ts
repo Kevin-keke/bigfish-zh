@@ -3,6 +3,7 @@ import { act } from "react";
 import type { AdminWorld } from "../../../src/server/admin-routes.ts";
 import { answerAdmin, isAdminPath } from "../../../src/server/admin-routes.ts";
 import { tidyHappening } from "../../../src/server/admin.ts";
+import { readLimit } from "../../../src/server/settings.ts";
 import type { AdminPage, HappeningAnswer } from "../../../src/world/admin.ts";
 import { HOUR, MINUTE } from "../../../src/world/clock.ts";
 import type { Serve } from "../page.ts";
@@ -11,8 +12,8 @@ import { settle } from "../page.ts";
 /**
  * A pretend island for the admin page to ask. Its requests are answered by
  * the Worker's own code for them, over a world that is a few lines here: a
- * secret is checked, and a request refused, just as a running Pikku would.
- * No running Pikku is ever asked anything.
+ * secret is checked, and a request refused, just as a running Bigfish would.
+ * No running Bigfish is ever asked anything.
  *
  * It answers nothing until a test says so, with `hear`. So what the page
  * shows while it waits can be looked at, and no answer comes at a moment of
@@ -25,7 +26,7 @@ export const SECRET = "a-secret-only-the-tests-know";
 /** The real time the island's page is read: noon on the island. */
 export const NOW = Date.UTC(2026, 11, 6, 20);
 
-/** Where the pretend island sends whoever asks to sign Pikku in to X. */
+/** Where the pretend island sends whoever asks to sign Bigfish in to X. */
 export const X_ASKS = "https://x.com/i/oauth2/authorize?state=a-ticket";
 
 /** An island on which little has happened yet, and nothing is wrong. */
@@ -60,6 +61,11 @@ export const QUIET: AdminPage = {
   },
   now: NOW,
   paused: null,
+  running: {
+    budget: 10,
+    clockScale: 1,
+    defaults: { budget: 10, clockScale: 1 },
+  },
   sessions: { making: null, mind: null },
   watch: { tells: true, trouble: null },
 };
@@ -119,6 +125,30 @@ export const islandWith = (page: AdminPage = QUIET): Island => {
   };
 
   const world: AdminWorld = {
+    configure: (asked) => {
+      const { running } = island.page;
+
+      const clockScale =
+        asked.clockScale === undefined
+          ? running.clockScale
+          : Number(asked.clockScale);
+
+      // The settings a request carries are a number or null, as the panel
+      // sends them; the pretend island takes them as they come.
+      const budget =
+        asked.budget === undefined
+          ? running.budget
+          : (readLimit(asked.budget) ?? null);
+
+      island.page = {
+        ...island.page,
+        island: { ...island.page.island, clockScale },
+        money: { ...island.page.money, budget },
+        running: { ...running, budget, clockScale },
+      };
+
+      return Promise.resolve({ ok: true, page: island.page });
+    },
     listGifts: () => Promise.resolve({ gifts: [], total: 0 }),
     lookBackOnX: () => Promise.resolve({ ok: false, why: "off" }),
     pause: () => {
@@ -135,7 +165,7 @@ export const islandWith = (page: AdminPage = QUIET): Island => {
       return Promise.resolve(island.page);
     },
     testAlert: () => Promise.resolve({ ok: false, why: "off" }),
-    // As a running Pikku does: a sign-in is begun only where X is set up.
+    // As a running Bigfish does: a sign-in is begun only where X is set up.
     connectX: (origin) =>
       Promise.resolve(
         island.page.x?.handle

@@ -117,7 +117,7 @@ const whyOf = async (response: Response): Promise<string> => {
   return answer.ok ? "ok" : answer.why;
 };
 
-describe("leaving something for Pikku", () => {
+describe("leaving something for Bigfish", () => {
   it("hands a note to the world, and gives a new visitor their cookie", async () => {
     const { door, offers } = setUp();
     const response = await leaveGift(post(note()), door);
@@ -292,7 +292,7 @@ describe("leaving something for Pikku", () => {
   });
 });
 
-describe("the page of what Pikku has kept", () => {
+describe("the page of what Bigfish has kept", () => {
   it("says whether anything can be left, and gives the public key if so", async () => {
     const open = await showGifts(setUp().door);
     const shut = await showGifts(setUp({ keys: null }).door);
@@ -350,7 +350,7 @@ describe("the page of what Pikku has kept", () => {
   });
 });
 
-describe("a picture Pikku kept", () => {
+describe("a picture Bigfish kept", () => {
   it("is found by its gift's ID, and by nothing else", () => {
     expect(pictureIdOf(`/api/gifts/${ID}.jpg`)).toBe(ID);
     expect(pictureIdOf("/api/gifts/mine")).toBeNull();
@@ -370,7 +370,7 @@ describe("a picture Pikku kept", () => {
     );
   });
 
-  it("is not there for a gift Pikku did not keep", async () => {
+  it("is not there for a gift Bigfish did not keep", async () => {
     const other = "11111111-2222-4333-8444-555555555555";
     const response = await showPicture(other, setUp().door);
 

@@ -5,11 +5,11 @@ import type { Trouble } from "../watch.ts";
 import { isTrouble } from "../watch.ts";
 
 /**
- * What the admin page reads and changes: whether Pikku is paused, what has
+ * What the admin page reads and changes: whether Bigfish is paused, what has
  * been spent, how the loop is doing, and the turn log's upkeep.
  */
 
-/** The real time Pikku was paused, or null if Pikku is not. */
+/** The real time Bigfish was paused, or null if Bigfish is not. */
 export const pausedSince = (sql: SqlStorage): number | null => {
   const [row] = sql
     .exec<{ real_at: number }>("SELECT real_at FROM pause WHERE id = 1")
@@ -18,7 +18,7 @@ export const pausedSince = (sql: SqlStorage): number | null => {
   return row?.real_at ?? null;
 };
 
-/** Pauses Pikku. A Pikku who is paused already stays paused since then. */
+/** Pauses Bigfish. A Bigfish who is paused already stays paused since then. */
 export const setPaused = (sql: SqlStorage, realAt: number): void => {
   sql.exec("INSERT OR IGNORE INTO pause (id, real_at) VALUES (1, ?)", realAt);
 };

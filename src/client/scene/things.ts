@@ -51,7 +51,7 @@ import type { Site } from "./site.ts";
  * The things people have left about the island: benches, signposts, old
  * walls, a boat or two, washing on a line. None of it does anything. It is
  * there so that the island looks lived on, and none of it stands on a
- * track or between the camera and Pikku.
+ * track or between the camera and Bigfish.
  */
 
 const between = (low: number, high: number, chance: number): number =>

@@ -1,21 +1,21 @@
-# Contributing to Pikku
+# Contributing to Bigfish
 
-Thank you for your interest in contributing! Bug reports, fixes and improvements to the docs are all welcome. For anything bigger, like a new place on the island, a new thing Pikku can do or a change to how the mind takes its turns, please [open an issue](https://github.com/haydenbleasel/pikku/issues/new/choose) first so we can agree on the approach before you write the code.
+Thank you for your interest in contributing! Bug reports, fixes and improvements to the docs are all welcome. For anything bigger, like a new place on the island, a new thing Bigfish can do or a change to how the mind takes its turns, please [open an issue](https://github.com/haydenbleasel/pikku/issues/new/choose) first so we can agree on the approach before you write the code.
 
 ## Scope
 
-Pikku is one capybara on one small island, and some things are left out on purpose. Pull requests that add them won't be merged:
+Bigfish is one capybara on one small island, and some things are left out on purpose. Pull requests that add them won't be merged:
 
 - Crypto, tokens, or anything to buy, sell or trade
 - Visitor accounts or sign-in. A visitor is a random ID in a signed cookie, and leaving a gift is the one thing a visitor can do that changes anything.
-- Pikku publishing to GitHub, or anywhere else off the island
-- Lines written for Pikku to say. Everything Pikku says comes from the mind, and a turn with nothing to say is silent.
+- Bigfish publishing to GitHub, or anywhere else off the island
+- Lines written for Bigfish to say. Everything Bigfish says comes from the mind, and a turn with nothing to say is silent.
 - Another host or another brain. Everything runs on Cloudflare, as one Worker and one Durable Object, and the mind runs on OpenAI's Agents API.
-- Names, characters, art, places or text taken from other works. Pikku is its own character and its own world.
+- Names, characters, art, places or text taken from other works. Bigfish is its own character and its own world.
 
 ## Source Code
 
-Pikku's source code is hosted on GitHub at [haydenbleasel/pikku](https://github.com/haydenbleasel/pikku). The [docs](../docs) explain how each part works, and it is worth reading the page for the part you mean to change before you start.
+Bigfish's source code is hosted on GitHub at [haydenbleasel/pikku](https://github.com/haydenbleasel/pikku). The [docs](../docs) explain how each part works, and it is worth reading the page for the part you mean to change before you start.
 
 - `src/world/` - The simulation: places, needs, weather and the clock. Plain TypeScript with no dependencies, shared by the Worker and the viewer.
 - `src/server/` - The Worker and the Durable Object, which keeps the world, runs the heartbeat and gives the mind its turns
@@ -49,7 +49,7 @@ The husky pre-commit hook runs `check`, `test` and `types`, and stops the commit
 
 ### Running Without a Key
 
-Pikku runs with no keys or accounts. A scripted stand-in takes the mind's place: it moves Pikku about the island and says nothing. That is enough to work on the world, the viewer and the loop. Gifts, making things and reading the web need an OpenAI key, because each is checked or done by a model.
+Bigfish runs with no keys or accounts. A scripted stand-in takes the mind's place: it moves Bigfish about the island and says nothing. That is enough to work on the world, the viewer and the loop. Gifts, making things and reading the web need an OpenAI key, because each is checked or done by a model.
 
 Settings for your own machine go in a `.dev.vars` file, which git ignores:
 
@@ -64,7 +64,7 @@ The docs cover the rest: [development](../docs/running/development.mdx), [what a
 
 ### Looking at the Island
 
-In development, `/studio` shows the island with Pikku doing any one thing, at any hour and in any weather. Use it to look at a change to the scene by day and by night without waiting for Pikku to get there.
+In development, `/studio` shows the island with Bigfish doing any one thing, at any hour and in any weather. Use it to look at a change to the scene by day and by night without waiting for Bigfish to get there.
 
 ## Checks
 
@@ -75,14 +75,14 @@ In development, `/studio` shows the island with Pikku doing any one thing, at an
 | `bun run types` | Regenerates the Worker's types and typechecks |
 | `bun run test` | Runs the tests |
 | `bun run build` | Builds the site into `dist/` |
-| `bun run preview` | Builds the site and serves it from the Worker, as a deployed Pikku does |
+| `bun run preview` | Builds the site and serves it from the Worker, as a deployed Bigfish does |
 
 ## Making Changes
 
 - **The world:** keep `src/world/` deterministic and free of dependencies. The Worker and every viewer work the world out separately and have to agree, so time comes in as an argument and chance comes from the world's seed. It never calls `Date.now()` or `Math.random()`.
-- **The mind:** nothing Pikku says is written in advance. If Pikku should know something, tell the mind and let it choose its own words.
+- **The mind:** nothing Bigfish says is written in advance. If Bigfish should know something, tell the mind and let it choose its own words.
 - **Tests cost nothing:** anything that talks to the Agents API is tested against a pretend one (`test/fake-agents-api.ts`). Don't add a test that calls OpenAI.
-- **What visitors send:** nothing a visitor writes reaches Pikku's mind unchecked, and no picture reaches it at all. A change to gifts has to keep that true, and so does anything new that lets words in from outside.
+- **What visitors send:** nothing a visitor writes reaches Bigfish's mind unchecked, and no picture reaches it at all. A change to gifts has to keep that true, and so does anything new that lets words in from outside.
 - **The island:** it is low-poly, with broad flat facets and matte colours. Build from the kit in `src/client/scene/kit.ts` and take colours from `palette.ts`.
 - **The interface:** it is cut paper and a notebook. Build from what is in `src/client/styles.css` and `src/client/hud/` before adding anything new.
 - **The docs:** they are Markdown in `docs/`, written plainly and for someone who has not seen the code. They say how each part behaves, so if you change the behaviour, update the page that describes it in the same pull request. Check your links with `bunx blume validate`.
@@ -90,20 +90,20 @@ In development, `/studio` shows the island with Pikku doing any one thing, at an
 
 ## Changesets
 
-Versions and the changelog are managed with [Changesets](https://github.com/changesets/changesets). Pikku is not published to npm: a version marks what is running on the island, and the changelog says what changed for someone watching Pikku or running one of their own.
+Versions and the changelog are managed with [Changesets](https://github.com/changesets/changesets). Bigfish is not published to npm: a version marks what is running on the island, and the changelog says what changed for someone watching Bigfish or running one of their own.
 
 When a change should be in the changelog, add a changeset to it:
 
 1. Run `bun changeset`
 2. Choose `patch`, whatever the change. Every release so far has been a patch, something new included, and a `minor` or a `major` is the maintainer's to call
-3. Describe the change in a sentence or two, for a reader who has not seen the code. Where someone running their own Pikku has to do something, such as set a new secret, say what in a paragraph of its own
+3. Describe the change in a sentence or two, for a reader who has not seen the code. Where someone running their own Bigfish has to do something, such as set a new secret, say what in a paragraph of its own
 4. Commit the file it writes in `.changeset/` with your change
 
 **Add a changeset for:**
 
 - A fix
-- Something new that Pikku, the island or the viewer does
-- A change in what running a Pikku costs or needs
+- Something new that Bigfish, the island or the viewer does
+- A change in what running a Bigfish costs or needs
 - A change to anything the docs' reference describes
 
 **Leave it out for:**
@@ -123,7 +123,7 @@ Changesets wait on `main` until a release. A pull request named **Version Packag
 - Include tests for any change in behaviour. `bun run test` fails if a line or a function is not run by a test. The few files left out of that are named in `test/measure/measured.test.ts`, each with why
 - Add screenshots when the island or the interface looks different
 - Update the docs as needed
-- Add a changeset if someone watching Pikku or running their own would notice the change
+- Add a changeset if someone watching Bigfish or running their own would notice the change
 - Ensure all checks pass: `bun run check`, `bun run types` and `bun run test`. The Validate workflow runs them on your pull request, and builds the site too, each as a job of its own. It needs no secrets, so it runs for a fork as it does for the repo
 - Write clear commit messages
 

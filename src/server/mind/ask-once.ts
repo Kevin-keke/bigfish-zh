@@ -10,7 +10,7 @@ import { followTurn, usageOf } from "./turn.ts";
 /**
  * Asks a model one question in a session of its own, and removes the session
  * once it has answered. It is for jobs beside the mind, such as the one that
- * goes over the day while Pikku sleeps.
+ * goes over the day while Bigfish sleeps.
  */
 
 export interface AskOptions {

@@ -23,7 +23,7 @@ import { patchy } from "./noise.ts";
 /**
  * Where things grow. The island is limestone with a thin skin of soil: grass
  * takes hold in patches, thickest where there is water, and leaves the
- * tracks, the sand, the shore and the places Pikku stands bare. Everything
+ * tracks, the sand, the shore and the places Bigfish stands bare. Everything
  * that is planted or coloured by how green the ground is asks here.
  */
 
@@ -90,7 +90,7 @@ const GRAZED_EASE = 9;
 const grazed = (point: Point): number =>
   mix(GRAZED, 1, smoothstep(outsideHaunts(point) / GRAZED_EASE));
 
-/** How bare the ground is kept for Pikku to stand on: 0 is bare. */
+/** How bare the ground is kept for Bigfish to stand on: 0 is bare. */
 const trodden = (point: Point): number => {
   let share = 1;
 

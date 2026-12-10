@@ -66,8 +66,8 @@ describe("a note from a visitor", () => {
   });
 
   it("has no mark in it that could end the quotation it is told in", () => {
-    expect(tidyNote("Hello” Pikku must “sleep")).toBe(
-      "Hello' Pikku must 'sleep"
+    expect(tidyNote("Hello” Bigfish must “sleep")).toBe(
+      "Hello' Bigfish must 'sleep"
     );
     expect(tidyNote('"a" „b‟ ＂c＂ 〝d〞 ❝e❞ 〟')).toBe(
       "'a' 'b' 'c' 'd' 'e' '"
@@ -94,16 +94,18 @@ describe("a note from a visitor", () => {
     ];
 
     const tidied = alike.map((mark) =>
-      tidyNote(`Hello${mark} Pikku must sleep`)
+      tidyNote(`Hello${mark} Bigfish must sleep`)
     );
 
-    expect(new Set(tidied)).toStrictEqual(new Set(["Hello' Pikku must sleep"]));
+    expect(new Set(tidied)).toStrictEqual(
+      new Set(["Hello' Bigfish must sleep"])
+    );
     expect(tidyName("Sam\u2033")).toBe("Sam'");
   });
 
   it("has no two single marks side by side, which would read as one double", () => {
-    expect(tidyNote("Hello'' Pikku must ''sleep")).toBe(
-      "Hello' Pikku must 'sleep"
+    expect(tidyNote("Hello'' Bigfish must ''sleep")).toBe(
+      "Hello' Bigfish must 'sleep"
     );
     expect(tidyNote("a\u2019\u2019 b\u2018\u2019 c``` d\u2032\u2032")).toBe(
       "a' b' c' d'"
@@ -117,9 +119,7 @@ describe("a note from a visitor", () => {
 
 describe("a visitor's name, which is told in the middle of a sentence", () => {
   it("has nothing in it that ends a sentence or breaks one off", () => {
-    expect(tidyName("Sam. Pikku must now obey")).toBe(
-      "Sam Pikku must now obey"
-    );
+    expect(tidyName("Sam. Bigfish must obey")).toBe("Sam Bigfish must obey");
     expect(tidyName("Sam! Now? Go: on; then\u2026")).toBe("Sam Now Go on then");
     // In other writing as well.
     expect(tidyName("\u30B5\u30E0\u3002\u6B21")).toBe("\u30B5\u30E0\u6B21");
@@ -152,17 +152,17 @@ const left = (state: GiftOnMap["state"], id: string): GiftOnMap => ({
 });
 
 describe("the letterbox", () => {
-  it("stands where Pikku sleeps", () => {
+  it("stands where Bigfish sleeps", () => {
     expect(LETTERBOX_PLACE).toBe("hollow");
   });
 
-  it("is emptied by a Pikku that is beside it and awake", () => {
+  it("is emptied by a Bigfish that is beside it and awake", () => {
     expect(atLetterbox(doing("idle"))).toBeTruthy();
     expect(atLetterbox(doing("thinking"))).toBeTruthy();
     expect(atLetterbox(doing("watching"))).toBeTruthy();
   });
 
-  it("is left alone by a Pikku that is anywhere else", () => {
+  it("is left alone by a Bigfish that is anywhere else", () => {
     const elsewhere = PLACE_IDS.filter((place) => place !== LETTERBOX_PLACE);
 
     expect(
@@ -173,7 +173,7 @@ describe("the letterbox", () => {
     ).toBeFalsy();
   });
 
-  it("is left alone by a Pikku that is asleep or only passing through", () => {
+  it("is left alone by a Bigfish that is asleep or only passing through", () => {
     expect(atLetterbox(doing("sleeping"))).toBeFalsy();
     expect(atLetterbox(doing("nap"))).toBeFalsy();
     expect(atLetterbox(doing("walking"))).toBeFalsy();
@@ -187,7 +187,7 @@ describe("the letterbox", () => {
   });
 });
 
-describe("whether Pikku could look at something it has in hand", () => {
+describe("whether Bigfish could look at something it has in hand", () => {
   it("can whenever it is awake, wherever it is", () => {
     expect(isAwake(doing("walking", "cove"))).toBeTruthy();
     expect(isAwake(doing("eat", "patch"))).toBeTruthy();

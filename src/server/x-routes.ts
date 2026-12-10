@@ -2,13 +2,13 @@ import type { XOutcome } from "../world/admin.ts";
 
 /**
  * Where X sends a browser back to once someone has said yes or no to
- * signing Pikku in. It is the one request to the world that changes
+ * signing Bigfish in. It is the one request to the world that changes
  * something without the admin secret, which a browser coming back from X
  * cannot carry. What it carries instead is a ticket that only an admin's own
  * request could have had made, a few minutes before, and that is good once.
  */
 
-/** The part of Pikku's world a sign-in comes back to. */
+/** The part of Bigfish's world a sign-in comes back to. */
 export interface XWorld {
   finishX: (state: string, code: string) => Promise<XOutcome>;
 }

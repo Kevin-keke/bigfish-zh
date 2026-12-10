@@ -5,7 +5,7 @@ import type { Needs } from "./needs.ts";
 import { NEED_IDS } from "./needs.ts";
 
 /**
- * Pikku's two feelings, each from -1 to 1. They aren't stored: both are worked
+ * Bigfish's two feelings, each from -1 to 1. They aren't stored: both are worked
  * out from the needs, the time of day and how recent events went.
  */
 
@@ -13,7 +13,7 @@ const clampFeeling = (value: number): number =>
   Math.min(1, Math.max(-1, value));
 
 /**
- * Where mood sits when every need is met. It is high on purpose: Pikku is an
+ * Where mood sits when every need is met. It is high on purpose: Bigfish is an
  * optimistic animal, so a dip stands out.
  */
 export const RESTING_MOOD = 0.6;

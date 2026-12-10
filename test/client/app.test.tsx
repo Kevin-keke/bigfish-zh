@@ -17,7 +17,7 @@ import { find, seek, wordsOf } from "./pages/find.ts";
 import { MORNING, found, worldAt } from "./pages/world.ts";
 import { handed } from "./scene-stand-in.tsx";
 
-const NOWHERE = "这里什么都没有。Pikku 正在岛上。";
+const NOWHERE = "这里什么都没有。Bigfish 正在岛上。";
 
 /**
  * Whether the island is being built, as the viewer is told it. Whether there
@@ -30,7 +30,7 @@ const built = process.env[BUILDING];
 
 /** What each page of the almanac is called at its head. */
 const NAMES: Readonly<Record<PanelId, string>> = {
-  brain: "Pikku 是谁",
+  brain: "Bigfish 是谁",
   diary: "日记",
   gallery: "画廊",
   gifts: "礼物",
@@ -88,7 +88,7 @@ describe("the viewer's page for an address", () => {
   it("is the island for the bare address, with nothing open over it", async () => {
     const world = worldAt(MORNING);
     await openAt("/");
-    const looking = seek("output", "Looking for Pikku…");
+    const looking = seek("output", "Looking for Bigfish…");
     await found(world);
 
     expect(looking).not.toBeNull();
@@ -102,7 +102,7 @@ describe("the viewer's page for an address", () => {
     async (href, id) => {
       await openAt(href);
 
-      expect(seek("output", "Looking for Pikku…")).not.toBeNull();
+      expect(seek("output", "Looking for Bigfish…")).not.toBeNull();
       expect(wordsOf(find("dialog h2"))).toBe(NAMES[id]);
       expect(document.title).toBe(`${NAMES[id]} · ${SITE}`);
       expect(

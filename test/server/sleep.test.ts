@@ -21,7 +21,7 @@ import type { Answer } from "../fake-agents-api.ts";
 import { createFakeApi } from "../fake-agents-api.ts";
 import { failureOf } from "./failure.ts";
 
-/** A morning, as Pikku wakes. */
+/** A morning, as Bigfish wakes. */
 const START = dayStartAt(200 * DAY_MS);
 const PRICE = { cached: 0.05, input: 1, output: 5 };
 
@@ -64,24 +64,24 @@ const held: MemoryState = {
 };
 
 describe("the diary of a day", () => {
-  it("puts what happened and what Pikku thought in order", () => {
+  it("puts what happened and what Bigfish thought in order", () => {
     const diary = composeDay(
       [thought(2, {}), thought(10, { place: "soak", text: "Thirsty work." })],
       [
-        happened(5, "Pikku arrived at the Soak."),
-        happened(2, "Pikku 醒了过来。"),
+        happened(5, "Bigfish arrived at the Soak."),
+        happened(2, "Bigfish 醒了过来。"),
       ]
     );
 
     expect(diary.split("\n")).toStrictEqual([
-      "6:02 am: Pikku 醒了过来。",
+      "6:02 am: Bigfish 醒了过来。",
       `6:02 am, at 绿荫地, feeling ${USUAL}: "A good nibble." Did: use_place.`,
-      "6:05 am: Pikku arrived at the Soak.",
+      "6:05 am: Bigfish arrived at the Soak.",
       '6:10 am, at 水塘: "Thirsty work." Did: use_place.',
     ]);
   });
 
-  it("says how Pikku felt whenever that changed", () => {
+  it("says how Bigfish felt whenever that changed", () => {
     const diary = composeDay(
       [
         thought(1, {}),
@@ -101,7 +101,7 @@ describe("the diary of a day", () => {
     expect(feelings[2]).toBeUndefined();
   });
 
-  it("says when something Pikku tried did not work, or nothing was tried", () => {
+  it("says when something Bigfish tried did not work, or nothing was tried", () => {
     const diary = composeDay(
       [
         thought(1, { accepted: 0, action: "go_to cove" }),
@@ -116,17 +116,17 @@ describe("the diary of a day", () => {
 });
 
 describe("what the sleeping model is shown", () => {
-  it("lists what Pikku remembers, each line with its ID", () => {
+  it("lists what Bigfish remembers, each line with its ID", () => {
     expect(describeMemory(held)).toBe(
       [
-        "What Pikku remembers:\n- m1 (lasting): The ferry was late.",
-        "What Pikku has worked out:\n- s2: A nap only works when I am tired.",
-        "How Pikku has changed:\nNothing yet.",
+        "What Bigfish remembers:\n- m1 (lasting): The ferry was late.",
+        "What Bigfish has worked out:\n- s2: A nap only works when I am tired.",
+        "How Bigfish has changed:\nNothing yet.",
       ].join("\n\n")
     );
   });
 
-  it("lists how Pikku has changed, and tells a recent memory from a lasting one", () => {
+  it("lists how Bigfish has changed, and tells a recent memory from a lasting one", () => {
     const changed: MemoryState = {
       ...held,
       memories: [
@@ -148,27 +148,27 @@ describe("what the sleeping model is shown", () => {
 
     expect(describeMemory(changed)).toBe(
       [
-        "What Pikku remembers:\n- m1 (lasting): The ferry was late.\n- m4 (recent): It rained all morning.",
-        "What Pikku has worked out:\n- s2: A nap only works when I am tired.",
-        "How Pikku has changed:\n- t3: You have grown fond of rainy mornings.",
+        "What Bigfish remembers:\n- m1 (lasting): The ferry was late.\n- m4 (recent): It rained all morning.",
+        "What Bigfish has worked out:\n- s2: A nap only works when I am tired.",
+        "How Bigfish has changed:\n- t3: You have grown fond of rainy mornings.",
       ].join("\n\n")
     );
   });
 
-  it("is who Pikku is, then memory, then the day", () => {
+  it("is who Bigfish is, then memory, then the day", () => {
     const text = describeNight({
       day: 3,
-      diary: "6:00 am: Pikku woke up.",
+      diary: "6:00 am: Bigfish woke up.",
       memory: held,
     });
 
     expect(
-      text.startsWith("Who Pikku is, as Pikku is told it:\nYou are Pikku")
+      text.startsWith("Who Bigfish is, as Bigfish is told it:\nYou are Bigfish")
     ).toBeTruthy();
     expect(
-      text.endsWith("The diary of day 3:\n6:00 am: Pikku woke up.")
+      text.endsWith("The diary of day 3:\n6:00 am: Bigfish woke up.")
     ).toBeTruthy();
-    expect(text.indexOf("What Pikku remembers")).toBeGreaterThan(0);
+    expect(text.indexOf("What Bigfish remembers")).toBeGreaterThan(0);
   });
 });
 
@@ -209,7 +209,7 @@ describe("the sleeping model's answer", () => {
     ]);
   });
 
-  it("is read for what Pikku wondered about, and for nothing it does not say", () => {
+  it("is read for what Bigfish wondered about, and for nothing it does not say", () => {
     const answer = JSON.stringify({
       memories: [],
       questions: {
@@ -305,7 +305,7 @@ describe("checking what was proposed", () => {
   });
 });
 
-describe("checking what Pikku wondered about", () => {
+describe("checking what Bigfish wondered about", () => {
   const wondering = {
     memories: [],
     musing: {
@@ -345,7 +345,7 @@ describe("checking the subjects of the day", () => {
   });
 });
 
-describe("what the sleeping model is shown of Pikku's wondering", () => {
+describe("what the sleeping model is shown of Bigfish's wondering", () => {
   it("lists each question with its id, how far along it is and any view", () => {
     const text = describeQuestions({
       ...emptyQuestions(),
@@ -367,15 +367,15 @@ describe("what the sleeping model is shown of Pikku's wondering", () => {
     });
 
     expect(text).toBe(
-      "What Pikku has wondered:\n- q1 (has a view): Where does the ferry go at night? Pikku's view: It ties up somewhere and sleeps."
+      "What Bigfish has wondered:\n- q1 (has a view): Where does the ferry go at night? Bigfish's view: It ties up somewhere and sleeps."
     );
     expect(describeQuestions(emptyQuestions())).toBe(
-      "What Pikku has wondered:\nNothing yet."
+      "What Bigfish has wondered:\nNothing yet."
     );
   });
 });
 
-const night = { day: 3, diary: "6:00 am: Pikku woke up.", memory: held };
+const night = { day: 3, diary: "6:00 am: Bigfish woke up.", memory: held };
 
 const setUp = (respond: () => Answer) => {
   const api = createFakeApi({ respond, usageAfterReads: 1 });

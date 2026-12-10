@@ -36,7 +36,7 @@ import type { PlaceId } from "../../../src/world/map.ts";
 const ground = createGround();
 const material = new MeshLambertMaterial();
 
-/** Pikku off at the far corner of the map, doing nothing in particular. */
+/** Bigfish off at the far corner of the map, doing nothing in particular. */
 const AWAY: Staged = {
   at: { x: 0, y: 0 },
   heading: 0,
@@ -53,7 +53,7 @@ const NIGHT: Setting = { dark: 1, hour: 23, pikku: AWAY };
 const BEFORE_DAWN: Setting = { dark: 1, hour: 3, pikku: AWAY };
 const MORNING: Setting = { dark: 0, hour: 7, pikku: AWAY };
 
-/** Pikku sat where a place's animals are watched from, watching them. */
+/** Bigfish sat where a place's animals are watched from, watching them. */
 const watchingAt = (place: PlaceId): Staged => ({
   at: HAUNTS[place]?.from ?? PLACES[place],
   heading: 0,
@@ -384,8 +384,8 @@ const tuckedIn = (setting: Setting): Tucked => {
 const turnedFrom = ({ root }: Drawn, where: Whereabouts): number =>
   Math.abs(turnBetween(where.heading, -root.rotation.y));
 
-/** How far round from facing Pikku an animal is. */
-const turnedFromPikku = ({ root }: Drawn, pikku: Staged): number => {
+/** How far round from facing Bigfish an animal is. */
+const turnedFromBigfish = ({ root }: Drawn, pikku: Staged): number => {
   const at = toMap(root.position.x, root.position.z);
   const towards = Math.atan2(pikku.at.y - at.y, pikku.at.x - at.x);
 
@@ -1065,8 +1065,8 @@ describe("the night", () => {
   });
 });
 
-describe("an animal that Pikku has come to watch", () => {
-  it("turns right round to look back at Pikku for some of its sits, and not for others", () => {
+describe("an animal that Bigfish has come to watch", () => {
+  it("turns right round to look back at Bigfish for some of its sits, and not for others", () => {
     const pikku = watchingAt("patch");
     const lookedBack = new Set<number>();
     const lookedAway = new Set<number>();
@@ -1074,7 +1074,7 @@ describe("an animal that Pikku has come to watch", () => {
 
     watch({ ...DAY, pikku }, 120, (one, where) => {
       if (one.animal.place === "patch" && isAtIt(where)) {
-        const back = turnedFromPikku(one, pikku) < SAME;
+        const back = turnedFromBigfish(one, pikku) < SAME;
         const away = turnedFrom(one, where) < SAME;
         (back ? lookedBack : lookedAway).add(one.index);
         between += back || away ? 0 : 1;
@@ -1114,7 +1114,7 @@ describe("an animal that Pikku has come to watch", () => {
     expect(elsewhere).toBe(0);
   });
 
-  it("takes no notice until Pikku has sat down to watch, at the spot it is watched from", () => {
+  it("takes no notice until Bigfish has sat down to watch, at the spot it is watched from", () => {
     const sat = watchingAt("patch");
 
     expect(mostTurned({ ...DAY, pikku: sat })).toBeGreaterThan(1);

@@ -29,8 +29,8 @@ import { createPiece, onGround, setDown, turnOf } from "./site.ts";
 import type { Piece, Site } from "./site.ts";
 
 /**
- * Pikku's camp in the Hollow: a tarp pitched over the bed, high at the front
- * and low at the back, and what Pikku keeps under it. It is built about the
+ * Bigfish's camp in the Hollow: a tarp pitched over the bed, high at the front
+ * and low at the back, and what Bigfish keeps under it. It is built about the
  * tarp's own middle, with its high front towards -z, so the bed is a little
  * behind the middle and off to one side, and the mat is in front of the bed.
  */
@@ -180,7 +180,7 @@ const MAT_STRIPES = 7;
 const MAT_STRIPE = 0.25;
 const MAT_DEPTH = 0.95;
 
-/** A woven mat on the ground, in stripes. Pikku sits on it. */
+/** A woven mat on the ground, in stripes. Bigfish sits on it. */
 const mat = (piece: Piece): void => {
   for (let stripe = 0; stripe < MAT_STRIPES; stripe += 1) {
     const middle = (MAT_STRIPES - 1) / 2;

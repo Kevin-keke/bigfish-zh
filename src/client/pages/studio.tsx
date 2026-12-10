@@ -34,7 +34,7 @@ import { PageHeading } from "../shell.tsx";
 
 /**
  * A page for looking at the island while building it. It is only there in
- * development. It shows the scene with Pikku doing any one thing, at any
+ * development. It shows the scene with Bigfish doing any one thing, at any
  * hour and in any weather, with no world behind it.
  */
 
@@ -164,11 +164,11 @@ interface Setting {
   doing: ActivityKind;
   place: PlaceId;
   to: PlaceId;
-  /** The landmark Pikku is out at, or is walking out to, if any. */
+  /** The landmark Bigfish is out at, or is walking out to, if any. */
   landmark: LandmarkId | null;
-  /** Something for Pikku to be thinking, to see the bubble with. */
+  /** Something for Bigfish to be thinking, to see the bubble with. */
   thought: string | null;
-  /** Something for Pikku to have said out loud, to see that bubble with. */
+  /** Something for Bigfish to have said out loud, to see that bubble with. */
   said: string | null;
   hour: number;
   weather: Weather;
@@ -177,7 +177,7 @@ interface Setting {
   moon: (typeof MOON_NAMES)[number];
   /** The month to hold the year at, from 0 for January, or the world's own. */
   month: number | null;
-  /** How far into what Pikku is doing to begin, in seconds. */
+  /** How far into what Bigfish is doing to begin, in seconds. */
   since: number;
   /** How many times faster than life time passes. */
   speed: number;
@@ -190,7 +190,7 @@ interface Setting {
   tier: Tier;
 }
 
-/** A bubble to hold up over Pikku, with words asked for in the address. */
+/** A bubble to hold up over Bigfish, with words asked for in the address. */
 const bubbleOf = (text: string | null): Shown | null =>
   text === null ? null : { id: text, open: true, text };
 
@@ -377,8 +377,8 @@ export const Studio = () => {
         />
       </div>
       <PageHeading title="Studio">
-        The island with Pikku doing one thing, for looking at while building it.
-        This page is not part of the site.
+        The island with Bigfish doing one thing, for looking at while building
+        it. This page is not part of the site.
       </PageHeading>
       <form className="flex flex-wrap items-end gap-4" method="get">
         <Choice

@@ -244,7 +244,7 @@ describe("asking X who is signed in", () => {
     const { access } = await signIn(x);
 
     await expect(whoAmI(x.ask, access)).resolves.toStrictEqual({
-      handle: "pikku_world",
+      handle: "bigfish_world",
       id: "2001",
     });
     expect(x.sent.at(-1)).toMatchObject({
@@ -257,7 +257,7 @@ describe("asking X who is signed in", () => {
   it("fails if X does not say", async () => {
     const x = createFakeX(CLIENT);
     x.answerNext(200, {
-      data: { id: "not a number", username: "pikku_world" },
+      data: { id: "not a number", username: "bigfish_world" },
     });
     x.answerNext(200, { data: { id: "2001" } });
     x.answerNext(200, "not JSON at all");
@@ -322,14 +322,19 @@ describe("asking X for anything", () => {
   });
 });
 
-describe("reading what has been written to Pikku on X", () => {
+describe("reading what has been written to Bigfish on X", () => {
   const asked = { most: 10, sinceId: null, startAt: NOW, userId: PIKKU.id };
 
-  it("asks for what was written since Pikku signed in, with who wrote each", async () => {
+  it("asks for what was written since Bigfish signed in, with who wrote each", async () => {
     const x = createFakeX(CLIENT);
     const { access } = await signIn(x);
-    x.write({ from: SAM, id: "5001", text: "@pikku_world hello!" });
-    x.write({ answers: PIKKU, from: MO, id: "5002", text: "@pikku_world yes" });
+    x.write({ from: SAM, id: "5001", text: "@bigfish_world hello!" });
+    x.write({
+      answers: PIKKU,
+      from: MO,
+      id: "5002",
+      text: "@bigfish_world yes",
+    });
     const mentions = await readMentions(x.ask, access, asked);
 
     expect(mentions).toStrictEqual({
@@ -340,14 +345,14 @@ describe("reading what has been written to Pikku on X", () => {
           handle: "Mo_2",
           id: "5002",
           inReplyTo: "2001",
-          text: "@pikku_world yes",
+          text: "@bigfish_world yes",
         },
         {
           authorId: "301",
           handle: "sam",
           id: "5001",
           inReplyTo: null,
-          text: "@pikku_world hello!",
+          text: "@bigfish_world hello!",
         },
       ],
     });
@@ -368,8 +373,8 @@ describe("reading what has been written to Pikku on X", () => {
   it("asks only for what is newer than the newest it has read", async () => {
     const x = createFakeX(CLIENT);
     const { access } = await signIn(x);
-    x.write({ from: SAM, id: "5001", text: "@pikku_world hello!" });
-    x.write({ from: SAM, id: "5002", text: "@pikku_world are you there?" });
+    x.write({ from: SAM, id: "5001", text: "@bigfish_world hello!" });
+    x.write({ from: SAM, id: "5002", text: "@bigfish_world are you there?" });
 
     const mentions = await readMentions(x.ask, access, {
       ...asked,
@@ -390,9 +395,9 @@ describe("reading what has been written to Pikku on X", () => {
     const hour = 3_600_000;
     const early = { at: NOW - 4 * hour, from: SAM, id: "4001" };
     const before = { at: NOW - 2 * hour, from: SAM, id: "4002" };
-    x.write({ ...early, text: "@pikku_world is anyone there?" });
-    x.write({ ...before, text: "@pikku_world hello!" });
-    x.write({ from: MO, id: "5001", text: "@pikku_world just now" });
+    x.write({ ...early, text: "@bigfish_world is anyone there?" });
+    x.write({ ...before, text: "@bigfish_world hello!" });
+    x.write({ from: MO, id: "5001", text: "@bigfish_world just now" });
     const back = { ...asked, endAt: NOW, startAt: NOW - 3 * hour };
     const mentions = await readMentions(x.ask, access, back);
 
@@ -422,7 +427,7 @@ describe("reading what has been written to Pikku on X", () => {
     const x = createFakeX(CLIENT);
     const { access } = await signIn(x);
     x.bare = true;
-    x.write({ from: SAM, id: "5001", text: "@pikku_world hello!" });
+    x.write({ from: SAM, id: "5001", text: "@bigfish_world hello!" });
     const mentions = await readMentions(x.ask, access, asked);
 
     expect(mentions.posts).toStrictEqual([
@@ -431,7 +436,7 @@ describe("reading what has been written to Pikku on X", () => {
         handle: null,
         id: "5001",
         inReplyTo: null,
-        text: "@pikku_world hello!",
+        text: "@bigfish_world hello!",
       },
     ]);
   });
@@ -480,7 +485,7 @@ describe("reading what has been written to Pikku on X", () => {
     const { access } = await signIn(x);
 
     for (let id = 5001; id <= 5020; id += 1) {
-      x.write({ from: SAM, id: String(id), text: "@pikku_world hello!" });
+      x.write({ from: SAM, id: String(id), text: "@bigfish_world hello!" });
     }
 
     const before = x.sent.length;

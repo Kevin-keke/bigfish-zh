@@ -9,9 +9,9 @@ import type { Account, FakeX, FakeXOptions } from "../fake-x-api.ts";
 import { createFakeX } from "../fake-x-api.ts";
 
 /**
- * What the tests of Pikku on X share: a pretend X that takes the app the
+ * What the tests of Bigfish on X share: a pretend X that takes the app the
  * tests' configuration makes up, a mind that does as it is told, a judge
- * that keeps what it is shown, and the steps that sign Pikku in. No test
+ * that keeps what it is shown, and the steps that sign Bigfish in. No test
  * reaches X: a world that is given no pretend one is refused the network.
  */
 
@@ -23,7 +23,7 @@ const APP = {
   clientSecret: "not-a-secret-the-tests-made-it-up",
 };
 
-/** Two people who write to Pikku. */
+/** Two people who write to Bigfish. */
 export const SAM: Account = { id: "301", username: "sam" };
 export const MO: Account = { id: "302", username: "Mo_2" };
 
@@ -96,7 +96,7 @@ export const judging =
   };
 
 /**
- * Signs Pikku in to a pretend X, as an admin and the person at X would
+ * Signs Bigfish in to a pretend X, as an admin and the person at X would
  * between them, and says how it went.
  */
 export const signIn = async (
@@ -116,7 +116,7 @@ export const signIn = async (
 };
 
 /**
- * Starts a world with a mind and a judge of the tests' own, and signs Pikku
+ * Starts a world with a mind and a judge of the tests' own, and signs Bigfish
  * in to a pretend X. It answers with the next morning on the island, when
  * the mind may be given its first turn.
  */
@@ -138,7 +138,7 @@ export const wakeOnX = async (
   return nextDayAt(Date.now());
 };
 
-/** What is on record of each thing written to Pikku, oldest first. */
+/** What is on record of each thing written to Bigfish, oldest first. */
 export const mentionsIn = (sql: SqlStorage) =>
   sql
     .exec(
@@ -147,7 +147,7 @@ export const mentionsIn = (sql: SqlStorage) =>
     )
     .toArray();
 
-/** What is on record of each thing Pikku wrote for X, oldest first. */
+/** What is on record of each thing Bigfish wrote for X, oldest first. */
 export const postsIn = (sql: SqlStorage) =>
   sql
     .exec(

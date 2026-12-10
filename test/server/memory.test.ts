@@ -188,7 +188,7 @@ describe("a new memory", () => {
     expect(report.verdicts.map((verdict) => verdict.why)).toStrictEqual([
       "There was nothing in it.",
       "It was too long.",
-      "Pikku remembers that already.",
+      "Bigfish remembers that already.",
     ]);
   });
 
@@ -252,7 +252,7 @@ describe("when there is no room for a new memory", () => {
   });
 });
 
-describe("a subject Pikku has plenty of memories about", () => {
+describe("a subject Bigfish has plenty of memories about", () => {
   const rainy = [
     memory("m1", "Rain on the roof.", { strength: 0.9 }),
     memory("m2", "Rain in the cove.", { strength: 0.3 }),
@@ -282,7 +282,7 @@ describe("a subject Pikku has plenty of memories about", () => {
 
     expect(state.memories).toStrictEqual(firm);
     expect(report.verdicts[0]?.why).toBe(
-      "Pikku has enough memories about that already."
+      "Bigfish has enough memories about that already."
     );
   });
 
@@ -481,7 +481,7 @@ describe("something learnt", () => {
   });
 });
 
-describe("a way Pikku has changed", () => {
+describe("a way Bigfish has changed", () => {
   it("is kept", () => {
     const { state } = consolidate(
       emptyMemory(),
@@ -505,7 +505,7 @@ describe("a way Pikku has changed", () => {
 
     expect(soon.state.traits).toHaveLength(1);
     expect(soon.report.verdicts[0]?.why).toBe(
-      "Pikku changed not long ago, and does not change that fast."
+      "Bigfish changed not long ago, and does not change that fast."
     );
   });
 

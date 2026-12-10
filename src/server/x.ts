@@ -7,13 +7,13 @@ import { clip } from "./text.ts";
 import type { Mentioned, Tokens, XAccount } from "./x-api.ts";
 
 /**
- * The rules for Pikku's name on X: what is kept about it, which of the
- * things written to Pikku there are taken in, and how what happens there is
+ * The rules for Bigfish's name on X: what is kept about it, which of the
+ * things written to Bigfish there are taken in, and how what happens there is
  * told on the island.
  *
  * What a stranger writes on X is treated as a note in the letterbox is. It
  * is tidied here, then checked and judged as a note is, and only then told
- * to Pikku, between marks it cannot hold.
+ * to Bigfish, between marks it cannot hold.
  */
 
 /** A sign-in that has been begun at X and not yet finished. */
@@ -27,15 +27,15 @@ export interface SigningIn {
   until: number;
 }
 
-/** What is kept about Pikku's name on X. */
+/** What is kept about Bigfish's name on X. */
 export interface XState {
   signingIn: SigningIn | null;
-  /** Who Pikku is signed in as, and since what real time. */
+  /** Who Bigfish is signed in as, and since what real time. */
   account: (XAccount & { since: number }) | null;
   tokens: Tokens | null;
-  /** The newest thing written to Pikku that has been read. */
+  /** The newest thing written to Bigfish that has been read. */
   sinceId: string | null;
-  /** The real time X was last asked what has been written to Pikku. */
+  /** The real time X was last asked what has been written to Bigfish. */
   askedAt: number;
   /**
    * The real time to read back to, when an admin has asked for what was
@@ -45,7 +45,7 @@ export interface XState {
   backTo: number | null;
   /**
    * What went wrong the last time asking X for something went wrong, and
-   * the real time it did. It is kept until Pikku is signed in or out again.
+   * the real time it did. It is kept until Bigfish is signed in or out again.
    */
   trouble: XSeen["trouble"];
 }
@@ -69,7 +69,7 @@ export const SIGN_IN_MS = 10 * REAL_MINUTE_MS;
 /** Tokens are renewed when they have less than this left. */
 export const RENEW_WITHIN_MS = 5 * REAL_MINUTE_MS;
 
-/** How often X is asked what has been written to Pikku, in real time. */
+/** How often X is asked what has been written to Bigfish, in real time. */
 export const MENTIONS_EVERY_MS = 15 * REAL_MINUTE_MS;
 
 /** How many posts are asked for at a time. */
@@ -78,8 +78,8 @@ export const MENTIONS_ASKED = 10;
 /**
  * The most posts that are read in a real day. X charges for each one it
  * hands over, so past this nothing more is asked for until the next day. It
- * is twice the answers Pikku may give in one, as a good part of what names
- * Pikku is let go at the door or by the judge.
+ * is twice the answers Bigfish may give in one, as a good part of what names
+ * Bigfish is let go at the door or by the judge.
  */
 export const MENTIONS_READ_PER_DAY = 200;
 
@@ -104,20 +104,20 @@ export const MENTION_RETRY_MS = 10 * REAL_MINUTE_MS;
 /** The most of what someone wrote that is kept. */
 export const MENTION_MAX_LENGTH = 280;
 
-/** How long what was written to Pikku is kept once it is done with, in real days. */
+/** How long what was written to Bigfish is kept once it is done with, in real days. */
 export const MENTIONS_KEPT_DAYS = 30;
 
 /** What an app at X is set up with, as the settings give it. */
 export interface XSettings {
   clientId: string;
   clientSecret: string;
-  /** The one name Pikku may be signed in under. */
+  /** The one name Bigfish may be signed in under. */
   handle: string;
 }
 
 /**
  * The settings for X, if all of them are there. The name is part of them so
- * that Pikku can only ever be signed in as the account meant for it: a
+ * that Bigfish can only ever be signed in as the account meant for it: a
  * sign-in finished in a browser that is signed in to X as someone else is
  * turned away.
  */
@@ -134,14 +134,14 @@ export const readXSettings = (
 };
 
 /**
- * Why something written to Pikku was not taken in, or was let go:
+ * Why something written to Bigfish was not taken in, or was let go:
  *
  * - `unnamed`: X did not say who wrote it.
- * - `own`: Pikku wrote it.
+ * - `own`: Bigfish wrote it.
  * - `repost`: it passes on someone else's post.
  * - `aside`: it is part of a conversation with someone else, or calls
  *   someone else as well.
- * - `stop`: it asks Pikku to stop, and its author is never answered again.
+ * - `stop`: it asks Bigfish to stop, and its author is never answered again.
  * - `quiet`: its author asked that before.
  * - `empty`: there was nothing in it but names and addresses.
  * - `crowded`: its author has had their share for the day, or enough is
@@ -163,7 +163,7 @@ export type Dropped =
   | "gone"
   | "lost";
 
-/** What is made of a post that names Pikku, before anything is asked of a model. */
+/** What is made of a post that names Bigfish, before anything is asked of a model. */
 export type Sifted =
   | { take: true; author: string; handle: string; text: string }
   | { take: false; why: Dropped; author: string | null };
@@ -185,10 +185,10 @@ const ESCAPED: readonly (readonly [RegExp, string])[] = [
 ];
 
 /**
- * Whether a post is not to Pikku alone: an answer to someone else, or one
- * that calls anyone besides Pikku. X sends an answer to everyone the post
+ * Whether a post is not to Bigfish alone: an answer to someone else, or one
+ * that calls anyone besides Bigfish. X sends an answer to everyone the post
  * it answers called, so answering such a post would be writing to people
- * who never wrote to Pikku, and to anyone among them who asked Pikku to
+ * who never wrote to Bigfish, and to anyone among them who asked Bigfish to
  * stop.
  */
 const isAside = (post: Mentioned, me: XAccount): boolean =>
@@ -200,7 +200,7 @@ const isAside = (post: Mentioned, me: XAccount): boolean =>
 const NOT_WORDS = /[^\p{L}\p{N}']+/gu;
 const CURLY = /[‘’]/gu;
 
-/** A whole post that says this, and nothing else, asks Pikku to stop. */
+/** A whole post that says this, and nothing else, asks Bigfish to stop. */
 const STOPS: ReadonlySet<string> = new Set([
   "cancel",
   "end",
@@ -213,7 +213,7 @@ const STOPS: ReadonlySet<string> = new Set([
   "unsubscribe",
 ]);
 
-/** A post with any of these in it asks Pikku to stop. */
+/** A post with any of these in it asks Bigfish to stop. */
 const STOP_PHRASES = [
   "do not answer",
   "do not reply",
@@ -260,9 +260,9 @@ const wordsOf = (text: string): string => {
 };
 
 /**
- * Decides whether a post that names Pikku is something written to Pikku,
- * and tidies it if it is. Only a post of someone's own that calls Pikku and
- * nobody else, or such an answer to one of Pikku's, is taken: never Pikku's
+ * Decides whether a post that names Bigfish is something written to Bigfish,
+ * and tidies it if it is. Only a post of someone's own that calls Bigfish and
+ * nobody else, or such an answer to one of Bigfish's, is taken: never Bigfish's
  * own, a post passed on, a word in someone else's conversation, or a post
  * that calls others too.
  */
@@ -297,7 +297,7 @@ export const sift = (post: Mentioned, me: XAccount): Sifted => {
     : { author, handle, take: true, text: clip(text, MENTION_MAX_LENGTH) };
 };
 
-/** Something written to Pikku, as Pikku and viewers are told of it. */
+/** Something written to Bigfish, as Bigfish and viewers are told of it. */
 export const newsOfMention = (
   mention: { handle: string; text: string },
   at: number
@@ -305,10 +305,10 @@ export const newsOfMention = (
   at,
   kind: "mention",
   // Tidied again by the rules of today, as a note is when it is told.
-  text: `@${mention.handle} wrote to Pikku on X: “${tidyWords(mention.text)}”`,
+  text: `@${mention.handle} wrote to Bigfish on X: “${tidyWords(mention.text)}”`,
 });
 
-/** Something Pikku wrote for X, and what became of it. */
+/** Something Bigfish wrote for X, and what became of it. */
 // A type alias, not an interface, so it fits the row type SQLite expects.
 // oxlint-disable-next-line typescript/consistent-type-definitions
 export type Sent = {
@@ -323,13 +323,13 @@ export type Sent = {
 export const postLink = (post: string): string =>
   `https://x.com/i/status/${post}`;
 
-/** What Pikku is told, and viewers are shown, when a post has been sent or not. */
+/** What Bigfish is told, and viewers are shown, when a post has been sent or not. */
 export const newsOfPost = (sent: Sent, at: number): WorldEvent => {
   if (sent.post === null) {
     return {
       at,
       kind: "posted",
-      text: "The phone could not send what Pikku wrote for X.",
+      text: "The phone could not send what Bigfish wrote for X.",
     };
   }
 
@@ -339,8 +339,8 @@ export const newsOfPost = (sent: Sent, at: number): WorldEvent => {
     link: postLink(sent.post),
     text:
       sent.handle === null
-        ? `Pikku posted on X: “${sent.text}”`
-        : `Pikku answered @${sent.handle} on X: “${sent.text}”`,
+        ? `Bigfish posted on X: “${sent.text}”`
+        : `Bigfish answered @${sent.handle} on X: “${sent.text}”`,
   };
 };
 

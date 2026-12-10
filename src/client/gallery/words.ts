@@ -1,8 +1,8 @@
 import type { MadeThing } from "../../world/pages.ts";
 
-/** What Pikku set out to make, in a line. */
+/** What Bigfish set out to make, in a line. */
 export const describeMade = (thing: MadeThing): string =>
-  `Pikku 想做「${thing.what}」。`;
+  `Bigfish 想做「${thing.what}」。`;
 
 /**
  * How many things there are, in a line. Where there are more than the page

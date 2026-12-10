@@ -59,7 +59,7 @@ describe("the note for a first visit", () => {
       `#${note.getAttribute("aria-labelledby")}`
     );
 
-    expect(heading?.textContent).toBe("这就是 Pikku");
+    expect(heading?.textContent).toBe("这就是 Bigfish");
     expect(note.textContent).toContain("它的心智是一个 AI，没有人在操控");
     expect(note.textContent).toContain("顶角的按钮可以打开");
   });
@@ -73,9 +73,9 @@ describe("the note for a first visit", () => {
     expect(link.getAttribute("rel")).toBe("noopener noreferrer");
   });
 
-  it("asks to be put away when Watch Pikku is pressed", async () => {
+  it("asks to be put away when Watch Bigfish is pressed", async () => {
     const within = await draw(<Welcome onClose={onClose} />);
-    await press(worded(within, "button", "去看 Pikku"));
+    await press(worded(within, "button", "去看 Bigfish"));
 
     expect(put.away).toBe(1);
   });
@@ -83,12 +83,12 @@ describe("the note for a first visit", () => {
   it("is shown to someone who has not been before", async () => {
     const within = await draw(<Island />);
 
-    expect(within.querySelector("h2")?.textContent).toBe("这就是 Pikku");
+    expect(within.querySelector("h2")?.textContent).toBe("这就是 Bigfish");
   });
 
   it("is put away once read, and the browser remembers that it was", async () => {
     const within = await draw(<Island />);
-    await press(worded(within, "button", "去看 Pikku"));
+    await press(worded(within, "button", "去看 Bigfish"));
 
     expect(within.textContent).toBe("Only the island.");
     expect(localStorage.getItem(KEPT)).toBe("yes");
@@ -96,7 +96,7 @@ describe("the note for a first visit", () => {
 
   it("is not shown again to someone who has read it", async () => {
     const first = await draw(<Island />);
-    await press(worded(first, "button", "去看 Pikku"));
+    await press(worded(first, "button", "去看 Bigfish"));
     const next = await draw(<Island />);
 
     expect(next.textContent).toBe("Only the island.");
@@ -105,10 +105,10 @@ describe("the note for a first visit", () => {
   it("is put away for now, and there again next time, where the browser keeps nothing", async () => {
     keepNothing();
     const first = await draw(<Island />);
-    await press(worded(first, "button", "去看 Pikku"));
+    await press(worded(first, "button", "去看 Bigfish"));
     const next = await draw(<Island />);
 
     expect(first.textContent).toBe("Only the island.");
-    expect(next.querySelector("h2")?.textContent).toBe("这就是 Pikku");
+    expect(next.querySelector("h2")?.textContent).toBe("这就是 Bigfish");
   });
 });

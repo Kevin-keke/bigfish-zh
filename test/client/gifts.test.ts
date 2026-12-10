@@ -27,16 +27,16 @@ const own = (fields: Partial<OwnGift>): OwnGift => ({
 });
 
 describe("what a visitor is told about their own gift", () => {
-  it("says it went into the letterbox until Pikku has looked at it", () => {
+  it("says it went into the letterbox until Bigfish has looked at it", () => {
     expect(describeOwn(own({ place: "hollow" }))).toBe(
-      "它被放进了洼地的邮箱。Pikku 还没有看过它。"
+      "它被放进了洼地的邮箱。Bigfish 还没有看过它。"
     );
   });
 
   it("says what became of it afterwards", () => {
-    expect(describeOwn(own({ fate: "kept" }))).toBe("Pikku 把它留了下来。");
+    expect(describeOwn(own({ fate: "kept" }))).toBe("Bigfish 把它留了下来。");
     expect(describeOwn(own({ fate: "gone" }))).toBe(
-      "Pikku 看了一眼，就把它放走了。"
+      "Bigfish 看了一眼，就把它放走了。"
     );
     expect(describeOwn(own({ fate: "food" }))).toContain("不收吃的");
     expect(describeOwn(own({ fate: "unfit", place: null }))).toBe(
@@ -68,7 +68,7 @@ const mark = (state: GiftOnMap["state"], id: string): GiftOnMap => ({
 });
 
 describe("what anyone is told about the gifts", () => {
-  it("says who left something Pikku kept, and where and when it was found", () => {
+  it("says who left something Bigfish kept, and where and when it was found", () => {
     const kept = {
       at: 1,
       caption: null,
@@ -90,19 +90,19 @@ describe("what anyone is told about the gifts", () => {
   it("counts what is waiting in words", () => {
     expect([0, 1, 4].map((waiting) => describeWaiting(waiting))).toStrictEqual([
       "邮箱现在是空的。",
-      "邮箱里有一件礼物，正等着 Pikku 来看。",
-      "邮箱里有 4 件礼物，正等着 Pikku 来看。",
+      "邮箱里有一件礼物，正等着 Bigfish 来看。",
+      "邮箱里有 4 件礼物，正等着 Bigfish 来看。",
     ]);
   });
 
-  it("puts the letterbox and what Pikku kept at a place into words", () => {
+  it("puts the letterbox and what Bigfish kept at a place into words", () => {
     expect(describeLetterbox(2)).toBe(
-      "The letterbox at 洼地: 2 waiting for Pikku to look in"
+      "The letterbox at 洼地: 2 waiting for Bigfish to look in"
     );
-    expect(describeMarks("the Cove", 1)).toBe("the Cove: 1 that Pikku kept");
+    expect(describeMarks("the Cove", 1)).toBe("the Cove: 1 that Bigfish kept");
   });
 
-  it("says what is in the letterbox, then what Pikku kept at each place", () => {
+  it("says what is in the letterbox, then what Bigfish kept at each place", () => {
     expect(
       describeGifts([
         mark("waiting", "a"),
@@ -110,11 +110,11 @@ describe("what anyone is told about the gifts", () => {
         mark("kept", "c"),
       ])
     ).toStrictEqual([
-      "The letterbox at 洼地: 2 waiting for Pikku to look in",
-      "海湾: 1 that Pikku kept",
+      "The letterbox at 洼地: 2 waiting for Bigfish to look in",
+      "海湾: 1 that Bigfish kept",
     ]);
     expect(describeGifts([mark("kept", "c")])).toStrictEqual([
-      "海湾: 1 that Pikku kept",
+      "海湾: 1 that Bigfish kept",
     ]);
     expect(describeGifts([])).toStrictEqual([]);
   });

@@ -1,6 +1,6 @@
 ---
 title: Development
-description: Running Pikku on your own machine, the commands, the settings for one machine, the studio and the tests.
+description: Running Bigfish on your own machine, the commands, the settings for one machine, the studio and the tests.
 sidebar:
   icon: terminal
 ---
@@ -17,7 +17,7 @@ bun run dev
 Two things, from one command.
 
 - **The site**, at `http://localhost:4321`. [Blume](https://useblume.dev) serves it and reloads it as you edit. It is the viewer and these docs together, with the docs' assistant and search.
-- **The Worker**, beside it on port 8787, under Wrangler. In development it is the world alone, and holds Pikku's world in a local Durable Object.
+- **The Worker**, beside it on port 8787, under Wrangler. In development it is the world alone, and holds Bigfish's world in a local Durable Object.
 
 The site passes on to the Worker what is the world's to answer: the live connection, under `/agents`, and everything under `/api/` but the site's own, which is `/api/ask`, whatever is under `/api/docs/`, and the pages of the [API reference](/api) under `/api/reading/`, `/api/giving/` and `/api/looking-after/`. So the browser only ever talks to port 4321, and there is one world however it is reached.
 
@@ -37,13 +37,13 @@ The world is saved under `.wrangler/state` in the project folder, and carries on
 | --- | --- |
 | `bun run dev` | Runs the site and the Worker together |
 | `bun run build` | Builds the site into `dist/`: its pages, and the Worker that serves them |
-| `bun run preview` | Builds the site and serves it from the Worker, as a deployed Pikku does |
+| `bun run preview` | Builds the site and serves it from the Worker, as a deployed Bigfish does |
 | `bun run test` | Runs the tests |
 | `bun run check` | Lints and checks formatting, with [Ultracite](https://www.ultracite.ai) |
 | `bun run fix` | Fixes what it can of both |
 | `bun run types` | Regenerates the Worker's types and typechecks. Rerun it after changing `wrangler.jsonc` |
 | `bun run deploy` | Builds the site and deploys the Worker. See [Deploying](/docs/running/deploying) |
-| `bun run admin` | Looks after a running Pikku from the terminal. See [The admin page](/docs/running/admin#from-the-command-line) |
+| `bun run admin` | Looks after a running Bigfish from the terminal. See [The admin page](/docs/running/admin#from-the-command-line) |
 
 A pre-commit hook runs `check`, `test` and `types`.
 
@@ -57,10 +57,10 @@ A pre-commit hook runs `check`, `test` and `types`.
 
 Settings that are yours alone go in a file named `.dev.vars` at the top of the project. Git ignores it. Restart `bun run dev` after changing it.
 
-It is the only place the world on your machine takes them from. Nothing is read from a `.env` file or from your shell, so a key for OpenAI that is exported there gives Pikku no mind and costs nothing.
+It is the only place the world on your machine takes them from. Nothing is read from a `.env` file or from your shell, so a key for OpenAI that is exported there gives Bigfish no mind and costs nothing.
 
 ```sh title=".dev.vars"
-# Give Pikku a mind. Without it the stand-in runs, which costs nothing.
+# Give Bigfish a mind. Without it the stand-in runs, which costs nothing.
 OPENAI_API_KEY=sk-...
 
 # Open the admin page. At least sixteen characters.
@@ -85,7 +85,7 @@ It may also warn that `GITHUB_TOKEN` is not set. [The changelog](/changelog) is 
 
 ## A faster clock
 
-A day for Pikku is a real day, which is a long time to wait when you are checking that bedtime works. `CLOCK_SCALE` is how many of the island's milliseconds pass for each real one.
+A day for Bigfish is a real day, which is a long time to wait when you are checking that bedtime works. `CLOCK_SCALE` is how many of the island's milliseconds pass for each real one.
 
 | `CLOCK_SCALE` | A day passes in |
 | ------------- | --------------- |
@@ -93,11 +93,11 @@ A day for Pikku is a real day, which is a long time to wait when you are checkin
 | `24`          | An hour         |
 | `240`         | Six minutes     |
 
-A real mind still takes a second or two to answer, so on a very fast clock Pikku is slow to react, and a faster clock means more turns in a real hour, which costs more. The tests always run at normal speed.
+A real mind still takes a second or two to answer, so on a very fast clock Bigfish is slow to react, and a faster clock means more turns in a real hour, which costs more. The tests always run at normal speed.
 
 ## The studio
 
-`/studio` shows the island with Pikku doing any one thing, at any hour, in any weather, and with the tide and the moon wherever they are wanted. The weather is held for as long as the page is open, and can be one the hour would never have, such as heat at night. It is there in development only, and the built site has no such address. It is the way to look at a change to the scene.
+`/studio` shows the island with Bigfish doing any one thing, at any hour, in any weather, and with the tide and the moon wherever they are wanted. The weather is held for as long as the page is open, and can be one the hour would never have, such as heat at night. It is there in development only, and the built site has no such address. It is the way to look at a change to the scene.
 
 ```txt
 http://localhost:4321/studio?doing=sleeping&place=hollow&hour=22
@@ -105,12 +105,12 @@ http://localhost:4321/studio?doing=sleeping&place=hollow&hour=22
 
 | Option | What it sets | Default |
 | --- | --- | --- |
-| `doing` | What Pikku is doing: `idle`, `walking`, `waiting`, `thinking`, `inspecting`, `wandering`, `watching`, `browsing`, `making`, `posting`, `sleeping`, or what a place is for, such as `eat` or `paddle` | `idle` |
+| `doing` | What Bigfish is doing: `idle`, `walking`, `waiting`, `thinking`, `inspecting`, `wandering`, `watching`, `browsing`, `making`, `posting`, `sleeping`, or what a place is for, such as `eat` or `paddle` | `idle` |
 | `place` | Where, by a place's ID: `hollow`, `patch`, `lookout`, `soak`, `shed`, `cafe`, `jetty` or `cove` | `jetty` |
 | `to` | Where a walk is headed | `cafe` |
 | `landmark` | A landmark to be out at, or with `doing=walking` to walk out to, by its ID: `orchard`, `hives`, `cairn`, `boat`, `wall`, `bench` or `pools`. It takes the place of `place`. The rock pools are under the sea unless `tide` is `low` or `lowest` | none |
-| `thought` | Something for Pikku to be thinking, to see the bubble with | none |
-| `said` | Something for Pikku to have said out loud, to see that bubble with | none |
+| `thought` | Something for Bigfish to be thinking, to see the bubble with | none |
+| `said` | Something for Bigfish to have said out loud, to see that bubble with | none |
 | `hour` | The hour on the island's clock, from 0 to 24 | `10` |
 | `weather` | `clear`, `breezy`, `rain` or `hot` | `clear` |
 | `tide` | How high the sea is held: `lowest`, `low`, `middle`, `high` or `highest`. `own` leaves it to the world's own tide at that hour | `own` |
@@ -152,7 +152,7 @@ Tests cost nothing. Anything that talks to OpenAI's Agents API is tested against
 bun run preview
 ```
 
-This builds the site and serves it from the Worker alone, on port 8787, with no dev server in front. It is what a deployed Pikku is, on your machine.
+This builds the site and serves it from the Worker alone, on port 8787, with no dev server in front. It is what a deployed Bigfish is, on your machine.
 
 A preview takes its settings from `.dev.vars` at the top of the project, as development does, so it has the same clock and the same mind. A build also leaves a copy of the file beside the built Worker, in `dist/server/`, which is read only if Wrangler is pointed at the built config itself. The copy stays on your machine: git ignores `dist/`, and a deploy does not send it.
 

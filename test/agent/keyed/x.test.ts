@@ -9,11 +9,11 @@ import { ORIGIN, playing, postsIn, pretendX } from "../on-x.ts";
 
 /**
  * This lot's world has a name set for X and no app there, which is how
- * most people's Pikku runs. Nothing of X is to be had from it: no sign-in
+ * most people's Bigfish runs. Nothing of X is to be had from it: no sign-in
  * can be begun or finished, nothing is asked of X, and a post that a mind
  * asks for all the same is turned away.
  */
-describe("a Pikku with no app at X", () => {
+describe("a Bigfish with no app at X", () => {
   it("cannot be signed in, whoever asks", async () => {
     const x = pretendX();
 

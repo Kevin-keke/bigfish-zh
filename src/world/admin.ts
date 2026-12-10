@@ -9,6 +9,13 @@ import type { PlaceId } from "./map.ts";
 /** The longest thing that can be made to happen on the island, in characters. */
 export const HAPPENING_MAX_LENGTH = 200;
 
+/** The fastest the island's clock may be made to run, and the slowest. */
+export const CLOCK_SCALE_MOST = 600;
+export const CLOCK_SCALE_LEAST = 0.1;
+
+/** The most a day may be allowed to cost through the admin page, in dollars. */
+export const BUDGET_MOST = 100;
+
 /** How many days of spending the admin page is shown. */
 export const SPEND_DAYS_SHOWN = 14;
 
@@ -21,7 +28,7 @@ export interface SpendDay {
   dayStart: number;
   /** The mind's turns. */
   mind: number;
-  /** Going over each day while Pikku sleeps. */
+  /** Going over each day while Bigfish sleeps. */
   sleep: number;
   /** Looking things up on the web. */
   reading: number;
@@ -47,7 +54,7 @@ export interface TurnSeen {
 
 /**
  * Work beside the mind that can be under way. The last two are on X: a post
- * being sent, and what has been written to Pikku being read or looked at.
+ * being sent, and what has been written to Bigfish being read or looked at.
  */
 export type Busy =
   | "heartbeat"
@@ -62,9 +69,9 @@ export type Busy =
 export const X_CALLBACK = "/api/x/callback";
 
 /**
- * How a sign-in to X ended: Pikku is signed in, the person said no, the
+ * How a sign-in to X ended: Bigfish is signed in, the person said no, the
  * sign-in was not one that was under way or took too long, the account was
- * not the one Pikku is to have, or X would not go through with it.
+ * not the one Bigfish is to have, or X would not go through with it.
  */
 export const X_OUTCOMES = [
   "connected",
@@ -77,7 +84,7 @@ export const X_OUTCOMES = [
 export type XOutcome = (typeof X_OUTCOMES)[number];
 
 /**
- * What comes of asking to sign Pikku in to X: the address to go to, to say
+ * What comes of asking to sign Bigfish in to X: the address to go to, to say
  * yes there, or that X is not set up.
  */
 export type XConnect = { ok: true; url: string } | { ok: false; why: "off" };
@@ -86,35 +93,35 @@ export type XConnect = { ok: true; url: string } | { ok: false; why: "off" };
 export const LOOK_BACK_MOST_HOURS = 168;
 
 /**
- * What comes of asking Pikku to read what was written to it on X before it
+ * What comes of asking Bigfish to read what was written to it on X before it
  * was signed in: the real times it will read between, or why it will not.
- * Either Pikku is not signed in, or the hours asked for are not a whole
+ * Either Bigfish is not signed in, or the hours asked for are not a whole
  * number of them, from one to the most.
  */
 export type LookBack =
   | { ok: true; from: number; until: number }
   | { ok: false; why: "off" | "hours" };
 
-/** Pikku's name on X, as an admin is shown it. */
+/** Bigfish's name on X, as an admin is shown it. */
 export interface XSeen {
   /**
-   * The one name Pikku may be signed in under, as it is set. Null if X is
+   * The one name Bigfish may be signed in under, as it is set. Null if X is
    * not set up: the name or one of the app's two keys is missing.
    */
   handle: string | null;
-  /** Who Pikku is signed in as, and since what real time. */
+  /** Who Bigfish is signed in as, and since what real time. */
   account: { handle: string; since: number } | null;
-  /** How many posts of its own Pikku has written today, of how many. */
+  /** How many posts of its own Bigfish has written today, of how many. */
   posts: number;
-  /** How many answers Pikku has given today. */
+  /** How many answers Bigfish has given today. */
   replies: number;
-  /** How many things written to Pikku are waiting for an answer. */
+  /** How many things written to Bigfish are waiting for an answer. */
   waiting: number;
   /** How many posts X has handed over today, which is what it charges for. */
   read: number;
   /**
    * What went wrong the last time asking X for something went wrong, and
-   * the real time it did. Null if nothing has since Pikku was last signed
+   * the real time it did. Null if nothing has since Bigfish was last signed
    * in or out.
    */
   trouble: { why: string; at: number } | null;
@@ -126,14 +133,14 @@ export interface AdminPage {
   island: {
     /** The island's time. */
     at: number;
-    /** The day of Pikku's life. */
+    /** The day of Bigfish's life. */
     day: number;
     /** How many of the island's milliseconds pass for each real one. */
     clockScale: number;
-    /** What Pikku is doing, in a few words. */
+    /** What Bigfish is doing, in a few words. */
     doing: string;
   };
-  /** Since when Pikku has been paused, in real time, if Pikku is. */
+  /** Since when Bigfish has been paused, in real time, if Bigfish is. */
   paused: { since: number } | null;
   loop: {
     /** The real time of the last tick, if there has been one since a restart. */
@@ -159,17 +166,17 @@ export interface AdminPage {
     /** The most that may be spent in a day, in dollars, if there is a limit. */
     budget: number | null;
     spentToday: number;
-    /** Whether Pikku is in bed because the day's money is spent. */
+    /** Whether Bigfish is in bed because the day's money is spent. */
     spent: boolean;
     /** The real time the spending day ends. */
     dayEndsAt: number;
     /** The latest days, newest first. */
     days: SpendDay[];
-    /** Everything spent since Pikku was born. */
+    /** Everything spent since Bigfish was born. */
     ever: number;
   };
   sessions: {
-    /** The session the mind is in, and the day of Pikku's it was opened on. */
+    /** The session the mind is in, and the day of Bigfish's it was opened on. */
     mind: { id: string; day: number | null; stale: boolean } | null;
     /** The session that is making something, and what. */
     making: { id: string; what: string } | null;
@@ -181,9 +188,11 @@ export interface AdminPage {
     judge: string;
     maker: string;
   };
+  /** How the island runs, and what an admin may change about it. */
+  running: Running;
   /**
-   * The watch kept over Pikku, which sends word when something is wrong. A
-   * Pikku from before there was a watch says nothing of one.
+   * The watch kept over Bigfish, which sends word when something is wrong. A
+   * Bigfish from before there was a watch says nothing of one.
    */
   watch?: {
     /** Whether there is anywhere set for word to be sent. */
@@ -191,7 +200,7 @@ export interface AdminPage {
     /** What is wrong now, in a sentence or two, or null if nothing is. */
     trouble: string | null;
   };
-  /** Pikku's name on X. A Pikku from before it could have one says nothing. */
+  /** Bigfish's name on X. A Bigfish from before it could have one says nothing. */
   x?: XSeen;
 }
 
@@ -207,6 +216,24 @@ export type HappeningAnswer =
   | { ok: true; text: string }
   | { ok: false; why: "empty" | "long" | "unfit" };
 
+/** What comes of changing how the island runs. */
+export type Configured =
+  | { ok: true; page: AdminPage | null }
+  | { ok: false; why: "scale" | "budget" };
+
+/** How the island runs, and what it would run as with nothing set. */
+export interface Running {
+  /** World milliseconds per real millisecond: what it runs at now. */
+  clockScale: number;
+  /** The most a day may cost, in dollars, or null for no limit of its own. */
+  budget: number | null;
+  /** What `wrangler.jsonc` gives, so an admin can go back to it. */
+  defaults: {
+    clockScale: number;
+    budget: number | null;
+  };
+}
+
 /** How many of the latest gifts an admin is shown, unless more are asked for. */
 export const ADMIN_GIFTS_SHOWN = 20;
 
@@ -215,7 +242,7 @@ export const ADMIN_GIFTS_MOST = 100;
 
 /**
  * Where a gift has got to, as an admin is told it: still to be found, being
- * looked at, what became of it once Pikku had looked, turned away before it
+ * looked at, what became of it once Bigfish had looked, turned away before it
  * reached the island, or taken off the island by an admin.
  */
 export type GiftState =
@@ -239,7 +266,7 @@ export interface AdminGift {
   /** The real time it was left. */
   leftAt: number;
   state: GiftState;
-  /** Whether it is on the page of what Pikku has kept, for anyone to see. */
+  /** Whether it is on the page of what Bigfish has kept, for anyone to see. */
   shown: boolean;
   /** Whether a picture of it is still kept. */
   pictured: boolean;

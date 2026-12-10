@@ -7,7 +7,7 @@ import { found, wordsOf } from "./on-the-page.ts";
 
 withPage();
 
-/** A thought of a test's own, and something a test had Pikku say. */
+/** A thought of a test's own, and something a test had Bigfish say. */
 const THOUGHT: Shown = {
   id: "10:thought",
   open: true,
@@ -16,32 +16,32 @@ const THOUGHT: Shown = {
 
 const SAID: Shown = { id: "10:said", open: true, text: "A test saying." };
 
-/** A thought too long for an ordinary bubble: one Pikku sat down to think. */
+/** A thought too long for an ordinary bubble: one Bigfish sat down to think. */
 const LONG: Shown = { ...THOUGHT, text: "A long test thought. ".repeat(9) };
 
-/** The bubbles on the page, from the top one down to the one by Pikku. */
+/** The bubbles on the page, from the top one down to the one by Bigfish. */
 const bubbles = (within: ParentNode): HTMLElement[] => [
   ...within.querySelectorAll("blockquote"),
 ];
 
-/** Whether a bubble's tail is moved along to go on pointing at Pikku. */
-const pointsAtPikku = (bubble: Element | undefined): boolean =>
+/** Whether a bubble's tail is moved along to go on pointing at Bigfish. */
+const pointsAtBigfish = (bubble: Element | undefined): boolean =>
   found(bubble?.querySelector("[aria-hidden]")).className.includes("--tail");
 
-describe("what hangs over Pikku's head", () => {
-  it("is nothing while Pikku has nothing in mind and says nothing", async () => {
+describe("what hangs over Bigfish's head", () => {
+  it("is nothing while Bigfish has nothing in mind and says nothing", async () => {
     const within = await draw(<Overhead said={null} thought={null} />);
 
     expect(bubbles(within)).toStrictEqual([]);
   });
 
-  it("is a thought in Pikku's own words, with no quotation marks", async () => {
+  it("is a thought in Bigfish's own words, with no quotation marks", async () => {
     const within = await draw(<Overhead said={null} thought={THOUGHT} />);
 
     expect(wordsOf(within, "blockquote")).toStrictEqual(["A test thought."]);
   });
 
-  it("has what Pikku says out loud under the thought, in quotation marks", async () => {
+  it("has what Bigfish says out loud under the thought, in quotation marks", async () => {
     const within = await draw(<Overhead said={SAID} thought={THOUGHT} />);
 
     expect(wordsOf(within, "blockquote")).toStrictEqual([
@@ -50,20 +50,20 @@ describe("what hangs over Pikku's head", () => {
     ]);
   });
 
-  it("has what Pikku says alone when there is no thought with it", async () => {
+  it("has what Bigfish says alone when there is no thought with it", async () => {
     const within = await draw(<Overhead said={SAID} thought={null} />);
 
     expect(wordsOf(within, "blockquote")).toStrictEqual(["“A test saying.”"]);
   });
 
-  it("points the tail of the bubble nearest Pikku at Pikku, and of no other", async () => {
+  it("points the tail of the bubble nearest Bigfish at Bigfish, and of no other", async () => {
     const alone = await draw(<Overhead said={null} thought={THOUGHT} />);
     const both = await draw(<Overhead said={SAID} thought={THOUGHT} />);
     const [thought, said] = bubbles(both);
 
-    expect(pointsAtPikku(bubbles(alone)[0])).toBeTruthy();
-    expect(pointsAtPikku(thought)).toBeFalsy();
-    expect(pointsAtPikku(said)).toBeTruthy();
+    expect(pointsAtBigfish(bubbles(alone)[0])).toBeTruthy();
+    expect(pointsAtBigfish(thought)).toBeFalsy();
+    expect(pointsAtBigfish(said)).toBeTruthy();
   });
 
   it("leaves a bubble that is no longer up where it is, to fade", async () => {

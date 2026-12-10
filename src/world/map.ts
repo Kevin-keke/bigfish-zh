@@ -1,7 +1,7 @@
 /**
  * The island: its places and the tracks between them. This is static data
- * shared by the server, which uses it to move Pikku, and the viewer, which
- * uses it to draw the map. Between places Pikku walks along the tracks, and
+ * shared by the server, which uses it to move Bigfish, and the viewer, which
+ * uses it to draw the map. Between places Bigfish walks along the tracks, and
  * leaves them only to wander out to a landmark and back.
  */
 
@@ -9,7 +9,7 @@ export const MAP_WIDTH = 1000;
 export const MAP_HEIGHT = 680;
 
 /**
- * How far Pikku travels in one second, in map units. It is an amble: the
+ * How far Bigfish travels in one second, in map units. It is an amble: the
  * longest walk on the island takes a little over three minutes.
  */
 export const WALK_SPEED = 4;
@@ -45,7 +45,7 @@ export interface Place extends Point {
   blurb: string;
   /**
    * Whether there is something to get under here: a roof, a tarp or a
-   * parasol. Under it the weather barely touches Pikku's comfort.
+   * parasol. Under it the weather barely touches Bigfish's comfort.
    */
   sheltered: boolean;
 }
@@ -293,7 +293,7 @@ export const findRoute = (from: PlaceId, to: PlaceId): PlaceId[] => {
   return route;
 };
 
-/** The line Pikku walks along for a route, as map points. */
+/** The line Bigfish walks along for a route, as map points. */
 export const routeLine = (route: readonly PlaceId[]): Point[] => {
   const [first] = route;
 

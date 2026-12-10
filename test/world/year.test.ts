@@ -24,7 +24,7 @@ describe("the island's calendar", () => {
   it("gives the small hours of the first of a month to the month before", () => {
     // One in the morning on the first of August, on the island.
     expect(monthAt(Date.UTC(2026, AUGUST, 1, 8))).toBe(JULY);
-    // Half past six, when Pikku is up and the day has begun.
+    // Half past six, when Bigfish is up and the day has begun.
     expect(monthAt(Date.UTC(2026, AUGUST, 1, 13, 30))).toBe(AUGUST);
   });
 

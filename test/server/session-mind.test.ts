@@ -32,7 +32,7 @@ const WORKED: ActionResult = {
 
 const WORLD = "world-1";
 
-/** A pretend Pikku who walks to the patch and says which turn it is. */
+/** A pretend Bigfish who walks to the patch and says which turn it is. */
 const toThePatch = (asked: Asked): Answer => ({
   text: JSON.stringify({
     do: { action: "go_to", place: "patch" },
@@ -41,24 +41,24 @@ const toThePatch = (asked: Asked): Answer => ({
 });
 
 interface TurnOptions {
-  /** How many of Pikku's days after the start this turn is. */
+  /** How many of Bigfish's days after the start this turn is. */
   day?: number;
-  /** What Pikku remembers best, as memory would have it. */
+  /** What Bigfish remembers best, as memory would have it. */
   known?: string[];
-  /** The landmarks Pikku has come across by this turn. */
+  /** The landmarks Bigfish has come across by this turn. */
   found?: LandmarkId[];
-  /** The questions Pikku carries, as they would be told to a new session. */
+  /** The questions Bigfish carries, as they would be told to a new session. */
   wonders?: string[];
-  /** What Pikku keeps coming back to. */
+  /** What Bigfish keeps coming back to. */
   lasting?: string[];
   /** What has happened since the mind last looked. */
   news?: WorldEvent[];
-  /** What there is to do on X, for a Pikku with a name there. */
+  /** What there is to do on X, for a Bigfish with a name there. */
   x?: Observation["x"];
   heartbeat?: number;
   signal?: AbortSignal;
   result?: ActionResult;
-  /** Something that happens just as Pikku's move is made. */
+  /** Something that happens just as Bigfish's move is made. */
   onAct?: () => void;
 }
 
@@ -130,12 +130,12 @@ const setUp = (
     state = { ...state, ...changes };
   };
 
-  /** Changes Pikku, as a night's sleep might. */
+  /** Changes Bigfish, as a night's sleep might. */
   const become = (trait: string): void => {
     traits = [trait];
   };
 
-  /** Gives Pikku a name on X, as an admin signing it in does. */
+  /** Gives Bigfish a name on X, as an admin signing it in does. */
   const signIn = (handle: string): void => {
     name = handle;
   };
@@ -172,13 +172,13 @@ const openStray = async (
   }
 };
 
-/** A pretend Pikku who reaches for a tool before saying where to go. */
+/** A pretend Bigfish who reaches for a tool before saying where to go. */
 const reaching = (asked: Asked): Answer => ({
   ...toThePatch(asked),
   call: { args: { place: "patch" }, name: "go_to" },
 });
 
-/** A pretend Pikku whose second turn runs out of time just as it starts. */
+/** A pretend Bigfish whose second turn runs out of time just as it starts. */
 const cutShort =
   (stop: AbortController) =>
   (asked: Asked): Answer => {
@@ -189,7 +189,7 @@ const cutShort =
     return toThePatch(asked);
   };
 
-/** A pretend Pikku who thinks the same thing every turn. */
+/** A pretend Bigfish who thinks the same thing every turn. */
 const ofOneMind = (): Answer => ({
   text: JSON.stringify({
     do: { action: "go_to", place: "patch" },
@@ -339,13 +339,13 @@ const FOUND: WorldEvent = {
   aside: "An old orchard: orange trees in rows.",
   at: SIX,
   kind: "finished",
-  text: "Pikku 从绿荫地偏离小路，途中遇到了老果园。",
+  text: "Bigfish 从绿荫地偏离小路，途中遇到了老果园。",
 };
 
 const MADE: WorldEvent = {
   at: SIX + HOUR,
   kind: "made",
-  text: "Pikku made \u201Ca wooden wheel\u201D at the workbench in the Shed.",
+  text: "Bigfish made \u201Ca wooden wheel\u201D at the workbench in the Shed.",
 };
 
 /** A look round the Leafy Patch, and what it showed. */
@@ -353,15 +353,15 @@ const looked = (at: number, aside: string): WorldEvent => ({
   aside,
   at,
   kind: "finished",
-  text: "Pikku had a good look around the Leafy Patch.",
+  text: "Bigfish had a good look around the Leafy Patch.",
 });
 
 describe("what the day has held so far", () => {
-  it("keeps what Pikku made, read and came across, as Pikku was told it", () => {
+  it("keeps what Bigfish made, read and came across, as Bigfish was told it", () => {
     const read: WorldEvent = {
       at: SIX + 2 * HOUR,
       kind: "read",
-      text: "Pikku read \u201COranges\u201D on a site: They ripen in winter.",
+      text: "Bigfish read \u201COranges\u201D on a site: They ripen in winter.",
     };
 
     expect(earlierWith([], [FOUND, MADE, read])).toStrictEqual([
@@ -379,13 +379,13 @@ describe("what the day has held so far", () => {
     const reached: WorldEvent = {
       at: SIX,
       kind: "arrived",
-      text: "Pikku 到达了绿荫地。",
+      text: "Bigfish 到达了绿荫地。",
     };
 
     const fed: WorldEvent = {
       at: SIX + HOUR,
       kind: "finished",
-      text: "Pikku had a feed at the Leafy Patch.",
+      text: "Bigfish had a feed at the Leafy Patch.",
     };
 
     expect(earlierWith([], [reached, fed])).toStrictEqual([]);
@@ -398,7 +398,7 @@ describe("what the day has held so far", () => {
 
     expect(kept.map((one) => one.at)).toStrictEqual([MADE.at, second.at]);
     expect(kept.at(-1)?.text).toBe(
-      "Pikku had a good look around the Leafy Patch. The rabbits have gone to ground."
+      "Bigfish had a good look around the Leafy Patch. The rabbits have gone to ground."
     );
   });
 
@@ -446,7 +446,7 @@ describe("starting a new session", () => {
     const [, second] = api.messages;
 
     expect(second).toContain(
-      "Earlier today:\n- 6:00 am: Pikku 从绿荫地偏离小路，途中遇到了老果园。"
+      "Earlier today:\n- 6:00 am: Bigfish 从绿荫地偏离小路，途中遇到了老果园。"
     );
     expect(second?.split("a wooden wheel")).toHaveLength(2);
   });
@@ -481,7 +481,7 @@ describe("starting a new session", () => {
     expect(remembered()?.today).toStrictEqual([]);
   });
 
-  it("does so each morning, and passes on what Pikku was thinking", async () => {
+  it("does so each morning, and passes on what Bigfish was thinking", async () => {
     const { api, turn } = setUp();
     await turn();
     await turn();
@@ -505,7 +505,7 @@ describe("starting a new session", () => {
     ]);
   });
 
-  it("passes a thought on once, however often Pikku has had it", async () => {
+  it("passes a thought on once, however often Bigfish has had it", async () => {
     const { api, remembered, turn } = setUp({ respond: ofOneMind });
     await turn();
     await turn();
@@ -547,7 +547,7 @@ describe("starting a new session", () => {
     expect(api.deleted).toStrictEqual(["sess_1"]);
   });
 
-  it("does so when Pikku has changed, with the change in its instructions", async () => {
+  it("does so when Bigfish has changed, with the change in its instructions", async () => {
     const { api, become, turn } = setUp();
     await turn();
     become("You have grown fond of rainy mornings.");
@@ -561,10 +561,10 @@ describe("starting a new session", () => {
     );
   });
 
-  it("does so when Pikku is given a name on X, with what is done there in its instructions and its answers", async () => {
+  it("does so when Bigfish is given a name on X, with what is done there in its instructions and its answers", async () => {
     const { api, signIn, turn } = setUp();
     await turn();
-    signIn("pikku_world");
+    signIn("bigfish_world");
     await turn();
     const [first, second] = api.created.values();
 
@@ -576,12 +576,12 @@ describe("starting a new session", () => {
     expect(first?.agent?.instructions).not.toContain("- post: ");
     expect(offered(first)).not.toContain('"post"');
     expect(second?.agent?.instructions).toContain(
-      "goes out under the name @pikku_world"
+      "goes out under the name @bigfish_world"
     );
     expect(offered(second)).toContain('"post"');
   });
 
-  it("reminds a new session of what has been written to Pikku on X and not answered", async () => {
+  it("reminds a new session of what has been written to Bigfish on X and not answered", async () => {
     const x = {
       postReadyInSeconds: 0,
       postsLeft: 3,
@@ -600,7 +600,7 @@ describe("starting a new session", () => {
     expect(api.messages[1]).toContain("Not yet answered there (reply): @sam");
   });
 
-  it("reminds a new session of what Pikku remembers best", async () => {
+  it("reminds a new session of what Bigfish remembers best", async () => {
     const { api, turn } = setUp();
     await turn({ known: ["The ferry is often late."] });
     await turn({ known: ["The ferry is often late."] });
@@ -611,7 +611,7 @@ describe("starting a new session", () => {
     expect(api.messages[1]).not.toContain("What you remember best");
   });
 
-  it("reminds a new session of what Pikku has found off the tracks", async () => {
+  it("reminds a new session of what Bigfish has found off the tracks", async () => {
     const { api, turn } = setUp();
     await turn({ found: ["cairn"] });
     await turn({ found: ["cairn"] });
@@ -622,7 +622,7 @@ describe("starting a new session", () => {
     expect(api.messages[1]).not.toContain("you have come across");
   });
 
-  it("reminds a new session of what Pikku keeps coming back to", async () => {
+  it("reminds a new session of what Bigfish keeps coming back to", async () => {
     const { api, turn } = setUp();
     await turn({ lasting: ["tides", "kites"] });
     await turn({ lasting: ["tides", "kites"] });
@@ -631,7 +631,7 @@ describe("starting a new session", () => {
     expect(api.messages[1]).not.toContain("You keep coming back to");
   });
 
-  it("reminds a new session of what Pikku has been wondering about", async () => {
+  it("reminds a new session of what Bigfish has been wondering about", async () => {
     const { api, turn } = setUp();
     await turn({ wonders: ["Where does the ferry go at night?"] });
     await turn({ wonders: ["Where does the ferry go at night?"] });
@@ -751,7 +751,7 @@ describe("a turn that fails", () => {
     ]);
   });
 
-  it("keeps it too when the time runs out as Pikku's move is made", async () => {
+  it("keeps it too when the time runs out as Bigfish's move is made", async () => {
     const stop = new AbortController();
     const { remembered, turn } = setUp();
     await turn();

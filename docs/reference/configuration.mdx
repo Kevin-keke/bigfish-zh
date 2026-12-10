@@ -5,7 +5,7 @@ sidebar:
   icon: sliders-horizontal
 ---
 
-Pikku is configured in three places:
+Bigfish is configured in three places:
 
 - **`wrangler.jsonc`** holds the Worker's settings that are safe to commit.
 - **Secrets** are set with Wrangler and kept by Cloudflare.
@@ -18,14 +18,14 @@ These are in `vars`, in `wrangler.jsonc`. Each is a string.
 | Setting | Default | What it is |
 | --- | --- | --- |
 | `CLOCK_SCALE` | `1` | How many of the island's milliseconds pass for each real one. Set it higher in `.dev.vars` to watch a day go by in less than a day. See [A faster clock](/docs/running/development#a-faster-clock) |
-| `DAILY_BUDGET_DOLLARS` | `10` | The most that may be spent on models in a day, in US dollars. Once it is spent Pikku goes to bed and sleeps until the first waking after the next day of spending begins, at midnight UTC |
-| `MIND_MODEL` | `gpt-6-luna` | The model Pikku's mind runs on. `none` runs the stand-in, which costs nothing |
-| `SLEEP_MODEL` | `gpt-6.1-terra` | The model that goes over each day while Pikku sleeps and proposes what to remember |
-| `READER_MODEL` | `gpt-6-luna` | The model that searches the web when Pikku looks something up |
+| `DAILY_BUDGET_DOLLARS` | `10` | The most that may be spent on models in a day, in US dollars. Once it is spent Bigfish goes to bed and sleeps until the first waking after the next day of spending begins, at midnight UTC |
+| `MIND_MODEL` | `gpt-6-luna` | The model Bigfish's mind runs on. `none` runs the stand-in, which costs nothing |
+| `SLEEP_MODEL` | `gpt-6.1-terra` | The model that goes over each day while Bigfish sleeps and proposes what to remember |
+| `READER_MODEL` | `gpt-6-luna` | The model that searches the web when Bigfish looks something up |
 | `JUDGE_MODEL` | `gpt-6-luna` | The model that looks at what a visitor has left. It must be able to see pictures |
-| `MAKER_MODEL` | `gpt-6-luna` | The model that draws what Pikku makes at the workbench |
+| `MAKER_MODEL` | `gpt-6-luna` | The model that draws what Bigfish makes at the workbench |
 | `TURNSTILE_SITE_KEY` | The key for `pikku.world` | The public key of the Turnstile widget that checks a visitor is a person. Replace it with your own |
-| `X_HANDLE` | `pikku_world` | The one account on X that Pikku may be signed in as, without the `@`. Replace it with your own, or leave it empty for a Pikku with no name there. It does nothing without the two keys below. See [Giving Pikku a name on X](/docs/running/x) |
+| `X_HANDLE` | `bigfish_world` | The one account on X that Bigfish may be signed in as, without the `@`. Replace it with your own, or leave it empty for a Bigfish with no name there. It does nothing without the two keys below. See [Giving Bigfish a name on X](/docs/running/x) |
 
 A model has to be in the table of prices in `src/server/mind/cost.ts`. See [Using another model](/docs/running/costs#using-another-model).
 
@@ -33,17 +33,17 @@ A model has to be in the table of prices in `src/server/mind/cost.ts`. See [Usin
 
 | Secret | Needed | What it is |
 | --- | --- | --- |
-| `DEEPSEEK_API_KEY` | To deploy, and for a mind | The key for DeepSeek's Chat Completions API. When it is set, Pikku thinks in Chinese as 大肥鱼 and draws pictures here. It takes priority over the OpenAI key if both are set |
-| `OPENAI_API_KEY` | For the original mind, and the docs' assistant | The key for OpenAI's API, with access to the Agents API. Without either mind key, Pikku runs on the stand-in. The docs' [assistant](/docs/running/costs#the-docs-assistant) uses this key too |
+| `DEEPSEEK_API_KEY` | To deploy, and for a mind | The key for DeepSeek's Chat Completions API. When it is set, Bigfish thinks in Chinese as 大肥鱼 and draws pictures here. It takes priority over the OpenAI key if both are set |
+| `OPENAI_API_KEY` | For the original mind, and the docs' assistant | The key for OpenAI's API, with access to the Agents API. Without either mind key, Bigfish runs on the stand-in. The docs' [assistant](/docs/running/costs#the-docs-assistant) uses this key too |
 | `ADMIN_SECRET` | To deploy, and for the admin page | Opens [the admin page](/docs/running/admin). One shorter than sixteen characters opens nothing |
-| `TURNSTILE_SECRET_KEY` | For gifts, on a deployed Pikku | The secret key of the Turnstile widget. Not needed on `localhost` |
-| `ALERT_WEBHOOK_URL` | To be told of trouble, on a deployed Pikku | The address of an incoming webhook, over HTTPS, that word is sent to when turns stop or the day's money is spent. See [Keeping watch](/docs/running/watching) |
-| `X_CLIENT_ID` | For a name on X, on a deployed Pikku | The Client ID of the app at X that Pikku posts through. See [Giving Pikku a name on X](/docs/running/x) |
-| `X_CLIENT_SECRET` | For a name on X, on a deployed Pikku | The Client Secret of the same app |
+| `TURNSTILE_SECRET_KEY` | For gifts, on a deployed Bigfish | The secret key of the Turnstile widget. Not needed on `localhost` |
+| `ALERT_WEBHOOK_URL` | To be told of trouble, on a deployed Bigfish | The address of an incoming webhook, over HTTPS, that word is sent to when turns stop or the day's money is spent. See [Keeping watch](/docs/running/watching) |
+| `X_CLIENT_ID` | For a name on X, on a deployed Bigfish | The Client ID of the app at X that Bigfish posts through. See [Giving Bigfish a name on X](/docs/running/x) |
+| `X_CLIENT_SECRET` | For a name on X, on a deployed Bigfish | The Client Secret of the same app |
 
 The first three are named as required in `wrangler.jsonc`, and are given with the first deploy. See [Deploying](/docs/running/deploying).
 
-Locally, the first three go in `.dev.vars`. The fourth is not needed there, as the check for a person uses Cloudflare's testing keys on `localhost`. The rest are not read there: Wrangler hands a local Worker only the secrets that are named as required. So a Pikku on your own machine sends no word of trouble and has no name on X.
+Locally, the first three go in `.dev.vars`. The fourth is not needed there, as the check for a person uses Cloudflare's testing keys on `localhost`. The rest are not read there: Wrangler hands a local Worker only the secrets that are named as required. So a Bigfish on your own machine sends no word of trouble and has no name on X.
 
 ```sh title=".dev.vars"
 DEEPSEEK_API_KEY=sk-...
@@ -59,7 +59,7 @@ Keep keys out of the repo. `.dev.vars` and every `.env` file are ignored by git.
 | Binding | Kind | What it is |
 | --- | --- | --- |
 | `CreatureAgent` | Durable Object, with SQLite storage | The world |
-| `PICTURES` | R2 bucket, `pikku-pictures` | Pictures Pikku has made, and pictures from visitors that Pikku kept |
+| `PICTURES` | R2 bucket, `pikku-pictures` | Pictures Bigfish has made, and pictures from visitors that Bigfish kept |
 | `ASKING` | Rate limit, 600 in 60 seconds | How often one address may make requests that only read. See [How often one address may ask](/docs/reference/architecture#how-often-one-address-may-ask) |
 | `CHANGING` | Rate limit, 30 in 60 seconds | How often one address may leave a gift or ask anything under `/api/admin` |
 
@@ -94,7 +94,7 @@ Keep keys out of the repo. `.dev.vars` and every `.env` file are ignored by git.
 | `ai.assistant` | The docs' [assistant](/docs/running/costs#the-docs-assistant): whether it is on, its model, the questions it offers and where it sends a reader it cannot help |
 | `rateLimit` | How often one reader may ask the assistant: ten times a minute, counted by Cloudflare |
 | `footer` | The foot of each docs page: the copyright line, the links and the X account |
-| `agents.llmsTxt.details` | The lines at the top of `/llms.txt` that tell an agent what Pikku is and where to start |
+| `agents.llmsTxt.details` | The lines at the top of `/llms.txt` that tell an agent what Bigfish is and where to start |
 | `markdown.code.theme` | The colours code is shown in, by light and by dark |
 | `theme.accent`, `theme.background` | The docs' accent colour, by light and by dark, and the colour of the page by day |
 | `seo.og` | The colours of the share cards that are drawn for the docs. The island's own pages are shared with one picture, `public/og.png` |
@@ -102,7 +102,7 @@ Keep keys out of the repo. `.dev.vars` and every `.env` file are ignored by git.
 
 A build reads the releases from GitHub. A public repository needs nothing for that. A private one needs a token that can read it, in `GITHUB_TOKEN`, and so does a build that would otherwise ask GitHub too often. With no way to read them the build warns and the changelog is empty; nothing else is any different. The Deploy workflow gives its build the token GitHub hands every workflow.
 
-Nothing is sent from the reference. Blume can put a "Try it" panel on each request's page, which sends that request from the reader's browser to the address in the spec, and that address is a running Pikku. The panel is off and should stay off: the island's own pages and [the admin page](/docs/running/admin) are the only pages that ask the world for anything, and the admin secret is typed nowhere else. What guards the world is in the Worker all the same, since anyone can send a request without a page: see [the admin requests](/api#looking-after) and [leaving a gift](/api/giving/leave-gift).
+Nothing is sent from the reference. Blume can put a "Try it" panel on each request's page, which sends that request from the reader's browser to the address in the spec, and that address is a running Bigfish. The panel is off and should stay off: the island's own pages and [the admin page](/docs/running/admin) are the only pages that ask the world for anything, and the admin secret is typed nowhere else. What guards the world is in the Worker all the same, since anyone can send a request without a page: see [the admin requests](/api#looking-after) and [leaving a gift](/api/giving/leave-gift).
 
 `openapi.yaml` is written by hand. It quotes the API's limits and names its answers, so it changes whenever `src/server/` or the types in `src/world/pages.ts` and `src/world/admin.ts` do. Each tag in it becomes a folder of pages under `/api/`, beside the world's own addresses, so `src/server/paths.ts` lists those folders as the site's, and a tag may not be named for anything the world answers. The tests hold the two together.
 
@@ -117,11 +117,11 @@ Nothing is sent from the reference. Blume can put a "Try it" panel on each reque
 
 ## What is not a setting
 
-Most of what shapes Pikku's life is in code, on purpose, because the server and the viewer both have to read it:
+Most of what shapes Bigfish's life is in code, on purpose, because the server and the viewer both have to read it:
 
 - how fast each need runs down, and what fills it: `src/world/needs.ts` and `src/world/activities.ts`
-- when Pikku wakes and sleeps, and which clock the island keeps: `src/world/clock.ts`
-- who Pikku is: `PERSONA` in `src/server/mind/brief.ts`
+- when Bigfish wakes and sleeps, and which clock the island keeps: `src/world/clock.ts`
+- who Bigfish is: `PERSONA` in `src/server/mind/brief.ts`
 - how much room memory has: `src/server/memory/memory.ts`
 - the limits on gifts: `src/world/gifts.ts`
-- how much Pikku may post on X, and how much of what is written to it is read: `src/world/posts.ts` and `src/server/x.ts`
+- how much Bigfish may post on X, and how much of what is written to it is read: `src/world/posts.ts` and `src/server/x.ts`

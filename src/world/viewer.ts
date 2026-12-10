@@ -4,8 +4,8 @@ import type { Said, WorldEvent } from "./world.ts";
 
 /**
  * Everything the viewer is sent. It is small on purpose: the whole thing is
- * re-sent to every viewer on each change. The viewer works out where Pikku is
- * and how Pikku feels between updates from the snapshot and the shared rules.
+ * re-sent to every viewer on each change. The viewer works out where Bigfish is
+ * and how Bigfish feels between updates from the snapshot and the shared rules.
  */
 export interface ViewerState {
   /** World milliseconds per real millisecond. 1 unless the clock is sped up. */
@@ -13,12 +13,12 @@ export interface ViewerState {
   seed: number;
   creature: Creature;
   /**
-   * Why Pikku is doing what Pikku is doing, in Pikku's own words. Null when
+   * Why Bigfish is doing what Bigfish is doing, in Bigfish's own words. Null when
    * the turn that began it had nothing to say.
    */
   thought: string | null;
   /**
-   * What Pikku said out loud on the turn that began it, if anything. It is
+   * What Bigfish said out loud on the turn that began it, if anything. It is
    * up for as long as the thought of that turn is.
    */
   said: Said | null;
@@ -26,7 +26,7 @@ export interface ViewerState {
   events: WorldEvent[];
   /**
    * What visitors have left that is still to be found, and the last few
-   * things Pikku kept. A world from before there were gifts has none.
+   * things Bigfish kept. A world from before there were gifts has none.
    */
   gifts?: GiftOnMap[];
 }

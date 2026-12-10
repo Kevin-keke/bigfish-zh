@@ -53,7 +53,7 @@ interface GaugeProps {
   turn: number;
 }
 
-/** One thing about Pikku as an icon in a ring, fuller the better it is. */
+/** One thing about Bigfish as an icon in a ring, fuller the better it is. */
 const Gauge = ({ label, level, value, icon: Icon, edge, turn }: GaugeProps) => {
   const tone = toneOf(level);
   const percent = percentOf(level);
@@ -125,7 +125,7 @@ const TURNS = [-14, 22, 6, -31, 13, -8, 27];
 const RING = "[--ring:min(2.5rem,calc((100vw-6.5rem)/7))]";
 
 /**
- * Pikku's needs and feelings, each as a ring, along the bottom. On a narrow
+ * Bigfish's needs and feelings, each as a ring, along the bottom. On a narrow
  * screen they keep to the right of the switch in the corner, and are as
  * tall as it is so that they line up with it.
  */

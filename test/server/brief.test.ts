@@ -33,7 +33,7 @@ import { PLACE_IDS } from "../../src/world/map.ts";
 import type { World } from "../../src/world/world.ts";
 import { createWorld } from "../../src/world/world.ts";
 
-/** A morning, as Pikku wakes. */
+/** A morning, as Bigfish wakes. */
 const START = dayStartAt(200 * DAY_MS);
 
 /** The form the answer format gives each action. */
@@ -46,7 +46,7 @@ describe("what the model is told", () => {
     }
   });
 
-  it("explains each thing Pikku can do", () => {
+  it("explains each thing Bigfish can do", () => {
     for (const action of ACTION_NAMES) {
       expect(INSTRUCTIONS).toContain(`- ${action}: `);
     }
@@ -56,7 +56,7 @@ describe("what the model is told", () => {
     const world = createWorld(1, START);
 
     const news = [
-      { at: START, kind: "woke" as const, text: "Pikku 醒了过来。" },
+      { at: START, kind: "woke" as const, text: "Bigfish 醒了过来。" },
     ];
 
     const text = describeObservation(observe(world, START, 1, news));
@@ -65,7 +65,7 @@ describe("what the model is told", () => {
     expect(text).toContain("Next sleep in 5.5 小时.");
     expect(text).toContain("You are at hollow, idle.");
     expect(text).toContain("belly 80, rest 80, social 80");
-    expect(text).toContain("Since you last looked: Pikku 醒了过来。");
+    expect(text).toContain("Since you last looked: Bigfish 醒了过来。");
   });
 
   it("gives several pieces of news a line each, so none runs on into the next", () => {
@@ -75,22 +75,22 @@ describe("what the model is told", () => {
       {
         at: START,
         kind: "gift" as const,
-        text: "Pikku found a picture from Sam in the letterbox and kept it. It shows: a boat with no full stop",
+        text: "Bigfish found a picture from Sam in the letterbox and kept it. It shows: a boat with no full stop",
       },
-      { at: START, kind: "woke" as const, text: "Pikku 醒了过来。" },
+      { at: START, kind: "woke" as const, text: "Bigfish 醒了过来。" },
     ];
 
     const text = describeObservation(observe(world, START, 1, news));
 
     expect(text).toContain(
-      "\nSince you last looked:\n- Pikku found a picture from Sam in the letterbox and kept it. It shows: a boat with no full stop\n- Pikku 醒了过来。"
+      "\nSince you last looked:\n- Bigfish found a picture from Sam in the letterbox and kept it. It shows: a boat with no full stop\n- Bigfish 醒了过来。"
     );
     expect(describeObservation(observe(world, START, 1, []))).not.toContain(
       "Since you last looked"
     );
   });
 
-  it("tells Pikku what only Pikku was there to see", () => {
+  it("tells Bigfish what only Bigfish was there to see", () => {
     const world = createWorld(1, START);
 
     const news = [
@@ -98,14 +98,14 @@ describe("what the model is told", () => {
         aside: "Two shared a stone and neither would budge.",
         at: START,
         kind: "finished" as const,
-        text: "Pikku sat with the frogs at the Hollow.",
+        text: "Bigfish sat with the frogs at the Hollow.",
       },
     ];
 
     const text = describeObservation(observe(world, START, 1, news));
 
     expect(text).toContain(
-      "Since you last looked: Pikku sat with the frogs at the Hollow. Two shared a stone and neither would budge."
+      "Since you last looked: Bigfish sat with the frogs at the Hollow. Two shared a stone and neither would budge."
     );
   });
 
@@ -128,7 +128,7 @@ describe("what the model is told", () => {
   });
 });
 
-/** A world with Pikku at a place, and some landmarks already found. */
+/** A world with Bigfish at a place, and some landmarks already found. */
 const worldAt = (placeId: PlaceId, found: LandmarkId[] = []): World => {
   const world = createWorld(1, START);
 
@@ -142,7 +142,7 @@ const worldAt = (placeId: PlaceId, found: LandmarkId[] = []): World => {
   };
 };
 
-/** The same, with Pikku out at a landmark. */
+/** The same, with Bigfish out at a landmark. */
 const worldOutAt = (landmark: LandmarkId): World => {
   const world = worldAt(LANDMARKS[landmark].near, [landmark]);
 
@@ -155,7 +155,7 @@ const worldOutAt = (landmark: LandmarkId): World => {
   };
 };
 
-describe("what Pikku is told about leaving the track", () => {
+describe("what Bigfish is told about leaving the track", () => {
   it("offers a wander, and says nothing of what is out there to find", () => {
     const text = describeObservation(observe(worldAt("patch"), START, 1, []));
 
@@ -194,7 +194,7 @@ describe("what Pikku is told about leaving the track", () => {
     );
   });
 
-  it("names the landmark near by once Pikku has found it, and how far it is", () => {
+  it("names the landmark near by once Bigfish has found it, and how far it is", () => {
     const text = describeObservation(
       observe(worldAt("patch", ["orchard"]), START, 1, [])
     );
@@ -205,7 +205,7 @@ describe("what Pikku is told about leaving the track", () => {
     expect(text).not.toContain("A wander off the track");
   });
 
-  it("names only the landmark that is near where Pikku is", () => {
+  it("names only the landmark that is near where Bigfish is", () => {
     const text = describeObservation(
       observe(worldAt("soak", ["orchard"]), START, 1, [])
     );
@@ -214,7 +214,7 @@ describe("what Pikku is told about leaving the track", () => {
     expect(text).not.toContain("orchard");
   });
 
-  it("says where Pikku is out at a landmark, and what can be done there", () => {
+  it("says where Bigfish is out at a landmark, and what can be done there", () => {
     const seen = observe(worldOutAt("orchard"), START, 1, []);
     const text = describeObservation(seen);
 
@@ -254,7 +254,7 @@ describe("what Pikku is told about leaving the track", () => {
   });
 });
 
-describe("what Pikku is told of the tide", () => {
+describe("what Bigfish is told of the tide", () => {
   it("says how the tide is, in a few words, wherever the sea can be seen", () => {
     const seen = observe(worldAt("cove"), START, 1, []);
 
@@ -306,7 +306,7 @@ const poolsWhen = (wanted: (dryMs: number) => boolean): number => {
   return found;
 };
 
-/** Pikku at the Cove at a moment, knowing of some landmarks. */
+/** Bigfish at the Cove at a moment, knowing of some landmarks. */
 const atCove = (at: number, found: LandmarkId[]): World => {
   const world = createWorld(1, at);
 
@@ -320,11 +320,11 @@ const atCove = (at: number, found: LandmarkId[]): World => {
   };
 };
 
-describe("what Pikku is told of the rock pools", () => {
+describe("what Bigfish is told of the rock pools", () => {
   const low = poolsWhen((dry) => dry > 60 * MINUTE);
   const high = poolsWhen((dry) => dry === 0);
 
-  it("says nothing of them until Pikku has come across them", () => {
+  it("says nothing of them until Bigfish has come across them", () => {
     const seen = observe(atCove(low, ["boat"]), low, 1, []);
 
     expect(seen.tidal).toBeNull();
@@ -409,7 +409,7 @@ describe("what Pikku is told of the rock pools", () => {
   });
 });
 
-describe("what Pikku is told of its own wondering", () => {
+describe("what Bigfish is told of its own wondering", () => {
   const seen = observe(worldAt("hollow"), START, 1, []);
 
   it("says when a long think can next be had", () => {
@@ -426,7 +426,7 @@ describe("what Pikku is told of its own wondering", () => {
     );
   });
 
-  it("brings back a question in Pikku's own words, with any view so far", () => {
+  it("brings back a question in Bigfish's own words, with any view so far", () => {
     const text = "Where does the ferry go at night?";
 
     expect(describeObservation(seen)).not.toContain("wondered");
@@ -441,14 +441,14 @@ describe("what Pikku is told of its own wondering", () => {
     ).toContain(`${text} What you have thought so far: It ties up and sleeps.`);
   });
 
-  it("tells a new session what Pikku has been carrying", () => {
+  it("tells a new session what Bigfish has been carrying", () => {
     expect(describeWonders(seen)).toBeNull();
     expect(
       describeWonders({ ...seen, wonders: ["Why is the sea salty?"] })
     ).toBe("Lately you have been wondering: Why is the sea salty?");
   });
 
-  it("puts what Pikku has come to think into the instructions, and nothing before then", () => {
+  it("puts what Bigfish has come to think into the instructions, and nothing before then", () => {
     const grown = instructionsWith({
       skills: [],
       traits: [],
@@ -465,7 +465,7 @@ describe("what Pikku is told of its own wondering", () => {
   });
 });
 
-describe("what Pikku is told about the weather", () => {
+describe("what Bigfish is told about the weather", () => {
   const world = createWorld(1, START);
 
   const seen = (
@@ -509,7 +509,7 @@ describe("what Pikku is told about the weather", () => {
     );
   });
 
-  it("is whether Pikku is out in it, when there is any to speak of", () => {
+  it("is whether Bigfish is out in it, when there is any to speak of", () => {
     expect(seen("lookout", "rain")).toContain(
       "Weather: rain, and you are under cover. Next sleep"
     );
@@ -526,7 +526,7 @@ describe("what Pikku is told about the weather", () => {
   });
 });
 
-describe("what Pikku is told about its own time", () => {
+describe("what Bigfish is told about its own time", () => {
   it("has finding things out, and now and then making one, as a good day", () => {
     expect(PERSONA).toContain("- A maker, now and then.");
     expect(PERSONA).toContain("follow a question to the old computer");
@@ -582,7 +582,7 @@ describe("what Pikku is told about its own time", () => {
   });
 });
 
-describe("what Pikku has added to the instructions", () => {
+describe("what Bigfish has added to the instructions", () => {
   const grown = instructionsWith({
     skills: ["A nap only works when I am tired."],
     traits: ["You have grown fond of rainy mornings."],
@@ -595,7 +595,7 @@ describe("what Pikku has added to the instructions", () => {
     );
   });
 
-  it("ends with what Pikku has worked out", () => {
+  it("ends with what Bigfish has worked out", () => {
     expect(
       grown.endsWith(
         "Things you have worked out:\n- A nap only works when I am tired."
@@ -691,7 +691,7 @@ describe("the old computer", () => {
     );
   });
 
-  it("says when it will be ready, and what Pikku has been curious about", () => {
+  it("says when it will be ready, and what Bigfish has been curious about", () => {
     const resting = {
       ...atCafe,
       cooldowns: { browse: START + 25 * MINUTE },
@@ -755,7 +755,7 @@ describe("the workbench", () => {
     );
   });
 
-  it("says there that the day's making is done, by name, and what Pikku made last", () => {
+  it("says there that the day's making is done, by name, and what Bigfish made last", () => {
     const covered = { ...atShed, cooldowns: { make: START + 2 * 60 * MINUTE } };
 
     const seen = {
@@ -779,7 +779,7 @@ describe("the workbench", () => {
     );
   });
 
-  it("says what was made today wherever Pikku is, and nothing on a day with nothing made", () => {
+  it("says what was made today wherever Bigfish is, and nothing on a day with nothing made", () => {
     const away = { ...observe(world, START, 1, []), madeToday: "Leaf Kite" };
 
     expect(describeObservation(away)).toContain(
@@ -791,7 +791,7 @@ describe("the workbench", () => {
     expect(observe(world, START, 1, []).madeToday).toBeNull();
   });
 
-  it("says there what Pikku has been curious about, as at the computer", () => {
+  it("says there what Bigfish has been curious about, as at the computer", () => {
     const seen = {
       ...observe(atShed, START, 1, []),
       curious: ["tides", "kites"],
@@ -806,7 +806,7 @@ describe("the workbench", () => {
     );
   });
 
-  it("tells a new session what Pikku keeps coming back to", () => {
+  it("tells a new session what Bigfish keeps coming back to", () => {
     const seen = observe(world, START, 1, []);
 
     expect(describeLasting(seen)).toBeNull();
@@ -840,7 +840,7 @@ describe("the workbench", () => {
 });
 
 describe("a name on X", () => {
-  const ON_X = { x: "pikku_world" };
+  const ON_X = { x: "bigfish_world" };
   const told = instructionsWith(NO_GROWTH, ON_X);
   const seen = observe(createWorld(1, START), START, 1, []);
 
@@ -856,7 +856,7 @@ describe("a name on X", () => {
     { from: "Mo_2", text: "what is the weather like?" },
   ];
 
-  it("is no part of what a Pikku without one is told, or may answer", () => {
+  it("is no part of what a Bigfish without one is told, or may answer", () => {
     expect(instructionsWith(NO_GROWTH, NO_ABILITIES)).toBe(INSTRUCTIONS);
     expect(INSTRUCTIONS).not.toContain("phone");
     expect(INSTRUCTIONS).not.toMatch(/\bX\b/u);
@@ -864,13 +864,13 @@ describe("a name on X", () => {
     expect(describeObservation(seen)).not.toContain("phone");
   });
 
-  it("is in the rules of a Pikku that has one, with the phone it is written on", () => {
+  it("is in the rules of a Bigfish that has one, with the phone it is written on", () => {
     for (const action of X_ACTION_NAMES) {
       expect(told).toContain(`- ${action}: `);
     }
 
     expect(told).toContain("You carry a small phone, and it does one thing: X");
-    expect(told).toContain("goes out under the name @pikku_world");
+    expect(told).toContain("goes out under the name @bigfish_world");
     expect(told).toContain(
       "For looking things up there is still only the old computer."
     );
