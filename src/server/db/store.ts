@@ -86,6 +86,12 @@ const MIGRATIONS: readonly string[] = [
   );
   `,
   `
+  CREATE TABLE chat_mind (
+    id INTEGER PRIMARY KEY CHECK (id = 1),
+    state TEXT NOT NULL
+  );
+  `,
+  `
   CREATE TABLE thoughts (
     id INTEGER PRIMARY KEY AUTOINCREMENT,
     heartbeat INTEGER NOT NULL,

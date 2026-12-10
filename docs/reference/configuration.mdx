@@ -33,21 +33,24 @@ A model has to be in the table of prices in `src/server/mind/cost.ts`. See [Usin
 
 | Secret | Needed | What it is |
 | --- | --- | --- |
-| `OPENAI_API_KEY` | To deploy, and for a mind | The key for OpenAI's API, with access to the Agents API. Locally, without it Pikku runs on the stand-in. The docs' [assistant](/docs/running/costs#the-docs-assistant) uses it too |
+| `DEEPSEEK_API_KEY` | To deploy, and for a mind | The key for DeepSeek's Chat Completions API. When it is set, Pikku thinks in Chinese as 大肥鱼 and draws pictures here. It takes priority over the OpenAI key if both are set |
+| `OPENAI_API_KEY` | For the original mind, and the docs' assistant | The key for OpenAI's API, with access to the Agents API. Without either mind key, Pikku runs on the stand-in. The docs' [assistant](/docs/running/costs#the-docs-assistant) uses this key too |
 | `ADMIN_SECRET` | To deploy, and for the admin page | Opens [the admin page](/docs/running/admin). One shorter than sixteen characters opens nothing |
 | `TURNSTILE_SECRET_KEY` | For gifts, on a deployed Pikku | The secret key of the Turnstile widget. Not needed on `localhost` |
 | `ALERT_WEBHOOK_URL` | To be told of trouble, on a deployed Pikku | The address of an incoming webhook, over HTTPS, that word is sent to when turns stop or the day's money is spent. See [Keeping watch](/docs/running/watching) |
 | `X_CLIENT_ID` | For a name on X, on a deployed Pikku | The Client ID of the app at X that Pikku posts through. See [Giving Pikku a name on X](/docs/running/x) |
 | `X_CLIENT_SECRET` | For a name on X, on a deployed Pikku | The Client Secret of the same app |
 
-The first two are named as required in `wrangler.jsonc`, and are given with the first deploy. See [Deploying](/docs/running/deploying).
+The first three are named as required in `wrangler.jsonc`, and are given with the first deploy. See [Deploying](/docs/running/deploying).
 
-Locally, the first two go in `.dev.vars`. The third is not needed there, as the check for a person uses Cloudflare's testing keys on `localhost`. The rest are not read there: Wrangler hands a local Worker only the secrets that are named as required. So a Pikku on your own machine sends no word of trouble and has no name on X.
+Locally, the first three go in `.dev.vars`. The fourth is not needed there, as the check for a person uses Cloudflare's testing keys on `localhost`. The rest are not read there: Wrangler hands a local Worker only the secrets that are named as required. So a Pikku on your own machine sends no word of trouble and has no name on X.
 
 ```sh title=".dev.vars"
-OPENAI_API_KEY=sk-...
+DEEPSEEK_API_KEY=sk-...
 ADMIN_SECRET=something-long-and-random
 ```
+
+To run the original Agents path instead, put `OPENAI_API_KEY=sk-...` in the file and leave out the DeepSeek key.
 
 Keep keys out of the repo. `.dev.vars` and every `.env` file are ignored by git.
 

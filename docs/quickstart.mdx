@@ -68,10 +68,12 @@ At 24 a whole day passes in an hour. See [A faster clock](/docs/running/developm
   <Step title="Give Pikku a mind">
 
 ```sh title=".dev.vars"
-OPENAI_API_KEY=sk-...
+DEEPSEEK_API_KEY=sk-...
 ```
 
-With a key that has access to OpenAI's Agents API, Pikku thinks with a model. This costs money, though not much: a few tens of cents a day at the real pace. See [The mind and what it costs](/docs/running/costs).
+With a DeepSeek key, Pikku thinks in Chinese as 大肥鱼 and draws things by describing paper cut-outs that are painted in the Worker. This costs money, though not much: a few tens of cents a day at the real pace. See [The mind and what it costs](/docs/running/costs).
+
+If you have access to OpenAI's Agents API instead, use `OPENAI_API_KEY=sk-...` and Pikku runs on the original path. With neither key, Pikku uses the stand-in and costs nothing.
 
   </Step>
   <Step title="Open the admin page">

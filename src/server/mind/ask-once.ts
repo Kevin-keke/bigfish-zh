@@ -1,6 +1,8 @@
 import type OpenAI from "openai";
 import type { SessionCreateParams } from "openai/resources/beta/agents/sessions/sessions";
 
+import { askOnceChat } from "./ask-once-chat.ts";
+import { isDeepSeek } from "./chat-client.ts";
 import { noTools, removeSession, removeStrays } from "./session-mind.ts";
 import type { ToolResult, TurnOutcome } from "./turn.ts";
 import { followTurn, usageOf } from "./turn.ts";
@@ -39,7 +41,19 @@ const COST_WAIT = { everyMs: 300, forMs: 8000 };
  * if the question could not be asked at all.
  */
 export const askOnce = async (options: AskOptions): Promise<TurnOutcome> => {
-  const { client, log, signal } = options;
+  const { client } = options;
+
+  // DeepSeek speaks Chat Completions, not Agents Sessions.
+  if (isDeepSeek(client)) {
+    return await askOnceChat({
+      agent: options.agent,
+      client,
+      input: options.input,
+      signal: options.signal,
+    });
+  }
+
+  const { log, signal } = options;
   const { sessions: api } = client.beta.agents;
   const sentAt = performance.now();
   let opened: string | null = null;

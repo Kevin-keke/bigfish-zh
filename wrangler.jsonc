@@ -53,21 +53,25 @@
     // next day of spending begins, at midnight UTC.
     "DAILY_BUDGET_DOLLARS": "10",
     // The model Pikku's mind runs on. Set it to "none" in `.dev.vars` to run
-    // the scripted stand-in, which costs nothing.
-    "MIND_MODEL": "gpt-6-luna",
+    // the scripted stand-in, which costs nothing. The default is DeepSeek's
+    // cheap flash model; set DEEPSEEK_API_KEY in `.dev.vars` to use it.
+    "MIND_MODEL": "deepseek-flash",
+    // Where the Chat Completions API lives. DeepSeek's OpenAI-compatible
+    // endpoint is the default. Only used when a DEEPSEEK_API_KEY is set.
+    "DEEPSEEK_BASE_URL": "https://api.deepseek.com",
     // The model that goes over each day while Pikku sleeps and proposes what
     // to remember. It runs once a day of Pikku's, so it can be a stronger one.
-    "SLEEP_MODEL": "gpt-6.1-terra",
+    "SLEEP_MODEL": "deepseek-flash",
     // The model that searches the web when Pikku looks something up. It only
     // reads and sums up, so a small one does.
-    "READER_MODEL": "gpt-6-luna",
+    "READER_MODEL": "deepseek-flash",
     // The model that looks at what a visitor has left, and decides whether
     // Pikku keeps it. It answers a few yes-or-no questions, so a small one
     // does, but it must be able to see pictures.
-    "JUDGE_MODEL": "gpt-6-luna",
+    "JUDGE_MODEL": "deepseek-flash",
     // The model that draws what Pikku makes at the workbench, on a small
     // computer of its own. A bigger one draws no better and costs far more.
-    "MAKER_MODEL": "gpt-6-luna",
+    "MAKER_MODEL": "deepseek-flash",
     // The site key of the Turnstile widget that checks a visitor is a person
     // before they leave anything. It is public. Its secret key is set with
     // `wrangler secret put TURNSTILE_SECRET_KEY`. Until both are set nothing
@@ -86,12 +90,15 @@
   // Both are set with `wrangler secret put`, and for local development in
   // `.dev.vars`, which only hands over the secrets named here.
   //
-  // OPENAI_API_KEY is the key for OpenAI's API. Without it Pikku runs on the
-  // stand-in.
+  // DEEPSEEK_API_KEY is the key for DeepSeek's Chat Completions API. When it
+  // is set, Pikku's mind runs on DeepSeek. OPENAI_API_KEY is the alternative
+  // for OpenAI's Agents API. With neither set, Pikku runs on the stand-in.
   //
   // ADMIN_SECRET opens the admin page, where Pikku can be paused. Make it
   // long and random: one shorter than sixteen characters opens nothing.
-  "secrets": { "required": ["OPENAI_API_KEY", "ADMIN_SECRET"] },
+  "secrets": {
+    "required": ["OPENAI_API_KEY", "DEEPSEEK_API_KEY", "ADMIN_SECRET"],
+  },
   // How often one address may ask the world for anything. The world is one
   // Durable Object, which answers one thing at a time and gives Pikku's mind
   // its turns in between, so asking without end from one place would crowd

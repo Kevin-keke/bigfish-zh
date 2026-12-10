@@ -34,6 +34,22 @@ const STAND_IN = {
   X_CLIENT_SECRET: "not-a-secret-the-tests-made-it-up",
 };
 
+// A world that takes itself to have a DeepSeek key, so that the Chinese mind
+// and the picture drawn here are built and tested. The key is not one, and
+// each test gives its world a pretend API in place of the real one.
+const DEEPSEEK = {
+  DEEPSEEK_API_KEY: "not-a-key-the-tests-made-it-up",
+  DEEPSEEK_BASE_URL: "https://api.deepseek.com",
+  JUDGE_MODEL: "deepseek-flash",
+  MAKER_MODEL: "deepseek-flash",
+  MIND_MODEL: "deepseek-flash",
+  OPENAI_API_KEY: "",
+  READER_MODEL: "deepseek-flash",
+  SLEEP_MODEL: "deepseek-flash",
+  X_CLIENT_ID: "",
+  X_CLIENT_SECRET: "",
+};
+
 // A world that takes itself to have a key, so that what it builds to talk to
 // OpenAI is built and tested. The key is not one. Each test gives its world
 // a pretend API in place of the real one, and a world that is given none is
@@ -109,6 +125,14 @@ export default defineConfig({
           fsModuleCachePath: cacheFor("keyed"),
           include: ["test/agent/keyed/*.test.ts"],
           name: "keyed",
+        },
+      },
+      {
+        plugins: [world(DEEPSEEK)],
+        test: {
+          fsModuleCachePath: cacheFor("deepseek"),
+          include: ["test/agent/deepseek/*.test.ts"],
+          name: "deepseek",
         },
       },
     ],

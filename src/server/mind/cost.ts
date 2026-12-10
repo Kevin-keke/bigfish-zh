@@ -18,6 +18,11 @@ export const PRICES: ReadonlyMap<string, Price> = new Map([
   ["gpt-6.1-terra", { cached: 0.05, input: 1, output: 5 }],
   ["gpt-6.2-astra", { cached: 0.4, input: 8, output: 40 }],
   ["gpt-6.2-sol", { cached: 0.1, input: 2, output: 10 }],
+  // DeepSeek, priced in dollars per million tokens at peak times. Converted
+  // from the yuan prices on api-docs.deepseek.com at about 7.2 yuan to the
+  // dollar. The cheap flash model is what the mind runs on by default.
+  ["deepseek-flash", { cached: 0.006, input: 0.28, output: 1.12 }],
+  ["deepseek-v4-pro", { cached: 0.042, input: 1.25, output: 3.75 }],
 ]);
 
 /** What one web search costs on top of its tokens. */

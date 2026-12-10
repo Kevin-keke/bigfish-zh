@@ -53,6 +53,7 @@ type SchemaKind =
   | "boolean"
   | "integer"
   | "null"
+  | "number"
   | "object"
   | "string";
 

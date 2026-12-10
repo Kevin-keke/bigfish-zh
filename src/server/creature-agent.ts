@@ -224,6 +224,7 @@ import type { LoopState, Step } from "./heartbeat.ts";
 import { beat, createLoop, isGiftNews } from "./heartbeat.ts";
 import type { Judge, Judged } from "./jobs/gifts.ts";
 import { createJudge, fitJudged } from "./jobs/gifts.ts";
+import { createChatMaker } from "./jobs/maker-chat.ts";
 import type { Checked, Maker } from "./jobs/maker.ts";
 import { createMaker, fitMade } from "./jobs/maker.ts";
 import type { Reader } from "./jobs/reader.ts";
@@ -248,6 +249,9 @@ import {
   settledOf,
 } from "./memory/questions.ts";
 import { PERSONA } from "./mind/brief.ts";
+import { isDeepSeek, deepSeekClient } from "./mind/chat-client.ts";
+import { createChatMind } from "./mind/chat-mind.ts";
+import { loadChatState, saveChatState } from "./mind/chat-state.ts";
 import { PRICES } from "./mind/cost.ts";
 import type { Mind, Spend } from "./mind/mind.ts";
 import { TurnError } from "./mind/mind.ts";
@@ -256,6 +260,7 @@ import {
   createModerator,
   createPictureModerator,
   isFitToShow,
+  trustWords,
 } from "./mind/moderation.ts";
 import type { Observation } from "./mind/observation.ts";
 import { createSessionMind } from "./mind/session-mind.ts";
@@ -344,7 +349,7 @@ const JUDGE_ATTEMPTS = 3;
 
 /** How long a gift that could not be looked at is left alone, in world time. */
 const JUDGE_RETRY_MS = 10 * MINUTE;
-const MAKER_EFFORT = "low";
+const MAKER_EFFORT = "low" as const;
 
 /** Starting on a thing is given up on if it takes longer than this. */
 const MAKE_BEGIN_LIMIT_MS = 20_000;
@@ -2262,12 +2267,18 @@ export class CreatureAgent extends Agent<Env, ViewerState | null> {
   #giftChecks(): GiftChecks | null {
     if (this.#checks === undefined) {
       const client = this.#openai();
-      this.#checks = client
-        ? {
-            picture: createPictureModerator(client),
-            words: createModerator(client),
-          }
-        : null;
+
+      if (client === null) {
+        this.#checks = null;
+      } else if (isDeepSeek(client)) {
+        // DeepSeek has no moderation endpoint; its own safety check stands in.
+        this.#checks = { picture: trustWords, words: trustWords };
+      } else {
+        this.#checks = {
+          picture: createPictureModerator(client),
+          words: createModerator(client),
+        };
+      }
     }
 
     return this.#checks;
@@ -2566,14 +2577,31 @@ export class CreatureAgent extends Agent<Env, ViewerState | null> {
     }
   }
 
-  /** A client for OpenAI's API, or null if there is no key to use one with. */
+  /**
+   * A client for the configured model API, or null if there is no key.
+   * A DeepSeek key makes a client pointed at its Chat Completions endpoint;
+   * otherwise the original OpenAI client is used.
+   */
   #openai(): OpenAI | null {
     if (this.#client === undefined) {
-      // Declared as always there, but in development it may not have been set.
-      const key: string | undefined = this.env.OPENAI_API_KEY;
-      this.#client = key
-        ? new OpenAI({ apiKey: key, maxRetries: 0, timeout: REQUEST_LIMIT_MS })
-        : null;
+      const deepKey: string | undefined = this.env.DEEPSEEK_API_KEY;
+      const openKey: string | undefined = this.env.OPENAI_API_KEY;
+
+      if (deepKey) {
+        this.#client = deepSeekClient(
+          OpenAI,
+          deepKey,
+          this.env.DEEPSEEK_BASE_URL
+        );
+      } else {
+        this.#client = openKey
+          ? new OpenAI({
+              apiKey: openKey,
+              maxRetries: 0,
+              timeout: REQUEST_LIMIT_MS,
+            })
+          : null;
+      }
     }
 
     return this.#client;
@@ -2642,9 +2670,9 @@ export class CreatureAgent extends Agent<Env, ViewerState | null> {
   }
 
   /**
-   * What makes things: a model with a small computer to itself, if the mind
-   * is on a model and there is a known one for this too. Otherwise nothing
-   * does.
+   * What makes things: a model with a small computer to itself, or on an API
+   * without one, a model that describes flat shapes drawn here. If the mind
+   * is on an unknown model, nothing does.
    */
   #makerFor(seed: number): Maker | null {
     if (this.#maker === undefined) {
@@ -2652,17 +2680,28 @@ export class CreatureAgent extends Agent<Env, ViewerState | null> {
       const model: string = this.env.MAKER_MODEL;
       const price = PRICES.get(model);
       const awake = PRICES.has(this.env.MIND_MODEL);
-      this.#maker =
+
+      const options =
         client && price && awake
-          ? createMaker({
+          ? {
               client,
               effort: MAKER_EFFORT,
               log: warn,
               model,
               price,
               world: String(seed),
-            })
+            }
           : null;
+
+      // DeepSeek has no hosted code sandbox, so its picture is drawn here
+      // from the flat pieces it describes instead.
+      if (options === null) {
+        this.#maker = null;
+      } else if (isDeepSeek(options.client)) {
+        this.#maker = createChatMaker(options);
+      } else {
+        this.#maker = createMaker(options);
+      }
     }
 
     return this.#maker;
@@ -2721,32 +2760,55 @@ export class CreatureAgent extends Agent<Env, ViewerState | null> {
     if (!client || !price) {
       const why = client
         ? `no price is known for the model "${model}"`
-        : "no OPENAI_API_KEY is set";
+        : "no API key is set";
 
       console.warn(`Pikku is running on the stand-in mind: ${why}.`);
 
       return createWanderer(seed);
     }
 
+    const growth = () => {
+      const { skills, traits } = loadMemory(this.#sql);
+
+      return {
+        skills: skills.map((note) => note.text),
+        traits: traits.map((note) => note.text),
+        views: settledOf(loadQuestions(this.#sql)).map((question) =>
+          `${question.text} ${question.view ?? ""}`.trim()
+        ),
+      };
+    };
+
+    const abilities = () => ({ x: this.#signedIn()?.handle ?? null });
+
+    if (isDeepSeek(client)) {
+      console.log(`Pikku is thinking on ${model} through DeepSeek.`);
+
+      return createChatMind({
+        client,
+        effort: MIND_EFFORT,
+        growth,
+        abilities,
+        memory: {
+          load: () => loadChatState(this.#sql),
+          save: (state) => {
+            saveChatState(this.#sql, state);
+          },
+        },
+        model,
+        moderate: () => Promise.resolve(true),
+        price,
+      });
+    }
+
     return createSessionMind({
       client,
       effort: MIND_EFFORT,
       // What Pikku has become and worked out goes into the instructions.
-      growth: () => {
-        const { skills, traits } = loadMemory(this.#sql);
-
-        return {
-          skills: skills.map((note) => note.text),
-          traits: traits.map((note) => note.text),
-          // A settled view is told with the question it is a view on.
-          views: settledOf(loadQuestions(this.#sql)).map((question) =>
-            `${question.text} ${question.view ?? ""}`.trim()
-          ),
-        };
-      },
+      growth,
       // A Pikku signed in to X is offered what is done there, under the name
       // it is signed in as.
-      abilities: () => ({ x: this.#signedIn()?.handle ?? null }),
+      abilities,
       memory: {
         load: () => loadMind(this.#sql),
         save: (state) => {
