@@ -81,8 +81,8 @@ const startWorld = (): void => {
   });
 };
 
-const OWNER = "haydenbleasel";
-const REPOSITORY = "pikku";
+const OWNER = "Kevin-keke";
+const REPOSITORY = "bigfish-zh";
 const REPO = `https://github.com/${OWNER}/${REPOSITORY}`;
 
 export default defineConfig({

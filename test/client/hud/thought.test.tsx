@@ -81,8 +81,19 @@ describe("what hangs over Bigfish's head", () => {
     const short = await draw(<Overhead said={null} thought={THOUGHT} />);
     const long = await draw(<Overhead said={null} thought={LONG} />);
 
-    expect(bubbles(short)[0]?.className).toContain("18rem");
-    expect(bubbles(long)[0]?.className).toContain("26rem");
+    expect(bubbles(short)[0]?.className).toContain("16.5rem");
+    expect(bubbles(long)[0]?.className).toContain("24rem");
+  });
+
+  it("is cut from paper you can see Bigfish through", async () => {
+    const within = await draw(<Overhead said={null} thought={THOUGHT} />);
+    const [bubble] = bubbles(within);
+
+    // The tail is cut from the same paper, so the two cannot be told apart.
+    expect(bubble?.className).toContain("bg-paper-bright/70");
+    expect(bubble?.firstElementChild?.className).toContain(
+      "bg-paper-bright/70"
+    );
   });
 
   it("puts up a new bubble for a new thought, even one in the same words", async () => {

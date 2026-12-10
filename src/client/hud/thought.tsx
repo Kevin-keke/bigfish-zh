@@ -22,8 +22,8 @@ const LONG = 160;
 
 /** A long thought gets a wider bubble and smaller words, to stay a bubble. */
 const ROOM = {
-  long: "max-w-[min(26rem,calc(100vw-1.5rem))] text-sm/6",
-  short: "max-w-[min(18rem,calc(100vw-1.5rem))] text-base/6",
+  long: "max-w-[min(24rem,calc(100vw-1.5rem))] text-sm/6",
+  short: "max-w-[min(16.5rem,calc(100vw-1.5rem))] text-base/6",
 };
 
 /**
@@ -41,6 +41,13 @@ const TAIL = {
   },
 };
 
+/**
+ * The paper a bubble is cut from. It is let through enough that the face under
+ * it can still be seen, for when there is no room above the head to hang it
+ * clear, and kept opaque enough for the words to stay easy to read.
+ */
+const PAPER = "bg-paper-bright/70";
+
 /** A piece of cut paper with words on it, and a tail under it. */
 const Bubble = ({ text, open, nearest }: BubbleProps) => {
   const tail = nearest ? TAIL.pointing : TAIL.joining;
@@ -48,13 +55,13 @@ const Bubble = ({ text, open, nearest }: BubbleProps) => {
   return (
     <div className={tail.gap}>
       <blockquote
-        className={`bg-paper-bright text-ink shadow-cut relative w-max ${tail.bubble} ${text.length > LONG ? ROOM.long : ROOM.short} origin-bottom rounded-3xl px-4 py-2.5 text-center font-semibold text-pretty transition-[opacity,scale] duration-200 ease-out data-closed:scale-95 data-closed:opacity-0 motion-reduce:data-closed:scale-100 starting:scale-90 starting:opacity-0 motion-reduce:starting:scale-100`}
+        className={`${PAPER} text-ink shadow-cut relative w-max ${tail.bubble} ${text.length > LONG ? ROOM.long : ROOM.short} origin-bottom rounded-3xl px-4 py-2.5 text-center font-semibold text-pretty transition-[opacity,scale] duration-200 ease-out data-closed:scale-95 data-closed:opacity-0 motion-reduce:data-closed:scale-100 starting:scale-90 starting:opacity-0 motion-reduce:starting:scale-100`}
         data-closed={open ? undefined : ""}
       >
         {text}
         <span
           aria-hidden="true"
-          className={`bg-paper-bright absolute top-full ${tail.tail} size-3 -translate-1/2 rotate-45 rounded-xs`}
+          className={`${PAPER} absolute top-full ${tail.tail} size-3 -translate-1/2 rotate-45 rounded-xs`}
         />
       </blockquote>
     </div>

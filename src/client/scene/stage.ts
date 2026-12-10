@@ -144,9 +144,13 @@ export interface Stage {
 /** How quickly the picture moves over to make room, each second. */
 const MOVE_RATE = 7;
 
-/** Where a thought is hung: this far ahead of Bigfish's middle, and this high. */
+/**
+ * Where a thought is hung: this far ahead of Bigfish's middle, and this high.
+ * High enough that the tail of the bubble clears the top of the head, and the
+ * face under it stays in sight.
+ */
 const HEAD_AHEAD = 0.34;
-const HEAD_CLEAR = 1.18;
+const HEAD_CLEAR = 1.34;
 
 /** How far away the haze starts to hide things, and where it hides them. */
 const HAZE_FROM = 260;

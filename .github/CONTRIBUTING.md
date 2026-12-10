@@ -35,7 +35,7 @@ Bigfish's source code is hosted on GitHub at [haydenbleasel/pikku](https://githu
 ## Getting Started
 
 1. Fork the repository on GitHub
-2. Clone your fork: `git clone https://github.com/YOUR_USERNAME/pikku.git`
+2. Clone your fork: `git clone https://github.com/YOUR_USERNAME/bigfish-zh.git`
 3. Install dependencies: `bun install`. You need [Bun](https://bun.sh) and Node.js 22.23.4 or newer.
 4. Run it: `bun run dev`. The site is at `http://localhost:4321`, and the Worker runs beside it.
 5. Create a new branch for your feature or bug fix: `git checkout -b feature/your-feature-name`
