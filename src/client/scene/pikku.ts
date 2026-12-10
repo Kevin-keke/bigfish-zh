@@ -36,19 +36,123 @@ const loadModel = async (): Promise<LoadedGlb | null> => {
 };
 
 /**
- * The model comes out of trimesh with its face pointing along +z and its
- * tail hanging back along -z, feet around y = -1.1. The island draws its
- * creatures facing along +x, sat on the ground, so the model is turned and
- * settled before it is shown.
+ * The big-fish model is built Z-up: its feet sit at z ≈ 0, its head reaches
+ * z ≈ 3, and its face looks along +y. Three.js and the island are Y-up with
+ * creatures facing +x, so the model is stood up and turned before it is shown.
  */
-const settleModel = (root: Object3D): void => {
-  // Turn +z (the face) to +x, and stand the creature up.
-  root.rotation.y = -Math.PI / 2;
+const settleModel = (model: Object3D): ModelRig => {
+  // Turn +z (head) into +y, and +y (face) into -z.
+  const upright = new Group();
+  upright.rotation.x = -Math.PI / 2;
+  upright.add(model);
 
-  // Sit the lowest point of the model on the ground: its feet reach y = -1.1,
-  // so raise the whole model by that much.
-  root.position.y = 1.1;
+  // Turn the face from -z to +x, the way the island expects.
+  const root = new Group();
+  root.rotation.y = -Math.PI / 2;
+  root.add(upright);
+
+  // The feet were at z ≈ 0, which is now y ≈ 0: no lift is needed.
+
+  const rig: ModelRig = {
+    root,
+    legLeft: hingeAt(
+      model,
+      [-0.2, 0, 0.74],
+      ["shoe_-1", "shoe_strap_-1", "sock_-1", "sock_frill_-1", "leg_-1"]
+    ),
+    legRight: hingeAt(
+      model,
+      [0.2, 0, 0.74],
+      ["shoe_1", "shoe_strap_1", "sock_1", "sock_frill_1", "leg_1"]
+    ),
+    armLeft: hingeAt(
+      model,
+      [-0.5, 0, 1.56],
+      ["puff_sleeve_-1", "cuff_-1", "arm_-1", "hand_-1"]
+    ),
+    armRight: hingeAt(
+      model,
+      [0.5, 0, 1.56],
+      ["puff_sleeve_1", "cuff_1", "arm_1", "hand_1"]
+    ),
+    tail: hingeAt(
+      model,
+      [0, 0.36, 1.6],
+      [
+        "whale_tail",
+        "tail_1",
+        "tail_2",
+        "tail_3",
+        "tail_fluke",
+        "tail_fin",
+        "back_bow_-1",
+        "back_bow_1",
+        "back_bow_knot",
+      ]
+    ),
+  };
+
+  return rig;
 };
+
+/** The moving parts of the model, each on a pivot at its root joint. */
+interface ModelRig {
+  root: Group;
+  legLeft: Group;
+  legRight: Group;
+  armLeft: Group;
+  armRight: Group;
+  tail: Group;
+}
+
+/**
+ * Pull a named set of nodes out of the model and hang them from a pivot at
+ * the joint they move around. The GLB stores every vertex in model space, so
+ * the geometry is shifted back by the pivot to keep each part where it was.
+ */
+const hingeAt = (
+  model: Object3D,
+  pivot: readonly [number, number, number],
+  names: readonly string[]
+): Group => {
+  const hinge = new Group();
+  hinge.position.set(...pivot);
+
+  for (const name of names) {
+    const node = findNamed(model, name);
+
+    if (!node) {
+      continue;
+    }
+
+    node.removeFromParent();
+    node.traverse((object) => {
+      if (object instanceof Mesh) {
+        object.geometry.translate(-pivot[0], -pivot[1], -pivot[2]);
+      }
+    });
+    hinge.add(node);
+  }
+
+  if (hinge.children.length > 0) {
+    model.add(hinge);
+  }
+
+  return hinge;
+};
+
+/** A fresh empty group, for a rig part before the model has loaded. */
+const emptyGroup = (): Group => new Group();
+
+/** A rig with no model behind it, used until the GLB finishes loading. */
+const emptyRig = (): ModelRig => ({
+  root: emptyGroup(),
+  legLeft: emptyGroup(),
+  legRight: emptyGroup(),
+  armLeft: emptyGroup(),
+  armRight: emptyGroup(),
+  tail: emptyGroup(),
+});
 
 /** Everything about how the creature holds its body at one moment. */
 interface Pose {
@@ -426,6 +530,8 @@ export const createPikku = (
   const body = new Group();
   frame.add(body);
 
+  let rig = emptyRig();
+
   const settleIn = async (): Promise<void> => {
     const loaded = await loadModel();
 
@@ -433,14 +539,14 @@ export const createPikku = (
       return;
     }
 
-    settleModel(loaded.group);
+    rig = settleModel(loaded.group);
     loaded.group.traverse((object) => {
       if (object instanceof Mesh) {
         object.material = dress(object.material);
       }
     });
 
-    body.add(loaded.group);
+    body.add(rig.root);
   };
 
   void settleIn();
@@ -484,19 +590,24 @@ export const createPikku = (
     const breath = wave(seconds, 0.38) * pose.breath;
     body.scale.set(1, 1 + breath, 1 + breath * 0.6);
 
-    // The whole body nods and turns its head in place, since the model has
-    // no neck of its own to turn on. The pose already settles the head how
-    // it should be held for each stance, curled or no.
-    body.rotation.set(pose.headPitch, pose.headYaw, pose.headTilt);
+    // The model's own axes are X across, Y forward and Z up, so a nod is a
+    // turn about Z, a shake about Y, and a tilt about X once it stands up.
+    body.rotation.set(pose.headTilt, pose.headYaw, pose.headPitch);
 
-    // The tail sweeps gently from side to side, more when it shuffles, and
-    // lies still while it sleeps.
-    const tail = findNamed(body, "whale_tail");
+    // Walk with the legs and arms, rather than sliding the whole body along.
+    // Each limb hangs from a pivot at its shoulder or hip.
+    const stride = gait * Math.sin(seconds * STEPS_PER_SECOND * TAU) * 0.45;
+    const sitting = pose.sit;
 
-    if (tail) {
-      const awakeTail = 1 - pose.tuck;
-      tail.rotation.y = (0.08 + 0.14 * gait) * wave(seconds, 0.5) * awakeTail;
-    }
+    rig.legLeft.rotation.x = stride + sitting * 0.9;
+    rig.legRight.rotation.x = -stride + sitting * 0.9;
+    rig.armLeft.rotation.x = -stride * 0.6 - sitting * 0.3;
+    rig.armRight.rotation.x = stride * 0.6 - sitting * 0.3;
+
+    // The tail sways from side to side about the model's up axis, and rests
+    // while it sleeps.
+    rig.tail.rotation.z =
+      (0.08 + 0.14 * gait) * wave(seconds, 0.5) * (1 - pose.tuck);
   };
 
   update({ kind: "idle", slope: 0, stance: "standing" }, 0, 0);

@@ -40,8 +40,8 @@ const heldBy = ({ group }: Pikku): Held => {
 
   return {
     breath: body.scale.y - 1,
-    headPitch: body.rotation.x,
-    headTilt: body.rotation.z,
+    headPitch: body.rotation.z,
+    headTilt: body.rotation.x,
     headYaw: body.rotation.y,
     lean: frame.rotation.z,
     lift: frame.position.y,
