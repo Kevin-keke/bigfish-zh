@@ -1,5 +1,17 @@
 # pikku
 
+## 1.0.6
+
+### Patch Changes
+
+- 2a66985: Whoever runs Bigfish can now have it read what was written to it on X before it was signed in, which it never reads otherwise: `bun run admin look-back <hours>`, for so many hours before the sign-in, up to a week. Bigfish asks X once, for the ten posts written last in that time at most, and takes them in as it does anything written to it: sifted, checked and judged, and told to Bigfish to answer or not.
+- 0ea57e5: A turn of the mind's that ends with no answer at all now says so on the admin page, with what the turn produced in the answer's place: how many items of each type, and the last thing the model said while it worked. It used to read "The answer was not a JSON object. It was:" with nothing after it, which gave no way to tell why.
+- 40c5e95: A wander round a place now tells Bigfish that the rest of what stands there is where it always is. A wander takes in three of the things at a place, and another wander another three, so a thing Bigfish had its eye on could go unmentioned, and Bigfish took it to have gone: the crate at the Cove, in full view, was thought to have been carried off by the tide.
+- 1841baf: The island's sound is now heard on an iPhone that is on silent. An iPhone takes sound made in code for the kind that goes quiet with the phone, so turning the sound on did nothing there. For as long as the sound is on, the page now tells Safari that it is sound to be played, as a video's is. This needs iOS 17 or later. Music playing from another app stops when the island's sound begins, and sound that was left on comes back at the first tap whether the phone is on silent or not.
+- 6769949: With the sound on, the phone and the old computer can now be heard. The phone sounds a soft note for a prod of Bigfish's nose while Bigfish writes on it, and now and then a lower one of its own. The old computer at the Cafe says a run of quick low notes as it works, and a bleep or a bloop when it has something. Both are made in code like the island's other sounds, are the quietest things on it, and are gone once the camera is pulled back.
+- 92e8ece: The island's sound is now asked for inside the very tap that turns it on, before anything it plays has arrived, and again each time a finger lifts, however the phone tells of that. A phone that lets a page be heard only while a tap is still going on no longer needs a second tap somewhere else to start it.
+- fbb7e45: The memories page now says how long ago each memory was kept, and how often it has come back to mind: "Kept 2 days ago. Has come back to mind twice." It used to read "Came to mind on 2 days since", which looked like an age and was a count.
+
 ## 1.0.5
 
 ### Patch Changes
