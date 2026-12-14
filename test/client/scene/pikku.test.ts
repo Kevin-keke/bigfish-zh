@@ -1,6 +1,7 @@
 import { describe, expect, it } from "bun:test";
 
 import { Box3, Mesh, MeshLambertMaterial, Object3D } from "three";
+import type { Material } from "three";
 
 import { PIKKU_SIZE, createBigfish } from "../../../src/client/scene/pikku.ts";
 import type { Bigfish, Stance } from "../../../src/client/scene/pikku.ts";
@@ -15,11 +16,27 @@ const MINUTE = Array.from({ length: 300 }, (_, step) => step * 0.21);
 /** Stands in for a part that is not there, so nothing is read off nothing. */
 const MISSING = new Object3D();
 
+/** The first hinge with this name under the creature, or nothing. */
+const named = (from: Object3D, name: string): Object3D | null => {
+  if (from.name === name) {
+    return from;
+  }
+
+  for (const child of from.children) {
+    const found = named(child, name);
+
+    if (found) {
+      return found;
+    }
+  }
+
+  return null;
+};
+
 /**
- * How the creature is holding itself. The model is a single, jointless
- * shape, so everything is read off the two groups that move it: the `frame`
- * that leans, bobs and lies down, and the `body` that holds the model and
- * nods and turns its head.
+ * How the creature is holding itself. Everything is read off the groups that
+ * move it: the `frame` that leans, bobs and lies down, the `body` that holds
+ * the model and breathes, and the hinge the head turns on.
  */
 interface Held {
   /** How far the body is off its standing height, and its roll and lean. */
@@ -35,14 +52,16 @@ interface Held {
 }
 
 const heldBy = ({ group }: Bigfish): Held => {
-  const [frame = MISSING, ,] = group.children;
+  const [frame = MISSING] = group.children;
   const [body = MISSING] = frame.children;
+  const head = named(body, "head") ?? MISSING;
 
   return {
     breath: body.scale.y - 1,
-    headPitch: body.rotation.z,
-    headTilt: body.rotation.x,
-    headYaw: body.rotation.y,
+    // The hinge is turned the other way about x, so a bow reads negative.
+    headPitch: -head.rotation.x,
+    headTilt: head.rotation.z,
+    headYaw: head.rotation.y,
     lean: frame.rotation.z,
     lift: frame.position.y,
     roll: frame.rotation.x,
@@ -108,23 +127,22 @@ describe("the big fish as it is built", () => {
   });
 
   it("wears whatever its coat is dressed in, from its phone to its body", () => {
-    const given: MeshLambertMaterial[] = [];
-    const dressed = new MeshLambertMaterial({ vertexColors: true });
+    const given: Material[] = [];
 
-    const pikku = createBigfish((coat) => {
+    createBigfish((coat) => {
       given.push(coat);
 
-      return dressed;
+      return coat;
     });
 
     // The phone's case and stand are dressed at once; the model itself is
     // fetched and dressed when it arrives. The screen is not coat.
-    const meshes = meshesOf(pikku);
-    const coatMeshes = meshes.filter((mesh) => mesh.material === dressed);
-
-    expect(coatMeshes.length).toBeGreaterThanOrEqual(2);
     expect(given.length).toBeGreaterThanOrEqual(2);
-    expect(given.every((material) => material.vertexColors)).toBeTruthy();
+    expect(
+      given.every(
+        (coat) => coat instanceof MeshLambertMaterial && coat.vertexColors
+      )
+    ).toBeTruthy();
   });
 });
 
@@ -379,9 +397,9 @@ describe("how the big fish sits", () => {
   it("goes down on its belly to watch, to think and to wait", () => {
     const sat = SITTING.map((kind) => holding(kind, "standing", 3));
 
-    // Belly down and chest up, with the body leaning back.
-    expect(most(sat.map((held) => held.lift))).toBeLessThan(-0.05);
-    expect(least(sat.map((held) => held.lean))).toBeGreaterThanOrEqual(0.39);
+    // Sat low on the ground, leaning back only a little.
+    expect(most(sat.map((held) => held.lift))).toBeLessThan(-0.2);
+    expect(least(sat.map((held) => held.lean))).toBeGreaterThanOrEqual(0.1);
   });
 
   it("follows the animals with its head, and holds it lower to think", () => {
@@ -433,9 +451,11 @@ describe("how the big fish sleeps", () => {
   it("curls up on the ground with its eyes shut and its head laid down", () => {
     const asleep = holding("sleeping", "curled", 5);
 
-    expect(asleep.lift).toBeLessThan(-0.2);
+    // Rolled onto one side, and lifted back so that side rests on the ground.
+    expect(asleep.roll).toBeLessThan(-1.3);
+    expect(asleep.lift).toBeGreaterThan(0.2);
     // The head is laid down and turned in to its side.
-    expect(asleep.headPitch).toBeLessThan(-0.3);
+    expect(asleep.headPitch).toBeLessThan(-0.2);
     expect(asleep.headYaw).toBeGreaterThan(0.2);
   });
 

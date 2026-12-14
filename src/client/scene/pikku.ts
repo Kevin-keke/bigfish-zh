@@ -1,8 +1,8 @@
-import type { Object3D } from "three";
-import { Group, Mesh, MeshLambertMaterial } from "three";
+import type { Material, Object3D } from "three";
+import { Box3, Group, Mesh, MeshLambertMaterial } from "three";
 
 import type { ActivityKind } from "../../world/activities.ts";
-import modelUrl from "./asset/da-fei-yu.glb?url";
+import modelUrl from "./asset/mira.glb?url";
 import { beam, box, createForm, toGeometry } from "./kit.ts";
 import { TAU, approach, mix, smoothstep } from "./maths.ts";
 import { CHARRED, IRON, SCREEN, SCREEN_TEXT } from "./palette.ts";
@@ -11,15 +11,50 @@ import type { LoadedGlb } from "./parse-glb.ts";
 
 /**
  * The big fish, drawn from a hand-made GLB model instead of being built out
- * of plain geometry. The model is a chubby whale-girl in a maid dress: a
- * round blue body, a great split tail behind, a maid's apron, hair and a
- * whale-fin earpiece, big eyes and a pink blush. It has no bones or
- * animation of its own, so the whole creature still leans, bobs and lies
- * down together as one, driven by the pose system below.
+ * of plain geometry. The model is a whale-girl in a maid dress: a bell skirt
+ * and sash, a blouse with puff sleeves, stockings, a whale tail behind, a
+ * portrait face, and long hair with fin ears. It is painted with the pictures
+ * it carries, and has no bones or animation of its own, so the pose system
+ * below still moves it: the head nods and turns on its own hinge, and the legs
+ * and arms swing from the hips and shoulders.
  */
 
-/** How much smaller than the model's native size the big fish is drawn. */
+/** How much smaller than the model's own size the big fish is drawn. */
 export const PIKKU_SIZE = 0.5;
+
+/**
+ * How tall the model is stood in its own space, before `PIKKU_SIZE`. The
+ * models Bigfish has worn have come at quite different sizes, so the model is
+ * measured and scaled to this rather than each one having its own figure.
+ */
+const TALL = 3;
+
+/** Where the head turns: the top of the neck, in the model's own space. */
+const NECK = [0, 0.175, 0] as const;
+
+/** Where each leg and arm swings from, in the model's own space. */
+const HIP = [0.012, 0.1, 0] as const;
+const SHOULDER = [0.043, 0.166, 0] as const;
+
+/** Where the tail joins the body, in the model's own space. */
+const TAIL_ROOT = [0.01, 0.105, -0.005] as const;
+
+/** The parts that turn with the head. */
+const HEADS = [
+  "Portrait",
+  "Hair - crown",
+  "Hair - waves",
+  "Fin ears",
+  "Hair - fringe",
+  "Lace and clip",
+];
+
+/** The parts that come in a left and a right, modelled as one piece each. */
+const LEGS = ["Stockings"];
+const ARMS = ["Arms", "Right hand", "Left hand"];
+
+/** The parts that swing behind the creature. */
+const TAILS = ["Tail"];
 
 export type Stance = "walking" | "standing" | "sat" | "curled";
 
@@ -35,69 +70,10 @@ const loadModel = async (): Promise<LoadedGlb | null> => {
   }
 };
 
-/**
- * The big-fish model is built Z-up: its feet sit at z ≈ 0, its head reaches
- * z ≈ 3, and its face looks along +y. Three.js and the island are Y-up with
- * creatures facing +x, so the model is stood up and turned before it is shown.
- */
-const settleModel = (model: Object3D): ModelRig => {
-  // Turn +z (head) into +y, and +y (face) into -z.
-  const upright = new Group();
-  upright.rotation.x = -Math.PI / 2;
-  upright.add(model);
-
-  // Turn the face from -z to +x, the way the island expects.
-  const root = new Group();
-  root.rotation.y = -Math.PI / 2;
-  root.add(upright);
-
-  // The feet were at z ≈ 0, which is now y ≈ 0: no lift is needed.
-
-  const rig: ModelRig = {
-    root,
-    legLeft: hingeAt(
-      model,
-      [-0.2, 0, 0.74],
-      ["shoe_-1", "shoe_strap_-1", "sock_-1", "sock_frill_-1", "leg_-1"]
-    ),
-    legRight: hingeAt(
-      model,
-      [0.2, 0, 0.74],
-      ["shoe_1", "shoe_strap_1", "sock_1", "sock_frill_1", "leg_1"]
-    ),
-    armLeft: hingeAt(
-      model,
-      [-0.5, 0, 1.56],
-      ["puff_sleeve_-1", "cuff_-1", "arm_-1", "hand_-1"]
-    ),
-    armRight: hingeAt(
-      model,
-      [0.5, 0, 1.56],
-      ["puff_sleeve_1", "cuff_1", "arm_1", "hand_1"]
-    ),
-    tail: hingeAt(
-      model,
-      [0, 0.36, 1.6],
-      [
-        "whale_tail",
-        "tail_1",
-        "tail_2",
-        "tail_3",
-        "tail_fluke",
-        "tail_fin",
-        "back_bow_-1",
-        "back_bow_1",
-        "back_bow_knot",
-      ]
-    ),
-  };
-
-  return rig;
-};
-
-/** The moving parts of the model, each on a pivot at its root joint. */
+/** The moving parts of the creature, each a hinge at the joint it turns on. */
 interface ModelRig {
   root: Group;
+  head: Group;
   legLeft: Group;
   legRight: Group;
   armLeft: Group;
@@ -105,18 +81,73 @@ interface ModelRig {
   tail: Group;
 }
 
-/**
- * Pull a named set of nodes out of the model and hang them from a pivot at
- * the joint they move around. The GLB stores every vertex in model space, so
- * the geometry is shifted back by the pivot to keep each part where it was.
- */
-const hingeAt = (
-  model: Object3D,
+/** The two sides of the model's own middle, as the model counts them. */
+const LEFT = -1;
+const RIGHT = 1;
+
+/** A hinge at a joint, before anything is hung from it. */
+const joint = (
+  name: string,
   pivot: readonly [number, number, number],
-  names: readonly string[]
+  side = 0
 ): Group => {
   const hinge = new Group();
-  hinge.position.set(...pivot);
+
+  hinge.name = name;
+  hinge.position.set(
+    side === 0 ? pivot[0] : Math.abs(pivot[0]) * side,
+    pivot[1],
+    pivot[2]
+  );
+
+  return hinge;
+};
+
+/**
+ * The hinges the creature turns on, made before the model has arrived: the
+ * pose then has somewhere to go from the first frame, and a model that never
+ * arrives leaves a creature that still stands and breathes rather than none.
+ */
+const makeRig = (): ModelRig => {
+  const root = new Group();
+
+  root.name = "model";
+  // The model is built facing +z, and the island faces its creatures +x.
+  root.rotation.y = Math.PI / 2;
+
+  const rig: ModelRig = {
+    armLeft: joint("armLeft", SHOULDER, LEFT),
+    armRight: joint("armRight", SHOULDER, RIGHT),
+    head: joint("head", NECK),
+    legLeft: joint("legLeft", HIP, LEFT),
+    legRight: joint("legRight", HIP, RIGHT),
+    root,
+    tail: joint("tail", TAIL_ROOT),
+  };
+
+  root.add(
+    rig.head,
+    rig.legLeft,
+    rig.legRight,
+    rig.armLeft,
+    rig.armRight,
+    rig.tail
+  );
+
+  return rig;
+};
+
+/**
+ * Move the named parts of the model onto a hinge, keeping where each stood:
+ * the model stores every vertex in its own space, so each part's geometry is
+ * shifted back by the hinge's place.
+ */
+const hangOn = (
+  model: Object3D,
+  hinge: Group,
+  names: readonly string[]
+): void => {
+  const { x, y, z } = hinge.position;
 
   for (const name of names) {
     const node = findNamed(model, name);
@@ -128,31 +159,133 @@ const hingeAt = (
     node.removeFromParent();
     node.traverse((object) => {
       if (object instanceof Mesh) {
-        object.geometry.translate(-pivot[0], -pivot[1], -pivot[2]);
+        object.geometry.translate(-x, -y, -z);
       }
     });
     hinge.add(node);
   }
-
-  if (hinge.children.length > 0) {
-    model.add(hinge);
-  }
-
-  return hinge;
 };
 
-/** A fresh empty group, for a rig part before the model has loaded. */
-const emptyGroup = (): Group => new Group();
+/** The two halves a part is cut into, if it had anything on that side. */
+interface CutHalves {
+  left: Mesh | null;
+  right: Mesh | null;
+}
 
-/** A rig with no model behind it, used until the GLB finishes loading. */
-const emptyRig = (): ModelRig => ({
-  root: emptyGroup(),
-  legLeft: emptyGroup(),
-  legRight: emptyGroup(),
-  armLeft: emptyGroup(),
-  armRight: emptyGroup(),
-  tail: emptyGroup(),
-});
+/**
+ * Split a part that is modelled whole — both legs in one mesh, both arms in
+ * another — down the middle of the body, so that each half can swing on its
+ * own. Triangles go to the side their middle falls on; the corners are shared
+ * with the half they came from, so only the lists of triangles are new.
+ */
+const splitMesh = (mesh: Mesh): CutHalves => {
+  const { geometry } = mesh;
+  const position = geometry.getAttribute("position");
+  const index = geometry.getIndex();
+  const corners = index ? index.count : position.count;
+
+  const lists: Record<"left" | "right", number[]> = { left: [], right: [] };
+
+  for (let at = 0; at < corners; at += 3) {
+    const first = index ? index.getX(at) : at;
+    const second = index ? index.getX(at + 1) : at + 1;
+    const third = index ? index.getX(at + 2) : at + 2;
+
+    const middle =
+      (position.getX(first) + position.getX(second) + position.getX(third)) / 3;
+
+    const list = middle < 0 ? lists.left : lists.right;
+
+    list.push(first, second, third);
+  }
+
+  const forSide = (list: number[]): Mesh | null => {
+    if (list.length === 0) {
+      return null;
+    }
+
+    const copy = geometry.clone();
+
+    copy.setIndex(list);
+
+    const made = new Mesh(copy, mesh.material);
+
+    made.castShadow = true;
+    made.receiveShadow = true;
+
+    return made;
+  };
+
+  return { left: forSide(lists.left), right: forSide(lists.right) };
+};
+
+/**
+ * Find the parts by name, cut each down the middle, and hang each side from
+ * the hinge for its side, shifted back by that hinge's place.
+ */
+const cutInTwo = (
+  model: Object3D,
+  names: readonly string[],
+  left: Group,
+  right: Group
+): void => {
+  const meshes: Mesh[] = [];
+
+  for (const name of names) {
+    const node = findNamed(model, name);
+
+    if (!node) {
+      continue;
+    }
+
+    node.traverse((object) => {
+      if (object instanceof Mesh) {
+        meshes.push(object);
+      }
+    });
+
+    node.removeFromParent();
+  }
+
+  for (const [hinge, side] of [
+    [left, "left"],
+    [right, "right"],
+  ] as const) {
+    const { x, y, z } = hinge.position;
+
+    for (const mesh of meshes) {
+      const made = splitMesh(mesh)[side];
+
+      if (!made) {
+        continue;
+      }
+
+      made.geometry.translate(-x, -y, -z);
+      hinge.add(made);
+    }
+  }
+};
+
+/**
+ * Hang the model on its rig and stand it at the height the island expects:
+ * measured rather than assumed, because the models Bigfish has worn have come
+ * at quite different sizes. Whatever the model's feet were at, they are set
+ * down on the ground.
+ */
+const settleModel = (model: Object3D, rig: ModelRig): void => {
+  const room = new Box3().setFromObject(model);
+  const height = room.max.y - room.min.y;
+  const size = height > 0 ? TALL / height : 1;
+
+  rig.root.scale.setScalar(size);
+  rig.root.position.y = -room.min.y * size;
+  rig.root.add(model);
+
+  hangOn(model, rig.head, HEADS);
+  hangOn(model, rig.tail, TAILS);
+  cutInTwo(model, LEGS, rig.legLeft, rig.legRight);
+  cutInTwo(model, ARMS, rig.armLeft, rig.armRight);
+};
 
 /** Everything about how the creature holds its body at one moment. */
 interface Pose {
@@ -182,13 +315,13 @@ const STANDING: Pose = {
 };
 
 /**
- * Sat down as a whale sits: the round body resting low on the ground. The
- * body leans back a little and comes down so the belly nearly touches the
- * ground. The head is held level.
+ * Sat down on the ground: the hips come down until the skirt is nearly on it,
+ * the legs are out in front, and the body leans back only a little. The head
+ * is held level, so the creature still looks where it is looking.
  */
-const SAT_PITCH = 0.4;
-const SAT_HEAD = -0.3;
-const SAT_LIFT = -0.12;
+const SAT_PITCH = 0.12;
+const SAT_HEAD = -0.22;
+const SAT_LIFT = -0.3;
 
 const SAT: Partial<Pose> = {
   headPitch: SAT_HEAD,
@@ -197,13 +330,19 @@ const SAT: Partial<Pose> = {
   sit: 1,
 };
 
+/**
+ * Asleep on the ground and rolled onto one side, which is the only way a
+ * creature with legs this long can lie down without standing in the ground.
+ * The lift is what it takes to put the lowest of it back on the surface.
+ */
 const CURLED: Pose = {
   ...STANDING,
   breath: 0.03,
   eyes: 0,
-  headPitch: -0.34,
-  headYaw: 0.26,
-  lift: -0.24,
+  headPitch: -0.26,
+  headYaw: 0.3,
+  lift: 0.42,
+  roll: -1.45,
   tuck: 1,
 };
 
@@ -514,7 +653,7 @@ const findNamed = (root: Object3D, name: string): Object3D | null => {
 };
 
 export const createBigfish = (
-  dress: (material: MeshLambertMaterial) => MeshLambertMaterial = (material) =>
+  dress: <Kind extends Material>(material: Kind) => Kind = (material) =>
     material
 ): Bigfish => {
   const group = new Group();
@@ -524,13 +663,15 @@ export const createBigfish = (
   const frame = new Group();
   group.add(frame);
 
-  // The model is fetched and parsed, then dressed and settled. Until it has
-  // loaded the frame is left empty, and the creature stands unseen for the
-  // first moment. Loading runs in the background and settles itself in place.
+  // The hinges are made at once, so the creature can stand, breathe and turn
+  // its head before its model has arrived. The model is fetched and parsed in
+  // the background, then dressed and hung on the rig it finds waiting.
   const body = new Group();
   frame.add(body);
 
-  let rig = emptyRig();
+  const rig = makeRig();
+
+  body.add(rig.root);
 
   const settleIn = async (): Promise<void> => {
     const loaded = await loadModel();
@@ -539,14 +680,13 @@ export const createBigfish = (
       return;
     }
 
-    rig = settleModel(loaded.group);
     loaded.group.traverse((object) => {
       if (object instanceof Mesh) {
         object.material = dress(object.material);
       }
     });
 
-    body.add(rig.root);
+    settleModel(loaded.group, rig);
   };
 
   void settleIn();
@@ -594,17 +734,19 @@ export const createBigfish = (
     const breath = wave(seconds, 0.38) * pose.breath;
     body.scale.set(1, 1 + breath, 1 + breath * 0.6);
 
-    // The model's own axes are X across, Y forward and Z up, so a nod is a
-    // turn about Z, a shake about Y, and a tilt about X once it stands up.
-    body.rotation.set(pose.headTilt, pose.headYaw, pose.headPitch);
+    // The model's own axes are X across, Y up and Z forward, so a nod is a
+    // turn about X, a shake about Y and a tilt about Z. The pose keeps the
+    // reading it has always had, where looking down is negative, so the nod
+    // is turned round on its way to the hinge.
+    rig.head.rotation.set(-pose.headPitch, pose.headYaw, pose.headTilt);
 
     // Walk with the legs and arms, rather than sliding the whole body along.
     // Each limb hangs from a pivot at its shoulder or hip.
     const stride = gait * Math.sin(seconds * STEPS_PER_SECOND * TAU) * 0.45;
     const sitting = pose.sit;
 
-    rig.legLeft.rotation.x = stride + sitting * 0.9;
-    rig.legRight.rotation.x = -stride + sitting * 0.9;
+    rig.legLeft.rotation.x = stride + sitting * 1.35;
+    rig.legRight.rotation.x = -stride + sitting * 1.35;
     rig.armLeft.rotation.x = -stride * 0.6 - sitting * 0.3;
     rig.armRight.rotation.x = stride * 0.6 - sitting * 0.3;
 

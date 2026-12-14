@@ -2,45 +2,69 @@ import { describe, expect, it, mock } from "bun:test";
 import { setTimeout as sleep } from "node:timers/promises";
 
 import { Group } from "three";
-import type { MeshLambertMaterial } from "three";
+import type { Material } from "three";
 
-mock.module("../../../src/client/scene/asset/da-fei-yu.glb?url", () => ({
-  default: "/big-fish/da-fei-yu.glb",
+mock.module("../../../src/client/scene/asset/mira.glb?url", () => ({
+  default: "/big-fish/mira.glb",
 }));
 
 const { createBigfish } = await import("../../../src/client/scene/pikku.ts");
 
-/** Named parts matching the joints the real model uses. */
+/** Named parts matching the parts the real model is built from. */
 const PARTS = [
-  "shoe_-1",
-  "sock_-1",
-  "leg_-1",
-  "shoe_1",
-  "sock_1",
-  "leg_1",
-  "puff_sleeve_-1",
-  "arm_-1",
-  "hand_-1",
-  "puff_sleeve_1",
-  "arm_1",
-  "hand_1",
-  "whale_tail",
-  "tail_1",
-  "face",
+  "Bell skirt",
+  "Sash",
+  "Blouse",
+  "Arms",
+  "Right hand",
+  "Left hand",
+  "Stockings",
+  "Tail",
+  "Portrait",
+  "Hair - crown",
+  "Hair - waves",
+  "Fin ears",
+  "Hair - fringe",
+  "Lace and clip",
 ] as const;
 
+/** The root the real model hangs its parts from. */
+const ROOT_NAME = "Mira - Tidepool";
+
 /**
- * Make a minimal GLB with one triangle per named part, so the async model
- * path and its moving joints can be exercised without the real asset.
+ * Two triangles, one either side of the middle, so that a part modelled whole
+ * has something on both sides to be cut into.
  */
-const makeModel = (): ArrayBuffer => {
+const CORNERS = [
+  -1, 0, 0, -0.5, 0, 0, -0.75, 1, 0, 0.5, 0, 0, 1, 0, 0, 0.75, 1, 0,
+];
+
+/**
+ * Make a minimal GLB with one pair of triangles per named part, so the async
+ * model path, its hinges and the splitting of a part in two can be exercised
+ * without the real asset.
+ */
+const makeModel = (
+  parts: readonly string[] = PARTS,
+  corners: readonly number[] = CORNERS
+): ArrayBuffer => {
+  const positions = new Float32Array(corners);
+
   const gltf = {
-    buffers: [{ byteLength: 36 }],
-    bufferViews: [{ buffer: 0, byteOffset: 0, byteLength: 36 }],
-    accessors: [{ componentType: 5126, type: "VEC3", count: 3, bufferView: 0 }],
+    buffers: [{ byteLength: positions.byteLength }],
+    bufferViews: [
+      { buffer: 0, byteOffset: 0, byteLength: positions.byteLength },
+    ],
+    accessors: [{ componentType: 5126, type: "VEC3", count: 6, bufferView: 0 }],
     meshes: [{ primitives: [{ attributes: { POSITION: 0 } }] }],
-    nodes: PARTS.map((name) => ({ name, mesh: 0 })),
-    scenes: [{ nodes: PARTS.map((_, index) => index) }],
+    nodes: [
+      {
+        name: ROOT_NAME,
+        children: parts.map((_, index) => index + 1),
+      },
+      ...parts.map((name) => ({ name, mesh: 0 })),
+    ],
+    scenes: [{ nodes: [0] }],
     scene: 0,
   };
 
@@ -50,7 +74,6 @@ const makeModel = (): ArrayBuffer => {
   jsonChunk.fill(0x20);
   jsonChunk.set(json);
 
-  const positions = new Float32Array([0, 0, 0, 1, 0, 0, 0, 1, 0]);
   const bin = new Uint8Array(positions.buffer);
 
   const total = 12 + 8 + jsonChunk.length + 8 + bin.length;
@@ -72,7 +95,7 @@ const makeModel = (): ArrayBuffer => {
 
 /** Wait for the background load and hand back the layers of the rig. */
 const rigOf = async (
-  dress?: (material: MeshLambertMaterial) => MeshLambertMaterial
+  dress?: <Kind extends Material>(material: Kind) => Kind
 ) => {
   const pikku = createBigfish(dress);
   const [frameGroup] = pikku.group.children;
@@ -93,41 +116,37 @@ const rigOf = async (
   const [root] = body.children;
 
   if (!(root instanceof Group)) {
-    throw new TypeError("model never loaded");
-  }
-
-  const [upright] = root.children;
-
-  if (!(upright instanceof Group)) {
-    throw new TypeError("no upright layer");
-  }
-
-  const [model] = upright.children;
-
-  if (!(model instanceof Group)) {
-    throw new TypeError("no model layer");
+    throw new TypeError("model never arrived");
   }
 
   const joint = (name: string): Group => {
-    const node = model.getObjectByName(name);
-    const parent = node?.parent;
+    const node = root.getObjectByName(name);
 
-    if (!(parent instanceof Group)) {
+    if (!(node instanceof Group)) {
       throw new TypeError(`no joint for ${name}`);
     }
 
-    return parent;
+    return node;
   };
 
-  return { pikku, body, root, upright, model, joint };
+  const model = root.getObjectByName(ROOT_NAME);
+
+  if (!(model instanceof Group)) {
+    throw new TypeError("no model under the rig");
+  }
+
+  return { pikku, body, root, model, joint };
 };
 
-const withModel = async <T>(run: () => Promise<T>): Promise<T> => {
+const withModel = async <T>(
+  run: () => Promise<T>,
+  model: () => ArrayBuffer = makeModel
+): Promise<T> => {
   const originalFetch = globalThis.fetch;
 
   // SAFETY: the test replaces fetch with a stub returning the small model.
   globalThis.fetch = (() =>
-    Promise.resolve(new Response(makeModel()))) as typeof globalThis.fetch;
+    Promise.resolve(new Response(model()))) as typeof globalThis.fetch;
 
   try {
     return await run();
@@ -137,20 +156,40 @@ const withModel = async <T>(run: () => Promise<T>): Promise<T> => {
 };
 
 describe("big-fish model rig", () => {
-  it("stands the Z-up model up, turns it to face +x and leaves its feet on the ground", async () => {
+  it("turns the model to face +x, scales it to the island and leaves its feet on the ground", async () => {
     await withModel(async () => {
-      const { root, upright, model, body } = await rigOf();
+      const { root, model, body } = await rigOf();
 
-      expect(root.rotation.y).toBeCloseTo(-Math.PI / 2);
-      expect(upright.rotation.x).toBeCloseTo(-Math.PI / 2);
+      expect(root.rotation.y).toBeCloseTo(Math.PI / 2);
+      // The model it was given is one unit tall, and is stood three high.
+      expect(root.scale.y).toBeCloseTo(3);
+      expect(root.position.y).toBeCloseTo(0);
       expect(model.position.y).toBe(0);
       expect(body.children).toHaveLength(1);
     });
   });
 
+  it("hangs each part on a hinge of its own, split into a left and a right", async () => {
+    await withModel(async () => {
+      const { joint, model } = await rigOf();
+
+      const leftLeg = joint("legLeft");
+      const rightLeg = joint("legRight");
+      const leftArm = joint("armLeft");
+      const tail = joint("tail");
+
+      expect(leftLeg.children).toHaveLength(1);
+      expect(rightLeg.children).toHaveLength(1);
+      expect(leftArm.children.length).toBeGreaterThan(0);
+      expect(tail.children).toHaveLength(1);
+      // What was hung on a hinge is no longer a child of the model itself.
+      expect(model.getObjectByName("Stockings")).toBeUndefined();
+    });
+  });
+
   it("dresses every mesh in the model", async () => {
     await withModel(async () => {
-      const dressed: MeshLambertMaterial[] = [];
+      const dressed: Material[] = [];
 
       await rigOf((material) => {
         dressed.push(material);
@@ -166,10 +205,10 @@ describe("big-fish model rig", () => {
   it("swings the legs in opposition and the arms with them while walking", async () => {
     await withModel(async () => {
       const { pikku, joint } = await rigOf();
-      const leftLeg = joint("leg_-1");
-      const rightLeg = joint("leg_1");
-      const leftArm = joint("arm_-1");
-      const rightArm = joint("arm_1");
+      const leftLeg = joint("legLeft");
+      const rightLeg = joint("legRight");
+      const leftArm = joint("armLeft");
+      const rightArm = joint("armRight");
 
       pikku.update({ stance: "walking", kind: "idle", slope: 0 }, 0.25, 0.25);
 
@@ -183,7 +222,7 @@ describe("big-fish model rig", () => {
   it("settles the limbs back to neutral when it stops walking", async () => {
     await withModel(async () => {
       const { pikku, joint } = await rigOf();
-      const leftLeg = joint("leg_-1");
+      const leftLeg = joint("legLeft");
 
       pikku.update({ stance: "walking", kind: "idle", slope: 0 }, 0.25, 0.25);
 
@@ -198,8 +237,8 @@ describe("big-fish model rig", () => {
   it("bends the legs when sitting and sways the tail until it sleeps", async () => {
     await withModel(async () => {
       const { pikku, joint } = await rigOf();
-      const leftLeg = joint("leg_-1");
-      const tail = joint("whale_tail");
+      const leftLeg = joint("legLeft");
+      const tail = joint("tail");
 
       pikku.update({ stance: "sat", kind: "idle", slope: 0 }, 2, 2);
 
@@ -208,6 +247,38 @@ describe("big-fish model rig", () => {
       pikku.update({ stance: "curled", kind: "idle", slope: 0 }, 4, 4);
 
       expect(tail.rotation.z).toBeCloseTo(0);
+    });
+  });
+
+  it("leaves a hinge empty where the model has nothing on that side", async () => {
+    // Only the right-hand triangles, and no tail at all.
+    const oneSided = [0.5, 0, 0, 1, 0, 0, 0.75, 1, 0];
+
+    const parts = PARTS.filter(
+      (part) => part !== "Tail" && part !== "Arms" && part !== "Stockings"
+    );
+
+    await withModel(
+      async () => {
+        const { joint } = await rigOf();
+
+        expect(joint("legLeft").children).toHaveLength(0);
+        expect(joint("legRight").children).toHaveLength(0);
+        expect(joint("tail").children).toHaveLength(0);
+      },
+      () => makeModel(parts, oneSided)
+    );
+  });
+
+  it("nods with the head hinge, and leaves the body standing", async () => {
+    await withModel(async () => {
+      const { pikku, joint, model } = await rigOf();
+      const head = joint("head");
+
+      pikku.update({ stance: "standing", kind: "eat", slope: 0 }, 3, 3);
+
+      expect(head.rotation.x).toBeGreaterThan(0);
+      expect(model.rotation.x).toBe(0);
     });
   });
 });

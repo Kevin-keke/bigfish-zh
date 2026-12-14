@@ -1,6 +1,13 @@
-import { describe, expect, it } from "bun:test";
+import { describe, expect, it, mock } from "bun:test";
 
-import { Mesh, MeshStandardMaterial } from "three";
+import type { Group } from "three";
+import {
+  DoubleSide,
+  Mesh,
+  MeshStandardMaterial,
+  SRGBColorSpace,
+  Texture,
+} from "three";
 
 import { parseGlb } from "../../../src/client/scene/parse-glb.ts";
 
@@ -20,12 +27,15 @@ interface BufferViewSpec {
 
 interface AttributesSpec {
   POSITION: number;
+  NORMAL?: number;
+  TEXCOORD_0?: number;
   COLOR_0?: number;
 }
 
 interface PrimitiveSpec {
   attributes: AttributesSpec;
   indices?: number;
+  material?: number;
 }
 
 interface MeshSpec {
@@ -46,6 +56,16 @@ interface SceneSpec {
   nodes?: number[];
 }
 
+interface MaterialSpec {
+  alphaMode?: string;
+  doubleSided?: boolean;
+  pbrMetallicRoughness?: {
+    baseColorFactor?: number[];
+    baseColorTexture?: { index: number };
+    roughnessFactor?: number;
+  };
+}
+
 interface GltfSpec {
   buffers: { byteLength: number }[];
   bufferViews: BufferViewSpec[];
@@ -54,6 +74,9 @@ interface GltfSpec {
   nodes: NodeSpec[];
   scenes: SceneSpec[];
   scene: number;
+  materials?: MaterialSpec[];
+  textures?: { source?: number }[];
+  images?: { mimeType?: string; bufferView?: number }[];
 }
 
 /**
@@ -97,7 +120,8 @@ const baseGltf = (
   views: BufferViewSpec[],
   meshes: MeshSpec[],
   nodes: NodeSpec[],
-  scenes: SceneSpec[] = [{ nodes: [0] }]
+  scenes: SceneSpec[] = [{ nodes: [0] }],
+  extra: Partial<Pick<GltfSpec, "materials" | "textures" | "images">> = {}
 ): GltfSpec => ({
   buffers: [{ byteLength: 512 }],
   bufferViews: views,
@@ -106,6 +130,7 @@ const baseGltf = (
   nodes,
   scenes,
   scene: 0,
+  ...extra,
 });
 
 const floats = (values: number[]): Uint8Array => {
@@ -383,5 +408,228 @@ describe("the GLB reader", () => {
     expect(() => parseGlb(makeGlb(gltf, position))).toThrow(
       "Unsupported accessor componentType 5120"
     );
+  });
+});
+
+/** The one mesh the small models below are built with. */
+const firstMesh = (group: Group): Mesh => {
+  const [node] = group.children;
+  const mesh = node?.children[0];
+
+  if (!(mesh instanceof Mesh)) {
+    throw new TypeError("the model has no mesh");
+  }
+
+  return mesh;
+};
+
+/** The material the one mesh is painted with. */
+const paintedBy = (group: Group): MeshStandardMaterial => {
+  const { material } = firstMesh(group);
+
+  if (!(material instanceof MeshStandardMaterial)) {
+    throw new TypeError("the mesh is not painted with a standard material");
+  }
+
+  return material;
+};
+
+/**
+ * One triangle with its own uvs, painted by whatever material, texture and
+ * picture are given, so that the painting of a part can be tried on its own.
+ */
+const onePart = (
+  extra: Partial<Pick<GltfSpec, "materials" | "textures" | "images">>,
+  attributes?: AttributesSpec,
+  material: number | undefined = 0
+): ArrayBuffer => {
+  const painted = attributes ?? { POSITION: 0 };
+  const position = floats([0, 0, 0, 1, 0, 0, 0, 1, 0]);
+  const uv = floats([0, 0, 1, 0, 0, 1]);
+  const bin = new Uint8Array(position.length + uv.length);
+
+  bin.set(position, 0);
+  bin.set(uv, position.length);
+
+  const gltf = baseGltf(
+    [
+      { componentType: 5126, type: "VEC3", count: 3, bufferView: 0 },
+      { componentType: 5126, type: "VEC2", count: 3, bufferView: 1 },
+    ],
+    [
+      { buffer: 0, byteOffset: 0, byteLength: position.length },
+      { buffer: 0, byteOffset: position.length, byteLength: uv.length },
+    ],
+    [{ primitives: [{ attributes: painted, material }] }],
+    [{ name: "part", mesh: 0 }],
+    [{ nodes: [0] }],
+    extra
+  );
+
+  return makeGlb(gltf, bin);
+};
+
+/** A model whose one part is painted with a picture carried on the part. */
+const paintedPart = (): ArrayBuffer =>
+  onePart({
+    images: [{ bufferView: 1, mimeType: "image/png" }],
+    materials: [{ pbrMetallicRoughness: { baseColorTexture: { index: 0 } } }],
+    textures: [{ source: 0 }],
+  });
+
+describe("the paint on a GLB", () => {
+  it("takes its colour, sides and see-through-ness from the material", () => {
+    const gltf = onePart({
+      materials: [
+        {
+          alphaMode: "BLEND",
+          doubleSided: true,
+          pbrMetallicRoughness: {
+            baseColorFactor: [0.2, 0.4, 0.6, 0.5],
+            roughnessFactor: 0.3,
+          },
+        },
+      ],
+    });
+
+    const paint = paintedBy(parseGlb(gltf).group);
+
+    expect(paint.color.r).toBeCloseTo(0.2);
+    expect(paint.side).toBe(DoubleSide);
+    expect(paint.transparent).toBe(true);
+    expect(paint.opacity).toBeCloseTo(0.5);
+    expect(paint.roughness).toBeCloseTo(0.3);
+  });
+
+  it("keeps the uvs a part is painted by", () => {
+    const gltf = onePart({}, { POSITION: 0, TEXCOORD_0: 1 }, undefined);
+
+    expect(
+      firstMesh(parseGlb(gltf).group).geometry.getAttribute("uv").count
+    ).toBe(3);
+  });
+
+  it("keeps the normals a part is lit by", () => {
+    const position = floats([0, 0, 0, 1, 0, 0, 0, 1, 0]);
+    const normal = floats([0, 0, 1, 0, 0, 1, 0, 0, 1]);
+    const bin = new Uint8Array(position.length + normal.length);
+
+    bin.set(position, 0);
+    bin.set(normal, position.length);
+
+    const gltf = baseGltf(
+      [
+        { componentType: 5126, type: "VEC3", count: 3, bufferView: 0 },
+        { componentType: 5126, type: "VEC3", count: 3, bufferView: 1 },
+      ],
+      [
+        { buffer: 0, byteOffset: 0, byteLength: position.length },
+        { buffer: 0, byteOffset: position.length, byteLength: normal.length },
+      ],
+      [
+        {
+          primitives: [
+            { attributes: { NORMAL: 1, POSITION: 0 }, material: undefined },
+          ],
+        },
+      ],
+      [{ name: "lit", mesh: 0 }]
+    );
+
+    const mesh = firstMesh(parseGlb(makeGlb(gltf, bin)).group);
+
+    expect(mesh.geometry.getAttribute("normal").count).toBe(3);
+  });
+
+  it("hangs the picture the model carries on its material", async () => {
+    const picture = new Texture();
+    const decode = mock(() => Promise.resolve(picture));
+
+    const { group, ready } = parseGlb(paintedPart(), decode);
+
+    await ready;
+
+    expect(paintedBy(group).map).toBe(picture);
+    expect(decode).toHaveBeenCalledTimes(1);
+  });
+
+  it("keeps the flat colour when a picture cannot be made", async () => {
+    const decode = mock(() => Promise.resolve(null));
+
+    const { group, ready } = parseGlb(paintedPart(), decode);
+
+    await ready;
+
+    expect(paintedBy(group).map).toBeNull();
+  });
+
+  it("keeps the flat colour when the picture is not all there", async () => {
+    const decode = mock(() => Promise.resolve(new Texture()));
+
+    const missing: Partial<Pick<GltfSpec, "images" | "textures">>[] = [
+      // A texture that names no picture.
+      { textures: [{}] },
+      // A picture that is not held anywhere in the body.
+      { images: [{}], textures: [{ source: 0 }] },
+      // A picture held in a view the document does not have.
+      { images: [{ bufferView: 99 }], textures: [{ source: 0 }] },
+    ];
+
+    const maps = await Promise.all(
+      missing.map(async (extra) => {
+        const { group, ready } = parseGlb(
+          onePart({
+            ...extra,
+            materials: [
+              { pbrMetallicRoughness: { baseColorTexture: { index: 0 } } },
+            ],
+          }),
+          decode
+        );
+
+        await ready;
+
+        return paintedBy(group).map;
+      })
+    );
+
+    expect(maps).toStrictEqual([null, null, null]);
+
+    expect(decode).not.toHaveBeenCalled();
+  });
+
+  it("decodes a picture with the browser, where it has a decoder of its own", async () => {
+    const decoded = mock(() => Promise.resolve({ height: 1, width: 1 }));
+
+    Object.defineProperty(globalThis, "createImageBitmap", {
+      configurable: true,
+      value: decoded,
+      writable: true,
+    });
+
+    try {
+      const { group, ready } = parseGlb(paintedPart());
+
+      await ready;
+
+      const paint = paintedBy(group);
+
+      // glTF's pictures already have their corner where the material wants it.
+      expect(paint.map?.flipY).toBe(false);
+      expect(paint.map?.colorSpace).toBe(SRGBColorSpace);
+      expect(decoded).toHaveBeenCalledTimes(1);
+    } finally {
+      Reflect.deleteProperty(globalThis, "createImageBitmap");
+    }
+  });
+
+  it("keeps the flat colour where the browser has no decoder", async () => {
+    expect("createImageBitmap" in globalThis).toBe(false);
+
+    const { group, ready } = parseGlb(paintedPart());
+
+    await ready;
+
+    expect(paintedBy(group).map).toBeNull();
   });
 });

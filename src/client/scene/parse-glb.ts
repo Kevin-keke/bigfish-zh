@@ -1,19 +1,30 @@
 import {
   BufferAttribute,
   BufferGeometry,
+  CanvasTexture,
+  Color,
+  DoubleSide,
+  FrontSide,
   Group,
   Mesh,
   MeshStandardMaterial,
   Matrix4,
+  SRGBColorSpace,
 } from "three";
+import type { Material, Texture } from "three";
 
 /**
- * A tiny, synchronous GLB reader for the big-fish model.
+ * A tiny GLB reader for the creature's model.
  *
- * The model was produced by `trimesh` and contains only `POSITION` and
- * `COLOR_0` vertex data: no textures, no skins, no animation. Reading it
- * synchronously keeps `createBigfish` a plain function, so nothing upstream
- * has to learn to await a loader.
+ * The model is a hand-made one: no skins and no animation, which is why it can
+ * be read without a loader of its own. It is kept in step with the two models
+ * it has been given: the first carried only `POSITION` and `COLOR_0` vertex
+ * data, the second is painted with the pictures inside it, so `NORMAL`,
+ * `TEXCOORD_0` and the `KHR`-free parts of the material list are read too.
+ *
+ * Reading the meshes stays synchronous, so `createBigfish` is still a plain
+ * function. The pictures are the one thing that has to be decoded by the
+ * browser, and they come back later through `ready`.
  */
 
 interface Accessor {
@@ -43,18 +54,45 @@ interface GlbNode {
 interface Primitive {
   attributes: {
     POSITION: number;
+    NORMAL?: number;
+    TEXCOORD_0?: number;
     COLOR_0?: number;
     [key: string]: number | undefined;
   };
   indices?: number;
+  material?: number;
 }
 
 interface GlbMesh {
+  name?: string;
   primitives: Primitive[];
 }
 
 interface GlbScene {
   nodes?: number[];
+}
+
+/** The parts of a glTF material this reader keeps: its colour and its picture. */
+interface GlbMaterial {
+  name?: string;
+  alphaMode?: string;
+  doubleSided?: boolean;
+  pbrMetallicRoughness?: {
+    baseColorFactor?: number[];
+    baseColorTexture?: { index: number };
+    metallicFactor?: number;
+    roughnessFactor?: number;
+  };
+}
+
+interface GlbTexture {
+  source?: number;
+}
+
+interface GlbImage {
+  name?: string;
+  mimeType?: string;
+  bufferView?: number;
 }
 
 interface Gltf {
@@ -65,6 +103,9 @@ interface Gltf {
   nodes: GlbNode[];
   scenes: GlbScene[];
   scene?: number;
+  materials?: GlbMaterial[];
+  textures?: GlbTexture[];
+  images?: GlbImage[];
 }
 
 /** The byte width of each glTF accessor component type. */
@@ -225,6 +266,131 @@ const buildAccessorArray = (
   }
 };
 
+/** The bytes of one picture the model carries, and what kind it is. */
+interface Picture {
+  bytes: Uint8Array;
+  mime: string;
+}
+
+const pictureFor = (
+  gltf: Gltf,
+  bin: Uint8Array,
+  index: number
+): Picture | null => {
+  const texture = gltf.textures?.[index];
+
+  if (texture?.source === undefined) {
+    return null;
+  }
+
+  const image = gltf.images?.[texture.source];
+
+  if (image?.bufferView === undefined) {
+    return null;
+  }
+
+  const view = gltf.bufferViews[image.bufferView];
+
+  if (!view) {
+    return null;
+  }
+
+  const start = view.byteOffset ?? 0;
+
+  return {
+    bytes: bin.subarray(start, start + view.byteLength),
+    mime: image.mimeType ?? "image/png",
+  };
+};
+
+/** Whether this browser can turn bytes into a picture on its own. */
+const canDecode = (): boolean => "createImageBitmap" in globalThis;
+
+/**
+ * Turn one picture into something a material can be painted with. A browser
+ * without `createImageBitmap` gets nothing, and the material keeps the flat
+ * colour it was given, rather than the whole model failing to arrive.
+ */
+const decodeTexture = async (picture: Picture): Promise<Texture | null> => {
+  if (!canDecode()) {
+    return null;
+  }
+
+  const bitmap = await createImageBitmap(
+    new Blob([new Uint8Array(picture.bytes)], { type: picture.mime })
+  );
+
+  const texture = new CanvasTexture(bitmap);
+
+  // The model's pictures are painted for glTF's own corner, and are already
+  // in the colours the eye expects, so no turn and no second conversion.
+  texture.flipY = false;
+  texture.colorSpace = SRGBColorSpace;
+  texture.needsUpdate = true;
+
+  return texture;
+};
+
+/** What turns one picture into a texture. Given, so tests need no browser. */
+export type Decoder = (picture: Picture) => Promise<Texture | null>;
+
+/**
+ * A material for one of the model's parts. The pictures are the model's own,
+ * so the colours come from them; a part painted in a flat colour says so with
+ * `baseColorFactor`. Metalness is left off: there is no sky or sea reflected
+ * in the shader, and metal with nothing to reflect comes out black.
+ */
+const materialFor = (
+  gltf: Gltf,
+  index: number | undefined,
+  pending: Wanted[]
+): Material => {
+  if (index === undefined) {
+    return new MeshStandardMaterial({
+      metalness: 0,
+      roughness: 0.9,
+      vertexColors: true,
+    });
+  }
+
+  const said = gltf.materials?.[index];
+  const painted = said?.pbrMetallicRoughness;
+  const colour = painted?.baseColorFactor ?? [1, 1, 1, 1];
+
+  const material = new MeshStandardMaterial({
+    // The factors are linear, which is the space the shader works in.
+    color: new Color(colour[0] ?? 1, colour[1] ?? 1, colour[2] ?? 1),
+    metalness: 0,
+    opacity: colour[3] ?? 1,
+    roughness: painted?.roughnessFactor ?? 0.9,
+    side: said?.doubleSided ? DoubleSide : FrontSide,
+    transparent: said?.alphaMode === "BLEND",
+    vertexColors: false,
+  });
+
+  if (painted?.baseColorTexture) {
+    pending.push({ material, texture: painted.baseColorTexture.index });
+  }
+
+  return material;
+};
+
+/** A material still waiting for the picture it is painted with. */
+interface Wanted {
+  material: MeshStandardMaterial;
+  texture: number;
+}
+
+/** The numbers of a float accessor, which is what a position or a normal is. */
+const floatsAt = (
+  gltf: Gltf,
+  bin: Uint8Array,
+  accessorIndex: number
+): Float32Array =>
+  // SAFETY: POSITION, NORMAL and TEXCOORD_0 are FLOAT accessors in glTF, and
+  // the reader only asks for this of those three.
+  buildAccessorArray(gltf, bin, accessorIndex) as Float32Array;
+
 const NODE_MATRIX = new Matrix4();
 
 const applyNode = (node: GlbNode, parent: Group): Group => {
@@ -256,16 +422,23 @@ const applyNode = (node: GlbNode, parent: Group): Group => {
 export interface LoadedGlb {
   /** The root group, holding every mesh, already transformed into place. */
   group: Group;
+  /** Resolves once every picture the model is painted with has been read. */
+  ready: Promise<void>;
 }
 
 /**
  * Read a GLB file's bytes into a Three.js scene graph, applying each node's
- * transform. Every primitive becomes a mesh coloured by its vertex `COLOR_0`.
+ * transform. Every primitive becomes a mesh of its own, painted by its
+ * material's picture or its vertex colours.
  */
-export const parseGlb = (bytes: ArrayBuffer): LoadedGlb => {
+export const parseGlb = (
+  bytes: ArrayBuffer,
+  decode: Decoder = decodeTexture
+): LoadedGlb => {
   const { json, bin } = readChunks(new Uint8Array(bytes));
 
   const root = new Group();
+  const pending: Wanted[] = [];
 
   const buildNode = (nodeIndex: number, parent: Group): void => {
     // SAFETY: scene and child indices reference nodes in this document.
@@ -279,14 +452,21 @@ export const parseGlb = (bytes: ArrayBuffer): LoadedGlb => {
       for (const primitive of meshDef.primitives) {
         const geometry = new BufferGeometry();
 
-        // SAFETY: POSITION is always a VEC3 of FLOAT, per the glTF spec.
-        const position = buildAccessorArray(
-          json,
-          bin,
-          primitive.attributes.POSITION
-        ) as Float32Array;
+        const position = floatsAt(json, bin, primitive.attributes.POSITION);
 
         geometry.setAttribute("position", new BufferAttribute(position, 3));
+
+        if (primitive.attributes.NORMAL !== undefined) {
+          const normal = floatsAt(json, bin, primitive.attributes.NORMAL);
+
+          geometry.setAttribute("normal", new BufferAttribute(normal, 3));
+        }
+
+        if (primitive.attributes.TEXCOORD_0 !== undefined) {
+          const uv = floatsAt(json, bin, primitive.attributes.TEXCOORD_0);
+
+          geometry.setAttribute("uv", new BufferAttribute(uv, 2));
+        }
 
         if (primitive.attributes.COLOR_0 !== undefined) {
           const colour = buildAccessorArray(
@@ -304,17 +484,18 @@ export const parseGlb = (bytes: ArrayBuffer): LoadedGlb => {
           geometry.setIndex(new BufferAttribute(indices, 1));
         }
 
-        geometry.computeVertexNormals();
+        if (primitive.attributes.NORMAL === undefined) {
+          geometry.computeVertexNormals();
+        }
 
-        const material = new MeshStandardMaterial({
-          vertexColors: true,
-          roughness: 0.9,
-          metalness: 0,
-        });
+        const mesh = new Mesh(
+          geometry,
+          materialFor(json, primitive.material, pending)
+        );
 
-        const mesh = new Mesh(geometry, material);
         mesh.castShadow = true;
         mesh.receiveShadow = true;
+        mesh.name = meshDef.name ?? "";
         group.add(mesh);
       }
     }
@@ -331,5 +512,24 @@ export const parseGlb = (bytes: ArrayBuffer): LoadedGlb => {
     buildNode(nodeIndex, root);
   }
 
-  return { group: root };
+  const ready = (async (): Promise<void> => {
+    await Promise.all(
+      pending.map(async ({ material, texture }) => {
+        const picture = pictureFor(json, bin, texture);
+
+        if (!picture) {
+          return;
+        }
+
+        const painted = await decode(picture);
+
+        if (painted) {
+          material.map = painted;
+          material.needsUpdate = true;
+        }
+      })
+    );
+  })();
+
+  return { group: root, ready };
 };
